@@ -194,16 +194,16 @@ def synthesize_oxblood_crimson_leather(src_bc: Path, dst_bc: Path) -> str:
     w_dark_trim = np.clip(np.maximum(w_crevice * 0.88, w_edge_trim), 0.0, 0.94)
     w_ridge = np.clip((d - 0.65) / 0.45, 0.0, 1.0)
 
-    # Luminous rich dried-blood / oxblood distressed leather panels (NEVER crushes to pure black in 01 right or 06 bottom-right!)
-    # Paired with tarnished antique-brass trim accents & dark gunmetal seam crevices for true collector-variant depth!
-    r_ox = np.clip(0.175 + 0.405 * np.power(d, 0.80) + 0.065 * w_ridge, 0.0, 0.62)
-    g_ox = np.clip(0.030 + 0.076 * np.power(d, 1.00) + 0.035 * w_ridge, 0.0, 0.15)
-    b_ox = np.clip(0.032 + 0.072 * np.power(d, 1.04) + 0.028 * w_ridge, 0.0, 0.14)
-    # Crisp weathered dark espresso-burgundy seam piping & warm tarnished-bronze edge highlights
-    c_blk = np.clip(0.072 + 0.095 * d, 0.060, 0.18)
-    r = r_ox * (1.0 - w_dark_trim * 0.72) + (c_blk * 1.24) * (w_dark_trim * 0.72)
-    g = g_ox * (1.0 - w_dark_trim * 0.72) + (c_blk * 0.78) * (w_dark_trim * 0.72)
-    b = b_ox * (1.0 - w_dark_trim * 0.72) + (c_blk * 0.78) * (w_dark_trim * 0.72)
+    # Rich weathered dried-blood / aged oxblood-garnet distressed leather panels (deep vampire collector tone, NEVER flat bright red!)
+    # Strong dark espresso-charcoal seam crevices & subtle worn burgundy ridge sheen!
+    r_ox = np.clip(0.118 + 0.335 * np.power(d, 0.90) + 0.055 * w_ridge, 0.0, 0.50)
+    g_ox = np.clip(0.018 + 0.056 * np.power(d, 1.08) + 0.024 * w_ridge, 0.0, 0.11)
+    b_ox = np.clip(0.022 + 0.058 * np.power(d, 1.12) + 0.020 * w_ridge, 0.0, 0.11)
+    # Crisp dark espresso-charcoal seam piping & deep leather fold crevices
+    c_blk = np.clip(0.046 + 0.078 * d, 0.036, 0.14)
+    r = r_ox * (1.0 - w_dark_trim * 0.84) + (c_blk * 1.18) * (w_dark_trim * 0.84)
+    g = g_ox * (1.0 - w_dark_trim * 0.84) + (c_blk * 0.78) * (w_dark_trim * 0.84)
+    b = b_ox * (1.0 - w_dark_trim * 0.84) + (c_blk * 0.80) * (w_dark_trim * 0.84)
     out = np.stack([r, g, b], axis=-1).astype(np.float32)
     _save_np_rgba_png(out, dst_bc, is_noncolor=False)
     return str(dst_bc)
@@ -1657,10 +1657,10 @@ def build_classic_shirt_front_only(
             skin_vids_h = {vi for p in head_ref.data.polygons if p.material_index == 0 for vi in p.vertices}
             for vi in skin_vids_h:
                 ps = h_statue_vs[vi]
-                if ps.z < 1.50 and ps.y < 0.03 and abs(ps.x) < 0.13:
+                if ps.z < 1.54 and ps.y < 0.045 and abs(ps.x) < 0.16:
                     loc9, nrm9, _, d9 = bvh_p9.find_nearest(ps)
-                    if loc9 is not None and d9 < 0.018:
-                        hit_f, _, _, _ = bvh_p9.ray_cast(ps + Vector((0.0, 0.012, 0.0)), Vector((0.0, -1.0, 0.0)), 0.045)
+                    if loc9 is not None and d9 < 0.024:
+                        hit_f, _, _, _ = bvh_p9.ray_cast(ps + Vector((0.0, 0.014, 0.0)), Vector((0.0, -1.0, 0.0)), 0.055)
                         if hit_f is not None and ps.y < hit_f.y + 0.0085:
                             delta_w = Vector((0.0, (hit_f.y + 0.0095) - ps.y, 0.0))
                             v_h = head_ref.data.vertices[vi]
@@ -1704,12 +1704,12 @@ def build_classic_shirt_front_only(
             near_y = [p.y for p in p9_front_c if abs(p.z - bz) < 0.016]
             if not near_y:
                 continue
-            by = min(near_y) - 0.0012
+            by = min(near_y) - 0.0005
             ctr_b = Vector((0.001, by, bz))
-            n_bs = 14
-            r_out = 0.0068
-            r_in = 0.0054
-            th_b = 0.0028
+            n_bs = 16
+            r_out = 0.0046
+            r_in = 0.0036
+            th_b = 0.0018
             rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb1 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, -th_b*0.72, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb2 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_in, -th_b, math.sin(2*math.pi*k/n_bs)*r_in))) for k in range(n_bs)]
@@ -1851,8 +1851,8 @@ def build_hardsurface_sword_and_socket(
     fwd_b = (fwd_b - up_b * fwd_b.dot(up_b)).normalized()
 
     # In build_procedural_angel_broadsword, crossguard bottom is at z ~ +0.066m above origin (z=0), pommel collar at -0.062m!
-    # Shifting origin -0.013m along up_b leaves crisp leather wrap clearance below the 0.88m diamond crossguard so index finger sits cleanly BELOW guard!
-    pos_m = palm_ctr_rest + palm_in_dir * 0.022 + finger_dir_rest * 0.011 - up_b * 0.013
+    # Seat grip 3.5mm deeper into the curled palm hollow so thumb wraps cleanly over index middle phalanx with ZERO bulbous palm gap!
+    pos_m = palm_ctr_rest + palm_in_dir * 0.0185 + finger_dir_rest * 0.009 - up_b * 0.011
 
     sockets = {
         "Socket_HandR_Sword": {
@@ -1959,12 +1959,12 @@ def build_hybrid_shirt(
             near_y = [p.y for p in p9_front_c if abs(p.z - bz) < 0.016]
             if not near_y:
                 continue
-            by = min(near_y) - 0.0012
+            by = min(near_y) - 0.0005
             ctr_b = Vector((0.001, by, bz))
-            n_bs = 14
-            r_out = 0.0068
-            r_in = 0.0054
-            th_b = 0.0028
+            n_bs = 16
+            r_out = 0.0046
+            r_in = 0.0036
+            th_b = 0.0018
             rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb1 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, -th_b*0.72, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb2 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_in, -th_b, math.sin(2*math.pi*k/n_bs)*r_in))) for k in range(n_bs)]

@@ -370,37 +370,42 @@ def build_tailored_dress_shirt(
         chest_broad = 0.0045 * _smoothstep(pelvis_z + 0.12, neck_z - 0.10, p.z)
         ease_torso = 0.0095 + 0.0095 * t_waist + chest_broad
         if p.y < tgt_cy:
-            # Pronounced real 3D tailored cotton shirt folds radiating from front placket, chest, armpits & waist (matching Classic shirt fidelity in 01 left & 06!)
-            btn_pull = 0.0052 * math.sin((p.z - pelvis_z) * 52.0 + ax * 18.0) * math.exp(-((ax - 0.055) / 0.088) ** 2) * _smoothstep(neck_z - 0.12, neck_z - 0.22, p.z)
-            armpit_fold = 0.0048 * math.sin((p.z - (neck_z - 0.22)) * 58.0 - ax * 34.0) * math.exp(-((ax - 0.122) / 0.058) ** 2) * _smoothstep(pelvis_z + 0.04, neck_z - 0.14, p.z)
-            waist_drape = 0.0040 * math.sin(ax * 42.0 + (p.z - pelvis_z) * 24.0) * _smoothstep(pelvis_z + 0.18, pelvis_z - 0.02, p.z)
+            # Organic asymmetric Savile Row cotton drape creases radiating from placket, chest, armpits & waist (ZERO periodic zebra striping!)
+            btn_pull = (
+                0.0034 * math.sin((p.z - pelvis_z) * 29.0 + ax * 14.0 + p.x * 5.0)
+                + 0.0022 * math.cos((p.z - pelvis_z) * 47.0 - ax * 22.0)
+            ) * math.exp(-((ax - 0.062) / 0.085) ** 2) * _smoothstep(neck_z - 0.12, neck_z - 0.22, p.z)
+            armpit_fold = 0.0040 * math.sin((p.z - (neck_z - 0.21)) * 42.0 - ax * 28.0 + p.x * 6.0) * math.exp(-((ax - 0.128) / 0.055) ** 2) * _smoothstep(pelvis_z + 0.06, neck_z - 0.14, p.z)
+            waist_drape = 0.0032 * math.sin(ax * 28.0 + (p.z - pelvis_z) * 18.0 + p.x * 8.0) * _smoothstep(pelvis_z + 0.16, pelvis_z - 0.02, p.z)
             ease_torso += btn_pull + armpit_fold + waist_drape
         else:
-            # Crisp Savile Row 3D back tailoring: clean yoke step + subtle upper box pleat + realistic tailored waist/shoulder-blade drape folds!
+            # Crisp Savile Row 3D back tailoring: clean yoke step + subtle upper box pleat + realistic organic waist/shoulder-blade drape folds!
             yoke_z = neck_z - 0.112
-            yoke_panel = 0.0032 * _smoothstep(yoke_z - 0.006, yoke_z + 0.006, p.z) - 0.0022 * math.exp(-((p.z - (yoke_z - 0.004)) / 0.0045) ** 2)
+            yoke_panel = 0.0034 * _smoothstep(yoke_z - 0.006, yoke_z + 0.006, p.z) - 0.0024 * math.exp(-((p.z - (yoke_z - 0.004)) / 0.0045) ** 2)
             pleat_w = _smoothstep(yoke_z + 0.004, yoke_z - 0.022, p.z) * _smoothstep(pelvis_z + 0.08, pelvis_z + 0.24, p.z)
-            back_pleat = (0.0022 * math.exp(-((ax - 0.018) / 0.010) ** 2) - 0.0018 * math.exp(-(ax / 0.0085) ** 2)) * pleat_w
-            dart = -0.0024 * math.exp(-((ax - 0.086) / 0.015) ** 2) * _smoothstep(yoke_z - 0.03, pelvis_z + 0.12, p.z) * _smoothstep(pelvis_z - 0.06, pelvis_z + 0.05, p.z)
+            back_pleat = (0.0026 * math.exp(-((ax - 0.017) / 0.0095) ** 2) - 0.0022 * math.exp(-(ax / 0.0080) ** 2)) * pleat_w
+            dart = -0.0028 * math.exp(-((ax - 0.084) / 0.015) ** 2) * _smoothstep(yoke_z - 0.03, pelvis_z + 0.12, p.z) * _smoothstep(pelvis_z - 0.06, pelvis_z + 0.05, p.z)
             drape_b = (
-                0.0042 * math.sin((p.z - pelvis_z) * 34.0 - ax * 22.0) * _smoothstep(yoke_z - 0.02, pelvis_z + 0.02, p.z)
-                + 0.0034 * math.cos(ax * 44.0 + (p.z - pelvis_z) * 22.0) * _smoothstep(pelvis_z + 0.22, pelvis_z - 0.02, p.z)
+                0.0034 * math.sin((p.z - pelvis_z) * 24.0 - ax * 18.0 + p.x * 6.0) * _smoothstep(yoke_z - 0.02, pelvis_z + 0.02, p.z)
+                + 0.0026 * math.cos(ax * 30.0 + (p.z - pelvis_z) * 15.0 - p.x * 5.0) * _smoothstep(pelvis_z + 0.22, pelvis_z - 0.02, p.z)
             )
             ease_torso += yoke_panel + back_pleat + dart + drape_b
 
-        # Sleek tailored woven-cotton dress-shirt sleeves (slim athletic taper — kills inflated tubular sleeves in 01 left & 04 left!)
-        ease_sleeve = 0.0126
+        # Sleek fitted woven-cotton dress-shirt sleeves (slim athletic taper — crisp tailored sleeves, NOT bulky coat tubes!)
+        ease_sleeve = 0.0094
         if is_arm_f > 1e-4:
             sh_p = sh_l if p.x >= 0 else sh_r
             el_p = el_l if p.x >= 0 else el_r
             wr_p = wr_l if p.x >= 0 else wr_r
             c_arm, s_arm, seg_d = _proj_arm_2seg(p, sh_p, el_p, wr_p)
-            delt_w = math.exp(-((s_arm - 0.12) / 0.15) ** 2)
-            bic_w = math.exp(-((s_arm - 0.30) / 0.17) ** 2)
-            el_w = math.exp(-((s_arm - 0.50) / 0.14) ** 2)
-            wr_w = math.exp(-((s_arm - 0.78) / 0.10) ** 2)
-            sl_fold = 0.0048 * math.sin((s_arm - 0.50) * 60.0) * el_w + 0.0030 * math.sin((s_arm - 0.78) * 78.0) * wr_w
-            ease_sleeve = 0.0118 + 0.0034 * delt_w + 0.0038 * bic_w + 0.0018 * math.sin(min(1.0, max(0.0, s_arm)) * math.pi) + sl_fold
+            delt_w = math.exp(-((s_arm - 0.12) / 0.14) ** 2)
+            bic_w = math.exp(-((s_arm - 0.30) / 0.16) ** 2)
+            el_w = math.exp(-((s_arm - 0.50) / 0.13) ** 2)
+            wr_w = math.exp(-((s_arm - 0.78) / 0.09) ** 2)
+            # Subtle realistic elbow & cuff cloth gathers (non-periodic asymmetric pitch!)
+            sl_fold = 0.0032 * math.sin((s_arm - 0.50) * 44.0 + p.y * 28.0) * el_w + 0.0020 * math.sin((s_arm - 0.78) * 56.0 - p.z * 24.0) * wr_w
+            taper_forearm = 1.0 - 0.22 * _smoothstep(0.45, 0.90, s_arm)
+            ease_sleeve = (0.0092 + 0.0024 * delt_w + 0.0024 * bic_w) * taper_forearm + sl_fold
 
         ease_final = ease_torso * (1.0 - is_arm_f) + ease_sleeve * is_arm_f
         p_out = p + n * ease_final
@@ -559,10 +564,10 @@ def build_tailored_dress_shirt(
                 g.smooth = True
 
     if not hybrid_back_mode:
-        # REAL 3D RAISED FRONT BUTTON PLACKET STRIP (3.3cm wide, 5.2mm proud!) + 7 HIGH-CONTRAST SCULPTED CHARCOAL HORN BUTTONS!
+        # REAL 3D REFINED TAILORED FRONT BUTTON PLACKET STRIP (2.7cm wide, 2.8mm proud!) + 6 CRISP SCULPTED CHARCOAL HORN BUTTONS!
         # Sample exact front chest centerline surface from bm vertices!
         pl_z0 = vneck_bot_z - 0.004
-        pl_z1 = pelvis_z - 0.074
+        pl_z1 = pelvis_z - 0.072
         n_pl = 22
         pl_ctrs: List[Vector] = []
         pl_nrms: List[Vector] = []
@@ -574,21 +579,21 @@ def build_tailored_dress_shirt(
             zv = pl_z0 + (pl_z1 - pl_z0) * tz
             near_y = [p.y for p in front_vs if abs(p.z - zv) < 0.024]
             yv = min(near_y) if near_y else (tgt_cy - 0.125)
-            pl_ctrs.append(Vector((0.0, yv - 0.0012, zv)))
+            pl_ctrs.append(Vector((0.0, yv - 0.0008, zv)))
             pl_nrms.append(Vector((0.0, -1.0, 0.0)))
             pl_tws.append(Vector((1.0, 0.0, 0.0)))
-            pl_hws.append(0.0168)
-        _add_solid_strip_ribbon(bm, pl_ctrs, pl_nrms, pl_tws, pl_hws, thick=0.0052, mat_idx=0, smooth=True)
+            pl_hws.append(0.0135)
+        _add_solid_strip_ribbon(bm, pl_ctrs, pl_nrms, pl_tws, pl_hws, thick=0.0028, mat_idx=0, smooth=True)
 
-        # 7 crisp sculpted charcoal-horn buttons seated boldly on the raised placket strip (100% readable in 01 left & 06 top-right!)
-        n_btns = 7
+        # 6 sleek tailored charcoal-horn buttons (10.4mm diameter, matching Classic's refined dress-shirt hardware!)
+        n_btns = 6
         for bi in range(n_btns):
-            tb = (bi + 0.35) / float(n_btns)
+            tb = (bi + 0.40) / float(n_btns)
             idx_f = tb * (n_pl - 1)
             i0 = min(n_pl - 2, int(idx_f))
             frac = idx_f - i0
-            bp = pl_ctrs[i0].lerp(pl_ctrs[i0 + 1], frac) + Vector((0.0, -0.0054, 0.0))
-            _add_sculpted_button(bm, bp, Vector((0.0, -1.0, 0.0)), radius=0.0078, thick=0.0038, mat_idx=1)
+            bp = pl_ctrs[i0].lerp(pl_ctrs[i0 + 1], frac) + Vector((0.0, -0.0030, 0.0))
+            _add_sculpted_button(bm, bp, Vector((0.0, -1.0, 0.0)), radius=0.0052, thick=0.0022, mat_idx=1)
 
     # REAL 3D DOUBLE-THICK SCULPTED SPREAD DRESS-SHIRT COLLAR (crisp turned lapels matching Classic's inner shirt in 01 left & sleek folded back in 04 left!)
     neck_vs = [v.co for v in body.data.vertices if abs(v.co.z - (neck_z + 0.012)) < 0.020 and abs(v.co.x) < 0.10]
@@ -628,8 +633,8 @@ def build_tailored_dress_shirt(
         ring_c = []
         for idx_p, (dr, dz) in enumerate(prof_col):
             is_outer_leaf = idx_p in (4, 5, 6)
-            tip_drop = -0.062 * (end_w ** 1.05) if is_outer_leaf else (-0.018 * end_w if idx_p == 3 else 0.0)
-            tip_out = 0.042 * (end_w ** 0.96) if is_outer_leaf else (0.010 * end_w if idx_p == 3 else 0.0)
+            tip_drop = -0.048 * (end_w ** 1.05) if is_outer_leaf else (-0.015 * end_w if idx_p == 3 else 0.0)
+            tip_out = 0.032 * (end_w ** 0.96) if is_outer_leaf else (0.008 * end_w if idx_p == 3 else 0.0)
             dr_s = dr * (0.55 + 0.45 * taper_end) * (1.0 - 0.14 * back_w)
             dz_s = dz * (0.65 + 0.35 * taper_end) * (1.0 - 0.18 * back_w)
             pt = Vector((cx_n, cy_n, neck_z + 0.006 + dz_s + tip_drop)) + out_dir * (dr_s + tip_out)
@@ -652,14 +657,14 @@ def build_tailored_dress_shirt(
             u_ax = Vector((0.0, 1.0, 0.0))
         u_ax.normalize()
         v_ax = seg_d.cross(u_ax).normalized()
-        # Crisp structured 4.2mm Savile Row buttoned barrel cuff matching full muscular sleeves (ZERO pinched tubular wrists in 01/04!)
+        # Crisp sleek Savile Row buttoned barrel cuff snugly tapered to wrist (ZERO wide baggy coat cuffs!)
         cuff_prof = [
-            (0.75, 0.0425),
-            (0.77, 0.0468),  # crisp structured 4.3mm stepped barrel cuff seam
-            (0.93, 0.0452),
-            (0.95, 0.0432),  # clean turned dress-shirt cuff edge right at wrist
-            (0.93, 0.0372),  # recessed solid cuff interior
-            (0.84, 0.0305),
+            (0.76, 0.0372),
+            (0.78, 0.0410),  # crisp 3.8mm stepped barrel cuff seam
+            (0.93, 0.0398),
+            (0.95, 0.0382),  # clean turned dress-shirt cuff edge right at wrist
+            (0.93, 0.0332),  # recessed solid cuff interior
+            (0.84, 0.0285),
         ]
         c_rings = []
         for tf, rad in cuff_prof:
@@ -669,8 +674,8 @@ def build_tailored_dress_shirt(
         # Sculpted dark horn cuff button on the outer-back face of each tailored barrel cuff!
         btn_dir = (Vector((0.0, 0.72, 0.0)) + Vector(((1.0 if is_l else -1.0) * 0.68, 0.0, 0.0))).normalized()
         btn_dir = (btn_dir - seg_d * btn_dir.dot(seg_d)).normalized()
-        btn_c = el_p.lerp(wr_p, 0.85) + btn_dir * 0.0464
-        _add_sculpted_button(bm, btn_c, btn_dir, radius=0.0052, thick=0.0024, mat_idx=1)
+        btn_c = el_p.lerp(wr_p, 0.85) + btn_dir * 0.0408
+        _add_sculpted_button(bm, btn_c, btn_dir, radius=0.0044, thick=0.0020, mat_idx=1)
 
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     bm.normal_update()

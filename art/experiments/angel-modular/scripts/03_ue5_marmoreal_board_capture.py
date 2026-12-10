@@ -115,11 +115,11 @@ def main():
     except Exception:
         pass
 
-    # Warm front-low tabletop fill angled gently from front (-8 deg pitch) to lift overhead brow/eye-socket shadow off all 5 faces at 55-deg while keeping crisp directional cast shadows!
+    # Warm front-low tabletop fill angled gently from front (-14 deg pitch) to lift overhead brow/eye-socket shadow off all 5 faces at 55-deg while keeping crisp directional cast shadows!
     fill_front = u.EditorLevelLibrary.spawn_actor_from_class(
         u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-14.0, yaw=-78.0, roll=0.0)
     )
-    fill_front.light_component.set_editor_property("intensity", 2.75)
+    fill_front.light_component.set_editor_property("intensity", 3.10)
     fill_front.light_component.set_editor_property("light_color", u.Color(250, 248, 255, 255))
     fill_front.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     fill_front.light_component.set_editor_property("cast_shadows", False)
@@ -129,16 +129,16 @@ def main():
     if cube_ib is not None:
         sky.light_component.set_editor_property("source_type", u.SkyLightSourceType.SLS_SPECIFIED_CUBEMAP)
         sky.light_component.set_editor_property("cubemap", cube_ib)
-        sky.light_component.set_editor_property("intensity", 1.55)
+        sky.light_component.set_editor_property("intensity", 1.72)
     else:
         sky.light_component.set_editor_property("source_type", u.SkyLightSourceType.SLS_CAPTURED_SCENE)
-        sky.light_component.set_editor_property("intensity", 1.55)
+        sky.light_component.set_editor_property("intensity", 1.72)
     sky.light_component.set_editor_property("real_time_capture", False)
 
     rim = u.EditorLevelLibrary.spawn_actor_from_class(
         u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-22.0, yaw=58.0, roll=0.0)
     )
-    rim.light_component.set_editor_property("intensity", 6.20)
+    rim.light_component.set_editor_property("intensity", 6.80)
     rim.light_component.set_editor_property("light_color", u.Color(232, 242, 255, 255))
     rim.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     rim.light_component.set_editor_property("cast_shadows", False)
@@ -253,12 +253,12 @@ def main():
         grp.append(sh_a)
         return grp
 
-    # Compact 5-miniature board formation keeping ALL 5 full minis, carved basalt plinths, illuminated faces & broad gleaming steel blades angled crisply at 55-deg!
-    g1 = _spawn_board_unit("Board_Angel_Classic",  ( -96.0,  -10.0),  62.0, s1_cfg, anim_idle,  0.50)
-    g2 = _spawn_board_unit("Board_Angel_Lunge",    (   8.0,  -40.0),  98.0, s1_cfg, anim_lunge, 0.333)
-    g3 = _spawn_board_unit("Board_Angel_Coatless", (  96.0,   -8.0), 118.0, s3_cfg, anim_idle,  0.50)
-    g4 = _spawn_board_unit("Board_Angel_Dissolve", ( -52.0,   54.0),  76.0, s1_cfg, anim_death, 0.44, diss=0.58, dstyle=1.0)
-    g5 = _spawn_board_unit("Board_Angel_Angelus",  (  52.0,   52.0),  96.0, s2_cfg, anim_idle,  0.50)
+    # Compact 5-miniature board formation keeping ALL 5 full minis, charcoal-slate plinths, illuminated faces & wide gleaming broadsword flats angled crisply at 55-deg!
+    g1 = _spawn_board_unit("Board_Angel_Classic",  ( -96.0,  -10.0), 108.0, s1_cfg, anim_idle,  0.50)
+    g2 = _spawn_board_unit("Board_Angel_Lunge",    (   8.0,  -40.0), 104.0, s1_cfg, anim_lunge, 0.333)
+    g3 = _spawn_board_unit("Board_Angel_Coatless", (  96.0,   -8.0), 124.0, s3_cfg, anim_idle,  0.50)
+    g4 = _spawn_board_unit("Board_Angel_Dissolve", ( -52.0,   54.0),  82.0, s1_cfg, anim_death, 0.44, diss=0.52, dstyle=1.0)
+    g5 = _spawn_board_unit("Board_Angel_Angelus",  (  52.0,   52.0), 118.0, s2_cfg, anim_idle,  0.50)
 
     # Clean -55 deg gameplay framing centered squarely on all 5 full miniatures (ZERO bottom-row cropping, ZERO clipped swords, ZERO stray edge ladders!)
     shots = [

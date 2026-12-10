@@ -65,21 +65,25 @@ float3 bc = OrigBC;
 float3 em = OrigEm + OrigBC * max(0.0, AmbientBounce);
 float mask = 1.0;
 
-// 1. Cohesive Rim-Weighted Scarlet Impact Flash (CPD 12 — wired across ALL slots including broadsword blade, preserving 88%+ face/leather/steel midtones!)
+// 1. Cohesive Whole-Body Scarlet Combat Damage Flash (CPD 12 — unmistakable gameplay hit-flash across coat, shirt, skin & gleaming crimson-silver steel!)
 float ht = saturate(HitTint) * saturate(HitTintW);
 if (ht > 0.0001) {
-    // Damp cool-white rim & SteelBounce during HitTint so broadsword blade tints cohesively with crossguard & hand!
-    em *= lerp(1.0, 0.14, ht);
+    // Keep SteelBounce alive (0.62x) so metallic broadsword blade NEVER turns pitch-black during HitTint!
+    em *= lerp(1.0, 0.62, ht);
     float3 N = normalize(Parameters.WorldNormal);
     float3 V = normalize(Parameters.CameraVector);
     float ndv = saturate(dot(N, V));
-    float hitFace = (Parameters.TwoSidedSign > 0.0) ? 1.0 : 0.20;
-    // Tighter, refined cinematic crimson combat impact rim (ZERO blown-out neon spotlight on hair/nose/boots; clean blade-synced edge pop!)
-    float rim = pow(1.0 - ndv, 3.25) * hitFace;
-    float hotRim = pow(1.0 - ndv, 5.40) * hitFace;
-    float slashHit = pow(saturate(dot(N, normalize(float3(0.45, -0.70, 0.55)))), 3.40) * hitFace;
-    bc = lerp(bc, bc * float3(1.10, 0.86, 0.84) + float3(0.008, 0.001, 0.001), ht * (0.08 + 0.28 * rim));
-    em = em + (float3(1.65, 0.10, 0.08) * (0.004 + 0.62 * rim + 0.20 * slashHit) + float3(2.85, 0.62, 0.30) * hotRim * 0.52) * ht;
+    float hitFace = (Parameters.TwoSidedSign > 0.0) ? 1.0 : 0.25;
+    // Balanced whole-body crimson impact wash + crisp incandescent Fresnel outline (unmistakable combat hit-flash, NOT a thin external studio rim light!)
+    float rim = pow(1.0 - ndv, 2.35) * hitFace;
+    float hotRim = pow(1.0 - ndv, 4.40) * hitFace;
+    float slashHit = pow(saturate(dot(N, normalize(float3(0.45, -0.70, 0.55)))), 2.20) * hitFace;
+    bc = lerp(bc, bc * float3(1.36, 0.56, 0.52) + float3(0.09, 0.009, 0.007), ht * (0.28 + 0.30 * rim));
+    em = em + (
+        float3(0.42, 0.030, 0.024) * (0.30 + 0.50 * slashHit) * hitFace
+        + float3(2.35, 0.16, 0.12) * (0.72 * rim)
+        + float3(3.60, 0.85, 0.42) * (0.48 * hotRim)
+    ) * ht;
 }
 
 // 2. Grounded Organic Asymmetric Outer-Edge Vampire Ash-Dissolve (CPD 13/14):
@@ -147,30 +151,32 @@ if (p > 0.001) {
             float sideL = dot(q, uL);
             float core_xy = length(float2(q.x, q.y));
 
-            // Dramatic ~40% diagonal wind-swept vampire dusting across ENTIRE left coat wing, left sleeve cuff, lower coat tails & outer left leg,
-            // while keeping BOTH boots grounded on the basalt plinth, right sword arm & hand 100% INTACT (ZERO floating detached sword!), & face spotless!
-            float skirt_zone = 1.0 - saturate((relZ - 108.0) / 26.0);
-            float left_sweep = saturate((sideL + 10.0) / 36.0) * (1.0 - saturate((relZ - 134.0) / 22.0)) * 0.56;
-            float outer_skirt = saturate((core_xy - 13.0) / 16.0) * skirt_zone * 0.50;
-            float lower_coat = saturate((core_xy - 17.0) / 13.0) * (1.0 - saturate((relZ - 14.0) / 56.0)) * 0.28;
-            float boot_ground_keep = (1.0 - saturate((relZ - 26.0) / 18.0)) * (1.0 - saturate((core_xy - 21.0) / 8.0)) * 0.52;
-            float right_arm_keep = saturate((-sideL - 8.0) / 14.0) * saturate((relZ - 76.0) / 16.0) * 0.65;
-            float right_torso_keep = saturate((-sideL + 6.0) / 26.0) * saturate((relZ - 82.0) / 20.0) * 0.36;
-            float face_keep = saturate((relZ - 144.0) / 14.0) * (1.0 - saturate((core_xy - 17.0) / 8.0)) * 0.46;
-            float survive = 0.84 - left_sweep - outer_skirt - lower_coat + boot_ground_keep + right_arm_keep + right_torso_keep + face_keep;
-            float h = survive * 0.72 + noise_macro * 0.20 + noise_fine * 0.08;
+            // Organic 3D Noise-Driven Bilateral Vampire Ash-Dissolve (ZERO vertical centerline cutaway AND ZERO severed armless shoulders!):
+            // Burns dramatic ragged glowing 3D FBM ember holes & fraying edges across BOTH flaring lower trench-coat tails & hems (relZ < 102cm),
+            // while keeping BOTH shoulders/arms, hands, solid broadsword, torso core, face & BOTH grounded boots anatomically intact at showcase 0.52!
+            float skirt_zone = 1.0 - saturate((relZ - 96.0) / 22.0);
+            float outer_wings = saturate((core_xy - 11.5) / 14.0) * skirt_zone * 0.62;
+            float hem_burn = saturate((core_xy - 13.0) / 12.0) * (1.0 - saturate((relZ - 16.0) / 52.0)) * 0.32;
+            float mid_flare_fray = saturate((core_xy - 19.0) / 12.0) * (1.0 - saturate((relZ - 112.0) / 14.0)) * 0.24;
+            float core_keep = (1.0 - saturate((core_xy - 11.5) / 10.0)) * saturate((relZ - 20.0) / 22.0) * 0.38;
+            float boot_ground_keep = (1.0 - saturate((relZ - 26.0) / 16.0)) * (1.0 - saturate((core_xy - 22.0) / 8.0)) * 0.66;
+            float arms_keep = saturate((relZ - 90.0) / 16.0) * 0.52;
+            float right_arm_keep = saturate((-sideL - 2.0) / 14.0) * saturate((relZ - 64.0) / 18.0) * 0.78;
+            float face_keep = saturate((relZ - 140.0) / 14.0) * 0.65;
+            float survive = 0.76 - outer_wings - hem_burn - mid_flare_fray + core_keep + boot_ground_keep + arms_keep + right_arm_keep + face_keep;
+            float h = survive * 0.58 + noise_macro * 0.32 + noise_fine * 0.10;
 
             float isInner = (Parameters.TwoSidedSign < 0.0) ? 1.0 : 0.0;
-            float front = effP * 1.16 - 0.02 + isInner * 0.005;
+            float front = effP * 1.12 - 0.02 + isInner * 0.005;
             float dist = h - front;
             mask = (dist >= 0.0) ? 1.0 : 0.0;
-            if (dist >= 0.0 && dist < 0.018 && noise_fine < 0.36) {
+            if (dist >= 0.0 && dist < 0.022 && noise_fine < 0.40) {
                 mask = 0.0;
             }
             // Rich 3-stage velvety dark-char -> glowing amber-orange -> incandescent gold-white burning edge!
-            float emberEdge = saturate(1.0 - abs(dist) / 0.036) * step(0.0, dist);
-            float emberHot = saturate(1.0 - abs(dist) / 0.012) * step(0.0, dist);
-            float charBand = saturate(1.0 - max(0.0, dist) / 0.115) * step(0.0, dist);
+            float emberEdge = saturate(1.0 - abs(dist) / 0.044) * step(0.0, dist);
+            float emberHot = saturate(1.0 - abs(dist) / 0.015) * step(0.0, dist);
+            float charBand = saturate(1.0 - max(0.0, dist) / 0.125) * step(0.0, dist);
             bc = lerp(bc, float3(0.016, 0.017, 0.020), pow(charBand, 0.72) * 0.94);
             if (isInner > 0.5) {
                 bc = lerp(bc * 0.12, float3(0.014, 0.014, 0.017), saturate(charBand * 1.8));
@@ -783,39 +789,39 @@ def build_skins(masters, tex):
     # Dedicated 1K Anatomical Hands (knuckles, creases, warm vascular SSS, pale fingernails!)
     mi_head = pbr_mi(
         "MI_Angel_Head_Shared",
-        tint=(1.01, 0.96, 0.93), tex_blend=1.0,
+        tint=(1.00, 0.96, 0.94), tex_blend=1.0,
         bc_t=tex["Tripo_Head_BC"], n_t=tex["Tripo_Head_N"], r_t=tex["Tripo_Head_R"],
         ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["SkinPore_N"],
-        rmin=0.40, rmax=0.60, mscale=0.0, madd=0.0, spec=0.38, ns=0.74, dns=0.62, tile=12.0, ao_s=0.0, hit_w=0.36, diss_w=0.88, sss=1.00,
+        rmin=0.46, rmax=0.66, mscale=0.0, madd=0.0, spec=0.30, ns=0.68, dns=0.72, tile=14.0, ao_s=0.0, hit_w=0.38, diss_w=0.88, sss=0.72,
     )
     mi_eye = pbr_mi(
         "MI_Angel_Eye_Shared",
-        tint=(1.02, 1.00, 0.99), tex_blend=1.0,
+        tint=(1.00, 1.00, 1.02), tex_blend=1.0,
         bc_t=tex["Eye_Photoreal_BC"], n_t=tex["FlatNormal"], r_t=tex["White"],
         ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["FlatNormal"],
-        rmin=0.03, rmax=0.06, mscale=0.0, madd=0.0, spec=0.88, ns=0.0, dns=0.0, tile=1.0, ao_s=0.0, rim=0.0, hit_w=0.14, diss_w=0.88, amb_b=0.36,
+        rmin=0.03, rmax=0.06, mscale=0.0, madd=0.0, spec=0.86, ns=0.0, dns=0.0, tile=1.0, ao_s=0.0, rim=0.0, hit_w=0.16, diss_w=0.88, amb_b=0.28,
     )
     mi_hands = pbr_mi(
         "MI_Angel_Hands_Shared",
-        tint=(1.01, 0.96, 0.93), tex_blend=1.0,
+        tint=(1.00, 0.96, 0.94), tex_blend=1.0,
         bc_t=tex["Hands_BC"], n_t=tex["Hands_N"], r_t=tex["Hands_R"],
         ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["SkinPore_N"],
-        rmin=0.34, rmax=0.60, mscale=0.0, madd=0.0, spec=0.34, ns=1.62, dns=0.52, tile=9.5, ao_s=0.0, hit_w=0.46, diss_w=0.88, sss=0.88,
+        rmin=0.42, rmax=0.66, mscale=0.0, madd=0.0, spec=0.28, ns=1.55, dns=0.62, tile=11.0, ao_s=0.0, hit_w=0.52, diss_w=0.88, sss=0.68,
     )
     mi_hair = pbr_mi(
         "MI_Angel_Hair_Shared",
-        tint=(1.05, 0.96, 0.91), tex_blend=1.0,
+        tint=(0.94, 0.92, 0.93), tex_blend=1.0,
         bc_t=tex["Tripo_Head_BC"], n_t=tex["Tripo_Head_N"], r_t=tex["Tripo_Head_R"],
         ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["FlatNormal"],
-        rmin=0.56, rmax=0.80, mscale=0.0, madd=0.0, spec=0.18, ns=0.95, dns=0.0, tile=4.0, ao_s=0.0, rim=0.42, rim_col=(0.76, 0.68, 0.62), hit_w=0.28, diss_w=0.88,
+        rmin=0.56, rmax=0.80, mscale=0.0, madd=0.0, spec=0.18, ns=0.92, dns=0.0, tile=4.0, ao_s=0.0, rim=0.38, rim_col=(0.68, 0.72, 0.78), hit_w=0.36, diss_w=0.88,
     )
-    # Deep carved dark charcoal-obsidian basalt/slate stone plinth matching angel-front.png 1:1 (ZERO bright mid-grey plastic look!)
+    # Finely-honed dark charcoal-slate architectural miniature plinth (#2E3036..#3E4148 — separates cleanly from BOTH black boots AND Marmoreal board, ZERO porous foam look!)
     mi_ped = pbr_mi(
         "MI_Angel_Pedestal_Shared",
-        tint=(0.94, 0.94, 0.98), tex_blend=1.0,
+        tint=(1.00, 1.00, 1.03), tex_blend=1.0,
         bc_t=tex["Pedestal_Slate_BC"], n_t=tex["Pedestal_Basalt_N"], r_t=tex["Pedestal_Basalt_R"],
         ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Pedestal_Basalt_N"],
-        rmin=0.62, rmax=0.90, mscale=0.0, madd=0.0, spec=0.24, ns=1.08, dns=0.46, tile=2.8, ao_s=0.0, rim=0.26, rim_col=(0.72, 0.78, 0.88), hit_w=0.0, diss_w=0.0,
+        rmin=0.70, rmax=0.86, mscale=0.0, madd=0.0, spec=0.22, ns=0.72, dns=0.18, tile=2.4, ao_s=0.0, rim=0.22, rim_col=(0.74, 0.80, 0.90), hit_w=0.0, diss_w=0.0,
     )
     # High-contrast dark charcoal-horn buttons (TRUE linear 0.030 = sRGB 0.21 -> crisp dark buttons with specular bevel rim!)
     mi_btn_dark = pbr_mi(
@@ -842,13 +848,13 @@ def build_skins(masters, tex):
         rmin=0.52, rmax=0.80, mscale=0.0, madd=0.0, spec=0.22, ns=1.15, dns=0.55, tile=2.4, ao_s=0.0, rim=0.24, hit_w=0.52, diss_w=0.90,
     )
 
-    # RAZOR-FACETED Forged European Steel Broadsword (madd=0.94, crisp forged specular 0.22..0.46, blade-synced HitTint hit_w=0.84, forged steel stays solid during mid AshDissolve diss_w=0.0!)
+    # UNIFIED Satin Forged European Steel Broadsword across blade, crossguard & pommel (madd=0.92, rmin=0.26..0.44, gleaming steel during HitTint!)
     mi_sw_blade_s1 = pbr_mi(
         "MI_Angel_Sword_BladeGuard",
-        tint=(0.93, 0.96, 1.00), tex_blend=1.0,
+        tint=(0.95, 0.97, 1.00), tex_blend=1.0,
         bc_t=tex["Sword_Steel_BC"], n_t=tex["Sword_Forged_N"], r_t=tex["Sword_Forged_R"],
         ao_t=tex["White"], m_t=tex["White"], dn_t=tex["FlatNormal"],
-        rmin=0.22, rmax=0.46, mscale=0.0, madd=0.94, spec=0.78, ns=0.52, dns=0.0, tile=1.0, ao_s=0.0, rim=0.24, rim_col=(0.88, 0.92, 0.98), hit_w=0.84, diss_w=0.0, steel_b=0.24,
+        rmin=0.26, rmax=0.44, mscale=0.0, madd=0.92, spec=0.72, ns=0.40, dns=0.0, tile=1.0, ao_s=0.0, rim=0.24, rim_col=(0.88, 0.92, 0.98), hit_w=0.68, diss_w=0.0, steel_b=0.26,
     )
     mi_sw_grip_s1 = pbr_mi(
         "MI_Angel_Sword_Grip",
@@ -872,27 +878,27 @@ def build_skins(masters, tex):
         rmin=0.48, rmax=0.76, mscale=0.0, madd=0.0, spec=0.28, ns=1.35, dns=0.44, tile=3.6, ao_s=0.0, rim=0.14, hit_w=0.82, diss_w=0.0,
     )
 
-    # SKIN 1: Classic Sunnydale Trench (UNIFIED hit_w=0.85 & diss_w=0.90 + crisp cool tabletop rim kick rim=0.62!)
+    # SKIN 1: Classic Sunnydale Trench (UNIFIED hit_w=0.85 & diss_w=0.90 + crisp cool tabletop rim kick rim=0.70!)
     mi_s1_coat_body = pbr_mi(
         "MI_Skin1_CoatBody",
-        tint=(1.26, 1.22, 1.21), tex_blend=1.0,
+        tint=(1.28, 1.24, 1.23), tex_blend=1.0,
         bc_t=tex["Tripo_CoatBody_BC"], n_t=tex["Tripo_CoatBody_N"], r_t=tex["Tripo_CoatBody_R"],
         ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Leather30_N"],
-        rmin=0.44, rmax=0.68, mscale=0.0, madd=0.0, spec=0.36, ns=1.12, dns=0.52, tile=2.2, ao_s=0.0, rim=0.62, rim_col=(0.86, 0.92, 1.00), hit_w=0.85, diss_w=0.90,
+        rmin=0.44, rmax=0.68, mscale=0.0, madd=0.0, spec=0.36, ns=1.12, dns=0.52, tile=2.2, ao_s=0.0, rim=0.70, rim_col=(0.86, 0.92, 1.00), hit_w=0.85, diss_w=0.90,
     )
     mi_s1_coat_sl_l = pbr_mi(
         "MI_Skin1_CoatSleeveL",
-        tint=(1.26, 1.22, 1.21), tex_blend=1.0,
+        tint=(1.28, 1.24, 1.23), tex_blend=1.0,
         bc_t=tex["Tripo_CoatSleeveL_BC"], n_t=tex["Tripo_CoatSleeveL_N"], r_t=tex["Tripo_CoatSleeveL_R"],
         ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Leather30_N"],
-        rmin=0.44, rmax=0.68, mscale=0.0, madd=0.0, spec=0.36, ns=1.12, dns=0.52, tile=2.2, ao_s=0.0, rim=0.62, rim_col=(0.86, 0.92, 1.00), hit_w=0.85, diss_w=0.90,
+        rmin=0.44, rmax=0.68, mscale=0.0, madd=0.0, spec=0.36, ns=1.12, dns=0.52, tile=2.2, ao_s=0.0, rim=0.70, rim_col=(0.86, 0.92, 1.00), hit_w=0.85, diss_w=0.90,
     )
     mi_s1_coat_sl_r = pbr_mi(
         "MI_Skin1_CoatSleeveR",
-        tint=(1.26, 1.22, 1.21), tex_blend=1.0,
+        tint=(1.28, 1.24, 1.23), tex_blend=1.0,
         bc_t=tex["Tripo_CoatSleeveR_BC"], n_t=tex["Tripo_CoatSleeveR_N"], r_t=tex["Tripo_CoatSleeveR_R"],
         ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Leather30_N"],
-        rmin=0.44, rmax=0.68, mscale=0.0, madd=0.0, spec=0.36, ns=1.12, dns=0.52, tile=2.2, ao_s=0.0, rim=0.62, rim_col=(0.86, 0.92, 1.00), hit_w=0.85, diss_w=0.90,
+        rmin=0.44, rmax=0.68, mscale=0.0, madd=0.0, spec=0.36, ns=1.12, dns=0.52, tile=2.2, ao_s=0.0, rim=0.70, rim_col=(0.86, 0.92, 1.00), hit_w=0.85, diss_w=0.90,
     )
 
     # Dress Shirt Front: true #4A4A50 fine-weave dark charcoal cotton matching angel-front.png & Coatless 1:1
@@ -927,13 +933,13 @@ def build_skins(masters, tex):
         rmin=0.52, rmax=0.86, mscale=0.0, madd=0.0, spec=0.20, ns=1.22, dns=0.85, tile=2.8, ao_s=0.0, rim=0.20, hit_w=0.82, diss_w=0.90,
     )
 
-    # Real Marvelous Designer Standalone #4A4A50 Charcoal Woven Cotton Coatless Dress Shirt MI (2K 2x2 MD fold normal atlas!)
+    # Pure-Quad Savile Row Tailored #4A4A50 Charcoal Woven Cotton Coatless Dress Shirt MI (2K 3-zone Savile Row twill + organic fold normal!)
     mi_s3_shirt_coatless = pbr_mi(
         "MI_Skin3_ShirtCoatless",
         tint=(1.02, 1.02, 1.04), tex_blend=1.0,
         bc_t=tex["Coatless_Shirt_BC"], n_t=tex["Coatless_Shirt_N"], r_t=tex["Coatless_Shirt_R"],
         ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Fabric61_N"],
-        rmin=0.80, rmax=0.95, mscale=0.0, madd=0.0, spec=0.06, ns=1.28, dns=0.48, tile=8.2, ao_s=0.0, rim=0.24, hit_w=0.84, diss_w=0.90,
+        rmin=0.82, rmax=0.95, mscale=0.0, madd=0.0, spec=0.06, ns=1.48, dns=0.58, tile=7.6, ao_s=0.0, rim=0.22, hit_w=0.84, diss_w=0.90,
     )
 
     s1 = {
@@ -953,27 +959,27 @@ def build_skins(masters, tex):
         },
     }
 
-    # SKIN 2: Angelus Blood Noir (Lifted rich oxblood leather that NEVER crushes to black in 01 right or 06 bottom-right + aristocratic indigo-slate shirt!)
+    # SKIN 2: Angelus Blood Noir (Deep aged weathered oxblood-garnet leather with dark espresso crevices + aristocratic indigo-slate shirt!)
     mi_s2_coat_body = pbr_mi(
         "MI_Skin2_CoatBody",
-        tint=(1.18, 0.90, 0.88), tex_blend=1.0,
+        tint=(1.04, 0.88, 0.88), tex_blend=1.0,
         bc_t=tex["Tripo_CoatBody_Crim_BC"], n_t=tex["Tripo_CoatBody_N"], r_t=tex["Tripo_CoatBody_R"],
         ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Leather30_N"],
-        rmin=0.48, rmax=0.72, mscale=0.0, madd=0.0, spec=0.28, ns=1.12, dns=0.55, tile=2.2, ao_s=0.0, rim=0.52, rim_col=(0.96, 0.44, 0.40), hit_w=0.85, diss_w=0.90,
+        rmin=0.44, rmax=0.72, mscale=0.0, madd=0.0, spec=0.34, ns=1.14, dns=0.56, tile=2.2, ao_s=0.0, rim=0.58, rim_col=(0.88, 0.38, 0.36), hit_w=0.85, diss_w=0.90,
     )
     mi_s2_coat_sl_l = pbr_mi(
         "MI_Skin2_CoatSleeveL",
-        tint=(1.18, 0.90, 0.88), tex_blend=1.0,
+        tint=(1.04, 0.88, 0.88), tex_blend=1.0,
         bc_t=tex["Tripo_CoatSleeveL_Crim_BC"], n_t=tex["Tripo_CoatSleeveL_N"], r_t=tex["Tripo_CoatSleeveL_R"],
         ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Leather30_N"],
-        rmin=0.48, rmax=0.72, mscale=0.0, madd=0.0, spec=0.28, ns=1.12, dns=0.55, tile=2.2, ao_s=0.0, rim=0.52, rim_col=(0.96, 0.44, 0.40), hit_w=0.85, diss_w=0.90,
+        rmin=0.44, rmax=0.72, mscale=0.0, madd=0.0, spec=0.34, ns=1.14, dns=0.56, tile=2.2, ao_s=0.0, rim=0.58, rim_col=(0.88, 0.38, 0.36), hit_w=0.85, diss_w=0.90,
     )
     mi_s2_coat_sl_r = pbr_mi(
         "MI_Skin2_CoatSleeveR",
-        tint=(1.18, 0.90, 0.88), tex_blend=1.0,
+        tint=(1.04, 0.88, 0.88), tex_blend=1.0,
         bc_t=tex["Tripo_CoatSleeveR_Crim_BC"], n_t=tex["Tripo_CoatSleeveR_N"], r_t=tex["Tripo_CoatSleeveR_R"],
         ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Leather30_N"],
-        rmin=0.48, rmax=0.72, mscale=0.0, madd=0.0, spec=0.28, ns=1.12, dns=0.55, tile=2.2, ao_s=0.0, rim=0.52, rim_col=(0.96, 0.44, 0.40), hit_w=0.85, diss_w=0.90,
+        rmin=0.44, rmax=0.72, mscale=0.0, madd=0.0, spec=0.34, ns=1.14, dns=0.56, tile=2.2, ao_s=0.0, rim=0.58, rim_col=(0.88, 0.38, 0.36), hit_w=0.85, diss_w=0.90,
     )
     # Bespoke Cool Indigo-Slate Inner Shirt for Angelus Blood Noir (sharp aristocratic cool contrast against rich crimson leather!)
     mi_s2_shirt_front = pbr_mi(
@@ -1136,7 +1142,7 @@ def main():
     _,    grp_ds = mcu.spawn_modular_character("Combat_AshDissolve", u.Vector(0, -760, 0), rot_f, sk_meshes["Body"], parts_sk, sm_meshes, s1, anim_death, 0.44,  ped_sm, mi_ped)
 
     set_cpd_on_group(grp_ht, hit_tint=1.0, dissolve=0.0, dissolve_style=0.0)
-    set_cpd_on_group(grp_ds, hit_tint=0.0, dissolve=0.58, dissolve_style=1.0)
+    set_cpd_on_group(grp_ds, hit_tint=0.0, dissolve=0.52, dissolve_style=1.0)
     if "SM_Angel_AshEmbers" in sm_meshes:
         em_st = u.EditorLevelLibrary.spawn_actor_from_class(u.StaticMeshActor, u.Vector(0, -760, 0), rot_f)
         em_st.set_actor_label("Combat_AshDissolve_Embers")
