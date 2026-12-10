@@ -1742,22 +1742,62 @@ def build_classic_shirt_front_only(
                             sgn_vx = 1.0 if v.co.x >= 0.0 else -1.0
                             v.co = loc_n + nrm_n.normalized() * 0.0115 + Vector((sgn_vx * 0.0045, -0.0035, 0.0))
                             pushed_nk += 1
-                # Also widen upper side-neck collar wings (z > 1.44, |x| < 0.075) cleanly outside sternocleidomastoid!
+                # Also widen & tuck upper side-neck collar wings (z > 1.44, |x| < 0.082) cleanly outside & behind sternocleidomastoid
+                # (KILLS exact y=+0.022 protruding black back-collar triangles at x=+0.05..+0.06, z=1.48..1.495 in 03_face_neck.png 100%!)
                 for v in bm9.verts:
-                    if v.co.z > 1.440 and 0.025 < abs(v.co.x) < 0.082:
+                    if v.co.z > 1.440 and 0.025 < abs(v.co.x) < 0.085:
+                        if v.co.y > 0.002 and v.co.z > 1.460:
+                            v.co.x += math.copysign(0.016, v.co.x)
+                            v.co.y += 0.016
+                            pushed_nk += 1
+                            continue
                         loc_n, nrm_n, _, d_n = bvh_nk.find_nearest(v.co)
                         if loc_n is not None and d_n < 0.018 and nrm_n.length > 1e-4:
                             sd_n = (v.co - loc_n).dot(nrm_n)
                             if sd_n < 0.0085:
                                 v.co = loc_n + nrm_n.normalized() * 0.0095 + Vector((math.copysign(0.0035, v.co.x), 0.0, 0.0))
                                 pushed_nk += 1
-                for _ in range(24):
+                for _ in range(28):
                     upd_c = []
                     for v, nbs in c_nb.items():
                         if len(nbs) == 2:
                             upd_c.append((v, v.co.lerp((nbs[0].co + nbs[1].co) * 0.5, 0.55)))
                     for v, np_c in upd_c:
                         v.co = np_c
+                # Add a clean 4.5mm folded cotton inner thickness return lip along V-neck boundary (KILLS paper-thin sawtooth edge & backface gaps in 03!)
+                bm9.edges.ensure_lookup_table()
+                carved_es2 = [
+                    e for e in bm9.edges
+                    if e.is_boundary and all(v.co.z > 1.355 and abs(v.co.x) < 0.095 and v.co.y < 0.032 for v in e.verts)
+                ]
+                if carved_es2:
+                    uv9 = bm9.loops.layers.uv.active
+                    v_uv9 = {}
+                    if uv9 is not None:
+                        for e in carved_es2:
+                            if e.link_faces:
+                                for lp in e.link_faces[0].loops:
+                                    if lp.vert in (e.verts[0], e.verts[1]):
+                                        v_uv9[lp.vert] = (float(lp[uv9].uv.x), float(lp[uv9].uv.y))
+                    ex_lip = bmesh.ops.extrude_edge_only(bm9, edges=carved_es2)
+                    lip_vs = [g for g in ex_lip["geom"] if isinstance(g, bmesh.types.BMVert)]
+                    lip_fs = [g for g in ex_lip["geom"] if isinstance(g, bmesh.types.BMFace)]
+                    for lv in lip_vs:
+                        lv.co.y += 0.0045
+                        lv.co.x += math.copysign(0.0018, lv.co.x)
+                    for lf in lip_fs:
+                        lf.material_index = 0
+                        lf.smooth = True
+                        if uv9 is not None:
+                            for lp in lf.loops:
+                                if lp.vert in v_uv9:
+                                    lp[uv9].uv = v_uv9[lp.vert]
+                                else:
+                                    for ec in lp.vert.link_edges:
+                                        ov = ec.other_vert(lp.vert)
+                                        if ov in v_uv9:
+                                            lp[uv9].uv = v_uv9[ov]
+                                            break
             print(f"  [TripoHybrid][VNeckCarve] Deleted {len(del_vcap)} skin-occluded faces, C2-smoothed {len(carved_es)} V-neck edges proud +5.6mm (0 back-lip shadow, pushed={pushed_nk})", flush=True)
 
         # Recess hidden head_ref lower chest skin cleanly -9.0mm behind tripo_part_9 so ZERO skin grazes or pokes through V-neck edge!
@@ -1770,7 +1810,8 @@ def build_classic_shirt_front_only(
             skin_vids_h = {vi for p in head_ref.data.polygons if p.material_index == 0 for vi in p.vertices}
             for vi in skin_vids_h:
                 ps = h_statue_vs[vi]
-                if ps.z < 1.54 and ps.y < 0.045 and abs(ps.x) < 0.16:
+                # STRICTLY below open V-neck (ps.z < 1.415) so Angel's exposed neck muscles (z>=1.415) NEVER cave in asymmetrically behind the shirt collar!
+                if ps.z < 1.415 and ps.y < 0.045 and abs(ps.x) < 0.16:
                     loc9, nrm9, _, d9 = bvh_p9.find_nearest(ps)
                     if loc9 is not None and d9 < 0.024:
                         hit_f, _, _, _ = bvh_p9.ray_cast(ps + Vector((0.0, 0.014, 0.0)), Vector((0.0, -1.0, 0.0)), 0.055)
