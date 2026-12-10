@@ -330,7 +330,7 @@ def main():
 
     # Compact 5-miniature board formation keeping ALL 5 full minis, textured charcoal-basalt plinths, illuminated faces & NON-FORESHORTENED gleaming broadswords angled crisply at 55-deg!
     g1 = _spawn_board_unit("Board_Angel_Classic",  ( -96.0,  -10.0), 112.0, s1_cfg, anim_idle,  0.50)
-    g2 = _spawn_board_unit("Board_Angel_Lunge",    (   8.0,  -40.0), 104.0, s1_cfg, anim_lunge, 0.333)
+    g2 = _spawn_board_unit("Board_Angel_Lunge",    (   8.0,  -40.0),  94.0, s1_cfg, anim_lunge, 0.333)
     g3 = _spawn_board_unit("Board_Angel_Coatless", (  96.0,   -8.0), 140.0, s3_cfg, anim_idle,  0.50)
     g4 = _spawn_board_unit("Board_Angel_Dissolve", ( -52.0,   54.0),  82.0, s1_cfg, anim_death, 0.44, diss=0.56, dstyle=1.0)
     g5 = _spawn_board_unit("Board_Angel_Angelus",  (  52.0,   52.0), 138.0, s2_cfg, anim_idle,  0.50)

@@ -193,13 +193,13 @@ def synthesize_oxblood_crimson_leather(src_bc: Path, dst_bc: Path) -> str:
     w_crevice = np.clip((p25 - lum) / max(0.03, p25 - p5 * 0.55), 0.0, 1.0)
     w_edge_trim = np.clip((grad - 0.010) / 0.032, 0.0, 1.0) * 0.72
     w_hw_dark = np.clip((0.115 - lum) / 0.052, 0.0, 1.0)
-    w_dark_trim = np.clip(np.maximum(np.maximum(w_crevice * 0.74, w_edge_trim), w_hw_dark * 0.78), 0.0, 0.82)
-    w_ridge = np.clip((d - 0.68) / 0.34, 0.0, 1.0)
+    w_dark_trim = np.clip(np.maximum(np.maximum(w_crevice * 0.88, w_edge_trim * 0.84), w_hw_dark * 0.86), 0.0, 0.90)
+    w_ridge = np.clip((d - 0.64) / 0.36, 0.0, 1.0)
 
-    # Rich antiqued oxblood-burgundy leather panels with deep dark charred-garnet fold shadows (sculptural contrast in BOTH studio 01R & 55-deg Marmoreal 06BR!)
-    r_ox = np.clip(0.165 + 0.245 * d + 0.045 * w_ridge, 0.11, 0.44)
-    g_ox = np.clip(0.036 + 0.048 * d + 0.018 * w_ridge, 0.024, 0.105)
-    b_ox = np.clip(0.040 + 0.052 * d + 0.018 * w_ridge, 0.026, 0.112)
+    # Rich antiqued oxblood-burgundy leather panels with deep dark charred-garnet fold cavities & warm garnet worn ridges (multi-tone depth, NEVER uniform red!)
+    r_ox = np.clip(0.155 + 0.255 * d + 0.068 * w_ridge, 0.10, 0.46)
+    g_ox = np.clip(0.032 + 0.046 * d + 0.022 * w_ridge, 0.020, 0.110)
+    b_ox = np.clip(0.036 + 0.050 * d + 0.022 * w_ridge, 0.022, 0.115)
     # Deep antiqued black-garnet crevices & lapel seams
     c_blk = np.clip(0.052 + 0.058 * d, 0.042, 0.130)
     r = r_ox * (1.0 - w_dark_trim * 0.72) + (c_blk * 1.18) * (w_dark_trim * 0.72)
@@ -1601,13 +1601,13 @@ def build_classic_shirt_front_only(
     loose9 = [v for v in bm9.verts if not v.link_faces]
     if loose9:
         bmesh.ops.delete(bm9, geom=loose9, context="VERTS")
-    # Widen & raise upper outer shirt collar stands cleanly behind upturned coat collar + tuck upper lateral collar tips +4mm back (+Y) at z>1.50 so ZERO grey collar notch peeks behind viewer-right jaw edge in 03!
+    # Widen & tuck upper outer shirt collar stands cleanly behind upturned coat collar & neck edges (ZERO inner collar blemish peeking at viewer-left/right neck in 03!)
     for v in bm9.verts:
-        if v.co.z > 1.430 and 0.040 < abs(v.co.x) < 0.135 and v.co.y > -0.030:
-            w_cw = _smoothstep(1.430, 1.490, v.co.z) * _smoothstep(0.040, 0.066, abs(v.co.x))
-            v.co.x += math.copysign(0.0135, v.co.x) * w_cw
-            v.co.y += (0.0065 + 0.0045 * _smoothstep(1.495, 1.528, v.co.z)) * w_cw
-            v.co.z += 0.0100 * w_cw * _smoothstep(1.485, 1.525, v.co.z)
+        if v.co.z > 1.430 and 0.036 < abs(v.co.x) < 0.135 and v.co.y > -0.036:
+            w_cw = _smoothstep(1.430, 1.490, v.co.z) * _smoothstep(0.036, 0.062, abs(v.co.x))
+            v.co.x += math.copysign(0.0145, v.co.x) * w_cw
+            v.co.y += (0.0085 + 0.0055 * _smoothstep(1.490, 1.528, v.co.z)) * w_cw
+            v.co.z += 0.0090 * w_cw * _smoothstep(1.485, 1.525, v.co.z)
     # NUCLEAR-CLEAN V-neck & collar border overhaul (strictly z > 1.35 true V-neck opening ONLY — NEVER touches buttoned chest!):
     for _pass_ear in range(3):
         bm9.edges.ensure_lookup_table()
@@ -2105,13 +2105,13 @@ def build_hybrid_shirt(
     loose9 = [v for v in bm9.verts if not v.link_faces]
     if loose9:
         bmesh.ops.delete(bm9, geom=loose9, context="VERTS")
-    # Widen & raise upper outer shirt collar stands cleanly behind upturned coat collar + tuck upper lateral collar tips +4mm back (+Y) at z>1.50 so ZERO grey collar notch peeks behind viewer-right jaw edge in 03!
+    # Widen & tuck upper outer shirt collar stands cleanly behind upturned coat collar & neck edges (ZERO inner collar blemish peeking at viewer-left/right neck in 03!)
     for v in bm9.verts:
-        if v.co.z > 1.430 and 0.040 < abs(v.co.x) < 0.135 and v.co.y > -0.030:
-            w_cw = _smoothstep(1.430, 1.490, v.co.z) * _smoothstep(0.040, 0.066, abs(v.co.x))
-            v.co.x += math.copysign(0.0135, v.co.x) * w_cw
-            v.co.y += (0.0065 + 0.0045 * _smoothstep(1.495, 1.528, v.co.z)) * w_cw
-            v.co.z += 0.0100 * w_cw * _smoothstep(1.485, 1.525, v.co.z)
+        if v.co.z > 1.430 and 0.036 < abs(v.co.x) < 0.135 and v.co.y > -0.036:
+            w_cw = _smoothstep(1.430, 1.490, v.co.z) * _smoothstep(0.036, 0.062, abs(v.co.x))
+            v.co.x += math.copysign(0.0145, v.co.x) * w_cw
+            v.co.y += (0.0085 + 0.0055 * _smoothstep(1.490, 1.528, v.co.z)) * w_cw
+            v.co.z += 0.0090 * w_cw * _smoothstep(1.485, 1.525, v.co.z)
     # Clean Classic V-neck rim over chest skin (KILLS stair-stepped jagged dark collar clipping specks in 03 macro!):
     # Smooth the open front-neck boundary edge & pull it +3.5mm proud forward (-Y), then extrude a solid 3.5mm dark rolled inner collar lip!
     bm9.edges.ensure_lookup_table()
