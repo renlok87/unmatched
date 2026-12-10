@@ -61,6 +61,7 @@ struct UNMATCHED_API FS09PlayerPanel {
   int32 HandCount = 0;
   int32 HandMaxSize = 0;
   TArray<FS09CardView> Discard; // public pile, oldest first as delivered
+  TArray<FS09CardView> OngoingSchemes; // active face-up ongoing schemes (e.g. Strength of the pack)
   int32 DeckCount = 0;
   bool bDeckCountStale = false;  // decks last seen at a seq < applied seq
   bool bDiscardStale = false;    // discardPiles last seen at a seq < applied seq

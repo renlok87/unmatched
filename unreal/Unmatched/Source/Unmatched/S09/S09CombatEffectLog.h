@@ -58,6 +58,8 @@ struct UNMATCHED_API FS09LastCombat {
   int32 FinalDefense = -1;
   int32 AuraAttackBonus = 0;
   int32 AuraDefenseBonus = 0;
+  int32 AbilityAttackBonus = 0;
+  FString AbilityAttackName;
   bool bAttackerWon = false;
   bool bAttackerCardCancelled = false;  // AU-S5: the attack card's effects (and its boost) were cancelled
   TArray<FS09CombatEffectEntry> Entries;

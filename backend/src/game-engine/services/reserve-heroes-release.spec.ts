@@ -494,7 +494,7 @@ describe('Reserve heroes release (Alice, Bigfoot, Angel, Ancient Leshen)', () =>
     );
     expect(resH.gameState!.metadata.lastCombat?.finalAttack).toBe(6);
 
-    // 2) Nature abounds -> draws 2 cards (2 friendly fighters adjacent to Angel)
+    // 2) Nature abounds (Leshen's FIRST attack this turn after Wolf attacked) -> NO +3 Heart of the Forest yet (official rule: "if it already attacked this turn"), so 2 ATK!
     const handBeforeNature = resH.gameState!.handZones.p1.cards.length;
     const atkN = await executor.executeAttack(
       { gameId: baseState.gameId, attackerId: 'p1-hero', targetId: 'p2-hero', cardId: 'nature' },
@@ -504,12 +504,11 @@ describe('Reserve heroes release (Alice, Bigfoot, Angel, Ancient Leshen)', () =>
       { gameId: baseState.gameId },
       { userId: 'p2', gameId: baseState.gameId, currentState: atkN.gameState!, now },
     );
-    // Heart of the Forest (+3 because already attacked this turn) -> 2 + 3 = 5 ATK!
-    expect(resN.gameState!.metadata.lastCombat?.finalAttack).toBe(5);
+    expect(resN.gameState!.metadata.lastCombat?.finalAttack).toBe(2);
     // played nature (-1) + drew 2 (+2) = +1
     expect(resN.gameState!.handZones.p1.cards.length).toBe(handBeforeNature + 1);
 
-    // 3) Planted feet: Leshen hasn't moved this turn -> draws 1 card
+    // 3) Planted feet (Leshen's SECOND attack this turn): Heart of the Forest (+3 -> 4 + 3 = 7 ATK) AND Leshen hasn't moved -> draws 1 card!
     const handBeforePlanted = resN.gameState!.handZones.p1.cards.length;
     const atkP = await executor.executeAttack(
       { gameId: baseState.gameId, attackerId: 'p1-hero', targetId: 'p2-hero', cardId: 'planted' },
@@ -519,6 +518,8 @@ describe('Reserve heroes release (Alice, Bigfoot, Angel, Ancient Leshen)', () =>
       { gameId: baseState.gameId },
       { userId: 'p2', gameId: baseState.gameId, currentState: atkP.gameState!, now },
     );
+    expect(resP.gameState!.metadata.lastCombat?.finalAttack).toBe(7);
+    expect(resP.gameState!.metadata.lastCombat?.abilityAttackBonus).toBe(3);
     expect(resP.gameState!.handZones.p1.cards.length).toBe(handBeforePlanted);
 
     // 4) Primeval guardian (defense): Angel attacks with 3 ATK, Leshen defends with 5 DEF; Angel discards oppTop (BOOST 4 -> 3+4=7 ATK, deals 2 dmg to Leshen)

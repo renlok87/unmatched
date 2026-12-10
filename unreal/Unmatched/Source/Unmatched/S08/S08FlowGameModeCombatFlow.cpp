@@ -265,6 +265,8 @@ void AS08FlowGameMode::StartCombatStage(const FS08Snapshot& Closing, const FS08S
     In.Effects = S09CombatEffectLog::Lines(Log);
     In.AuraAttackBonus = Log.AuraAttackBonus;
     In.AuraDefenseBonus = Log.AuraDefenseBonus;
+    In.AbilityAttackBonus = Log.AbilityAttackBonus;
+    In.AbilityAttackName = Log.AbilityAttackName;
     const auto AddAuraLine = [&In](int32 Bonus, bool bAttacker) {
       if (Bonus <= 0) return;
       FS09CombatEffectLine& Line = In.Effects.AddDefaulted_GetRef();
@@ -277,6 +279,22 @@ void AS08FlowGameMode::StartCombatStage(const FS08Snapshot& Closing, const FS08S
     };
     AddAuraLine(In.AuraAttackBonus, true);
     AddAuraLine(In.AuraDefenseBonus, false);
+    if (In.AbilityAttackBonus > 0) {
+      FS09CombatEffectLine& Line = In.Effects.AddDefaulted_GetRef();
+      Line.bAttackerSide = true;
+      Line.Kind = TEXT("MODIFY_VALUE");
+      Line.Outcome = TEXT("APPLIED");
+      const bool bEn = UmCardMedia::PreferredLang() == TEXT("en");
+      FString Label = In.AbilityAttackName;
+      if (!bEn && Label.Equals(TEXT("Heart of the Forest"), ESearchCase::IgnoreCase)) {
+        Label = TEXT("Сердце леса");
+      } else if (Label.IsEmpty()) {
+        Label = bEn ? TEXT("Hero Ability") : TEXT("Способность героя");
+      }
+      Line.CardName = Label;
+      Line.Text = FString::Printf(TEXT("%s +%d"), *Line.CardName, In.AbilityAttackBonus);
+      Line.bPrintedText = true;
+    }
   }
   // 2026-10-21 playtest F9 (Sarpedon seq 91): the AI's BOOST_CHOICE resolved in the closing step - the baseline's
   // combatInfo had no cardBoostCardId, the centre showed 2 : 3 with the attacker winning. The new boost face of the

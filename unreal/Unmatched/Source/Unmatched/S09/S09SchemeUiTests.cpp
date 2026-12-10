@@ -871,4 +871,46 @@ bool FS09SlotChainTest::RunTest(const FString&) {
                Placed[0].SequenceNumber == 7);
   return true;
 }
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS09OngoingSchemeCardSlotTest,
+    "Unmatched.S09.SCHEME ongoing scheme triggers CardSlot on play and does not replay on later discard",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FS09OngoingSchemeCardSlotTest::RunTest(const FString&) {
+  FS09HudModel H;
+  H.bValid = true;
+  H.SequenceNumber = 10;
+  H.Phase = TEXT("ACTION_MANEUVER");
+  FS09PlayerPanel& P0 = H.Panels.AddDefaulted_GetRef();
+  P0.PlayerId = HostId;
+  P0.bIsViewer = true;
+  FS09PlayerPanel& P1 = H.Panels.AddDefaulted_GetRef();
+  P1.PlayerId = GuestId;
+  P1.bIsViewer = false;
+
+  FS09PlayedCardWatch Watch;
+  TArray<FS08PendingEffect> Queue;
+  FS09LastMovement Trail;
+  FS09SlotCard Out;
+  TestFalse("initial priming emits nothing", Watch.OnApplied(H, Queue, Trail, HostId, Out));
+
+  // Strength of the pack enters OngoingSchemes (not Discard) when cast by Ancient Leshen.
+  FS09CardView Pack;
+  Pack.InstanceId = TEXT("pack-inst-1");
+  Pack.CardId = TEXT("strength-of-the-pack");
+  Pack.Name = TEXT("Strength of the pack");
+  Pack.CardType = TEXT("SCHEME");
+  H.SequenceNumber = 11;
+  H.Panels[0].OngoingSchemes.Add(Pack);
+  TestTrue("playing ongoing scheme triggers CardSlot", Watch.OnApplied(H, Queue, Trail, HostId, Out));
+  TestTrue("ongoing scheme has Scheme ribbon", Out.Ribbon == ES09SlotRibbon::Scheme);
+  TestEqual("ongoing scheme card name", Out.Card.Name, FString(TEXT("Strength of the pack")));
+
+  // Later at turn end it expires and moves from OngoingSchemes to Discard: must NOT replay as a newly cast scheme!
+  H.SequenceNumber = 12;
+  H.Panels[0].OngoingSchemes.Reset();
+  H.Panels[0].Discard.Add(Pack);
+  TestFalse("expired ongoing scheme entering discard does not replay CardSlot",
+            Watch.OnApplied(H, Queue, Trail, HostId, Out));
+  return true;
+}
 #endif

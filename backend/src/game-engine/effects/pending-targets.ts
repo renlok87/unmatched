@@ -139,7 +139,7 @@ function pendingCandidates(state: GameState, pending: PendingEffect): Fighter[] 
         (pending.targetsOpponent ? f.ownerId === pending.playerId : f.ownerId !== pending.playerId)) {
       return false;
     }
-    if (pending.fighterName && !bannerAllows(pending.fighterName, f)) return false;
+    if (pending.fighterName && !bannerAllows(pending.fighterName, f) && !fighterNameMatches(f.name, pending.fighterName)) return false;
     return true;
   });
 }

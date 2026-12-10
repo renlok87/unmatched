@@ -230,10 +230,10 @@ const FSignatureCard* FindSignature(const FString& CardName, const FString& Figh
       {TEXT("Savagery"), TEXT("BIGFOOT"), TEXT("CARD-LARGER"), TEXT(""), true},
       {TEXT("Crash Through the Trees"), TEXT("BIGFOOT"), TEXT("CARD-CRASH"), TEXT(""), true},
       {TEXT("Jackalope Horns"), TEXT("BIGFOOT"), TEXT("CARD-CRASH"), TEXT(""), true, TEXT("JACKALOPE")},
-      {TEXT("Strength of the pack"), TEXT("ANCIENTLESHEN"), TEXT("CARD-PACK"), TEXT(""), true},
-      {TEXT("Disturbing howls"), TEXT("ANCIENTLESHEN"), TEXT("CARD-PACK"), TEXT(""), true, TEXT("WOLF")},
-      {TEXT("Vanish into murder"), TEXT("ANCIENTLESHEN"), TEXT("CARD-MURDER"), TEXT(""), true},
-      {TEXT("Flock of birds"), TEXT("ANCIENTLESHEN"), TEXT("CARD-MURDER"), TEXT(""), true},
+      {TEXT("Strength of the pack"), TEXT("ANCIENTLESHEN"), TEXT("CARD-PACK"), TEXT("DIO-WOLF-HOWL"), true},
+      {TEXT("Disturbing howls"), TEXT("ANCIENTLESHEN"), TEXT("CARD-PACK"), TEXT("DIO-WOLF-HOWL"), true, TEXT("WOLF")},
+      {TEXT("Vanish into murder"), TEXT("ANCIENTLESHEN"), TEXT("CARD-MURDER"), TEXT("FX-LESHEN-CROWS"), true},
+      {TEXT("Flock of birds"), TEXT("ANCIENTLESHEN"), TEXT("CARD-MURDER"), TEXT("FX-LESHEN-CROWS"), true},
       {TEXT("Angelus, Scourge of Europe"), TEXT("ANGEL"), TEXT("CARD-ANGELUS"), TEXT(""), true},
       {TEXT("Cursed with a Soul"), TEXT("ANGEL"), TEXT("CARD-ANGELUS"), TEXT(""), true},
       {TEXT("Killer of the Dead"), TEXT("ANGEL"), TEXT("CARD-SLAYER"), TEXT(""), true},
@@ -761,8 +761,12 @@ void AS08FlowGameMode::AudioOnCombatEvent(const FS09CombatStageEvent& Event) {
       // signature cards speak from the reveal on (public)
       if (R.bAttackKnown) {
         const FString AttackerKey = AudioKeyOf(In.AttackerId);
-        if (const FSignatureCard* S = FindSignature(R.Attack.Name, AttackerKey); S && *S->Speaker) {
-          OfferVoLine(S->Event, S08AudioBank::IsWaywardSister(AttackerKey) ? AttackerKey : S->Speaker);
+        if (const FSignatureCard* S = FindSignature(R.Attack.Name, AttackerKey)) {
+          if (*S->Speaker) OfferVoLine(S->Event, S08AudioBank::IsWaywardSister(AttackerKey) ? AttackerKey : S->Speaker);
+          const FString Fx(S->Fx);
+          if (Fx.StartsWith(TEXT("FX-")) || Fx.StartsWith(TEXT("DIO-"))) {
+            PlayBankSfx(Fx, TEXT("SFX"), TEXT("card"));
+          }
         }
       }
       if (R.bDefenseKnown && !R.bNoDefense) {
@@ -781,6 +785,17 @@ void AS08FlowGameMode::AudioOnCombatEvent(const FS09CombatStageEvent& Event) {
       };
       PresentAura(In.AuraAttackBonus, In.AttackerId);
       PresentAura(In.AuraDefenseBonus, In.TargetId);
+      if (In.AbilityAttackBonus > 0) {
+        const FS08BoardFighter* Fighter = FindFighter(In.AttackerId);
+        if (Fighter) {
+          if (BoardActor && Fighter->IsAlive()) BoardActor->PlayConfirmPulse(Fighter->X, Fighter->Y, false);
+          const FString OwnerKey = HeroKeyOfOwner(Fighter->OwnerId);
+          OfferVoLine(TEXT("ABILITY"), OwnerKey);
+          if (OwnerKey == TEXT("ANCIENTLESHEN")) {
+            PlayBankSfx(TEXT("FX-LESHEN-HEART"), TEXT("SFX"), TEXT("ability"));
+          }
+        }
+      }
       break;
     }
     case ES09CombatEvent::Lunge: {

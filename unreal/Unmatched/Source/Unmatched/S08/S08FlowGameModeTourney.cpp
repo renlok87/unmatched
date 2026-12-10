@@ -367,26 +367,28 @@ void AS08FlowGameMode::NoteTourneyApplied(const FS08Snapshot& Snapshot) {
         T.KnownHandCards.Add(Card.InstanceId, Card);
       }
     }
-    // Any newly appearing non-hidden card in own discard pile counts as exercised in this match.
-    for (const FS09CardView& Disc : Own->Discard) {
-      if (Disc.bHidden || Disc.InstanceId.IsEmpty()) continue;
-      if (!T.MatchCardInstancesSeenInDiscard.Contains(Disc.InstanceId)) {
-        T.MatchCardInstancesSeenInDiscard.Add(Disc.InstanceId);
-        const FString CatId = !Disc.CardId.IsEmpty() ? Disc.CardId : Disc.Name;
+    // Any newly appearing non-hidden card in own discard pile or ongoing schemes counts as exercised in this match.
+    const auto RecordSeenCard = [&](const FS09CardView& Card) {
+      if (Card.bHidden || Card.InstanceId.IsEmpty()) return;
+      if (!T.MatchCardInstancesSeenInDiscard.Contains(Card.InstanceId)) {
+        T.MatchCardInstancesSeenInDiscard.Add(Card.InstanceId);
+        const FString CatId = !Card.CardId.IsEmpty() ? Card.CardId : Card.Name;
         if (!CatId.IsEmpty()) {
           T.MatchCardsPlayed.Add(CatId);
           TSharedRef<FJsonObject> Obj = MakeShared<FJsonObject>();
           Obj->SetStringField(TEXT("event"), TEXT("CARD_DISCARD_SEEN"));
           Obj->SetStringField(TEXT("cardId"), CatId);
-          Obj->SetStringField(TEXT("cardName"), Disc.Name);
-          Obj->SetStringField(TEXT("cardNameRu"), Disc.NameRu);
-          Obj->SetStringField(TEXT("cardType"), Disc.CardType);
+          Obj->SetStringField(TEXT("cardName"), Card.Name);
+          Obj->SetStringField(TEXT("cardNameRu"), Card.NameRu);
+          Obj->SetStringField(TEXT("cardType"), Card.CardType);
           Obj->SetNumberField(TEXT("seq"), Snapshot.SequenceNumber);
           Obj->SetNumberField(TEXT("turn"), Snapshot.TurnCount);
           TourneyAppendEvent(T, Obj);
         }
       }
-    }
+    };
+    for (const FS09CardView& Disc : Own->Discard) RecordSeenCard(Disc);
+    for (const FS09CardView& Ongoing : Own->OngoingSchemes) RecordSeenCard(Ongoing);
   }
 }
 

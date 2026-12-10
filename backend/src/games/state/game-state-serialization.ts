@@ -68,6 +68,7 @@ export interface SerializedGameState {
     phd?: GameStateMetadata['pendingHandDiscard'];
     mt?: boolean;
     at?: boolean;
+    atf?: GameStateMetadata['attackedFighterIdsThisTurn'];
     lc?: boolean;
     wc?: boolean;
     cd?: number;
@@ -298,6 +299,7 @@ export function serializeGameState(state: GameState): SerializedGameState {
       cp: state.metadata.combatResolutionProgress,
       mt: state.metadata.maneuveredThisTurn,
       at: state.metadata.attackedThisTurn,
+      atf: state.metadata.attackedFighterIdsThisTurn,
       lc: state.metadata.lostCombatThisTurn,
       wc: state.metadata.wonCombatThisTurn,
       cd: state.metadata.combatDamageThisTurn,
@@ -449,6 +451,7 @@ export function deserializeGameState(data: SerializedGameState | any): GameState
       combatResolutionProgress: data.m.cp,
       maneuveredThisTurn: data.m.mt,
       attackedThisTurn: data.m.at,
+      attackedFighterIdsThisTurn: data.m.atf,
       lostCombatThisTurn: data.m.lc,
       wonCombatThisTurn: data.m.wc,
       combatDamageThisTurn: data.m.cd,

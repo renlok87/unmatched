@@ -340,6 +340,8 @@ export interface LastCombat {
   readonly finalDefense: number;
   readonly auraAttackBonus?: number;
   readonly auraDefenseBonus?: number;
+  readonly abilityAttackBonus?: number;
+  readonly abilityAttackName?: string;
   readonly defenderDamage: number;
   readonly attackerWon: boolean;
   readonly attackerCardCancelled: boolean;
@@ -448,6 +450,8 @@ export interface GameStateMetadata {
   readonly maneuveredThisTurn?: boolean;
   /** Игрок завершил хотя бы одну атаку в этом ходу (конец executeResolveCombat) */
   readonly attackedThisTurn?: boolean;
+  /** ID бойцов, уже завершивших атаку в текущем ходу (для Heart of the Forest и др.) */
+  readonly attackedFighterIdsThisTurn?: readonly string[];
   /** Игрок проиграл хотя бы один бой в этом ходу (executeResolveCombat, won===false) */
   readonly lostCombatThisTurn?: boolean;
   readonly wonCombatThisTurn?: boolean;

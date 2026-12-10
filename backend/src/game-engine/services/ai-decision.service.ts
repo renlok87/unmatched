@@ -810,7 +810,7 @@ export class AiDecisionService {
         const allowedOwner = p.targetsOpponent === true ? f.ownerId !== uid : f.ownerId === uid;
         if (!allowedOwner) return false;
       }
-      if (p.fighterName && !bannerAllows(p.fighterName, f)) return false;
+      if (p.fighterName && !bannerAllows(p.fighterName, f) && !fighterNameMatches(f.name, p.fighterName)) return false;
       return true;
     });
   }

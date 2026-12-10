@@ -267,6 +267,7 @@ export class TurnLifecycleHandler implements TurnLifecyclePort {
         maneuveredThisTurn: false,
         fixedTurnCardValue: undefined,
         attackedThisTurn: false,
+        attackedFighterIdsThisTurn: undefined,
         lostCombatThisTurn: false,
         wonCombatThisTurn: false,
         combatDamageThisTurn: 0,

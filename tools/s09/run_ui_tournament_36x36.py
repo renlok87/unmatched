@@ -378,6 +378,8 @@ def spawn_ue5_client(
     lang: str,
     offscreen: bool,
     log_path: Path,
+    modular_next_level: bool = False,
+    anim_speed: str = "none",
 ) -> subprocess.Popen:
     env = os.environ.copy()
     env["S08_EMAIL"] = email
@@ -392,14 +394,18 @@ def spawn_ue5_client(
         "-nosplash",
         "-unattended",
         "-nopause",
+        "-NoSound",
         "-S08Fps=30",
-        "-S08AnimSpeed=none",
+        f"-S08AnimSpeed={anim_speed}",
         f"-S08Lang={lang}",
         f"-S08Api={api_url}",
         f"-S09Tourney={tourney_dir}",
         f"-S09TourneyRole={role}",
+        f"-S08Trace={log_path.with_suffix('.trace.log')}",
         f"-abslog={log_path}",
     ]
+    if modular_next_level:
+        cmd.append("-S08ModularNextLevel")
     if offscreen:
         cmd.append("-RenderOffScreen")
     creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
@@ -465,6 +471,8 @@ def main() -> int:
     ap.add_argument("--max-match-sec", type=float, default=65.0)
     ap.add_argument("--lang", default="ru")
     ap.add_argument("--visible", action="store_true", help="Disable -RenderOffScreen")
+    ap.add_argument("--modular-next-level", action="store_true", help="Enable -S08ModularNextLevel modular hero figures")
+    ap.add_argument("--anim-speed", choices=["none", "fast", "normal", "slow"], default="none", help="Combat/move animation speed")
     args = ap.parse_args()
 
     effective_qa_policy = args.qa_policy
@@ -620,9 +628,11 @@ def main() -> int:
             email = host_email if role == "host" else joiner_email
             pw = host_pass if role == "host" else joiner_pass
             lp = host_log if role == "host" else joiner_log
-            print(f"[UE5] Launching persistent {role} client (30 FPS, -S08Lang={args.lang})...", flush=True)
+            print(f"[UE5] Launching persistent {role} client (30 FPS, -S08Lang={args.lang}, modular={args.modular_next_level}, anim={args.anim_speed})...", flush=True)
             proc = spawn_ue5_client(
-                args.ue_exe, role, out_dir, args.api, email, pw, args.lang, not args.visible, lp
+                args.ue_exe, role, out_dir, args.api, email, pw, args.lang, not args.visible, lp,
+                modular_next_level=args.modular_next_level,
+                anim_speed=args.anim_speed,
             )
             if not wait_for_ready(out_dir, role, proc, timeout_sec=150.0):
                 raise RuntimeError(f"UE5 {role} client failed to reach READY state within 150s (exit={proc.poll()})")

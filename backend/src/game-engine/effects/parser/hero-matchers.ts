@@ -165,21 +165,23 @@ export function matchReserveHeroes(text: string): Draft[] | null {
   // Angel: Killer of the Dead
   const adjOneEnemy = /^Deal (\d+) damage to one opposing fighter adjacent to ([\w.' ]+?)\.?$/i.exec(text);
   if (adjOneEnemy) {
+    const who = adjOneEnemy[2].trim();
     return [{
       type: EffectType.DAMAGE,
       target: EffectTarget.ADJACENT_ENEMY,
-      fighterName: adjOneEnemy[2].trim(),
+      ...(!/^your fighter$/i.test(who) ? { fighterName: who } : {}),
       value: Number(adjOneEnemy[1]),
       chooseTarget: true,
     }];
   }
-  // Angel: The Rogue Slayer
+  // Angel: The Rogue Slayer (and generic "adjacent to your fighter" e.g. Wily Fighting)
   const adjEachEnemy = /^Deal (\d+) damage to each opposing fighter adjacent to ([\w.' ]+?)\.?$/i.exec(text);
   if (adjEachEnemy) {
+    const who = adjEachEnemy[2].trim();
     return [{
       type: EffectType.DAMAGE,
       target: EffectTarget.ENEMIES_ADJACENT_TO_SELF,
-      fighterName: adjEachEnemy[2].trim(),
+      ...(!/^your fighter$/i.test(who) ? { fighterName: who } : {}),
       value: Number(adjEachEnemy[1]),
     }];
   }

@@ -134,7 +134,7 @@ export class PendingChoiceHandler {
         return { success: false, error: 'Эффект двигает не этого бойца', code: 'PENDING_WRONG_FIGHTER' };
       }
 
-      if (pending.fighterName && !bannerAllows(pending.fighterName, fighter)) {
+      if (pending.fighterName && !bannerAllows(pending.fighterName, fighter) && !fighterNameMatches(fighter.name, pending.fighterName)) {
         return {
           success: false,
           error: `Эффект двигает только «${pending.fighterName}» (выбран ${fighter.name})`,
@@ -536,7 +536,7 @@ export class PendingChoiceHandler {
       ) {
         continue;
       }
-      if (pending.fighterName && !bannerAllows(pending.fighterName, f)) continue;
+      if (pending.fighterName && !bannerAllows(pending.fighterName, f) && !fighterNameMatches(f.name, pending.fighterName)) continue;
       return f;
     }
     return undefined;

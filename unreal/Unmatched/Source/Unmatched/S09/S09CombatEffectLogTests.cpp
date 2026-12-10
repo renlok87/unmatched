@@ -136,6 +136,12 @@ bool FS09CombatEffectLogParseTest::RunTest(const FString&) {
       "\"auraAttackBonus\":1,\"auraDefenseBonus\":1}}")), Strategist));
   TestEqual("attack aura", Strategist.AuraAttackBonus, 1);
   TestEqual("defense aura", Strategist.AuraDefenseBonus, 1);
+  FS09LastCombat LeshenHeart;
+  TestTrue("ability attack bonus decodes", FS09LastCombat::Read(SnapshotWithMeta(TEXT(
+      "{\"lastCombat\":{\"n\":5,\"seq\":46,\"attackerFighterId\":\"f-0-hero\",\"targetFighterId\":\"f-1-hero\","
+      "\"abilityAttackBonus\":3,\"abilityAttackName\":\"Heart of the Forest\"}}")), LeshenHeart));
+  TestEqual("ability attack bonus", LeshenHeart.AbilityAttackBonus, 3);
+  TestEqual("ability attack name", LeshenHeart.AbilityAttackName, FString(TEXT("Heart of the Forest")));
   TestTrue("attacker won", Owner.bAttackerWon);
   TestEqual("parent of the chosen option", Owner.Entries[2].Parent, 1);
   TestTrue("value", Owner.Entries[2].bHasValue && Owner.Entries[2].Value == 1);

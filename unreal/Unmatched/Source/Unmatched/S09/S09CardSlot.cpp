@@ -100,6 +100,12 @@ bool FS09PlayedCardWatch::OnApplied(const FS09HudModel& Hud, const TArray<FS08Pe
       Seen.Add(Card.InstanceId, &bAlready);
       if (!bAlready) Entry.Cards.Add(&Card);
     }
+    for (const FS09CardView& Card : Panel.OngoingSchemes) {
+      if (Card.bHidden || Card.InstanceId.IsEmpty()) continue;
+      bool bAlready = false;
+      Seen.Add(Card.InstanceId, &bAlready);
+      if (!bAlready) Entry.Cards.Add(&Card);
+    }
     News.Add(Entry);
   }
   const bool bWasPrimed = bPrimed;

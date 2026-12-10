@@ -81,6 +81,8 @@ struct UNMATCHED_API FS09CombatStageInput {
   bool bAbilityBoost = false;   // VS-6 F3 FX-28 (ВР-FX10): King Arthur attacks with a boost - CUE-014 at FlipAttack
   int32 AuraAttackBonus = 0;
   int32 AuraDefenseBonus = 0;
+  int32 AbilityAttackBonus = 0;
+  FString AbilityAttackName;
 };
 
 // AU-S4: FlipAttack / FlipDefense (the reveal flips, the defense +120 ms), Effect (a fired effect line), Slam and

@@ -1125,8 +1125,10 @@ export class GenericHeroAbilityHandler implements ExtendedHeroAbilityHandler {
       // АТАКУЮЩЕГО (флаги — текущего активного игрока, он же атакующий).
       case 'has-not-maneuvered-this-turn':
         return !state.metadata.maneuveredThisTurn;
-      case 'has-attacked-this-turn':
-        return !!state.metadata.attackedThisTurn;
+      case 'has-attacked-this-turn': {
+        const ids = state.metadata.attackedFighterIdsThisTurn;
+        return ids !== undefined ? ids.includes(fighter.id) : !!state.metadata.attackedThisTurn;
+      }
       default:
         return false;
     }

@@ -2207,12 +2207,15 @@ bool FS09CommandUi::PendingLegalFighters(const TArray<FS08BoardFighter>& Fighter
     if (!bLiving && !(Type == TEXT("PLACE") && PendingChoice.bRestoreFullHealth)) {
       continue;
     }
-    // Banner restriction from the card text ('Move Daredevil…'):
-    // both-direction substring like the server bannerAllows.
+    // Banner restriction from the card text ('Move Daredevil…', 'place the Leshen…'):
+    // strip leading article 'the ' so 'the Leshen' matches 'Ancient Leshen'.
     if (!PendingChoice.FighterName.IsEmpty()) {
-      const FString Restriction = PendingChoice.FighterName.ToLower();
-      const FString Name = Fighter.Name.ToLower();
-      if (!Name.Contains(Restriction) && !Restriction.Contains(Name)) continue;
+      FString Restriction = PendingChoice.FighterName.TrimStartAndEnd().ToLower();
+      if (Restriction.StartsWith(TEXT("the "))) Restriction.RightChopInline(4);
+      FString Name = Fighter.Name.TrimStartAndEnd().ToLower();
+      if (Name.StartsWith(TEXT("the "))) Name.RightChopInline(4);
+      if (!Name.Contains(Restriction) && !Restriction.Contains(Name) &&
+          !BannerAllowsFighter(Restriction, Fighter.Name)) continue;
     }
     OutIds.Add(Fighter.Id);
   }
@@ -2230,11 +2233,14 @@ bool FS09CommandUi::CellSharesZoneWith(const FS08BoardModel& Board,
     Anchor = FindFighter(Fighters, ZoneFighterId);
   } else if (!ZoneFighterName.IsEmpty()) {
     const FString OwnerFilter = !PendingChoice.PlayerId.IsEmpty() ? PendingChoice.PlayerId : ViewerId;
-    const FString WantedLower = ZoneFighterName.ToLower();
+    FString WantedLower = ZoneFighterName.TrimStartAndEnd().ToLower();
+    if (WantedLower.StartsWith(TEXT("the "))) WantedLower.RightChopInline(4);
     for (const FS08BoardFighter& Fighter : Fighters) {
       if (bFilterOwner && !OwnerFilter.IsEmpty() && Fighter.OwnerId != OwnerFilter) continue;
-      const FString NameLower = Fighter.Name.ToLower();
-      if (NameLower.Contains(WantedLower) || WantedLower.Contains(NameLower)) {
+      FString NameLower = Fighter.Name.TrimStartAndEnd().ToLower();
+      if (NameLower.StartsWith(TEXT("the "))) NameLower.RightChopInline(4);
+      if (NameLower.Contains(WantedLower) || WantedLower.Contains(NameLower) ||
+          BannerAllowsFighter(WantedLower, Fighter.Name)) {
         Anchor = &Fighter;
         break;
       }

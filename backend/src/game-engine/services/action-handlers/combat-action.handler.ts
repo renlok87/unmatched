@@ -673,15 +673,14 @@ export class CombatActionHandler {
           defenseCardId: combatInfo.defenderCardId,
         });
 
-        const statefulAttack = sumAddModifiers(
-          this.deps.abilityRegistry.getStatefulCombatModifiers(
-            attacker.heroSlug ?? attacker.heroId,
-            calc.state,
-            combatInfo,
-            attacker,
-            'attacker',
-          ),
+        const statefulAttackMods = this.deps.abilityRegistry.getStatefulCombatModifiers(
+          attacker.heroSlug ?? attacker.heroId,
+          calc.state,
+          combatInfo,
+          attacker,
+          'attacker',
         );
+        const statefulAttack = sumAddModifiers(statefulAttackMods);
         const statefulDefense = sumAddModifiers(
           this.deps.abilityRegistry.getStatefulCombatModifiers(
             defenderFighter.heroSlug ?? defenderFighter.heroId,
@@ -725,6 +724,12 @@ export class CombatActionHandler {
           ? sumAddModifiers(this.deps.abilityRegistry.getAuraCombatModifiers(calc.state, attacker, 'attacker')) : 0);
         const auraDefenseBonus = progress.damage?.auraDefenseBonus ?? (applyDefenseAura
           ? sumAddModifiers(this.deps.abilityRegistry.getAuraCombatModifiers(calc.state, defenderFighter, 'defender')) : 0);
+        const abilityAttackBonus = progress.damage?.abilityAttackBonus ??
+          (fixedAttack === undefined && !ignoreAttack && !lockAttack && statefulAttack > 0 ? statefulAttack : 0);
+        const rawAbilitySource = abilityAttackBonus > 0
+          ? statefulAttackMods.find(m => m.value > 0 && m.source)?.source : undefined;
+        const abilityAttackName = progress.damage?.abilityAttackName ??
+          rawAbilitySource?.replace(/^hero-ability:[^:]+:/, '');
         const finalAttack = progress.damage?.finalAttack ?? fixedAttack ??
           (ignoreAttack ? 0 : lockAttack ? (attackerCard?.attackValue ?? calc.finalAttack) + highGroundBonus :
             Math.max(0, calc.finalAttack + heroMods.attackModifier + statefulAttack + auraAttackBonus + turnAttack + highGroundBonus + itemTokenAttackBonus));
@@ -743,7 +748,7 @@ export class CombatActionHandler {
         const attackerWon = defenderDamage > 0;
         const resolvedDamage = {
           finalAttack, finalDefense, attackerDamage, defenderDamage, attackerWon,
-          auraAttackBonus, auraDefenseBonus,
+          auraAttackBonus, auraDefenseBonus, abilityAttackBonus, abilityAttackName,
         };
 
         let workState = calc.state;
@@ -818,11 +823,16 @@ export class CombatActionHandler {
         let resolvedState = applyTerminalState(workState);
 
         const firstLossThisTurn = !attackerWon && !resolvedState.metadata.lostCombatThisTurn;
+        const prevAttackedFighters = resolvedState.metadata.attackedFighterIdsThisTurn ?? [];
+        const attackedFighterIdsThisTurn = prevAttackedFighters.includes(attacker.id)
+          ? prevAttackedFighters
+          : [...prevAttackedFighters, attacker.id];
         resolvedState = {
           ...resolvedState,
           metadata: {
             ...resolvedState.metadata,
             attackedThisTurn: true,
+            attackedFighterIdsThisTurn,
             lostCombatThisTurn: resolvedState.metadata.lostCombatThisTurn || !attackerWon,
             wonCombatThisTurn: resolvedState.metadata.wonCombatThisTurn || attackerWon,
             combatDamageThisTurn: (resolvedState.metadata.combatDamageThisTurn ?? 0) + defenderDamage,
@@ -965,6 +975,8 @@ export class CombatActionHandler {
               finalDefense,
               ...(auraAttackBonus ? { auraAttackBonus } : {}),
               ...(auraDefenseBonus ? { auraDefenseBonus } : {}),
+              ...(abilityAttackBonus ? { abilityAttackBonus } : {}),
+              ...(abilityAttackName ? { abilityAttackName } : {}),
               defenderDamage,
               attackerWon,
               attackerCardCancelled: cancelled.attacker,

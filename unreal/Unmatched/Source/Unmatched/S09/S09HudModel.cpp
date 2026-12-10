@@ -205,6 +205,20 @@ void FS09HudModel::Build(const FS08Snapshot& Snapshot, const FString& ViewerId,
         }
       }
     }
+    if (const TSharedPtr<FJsonObject> MetaObj = TryAsJsonObject(Snapshot.Metadata)) {
+      const TSharedPtr<FJsonObject>* OngoingObj = nullptr;
+      if (MetaObj->TryGetObjectField(TEXT("ongoingSchemes"), OngoingObj) && OngoingObj && OngoingObj->IsValid()) {
+        const TArray<TSharedPtr<FJsonValue>>* Active = nullptr;
+        if ((*OngoingObj)->TryGetArrayField(Panel.PlayerId, Active) && Active) {
+          for (const TSharedPtr<FJsonValue>& Value : *Active) {
+            FS09CardView Card;
+            if (FS09HudFactory::CardFromJson(Value, Card)) {
+              Panel.OngoingSchemes.Add(MoveTemp(Card));
+            }
+          }
+        }
+      }
+    }
     Panel.DeckCount = DeckCount(Snapshot.Decks, Panel.PlayerId);
     Panel.bDeckCountStale = DecksSeq < Snapshot.SequenceNumber;
     Panel.bDiscardStale = DiscardPilesSeq < Snapshot.SequenceNumber;

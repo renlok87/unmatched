@@ -33,7 +33,8 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08AudioBankTest, "Unmatched.S08.Audio.Bank",
 bool FS08AudioBankTest::RunTest(const FString&) {
   for (const TCHAR* Id : {TEXT("UI-SELECT"), TEXT("UI-BTN-HOVER"), TEXT("UI-TURN-CHIME"), TEXT("CRD-DRAW"), TEXT("BRD-STEP"),
                           TEXT("CMB-HIT-BLADE"), TEXT("CMB-HIT-CLAW"), TEXT("CMB-HIT-ARROW"), TEXT("CMB-HIT-MAGIC"),
-                          TEXT("CMB-BLOCK-SHIELD"), TEXT("DTH-ARTHUR"), TEXT("DTH-MEDUSA"), TEXT("FX-PETRIFY"),
+                          TEXT("CMB-BLOCK-SHIELD"), TEXT("DTH-ARTHUR"), TEXT("DTH-MEDUSA"), TEXT("DTH-ANCIENTLESHEN"),
+                          TEXT("FX-PETRIFY"), TEXT("FX-LESHEN-CROWS"), TEXT("FX-LESHEN-HEART"), TEXT("DIO-WOLF-HOWL"),
                           TEXT("MUS-MENU-L1"), TEXT("MUS-MAP-MARMOREAL-L2"), TEXT("MUS-MAP-SARPEDON-L1"),
                           TEXT("MUS-MAP-BASKERVILLEMANOR-L1"), TEXT("MUS-MAP-BASKERVILLEMANOR-L2"),
                           TEXT("MUS-MAP-SHERWOODFOREST-L1"), TEXT("MUS-MAP-SHERWOODFOREST-L2"),
@@ -156,6 +157,7 @@ bool FS08AudioBankTest::RunTest(const FString&) {
   TestEqual("angel cuts", S08AudioBank::HitType(TEXT("ANGEL")), FString(TEXT("BLADE")));
   TestEqual("faith cuts", S08AudioBank::HitType(TEXT("FAITH")), FString(TEXT("BLADE")));
   TestEqual("ancient leshen casts", S08AudioBank::HitType(TEXT("ANCIENTLESHEN")), FString(TEXT("MAGIC")));
+  TestEqual("wolf claws", S08AudioBank::HitType(TEXT("WOLF")), FString(TEXT("CLAW")));
   TestEqual("achilles cuts", S08AudioBank::HitType(TEXT("ACHILLES")), FString(TEXT("BLADE")));
   TestEqual("beowulf cuts", S08AudioBank::HitType(TEXT("BEOWULF")), FString(TEXT("BLADE")));
   TestEqual("bruce hit", S08AudioBank::HitType(TEXT("BRUCELEE")), FString(TEXT("CLAW")));
