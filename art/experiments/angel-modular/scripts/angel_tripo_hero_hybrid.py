@@ -188,22 +188,22 @@ def synthesize_oxblood_crimson_leather(src_bc: Path, dst_bc: Path) -> str:
     span = max(0.12, p96 - p5)
     d = np.clip((lum - p5) / span, 0.08, 1.25)
 
-    # Strong dark gunmetal-charcoal contrast on seam piping, stitch borders, strap ridges & deep recesses!
+    # Strong dark gunmetal-pewter hardware contrast on buttons/snaps, seam piping, stitch borders, strap ridges & deep recesses!
     w_crevice = np.clip((p25 - lum) / max(0.03, p25 - p5 * 0.55), 0.0, 1.0)
-    w_edge_trim = np.clip((grad - 0.014) / 0.038, 0.0, 1.0) * 0.78
-    w_dark_trim = np.clip(np.maximum(w_crevice * 0.88, w_edge_trim), 0.0, 0.94)
+    w_edge_trim = np.clip((grad - 0.011) / 0.032, 0.0, 1.0) * 0.88
+    w_hw_dark = np.clip((0.125 - lum) / 0.055, 0.0, 1.0)
+    w_dark_trim = np.clip(np.maximum(np.maximum(w_crevice * 0.90, w_edge_trim), w_hw_dark * 0.96), 0.0, 0.97)
     w_ridge = np.clip((d - 0.65) / 0.45, 0.0, 1.0)
 
     # Rich weathered dried-blood / aged oxblood-garnet distressed leather panels (deep vampire collector tone, NEVER flat bright red!)
-    # Strong dark espresso-charcoal seam crevices & subtle worn burgundy ridge sheen!
     r_ox = np.clip(0.118 + 0.335 * np.power(d, 0.90) + 0.055 * w_ridge, 0.0, 0.50)
     g_ox = np.clip(0.018 + 0.056 * np.power(d, 1.08) + 0.024 * w_ridge, 0.0, 0.11)
     b_ox = np.clip(0.022 + 0.058 * np.power(d, 1.12) + 0.020 * w_ridge, 0.0, 0.11)
-    # Crisp dark espresso-charcoal seam piping & deep leather fold crevices
-    c_blk = np.clip(0.046 + 0.078 * d, 0.036, 0.14)
-    r = r_ox * (1.0 - w_dark_trim * 0.84) + (c_blk * 1.18) * (w_dark_trim * 0.84)
-    g = g_ox * (1.0 - w_dark_trim * 0.84) + (c_blk * 0.78) * (w_dark_trim * 0.84)
-    b = b_ox * (1.0 - w_dark_trim * 0.84) + (c_blk * 0.80) * (w_dark_trim * 0.84)
+    # Neutral dark horn / gunmetal-pewter hardware & seam piping (ZERO red-dyed coat buttons!)
+    c_blk = np.clip(0.052 + 0.088 * d, 0.040, 0.16)
+    r = r_ox * (1.0 - w_dark_trim * 0.90) + (c_blk * 0.98) * (w_dark_trim * 0.90)
+    g = g_ox * (1.0 - w_dark_trim * 0.90) + (c_blk * 0.96) * (w_dark_trim * 0.90)
+    b = b_ox * (1.0 - w_dark_trim * 0.90) + (c_blk * 1.04) * (w_dark_trim * 0.90)
     out = np.stack([r, g, b], axis=-1).astype(np.float32)
     _save_np_rgba_png(out, dst_bc, is_noncolor=False)
     return str(dst_bc)

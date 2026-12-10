@@ -146,10 +146,10 @@ def main():
     sky.light_component.set_editor_property("real_time_capture", False)
 
     rim = u.EditorLevelLibrary.spawn_actor_from_class(
-        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-24.0, yaw=52.0, roll=0.0)
+        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-32.0, yaw=52.0, roll=0.0)
     )
-    rim.light_component.set_editor_property("intensity", 4.60)
-    rim.light_component.set_editor_property("light_color", u.Color(232, 242, 255, 255))
+    rim.light_component.set_editor_property("intensity", 5.40)
+    rim.light_component.set_editor_property("light_color", u.Color(236, 244, 255, 255))
     rim.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     rim.light_component.set_editor_property("cast_shadows", False)
 
