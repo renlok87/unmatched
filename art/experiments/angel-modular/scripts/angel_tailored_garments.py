@@ -365,34 +365,34 @@ def build_tailored_dress_shirt(
         n = v.normal.normalized() if v.normal.length > 1e-4 else Vector((0.0, -1.0, 0.0))
         is_arm_f = _smoothstep(sh_x - 0.025, sh_x + 0.045, ax)
 
-        # 1. Refined Savile Row tailored dress-shirt ease (structured masculine shoulders -> trim V-taper waist -> crisp tailored sleeves, ZERO bloated wetsuit!)
+        # 1. Heroic Broad-Shouldered Savile Row Tailored Dress Shirt (broad structured masculine shoulders + full relaxed menswear sleeves — ZERO slumped shoulders, ZERO noodle spandex tubes!)
         t_waist = _smoothstep(neck_z - 0.14, pelvis_z + 0.02, p.z)
-        chest_broad = 0.0045 * _smoothstep(pelvis_z + 0.12, neck_z - 0.10, p.z)
-        ease_torso = 0.0095 + 0.0095 * t_waist + chest_broad
+        chest_broad = 0.0085 * _smoothstep(pelvis_z + 0.10, neck_z - 0.08, p.z)
+        ease_torso = 0.0115 + 0.0095 * t_waist + chest_broad
         if p.y < tgt_cy:
-            # Refined subtle Savile Row 3D chest/placket/waist drape (crisp pressed dress cotton — ZERO bumpy waffle surface!)
+            # Crisp anatomical Savile Row front chest/armpit/waist dress-shirt tailoring (matches Classic's structured menswear silhouette!)
             armpit_pull = (
-                0.0024 * math.sin((p.z - (neck_z - 0.18)) * 22.0 + ax * 18.0)
+                0.0030 * math.sin((p.z - (neck_z - 0.18)) * 22.0 + ax * 18.0)
                 * math.exp(-((ax - 0.115) / 0.068) ** 2)
                 * math.exp(-((p.z - (neck_z - 0.21)) / 0.13) ** 2)
             )
             waist_drape = (
-                0.0022 * math.cos(p.x * 16.0 + (p.z - pelvis_z) * 12.0)
+                0.0026 * math.cos(p.x * 16.0 + (p.z - pelvis_z) * 12.0)
                 * _smoothstep(pelvis_z + 0.20, pelvis_z - 0.02, p.z)
             )
             ease_torso += armpit_pull + waist_drape
         else:
-            # Crisp Savile Row 3D back tailoring: clean horizontal yoke seam + center inverted box pleat + gentle vertical drape!
+            # Crisp Savile Row 3D back tailoring: structured horizontal shoulder yoke + center inverted box pleat + clean vertical lumbar drape!
             yoke_z = neck_z - 0.112
-            yoke_panel = 0.0036 * _smoothstep(yoke_z - 0.006, yoke_z + 0.006, p.z) - 0.0026 * math.exp(-((p.z - (yoke_z - 0.004)) / 0.0045) ** 2)
+            yoke_panel = 0.0042 * _smoothstep(yoke_z - 0.006, yoke_z + 0.006, p.z) - 0.0028 * math.exp(-((p.z - (yoke_z - 0.004)) / 0.0045) ** 2)
             pleat_w = _smoothstep(yoke_z + 0.004, yoke_z - 0.022, p.z) * _smoothstep(pelvis_z + 0.04, pelvis_z + 0.22, p.z)
-            back_pleat = (0.0032 * math.exp(-((ax - 0.017) / 0.0095) ** 2) - 0.0030 * math.exp(-(ax / 0.0080) ** 2)) * pleat_w
-            dart = -0.0026 * math.exp(-((ax - 0.084) / 0.015) ** 2) * _smoothstep(yoke_z - 0.03, pelvis_z + 0.10, p.z) * _smoothstep(pelvis_z - 0.06, pelvis_z + 0.04, p.z)
-            drape_b = 0.0022 * math.sin(p.x * 16.0 + (p.z - pelvis_z) * 9.0) * _smoothstep(yoke_z - 0.02, pelvis_z + 0.02, p.z)
+            back_pleat = (0.0036 * math.exp(-((ax - 0.017) / 0.0095) ** 2) - 0.0034 * math.exp(-(ax / 0.0080) ** 2)) * pleat_w
+            dart = -0.0026 * math.exp(-((ax - 0.086) / 0.016) ** 2) * _smoothstep(yoke_z - 0.03, pelvis_z + 0.10, p.z) * _smoothstep(pelvis_z - 0.06, pelvis_z + 0.04, p.z)
+            drape_b = 0.0024 * math.sin(p.x * 16.0 + (p.z - pelvis_z) * 9.0) * _smoothstep(yoke_z - 0.02, pelvis_z + 0.02, p.z)
             ease_torso += yoke_panel + back_pleat + dart + drape_b
 
-        # Sleek tailored cotton sleeves with crisp armhole seam & natural subtle elbow bend crease!
-        ease_sleeve = 0.0092
+        # Full-volume relaxed tailored menswear dress-shirt sleeves (muscular deltoid/bicep/forearm tailored drape + soft elbow creases & cuff blouson — ZERO skin-tight noodle tubes!)
+        ease_sleeve = 0.0165
         if is_arm_f > 1e-4:
             sh_p = sh_l if p.x >= 0 else sh_r
             el_p = el_l if p.x >= 0 else el_r
@@ -400,25 +400,38 @@ def build_tailored_dress_shirt(
             c_arm, s_arm, seg_d = _proj_arm_2seg(p, sh_p, el_p, wr_p)
             rel_a = p - c_arm
             ang_a = math.atan2(rel_a.y, rel_a.z)
-            delt_w = math.exp(-((s_arm - 0.12) / 0.14) ** 2)
-            bic_w = math.exp(-((s_arm - 0.30) / 0.16) ** 2)
-            el_w = math.exp(-((s_arm - 0.50) / 0.11) ** 2)
-            cuff_g_w = math.exp(-((s_arm - 0.80) / 0.08) ** 2)
-            armhole_seam = -0.0018 * math.exp(-((s_arm - 0.06) / 0.028) ** 2)
+            delt_w = math.exp(-((s_arm - 0.11) / 0.14) ** 2)
+            bic_w = math.exp(-((s_arm - 0.30) / 0.18) ** 2)
+            el_w = math.exp(-((s_arm - 0.50) / 0.12) ** 2)
+            cuff_g_w = math.exp(-((s_arm - 0.80) / 0.09) ** 2)
+            # Crisp tailored armhole seam + subtle inner-elbow compression creases + relaxed cuff blouson puff!
+            armhole_seam = -0.0022 * math.exp(-((s_arm - 0.055) / 0.026) ** 2)
             el_inner_w = 0.45 + 0.55 * max(0.0, -math.sin(ang_a))
             sl_fold = (
-                0.0024 * math.sin((s_arm - 0.50) * 28.0 + math.cos(ang_a) * 1.2) * el_w * el_inner_w
-                + 0.0018 * math.sin((s_arm - 0.80) * 22.0 - math.sin(ang_a) * 0.9) * cuff_g_w
+                0.0032 * math.sin((s_arm - 0.50) * 28.0 + math.cos(ang_a) * 1.2) * el_w * el_inner_w
+                + 0.0030 * math.sin((s_arm - 0.80) * 24.0 - math.sin(ang_a) * 0.9) * cuff_g_w
+                + 0.0038 * cuff_g_w  # authentic Savile Row shirt-sleeve blouson fullness right above the barrel cuff!
             )
-            taper_forearm = 1.0 - 0.22 * _smoothstep(0.42, 0.90, s_arm)
-            ease_sleeve = (0.0094 + 0.0022 * delt_w + 0.0022 * bic_w) * taper_forearm + armhole_seam + sl_fold
+            # Relaxed full menswear forearm (sleek athletic tailored volume — ZERO noodle tubes, ZERO bodybuilder bloat!)
+            taper_forearm = 1.0 - 0.08 * _smoothstep(0.45, 0.90, s_arm)
+            ease_sleeve = (0.0145 + 0.0040 * delt_w + 0.0036 * bic_w) * taper_forearm + armhole_seam + sl_fold
 
         ease_final = ease_torso * (1.0 - is_arm_f) + ease_sleeve * is_arm_f
         p_out = p + n * ease_final
 
-        # Crisp tailored waist silhouette (ZERO wetsuit bloat!)
+        # Sleek athletic masculine Savile Row shoulder line (+8mm Z lift + 7mm breadth — naturally confident male silhouette, ZERO football-pad hunch, ZERO sloped noodle shoulders!)
+        if p_out.z > neck_z - 0.16 and ax > 0.09:
+            w_sh_z = _smoothstep(neck_z - 0.16, neck_z - 0.03, p_out.z)
+            w_sh_x = _smoothstep(0.09, 0.17, ax) * (1.0 - _smoothstep(0.24, 0.34, ax))
+            p_out.z += 0.008 * w_sh_z * w_sh_x
+            p_out.x += math.copysign(0.007 * w_sh_z * w_sh_x, p_out.x)
+        # Subtle natural cotton gravity drape on underside of relaxed sleeves
+        if is_arm_f > 0.20 and n.z < -0.15:
+            p_out.z -= 0.0065 * is_arm_f * min(1.0, -n.z)
+
+        # Crisp tailored waist silhouette (athletic V-taper — broad shoulders tapering cleanly to waist!)
         w_wa = math.exp(-((p.z - (pelvis_z + 0.08)) / 0.12) ** 2)
-        p_out.x *= (1.0 + 0.022 * w_wa * (1.0 - is_arm_f))
+        p_out.x *= (1.0 + 0.018 * w_wa * (1.0 - is_arm_f))
 
         # SINGLE UNIFIED smooth neck-to-shoulder vertical alignment across BOTH torso AND upper-arm (0% shoulder cliff!)
         if neck_dz > 0.002 and p_out.z > neck_z - 0.22:
@@ -466,11 +479,11 @@ def build_tailored_dress_shirt(
             z_front = pelvis_z - 0.032 + 0.018 * min(1.0, (ax / 0.18) ** 1.5)
             z_back = pelvis_z - 0.106 + side_rise
             return z_front * (1.0 - w_back) + z_back * w_back
-        if yv < tgt_cy:
-            # Bold crisp parted angled inverted-V front shirt tails matching Classic's inner shirt & angel-front.png 1:1!
-            return pelvis_z - 0.138 + side_rise + 0.118 * (max(0.0, 1.0 - ax / 0.095) ** 0.88)
-        # Graceful curved Savile Row back shirttail arc (rounded side-gusset rise -> ZERO rigid boxy flat hem in 04 left!)
-        return pelvis_z - 0.124 + 0.048 * min(1.0, (ax / 0.175) ** 1.50)
+        # Smooth C2 side-gusset blend between parted inverted-V front tails & curved Savile Row back hem (100% ELIMINATES right-hip vertical hem step/notch in 04 left!)
+        w_back_hem = _smoothstep(tgt_cy - 0.032, tgt_cy + 0.032, yv)
+        z_front_h = pelvis_z - 0.126 + side_rise + 0.096 * (max(0.0, 1.0 - ax / 0.092) ** 0.90)
+        z_back_h = pelvis_z - 0.122 + 0.034 * min(1.0, (ax / 0.175) ** 1.50)
+        return z_front_h * (1.0 - w_back_hem) + z_back_h * w_back_hem
 
     torso_g = set()
     for f in bm.faces:
@@ -614,16 +627,16 @@ def build_tailored_dress_shirt(
     n_col_u = 28 if hybrid_back_mode else 60
     col_rings: List[List[Vector]] = []
     # Classic Savile Row open spread dress-shirt collar matching tripo_part_9 & angel-front.png 1:1:
-    # Tall crisp 2.8cm collar stand framing neck + wide pointed outer collar leaves folding cleanly +6mm proud over upper chest & back nape!
+    # Tall crisp stand-up collar wrapping back/sides of neck + crisp folded pointed lapels hugging the open V-neck cleanly (ZERO blunt sideways flaps, ZERO slumped neckline!)
     prof_col = [
-        (0.000, -0.020),  # 0: inner collar root sealed cleanly into shirt neckline
-        (0.002,  0.022),  # 1: crisp collar stand framing sides & back of neck cleanly
-        (0.006,  0.032),  # 2: sharp top fold crest clearly above trapezius & back nape
-        (0.013,  0.028),  # 3: crisp folded turn outside collar stand
-        (0.030, -0.002),  # 4: wide outer dress-shirt collar leaf sweeping outward & down
-        (0.048, -0.028),  # 5: sharp pointed spread collar blade tip resting proudly over chest/yoke
-        (0.044, -0.030),  # 6: crisp 3mm pressed cotton collar edge thickness
-        (0.014,  0.004),  # 7: crisp dark shadow undercut beneath collar blade
+        (0.000, -0.024),  # 0: inner collar root sealed cleanly inside neckline
+        (0.002,  0.026),  # 1: crisp structured stand-up collar framing sides & back of neck cleanly
+        (0.006,  0.036),  # 2: crisp top fold crest clearly above trapezius & back nape
+        (0.012,  0.031),  # 3: sharp pressed fold turn outside collar stand
+        (0.026,  0.002),  # 4: structured outer collar leaf sweeping neatly down along neck/chest
+        (0.040, -0.024),  # 5: sharp pointed dress-shirt collar blade tip framing V-neck cleanly
+        (0.036, -0.026),  # 6: crisp 3mm pressed cotton collar edge thickness
+        (0.012,  0.004),  # 7: crisp dark shadow undercut beneath collar blade
     ]
     for ci in range(n_col_u):
         u_t = ci / float(n_col_u - 1)
@@ -632,41 +645,40 @@ def build_tailored_dress_shirt(
             end_w = 0.0
             taper_end = min(1.0, min(u_t, 1.0 - u_t) / 0.16)
         else:
-            ang = math.radians(-68.0 + u_t * 316.0)
-            # Smooth pointed triangular Savile Row spread collar tips (inner stand slopes gracefully down into V-neck — ZERO boxy vertical collar tabs!)
+            # Wrap cleanly from front-right V-neck edge (-56 deg) around back nape (+90 deg) to front-left V-neck edge (+236 deg)
+            ang = math.radians(-56.0 + u_t * 292.0)
             d_end = min(u_t, 1.0 - u_t)
-            end_w = max(0.0, 1.0 - d_end / 0.36)
-            # Taper collar stand smoothly down to zero right at the V-neck open front edge while extending crisp pointed outer lapels!
-            taper_end = min(1.0, 0.38 + 0.62 * (d_end / 0.10))
+            end_w = max(0.0, 1.0 - d_end / 0.34)
+            # Crisp pointed collar tip silhouette (stand tapers gracefully toward front button while outer collar point extends crisply downward!)
+            taper_end = min(1.0, 0.52 + 0.48 * (d_end / 0.12))
         out_dir = Vector((math.cos(ang), math.sin(ang), 0.0)).normalized()
         back_w = max(0.0, math.sin(ang))
         front_w = max(0.0, -math.sin(ang))
-        cx_n = nk_cx + math.cos(ang) * (nk_rx + 0.002)
-        cy_n = nk_cy + math.sin(ang) * (nk_ry + 0.003 + 0.007 * back_w)
-        # Anchor collar base cleanly ABOVE back nape yoke, sloping gracefully down into the open V-neck at the front tips!
-        col_base_z = neck_z + 0.006 + 0.012 * back_w - 0.022 * front_w * (end_w ** 1.15)
+        cx_n = nk_cx + math.cos(ang) * (nk_rx + 0.001)
+        cy_n = nk_cy + math.sin(ang) * (nk_ry + 0.002 + 0.006 * back_w)
+        # Anchor collar base cleanly ABOVE back nape yoke & hug the V-neck smoothly forward (ZERO buried mandarin collar!)
+        col_base_z = neck_z + 0.010 + 0.012 * back_w - 0.016 * front_w * (end_w ** 1.10)
         ring_c = []
         for idx_p, (dr, dz) in enumerate(prof_col):
             is_outer_leaf = idx_p in (4, 5, 6)
-            tip_drop = -0.042 * (end_w ** 1.15) if is_outer_leaf else (-0.016 * (end_w ** 1.2) if idx_p in (1, 2, 3) else 0.0)
-            tip_out = 0.032 * (end_w ** 0.90) if is_outer_leaf else (0.006 * end_w if idx_p == 3 else 0.0)
-            # Angle pointed front lapel tips cleanly outward (+X/-X) & down onto upper chest matching Classic tripo_part_9!
+            tip_drop = -0.044 * (end_w ** 1.02) if is_outer_leaf else (-0.008 * (end_w ** 1.2) if idx_p in (1, 2, 3) else 0.0)
+            tip_out = 0.022 * (end_w ** 0.90) if is_outer_leaf else (0.004 * end_w if idx_p == 3 else 0.0)
+            # Crisp visible pointed triangular Savile Row spread collar blades resting proudly on upper chest!
             sgn_x = 1.0 if math.cos(ang) >= 0.0 else -1.0
-            lapel_spread = Vector((sgn_x * 0.024 * (end_w ** 1.05), -0.006 * end_w, 0.0)) if is_outer_leaf else Vector((0.0, 0.0, 0.0))
-            dr_s = dr * (0.62 + 0.38 * taper_end) * (1.0 - 0.34 * back_w)
-            dz_s = dz * (0.58 + 0.42 * taper_end) * (1.0 - 0.14 * back_w)
+            lapel_spread = Vector((sgn_x * 0.016 * (end_w ** 1.05), -0.018 * (end_w ** 0.95), 0.0)) if is_outer_leaf else Vector((0.0, 0.0, 0.0))
+            dr_s = dr * (0.72 + 0.28 * taper_end) * (1.0 - 0.34 * back_w)
+            dz_s = dz * (0.76 + 0.24 * taper_end) * (1.0 - 0.14 * back_w)
             pt = Vector((cx_n, cy_n, col_base_z + dz_s + tip_drop)) + out_dir * (dr_s + tip_out) + lapel_spread
-            # Project outer folded collar leaf cleanly +6.5mm PROUD OUTSIDE the shirt torso BVH (ZERO buried collar inside chest/shoulders/yoke!)
+            # Project outer folded collar leaf cleanly +10mm PROUD OUTSIDE the shirt torso BVH so pointed spread lapels NEVER sink into chest/shoulders!
             if idx_p in (3, 4, 5, 6):
                 loc_b, nrm_b, _, dist_b = shirt_body_bvh.find_nearest(pt)
-                if loc_b is not None and dist_b < 0.045 and nrm_b.length > 1e-4:
+                if loc_b is not None and dist_b < 0.055 and nrm_b.length > 1e-4:
                     n_out = nrm_b.normalized()
-                    # Ensure n_out points away from body center (0, tgt_cy, neck_z - 0.15)
                     rad_ref = Vector((pt.x, pt.y - tgt_cy, max(0.0, pt.z - (neck_z - 0.12))))
                     if rad_ref.length > 1e-4 and n_out.dot(rad_ref) < 0.0:
                         n_out = -n_out
                     sd_b = (pt - loc_b).dot(n_out)
-                    min_clr = 0.0075 if idx_p in (5, 6) else 0.0055
+                    min_clr = 0.0105 if idx_p in (5, 6) else 0.0075
                     if sd_b < min_clr:
                         pt = loc_b + n_out * min_clr
             ring_c.append(pt)
@@ -675,7 +687,7 @@ def build_tailored_dress_shirt(
     bm.faces.new([bm.verts.new(pt) for pt in reversed(col_rings[0])]).material_index = 0
     bm.faces.new([bm.verts.new(pt) for pt in col_rings[-1]]).material_index = 0
 
-    # REAL 3D SNUG-FITTED CLOSED-END TAILORED BUTTONED WRIST CUFFS (ZERO hollow dark cylinder gap around wrists in 01/04!)
+    # STRUCTURED SAVILE ROW TAILORED BUTTONED BARREL WRIST CUFFS (4.4cm menswear cuff matching muscular wrists — ZERO thin twig tubes!)
     n_cseg = 28
     for is_l in (True, False):
         el_p = el_l if is_l else el_r
@@ -686,14 +698,14 @@ def build_tailored_dress_shirt(
             u_ax = Vector((0.0, 1.0, 0.0))
         u_ax.normalize()
         v_ax = seg_d.cross(u_ax).normalized()
-        # Snug Savile Row buttoned barrel cuff hugging the wrist bone cleanly (solid closed inner cuff collar -> ZERO hollow black tube!)
+        # Crisp structured 6.5cm Savile Row barrel cuff transitioning naturally from relaxed tailored forearm to wrist!
         cuff_prof = [
-            (0.76, 0.0345),
-            (0.78, 0.0372),  # crisp 2.7mm stepped barrel cuff seam
-            (0.93, 0.0358),
-            (0.95, 0.0342),  # clean crisp dress-shirt cuff rim snugly around wrist
-            (0.94, 0.0305),  # crisp 3.7mm cotton cuff edge return
-            (0.91, 0.0220),  # solid recessed interior sealing snugly around wrist!
+            (0.73, 0.0415),
+            (0.75, 0.0455),  # crisp 4mm stepped barrel cuff seam
+            (0.93, 0.0442),
+            (0.955, 0.0422), # structured menswear dress-shirt cuff rim
+            (0.945, 0.0365), # crisp cotton edge return
+            (0.91, 0.0255),  # solid recessed interior sealing snugly around wrist!
         ]
         c_rings = []
         for tf, rad in cuff_prof:
@@ -702,8 +714,8 @@ def build_tailored_dress_shirt(
         _add_loft_ring_mesh(bm, c_rings, mat_idx=0, closed_u=True, smooth=True)
         btn_dir = (Vector((0.0, 0.72, 0.0)) + Vector(((1.0 if is_l else -1.0) * 0.68, 0.0, 0.0))).normalized()
         btn_dir = (btn_dir - seg_d * btn_dir.dot(seg_d)).normalized()
-        btn_c = el_p.lerp(wr_p, 0.85) + btn_dir * 0.0372
-        _add_sculpted_button(bm, btn_c, btn_dir, radius=0.0044, thick=0.0020, mat_idx=1)
+        btn_c = el_p.lerp(wr_p, 0.85) + btn_dir * 0.0458
+        _add_sculpted_button(bm, btn_c, btn_dir, radius=0.0048, thick=0.0022, mat_idx=1)
 
     # Split sharp collar fold crease edges (> 36 deg) while keeping body/sleeves silky-smooth!
     sharp_col_es = [

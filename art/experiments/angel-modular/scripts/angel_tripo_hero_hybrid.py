@@ -959,15 +959,15 @@ def build_tripo_coat(
                     wd[f"clavicle_{suf}"] = w_cl
                 v_weights[vi] = wd
             else:
-                # Billowing 7-fold A-line leather skirt below waist: stronger front-thigh/calf wrap weights so Lunge front coat drapes dynamically around shin!
+                # Smooth fluid A-line leather trench-coat skirt drape (ZERO stiff folded-cardboard knee crease in LungeAttack 05 left!)
                 t_d = _smoothstep(pel_z + 0.04, z_bot, p.z)
-                is_front_side = _smoothstep(pel_y + 0.07, pel_y - 0.05, p.y)
+                is_front_side = _smoothstep(pel_y + 0.08, pel_y - 0.06, p.y)
                 w_side = _smoothstep(0.025, 0.14, abs(p.x))
                 suf = "l" if p.x >= 0.0 else "r"
-                w_th = (0.38 + 0.42 * is_front_side) * t_d * w_side
-                w_cf = (0.20 + 0.14 * is_front_side) * _smoothstep(0.58, 0.14, p.z) * w_side
-                w_cp = 0.24 * (t_d ** 1.15) * (1.0 - 0.35 * is_front_side)
-                w_pl = max(0.08, 1.0 - w_th - w_cf - w_cp)
+                w_th = (0.24 + 0.24 * is_front_side) * (t_d ** 0.85) * w_side
+                w_cf = (0.06 + 0.04 * is_front_side) * _smoothstep(0.55, 0.10, p.z) * w_side
+                w_cp = 0.34 * (t_d ** 1.10) * (1.0 - 0.25 * is_front_side)
+                w_pl = max(0.18, 1.0 - w_th - w_cf - w_cp)
                 v_weights[vi] = {
                     "pelvis": w_pl,
                     f"thigh_{suf}": w_th,

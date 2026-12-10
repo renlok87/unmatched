@@ -150,17 +150,21 @@ if (p > 0.001) {
             float sideL = dot(q, uL);
             float core_xy = length(float2(q.x, q.y));
 
-            // Unmistakable 45-50% Organic Diagonal Vampire Ash-and-Ember Disintegration WITH UNBROKEN GROUNDED RIGHT-LEG PILLAR (ZERO floating torso gap & ZERO straight vertical laser slice in 05 right!):
-            float diag_wave = saturate((sideL * 0.72 + (relZ - 82.0) * 0.24 + 22.0) / 58.0) * 0.62;
-            float skirt_wings = saturate((core_xy - 11.5) / 13.0) * (1.0 - saturate((relZ - 104.0) / 26.0)) * 0.48;
-            float lower_hem = (1.0 - saturate((relZ - 24.0) / 44.0)) * saturate((core_xy - 11.0) / 10.0) * 0.42;
-            // Unbroken anatomical anchor running continuously from grounded right boot -> shin -> knee -> thigh -> torso -> sword arm!
-            float right_pillar_keep = saturate((-sideL + 4.5) / 18.0) * (1.0 - saturate((core_xy - 16.5) / 11.0)) * 0.58;
-            float right_boot_keep = (1.0 - saturate((relZ - 32.0) / 16.0)) * saturate((-sideL + 8.5) / 18.0) * 0.50;
-            float right_arm_keep = saturate((-sideL - 1.5) / 16.0) * saturate((relZ - 58.0) / 20.0) * 0.80;
-            float face_core_keep = saturate((relZ - 136.0) / 14.0) * (1.0 - saturate((core_xy - 18.5) / 10.0)) * 0.72;
-            float survive = 0.79 - diag_wave - skirt_wings - lower_hem + right_pillar_keep + right_boot_keep + right_arm_keep + face_core_keep;
-            float h = survive * 0.52 + noise_macro * 0.38 + noise_fine * 0.10;
+            // Unmistakable Organic 3D Noise Extremities-Inward Vampire Ash Disintegration (ZERO vertical half-skull midline slice!):
+            // Consumes billowing outer coat skirts/hems, outstretched left arm/sleeve/outer shoulder & organic curling 3D FBM holes across the coat,
+            // while keeping Angel's ENTIRE head, both eyes, hair, center torso, grounded boots, right arm & steel broadsword 100% intact & un-sliced at showcase p=0.56!
+            float outer_coat_wings = saturate((core_xy - 13.0) / 14.5) * (1.0 - saturate((relZ - 110.0) / 28.0)) * 0.74;
+            float lower_hem_burn = (1.0 - saturate((relZ - 16.0) / 56.0)) * saturate((core_xy - 11.5) / 13.0) * 0.58;
+            // Keep left upper shoulder/bicep attached while left forearm, cuff & outer flank erupt into blazing vampire fire (ZERO truncated armless silhouette!)
+            float left_arm_burn = saturate((sideL - 22.0) / 18.0) * saturate((relZ - 64.0) / 24.0) * 0.88;
+            float upper_back_collar = saturate((q.x + 8.0) / 16.0) * saturate((relZ - 118.0) / 18.0) * (1.0 - saturate((relZ - 148.0) / 12.0)) * 0.44;
+            // Strong ironclad anatomical preserves: ENTIRE head/face/eyes, both boots/ankles, center chest & right sword arm!
+            float face_head_keep = saturate((relZ - 134.0) / 12.0) * (1.0 - saturate((core_xy - 18.5) / 8.0)) * 1.48;
+            float torso_core_keep = (1.0 - saturate((core_xy - 13.0) / 9.0)) * saturate((relZ - 68.0) / 20.0) * 0.62;
+            float boots_legs_keep = (1.0 - saturate((relZ - 58.0) / 26.0)) * (1.0 - saturate((core_xy - 18.0) / 10.0)) * 0.68;
+            float right_arm_keep = saturate((-sideL - 4.0) / 16.0) * saturate((relZ - 60.0) / 20.0) * 0.96;
+            float survive = 0.72 - outer_coat_wings - lower_hem_burn - left_arm_burn - upper_back_collar + face_head_keep + torso_core_keep + boots_legs_keep + right_arm_keep;
+            float h = survive * 0.46 + noise_macro * 0.42 + noise_fine * 0.12;
 
             float isInner = (Parameters.TwoSidedSign < 0.0) ? 1.0 : 0.0;
             float front = effP * 1.14 - 0.02 + isInner * 0.005;
@@ -796,36 +800,36 @@ def build_skins(masters, tex):
         tint=(1.00, 0.96, 0.94), tex_blend=1.0,
         bc_t=tex["Tripo_Head_BC"], n_t=tex["Tripo_Head_N"], r_t=tex["Tripo_Head_R"],
         ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["SkinPore_N"],
-        rmin=0.52, rmax=0.74, mscale=0.0, madd=0.0, spec=0.25, ns=0.72, dns=0.95, tile=16.0, ao_s=0.0, hit_w=0.34, diss_w=0.88, sss=0.58,
+        rmin=0.44, rmax=0.66, mscale=0.0, madd=0.0, spec=0.34, ns=0.76, dns=1.18, tile=22.0, ao_s=0.0, hit_w=0.44, diss_w=0.72, sss=0.78,
     )
     mi_eye = pbr_mi(
         "MI_Angel_Eye_Shared",
-        tint=(0.96, 0.96, 0.98), tex_blend=1.0,
+        tint=(1.00, 1.00, 1.02), tex_blend=1.0,
         bc_t=tex["Eye_Photoreal_BC"], n_t=tex["FlatNormal"], r_t=tex["White"],
         ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["FlatNormal"],
-        rmin=0.03, rmax=0.06, mscale=0.0, madd=0.0, spec=0.82, ns=0.0, dns=0.0, tile=1.0, ao_s=0.0, rim=0.0, hit_w=0.0, diss_w=0.88, amb_b=0.06,
+        rmin=0.02, rmax=0.04, mscale=0.0, madd=0.0, spec=0.92, ns=0.0, dns=0.0, tile=1.0, ao_s=0.0, rim=0.0, hit_w=0.0, diss_w=0.72, amb_b=0.28,
     )
     mi_hands = pbr_mi(
         "MI_Angel_Hands_Shared",
         tint=(1.00, 0.96, 0.94), tex_blend=1.0,
         bc_t=tex["Hands_BC"], n_t=tex["Hands_N"], r_t=tex["Hands_R"],
         ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["SkinPore_N"],
-        rmin=0.46, rmax=0.70, mscale=0.0, madd=0.0, spec=0.25, ns=1.55, dns=0.76, tile=12.0, ao_s=0.0, hit_w=0.42, diss_w=0.88, sss=0.56,
+        rmin=0.44, rmax=0.66, mscale=0.0, madd=0.0, spec=0.32, ns=1.35, dns=0.88, tile=14.0, ao_s=0.0, hit_w=0.24, diss_w=0.88, sss=0.68,
     )
     mi_hair = pbr_mi(
         "MI_Angel_Hair_Shared",
-        tint=(0.94, 0.91, 0.90), tex_blend=1.0,
+        tint=(0.98, 0.94, 0.92), tex_blend=1.0,
         bc_t=tex["Tripo_Head_BC"], n_t=tex["Tripo_Head_N"], r_t=tex["Tripo_Head_R"],
-        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["FlatNormal"],
-        rmin=0.64, rmax=0.86, mscale=0.0, madd=0.0, spec=0.14, ns=0.92, dns=0.0, tile=4.0, ao_s=0.0, rim=0.12, rim_col=(0.64, 0.62, 0.64), hit_w=0.28, diss_w=0.88,
+        ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Fabric61_N"],
+        rmin=0.46, rmax=0.68, mscale=0.0, madd=0.0, spec=0.32, ns=0.92, dns=0.42, tile=14.0, ao_s=0.0, rim=0.22, rim_col=(0.48, 0.38, 0.32), hit_w=0.16, diss_w=0.76,
     )
-    # Chiseled dark charcoal-slate architectural miniature plinth matching angel-front.png 1:1 (layered stone strata + crisp beveled edge catchlight!)
+    # True Chiseled Architectural Dark-Basalt Stone Plinth matching angel-front.png 1:1 (crisp beveled stone rim catchlight + mineral specular breakup — ZERO black felt puck!)
     mi_ped = pbr_mi(
         "MI_Angel_Pedestal_Shared",
-        tint=(1.02, 1.01, 1.02), tex_blend=1.0,
+        tint=(1.18, 1.17, 1.19), tex_blend=1.0,
         bc_t=tex["Pedestal_Slate_BC"], n_t=tex["Pedestal_Basalt_N"], r_t=tex["Pedestal_Basalt_R"],
         ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Rock58_N"],
-        rmin=0.68, rmax=0.88, mscale=0.0, madd=0.0, spec=0.24, ns=0.95, dns=0.34, tile=2.6, ao_s=0.0, rim=0.22, rim_col=(0.74, 0.78, 0.86), hit_w=0.0, diss_w=0.0,
+        rmin=0.46, rmax=0.80, mscale=0.0, madd=0.0, spec=0.34, ns=1.08, dns=0.56, tile=3.2, ao_s=0.0, rim=0.32, rim_col=(0.82, 0.86, 0.92), hit_w=0.0, diss_w=0.0,
     )
     # High-contrast dark charcoal-horn buttons (TRUE linear 0.030 = sRGB 0.21 -> crisp dark buttons with specular bevel rim!)
     mi_btn_dark = pbr_mi(
@@ -882,27 +886,27 @@ def build_skins(masters, tex):
         rmin=0.48, rmax=0.76, mscale=0.0, madd=0.0, spec=0.28, ns=1.35, dns=0.44, tile=3.6, ao_s=0.0, rim=0.14, hit_w=0.32, diss_w=0.0,
     )
 
-    # SKIN 1: Classic Sunnydale Trench (lining_dark=0.0 eliminates grey backface patch on 04 right lower skirt! rmin=0.54, spec=0.24, subtle rim=0.14 kills Lunge left-shoulder Fresnel edge glare!)
+    # SKIN 1: Classic Sunnydale Trench (sleek satin leather tabletop separation, fine low-tiling grain dns=0.34/tile=3.8, crisp 55-deg rim catchlight!)
     mi_s1_coat_body = pbr_mi(
         "MI_Skin1_CoatBody",
-        tint=(1.28, 1.24, 1.23), tex_blend=1.0,
+        tint=(1.36, 1.32, 1.31), tex_blend=1.0,
         bc_t=tex["Tripo_CoatBody_BC"], n_t=tex["Tripo_CoatBody_N"], r_t=tex["Tripo_CoatBody_R"],
         ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Leather30_N"],
-        rmin=0.54, rmax=0.76, mscale=0.0, madd=0.0, spec=0.24, ns=1.14, dns=0.54, tile=2.2, ao_s=0.0, rim=0.14, rim_col=(0.56, 0.54, 0.56), hit_w=0.82, diss_w=0.95, lining_dark=0.0,
+        rmin=0.44, rmax=0.66, mscale=0.0, madd=0.0, spec=0.34, ns=1.14, dns=0.34, tile=3.8, ao_s=0.0, rim=0.20, rim_col=(0.68, 0.72, 0.80), hit_w=0.82, diss_w=0.95, lining_dark=0.0,
     )
     mi_s1_coat_sl_l = pbr_mi(
         "MI_Skin1_CoatSleeveL",
-        tint=(1.28, 1.24, 1.23), tex_blend=1.0,
+        tint=(1.36, 1.32, 1.31), tex_blend=1.0,
         bc_t=tex["Tripo_CoatSleeveL_BC"], n_t=tex["Tripo_CoatSleeveL_N"], r_t=tex["Tripo_CoatSleeveL_R"],
         ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Leather30_N"],
-        rmin=0.54, rmax=0.76, mscale=0.0, madd=0.0, spec=0.24, ns=1.14, dns=0.54, tile=2.2, ao_s=0.0, rim=0.14, rim_col=(0.56, 0.54, 0.56), hit_w=0.82, diss_w=0.95, lining_dark=0.0,
+        rmin=0.44, rmax=0.66, mscale=0.0, madd=0.0, spec=0.34, ns=1.14, dns=0.34, tile=3.8, ao_s=0.0, rim=0.20, rim_col=(0.68, 0.72, 0.80), hit_w=0.82, diss_w=0.95, lining_dark=0.0,
     )
     mi_s1_coat_sl_r = pbr_mi(
         "MI_Skin1_CoatSleeveR",
-        tint=(1.28, 1.24, 1.23), tex_blend=1.0,
+        tint=(1.36, 1.32, 1.31), tex_blend=1.0,
         bc_t=tex["Tripo_CoatSleeveR_BC"], n_t=tex["Tripo_CoatSleeveR_N"], r_t=tex["Tripo_CoatSleeveR_R"],
         ao_t=tex["White"], m_t=tex["Black"], dn_t=tex["Leather30_N"],
-        rmin=0.54, rmax=0.76, mscale=0.0, madd=0.0, spec=0.24, ns=1.14, dns=0.54, tile=2.2, ao_s=0.0, rim=0.14, rim_col=(0.56, 0.54, 0.56), hit_w=0.82, diss_w=0.95, lining_dark=0.0,
+        rmin=0.44, rmax=0.66, mscale=0.0, madd=0.0, spec=0.34, ns=1.14, dns=0.34, tile=3.8, ao_s=0.0, rim=0.20, rim_col=(0.68, 0.72, 0.80), hit_w=0.82, diss_w=0.95, lining_dark=0.0,
     )
 
     # Dress Shirt Front: true #4A4A50 fine-weave dark charcoal cotton matching angel-front.png & Coatless 1:1
@@ -1101,7 +1105,7 @@ def main():
         u.DirectionalLight, u.Vector(0, 0, 200), u.Rotator(pitch=10.0, yaw=162.0, roll=0.0)
     )
     low_fill.set_actor_label("Studio_LowBounceFill")
-    low_fill.light_component.set_editor_property("intensity", 1.48)
+    low_fill.light_component.set_editor_property("intensity", 1.18)
     low_fill.light_component.set_editor_property("light_color", u.Color(235, 240, 250, 255))
     low_fill.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     low_fill.light_component.set_editor_property("cast_shadows", False)

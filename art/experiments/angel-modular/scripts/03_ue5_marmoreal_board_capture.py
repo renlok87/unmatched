@@ -115,12 +115,12 @@ def main():
     except Exception:
         pass
 
-    # Warm front-low tabletop fill angled gently from front (-14 deg pitch) to lift overhead brow/eye-socket shadow off all 5 faces at 55-deg while keeping crisp directional cast shadows!
+    # Warm front-low tabletop fill angled gently from front (-20 deg pitch) to lift overhead brow/eye-socket shadow & separate dark leather folds cleanly at 55-deg!
     fill_front = u.EditorLevelLibrary.spawn_actor_from_class(
-        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-14.0, yaw=-78.0, roll=0.0)
+        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-20.0, yaw=-78.0, roll=0.0)
     )
-    fill_front.light_component.set_editor_property("intensity", 3.10)
-    fill_front.light_component.set_editor_property("light_color", u.Color(250, 248, 255, 255))
+    fill_front.light_component.set_editor_property("intensity", 3.60)
+    fill_front.light_component.set_editor_property("light_color", u.Color(246, 248, 255, 255))
     fill_front.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     fill_front.light_component.set_editor_property("cast_shadows", False)
 
@@ -129,10 +129,10 @@ def main():
     if cube_ib is not None:
         sky.light_component.set_editor_property("source_type", u.SkyLightSourceType.SLS_SPECIFIED_CUBEMAP)
         sky.light_component.set_editor_property("cubemap", cube_ib)
-        sky.light_component.set_editor_property("intensity", 1.72)
+        sky.light_component.set_editor_property("intensity", 2.05)
     else:
         sky.light_component.set_editor_property("source_type", u.SkyLightSourceType.SLS_CAPTURED_SCENE)
-        sky.light_component.set_editor_property("intensity", 1.72)
+        sky.light_component.set_editor_property("intensity", 2.05)
     sky.light_component.set_editor_property("real_time_capture", False)
 
     rim = u.EditorLevelLibrary.spawn_actor_from_class(
