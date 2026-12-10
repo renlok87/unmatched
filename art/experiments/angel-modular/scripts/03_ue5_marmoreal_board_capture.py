@@ -146,10 +146,10 @@ def main():
     sky.light_component.set_editor_property("real_time_capture", False)
 
     rim = u.EditorLevelLibrary.spawn_actor_from_class(
-        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-32.0, yaw=52.0, roll=0.0)
+        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-28.0, yaw=48.0, roll=0.0)
     )
-    rim.light_component.set_editor_property("intensity", 5.40)
-    rim.light_component.set_editor_property("light_color", u.Color(236, 244, 255, 255))
+    rim.light_component.set_editor_property("intensity", 6.10)
+    rim.light_component.set_editor_property("light_color", u.Color(238, 245, 255, 255))
     rim.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     rim.light_component.set_editor_property("cast_shadows", False)
 
@@ -250,14 +250,13 @@ def main():
                 em_a.static_mesh_component.set_material(0, mi_embers)
             em_a.static_mesh_component.set_cast_shadow(False)
             grp.append(em_a)
-        # Tight multiplicative ambient contact-occlusion ring anchoring the 45cm stone plinth base onto Marmoreal
-        # (Real directional cast shadows of all 5 plinths, coats, heads & swords are cast natively onto M_Angel_Marmoreal_LitBoard!)
+        # Crisp multiplicative ambient contact-occlusion halo extending visibly 6-10cm OUTSIDE the 48.8cm stone plinth perimeter onto Marmoreal!
         sh_a = u.EditorLevelLibrary.spawn_actor_from_class(
-            u.StaticMeshActor, u.Vector(xy[0], xy[1], 0.08), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0)
+            u.StaticMeshActor, u.Vector(xy[0], xy[1], 0.14), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0)
         )
         sh_a.set_actor_label(f"{label}_SoftAOShadow")
         sh_a.static_mesh_component.set_static_mesh(plane_sm)
-        sh_a.set_actor_scale3d(u.Vector(0.60, 0.60, 1.0))
+        sh_a.set_actor_scale3d(u.Vector(0.84, 0.84, 1.0))
         sh_a.static_mesh_component.set_material(0, mat_soft_shadow)
         sh_a.static_mesh_component.set_cast_shadow(False)
         grp.append(sh_a)
