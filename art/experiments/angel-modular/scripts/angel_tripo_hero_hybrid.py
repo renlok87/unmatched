@@ -1703,23 +1703,59 @@ def build_classic_shirt_front_only(
     # Preserves 1-slot compatibility with S08HeroesV2.json while delivering razor-crisp dark 3D horn buttons in 03 macro!
     btn_uv = (0.025, 0.025)
     if uv9_b is not None:
+        # Smooth V-neck collar boundary curve 6 passes + add 3mm inward lapel fold so Classic shirt collar meets skin cleanly (ZERO jagged sawtooth triangles in 03!)
+        vn9_es = [
+            e for e in bm9_btn.edges
+            if e.is_boundary and all(v.co.z > 1.32 and v.co.y < 0.025 and abs(v.co.x) < 0.115 for v in e.verts)
+        ]
+        if vn9_es:
+            vn9_nb: Dict[Any, List[Any]] = {}
+            for e in vn9_es:
+                a, b = e.verts[0], e.verts[1]
+                vn9_nb.setdefault(a, []).append(b)
+                vn9_nb.setdefault(b, []).append(a)
+            for _ in range(6):
+                upd9 = []
+                for v, nbs in vn9_nb.items():
+                    if len(nbs) == 2 and v.co.y < 0.015:
+                        upd9.append((v, v.co.lerp((nbs[0].co + nbs[1].co) * 0.5, 0.50)))
+                for v, np9 in upd9:
+                    v.co = np9
+            ex9 = bmesh.ops.extrude_edge_only(bm9_btn, edges=vn9_es)
+            for g in ex9["geom"]:
+                if isinstance(g, bmesh.types.BMVert):
+                    g.co += Vector((0.0, 0.0032, -0.0008))
+                elif isinstance(g, bmesh.types.BMFace):
+                    g.material_index = 0
+                    g.smooth = True
+
         p9_front_c = [v.co.copy() for v in bm9_btn.verts if abs(v.co.x) < 0.024 and v.co.y < -0.05 and 1.04 <= v.co.z <= 1.36]
-        # Snap 4 crisp 8.4mm beveled charcoal-horn buttons DEAD-CENTER onto Tripo's exact 4 sculpted button bosses
-        # (measured at z=1.320, 1.234, 1.156, 1.075 -> completely caps Tripo rings with ZERO double-dots!)
+        # Flatten Tripo's oversized 18mm baked button bosses smoothly back to placket plane BEFORE seating sleek 10.4mm tailored dress-shirt buttons!
+        btn_ctrs: List[Vector] = []
         for bz_t in (1.320, 1.234, 1.156, 1.075):
             near_pts = [p for p in p9_front_c if abs(p.z - bz_t) < 0.015]
             if not near_pts:
                 continue
             pk = min(near_pts, key=lambda p: p.y)
-            ctr_b = Vector((pk.x, pk.y - 0.0006, pk.z))
-            n_bs = 16
-            r_out = 0.0084
-            r_in = 0.0060
-            th_b = 0.0030
-            rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0012, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
+            sur_ys = [p.y for p in p9_front_c if 0.012 <= math.hypot(p.x - pk.x, p.z - pk.z) <= 0.024]
+            base_y = (sum(sur_ys) / len(sur_ys)) if sur_ys else (pk.y + 0.004)
+            for v in bm9_btn.verts:
+                d_b = math.hypot(v.co.x - pk.x, v.co.z - pk.z)
+                if d_b < 0.0145 and v.co.y < base_y:
+                    w_fl = 1.0 - _smoothstep(0.004, 0.0145, d_b)
+                    v.co.y = v.co.y * (1.0 - 0.85 * w_fl) + base_y * (0.85 * w_fl)
+            btn_ctrs.append(Vector((pk.x, base_y - 0.0010, pk.z)))
+
+        # Seat 4 sleek realistic 10.4mm (r_out=5.2mm) satin dark-slate dress-shirt buttons matching angel-front.png 1:1 (ZERO poker-chip black blobs!)
+        for ctr_b in btn_ctrs:
+            n_bs = 20
+            r_out = 0.0052
+            r_in = 0.0038
+            th_b = 0.0020
+            rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0010, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb1 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, -th_b*0.72, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb2 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_in, -th_b, math.sin(2*math.pi*k/n_bs)*r_in))) for k in range(n_bs)]
-            v_bc = bm9_btn.verts.new(ctr_b + Vector((0.0, -th_b*0.82, 0.0)))
+            v_bc = bm9_btn.verts.new(ctr_b + Vector((0.0, -th_b*0.84, 0.0)))
             new_bfs = []
             for k in range(n_bs):
                 kn = (k + 1) % n_bs
@@ -1955,23 +1991,59 @@ def build_hybrid_shirt(
     # Preserves 1-slot compatibility with S08HeroesV2.json while delivering razor-crisp dark 3D horn buttons in 03 macro!
     btn_uv = (0.025, 0.025)
     if uv9_b is not None:
+        # Smooth V-neck collar boundary curve 6 passes + add 3mm inward lapel fold so Classic shirt collar meets skin cleanly (ZERO jagged sawtooth triangles in 03!)
+        vn9_es = [
+            e for e in bm9_btn.edges
+            if e.is_boundary and all(v.co.z > 1.32 and v.co.y < 0.025 and abs(v.co.x) < 0.115 for v in e.verts)
+        ]
+        if vn9_es:
+            vn9_nb: Dict[Any, List[Any]] = {}
+            for e in vn9_es:
+                a, b = e.verts[0], e.verts[1]
+                vn9_nb.setdefault(a, []).append(b)
+                vn9_nb.setdefault(b, []).append(a)
+            for _ in range(6):
+                upd9 = []
+                for v, nbs in vn9_nb.items():
+                    if len(nbs) == 2 and v.co.y < 0.015:
+                        upd9.append((v, v.co.lerp((nbs[0].co + nbs[1].co) * 0.5, 0.50)))
+                for v, np9 in upd9:
+                    v.co = np9
+            ex9 = bmesh.ops.extrude_edge_only(bm9_btn, edges=vn9_es)
+            for g in ex9["geom"]:
+                if isinstance(g, bmesh.types.BMVert):
+                    g.co += Vector((0.0, 0.0032, -0.0008))
+                elif isinstance(g, bmesh.types.BMFace):
+                    g.material_index = 0
+                    g.smooth = True
+
         p9_front_c = [v.co.copy() for v in bm9_btn.verts if abs(v.co.x) < 0.024 and v.co.y < -0.05 and 1.04 <= v.co.z <= 1.36]
-        # Snap 4 crisp 8.4mm beveled charcoal-horn buttons DEAD-CENTER onto Tripo's exact 4 sculpted button bosses
-        # (measured at z=1.320, 1.234, 1.156, 1.075 -> completely caps Tripo rings with ZERO double-dots!)
+        # Flatten Tripo's oversized 18mm baked button bosses smoothly back to placket plane BEFORE seating sleek 10.4mm tailored dress-shirt buttons!
+        btn_ctrs: List[Vector] = []
         for bz_t in (1.320, 1.234, 1.156, 1.075):
             near_pts = [p for p in p9_front_c if abs(p.z - bz_t) < 0.015]
             if not near_pts:
                 continue
             pk = min(near_pts, key=lambda p: p.y)
-            ctr_b = Vector((pk.x, pk.y - 0.0006, pk.z))
-            n_bs = 16
-            r_out = 0.0084
-            r_in = 0.0060
-            th_b = 0.0030
-            rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0012, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
+            sur_ys = [p.y for p in p9_front_c if 0.012 <= math.hypot(p.x - pk.x, p.z - pk.z) <= 0.024]
+            base_y = (sum(sur_ys) / len(sur_ys)) if sur_ys else (pk.y + 0.004)
+            for v in bm9_btn.verts:
+                d_b = math.hypot(v.co.x - pk.x, v.co.z - pk.z)
+                if d_b < 0.0145 and v.co.y < base_y:
+                    w_fl = 1.0 - _smoothstep(0.004, 0.0145, d_b)
+                    v.co.y = v.co.y * (1.0 - 0.85 * w_fl) + base_y * (0.85 * w_fl)
+            btn_ctrs.append(Vector((pk.x, base_y - 0.0010, pk.z)))
+
+        # Seat 4 sleek realistic 10.4mm (r_out=5.2mm) satin dark-slate dress-shirt buttons matching angel-front.png 1:1 (ZERO poker-chip black blobs!)
+        for ctr_b in btn_ctrs:
+            n_bs = 20
+            r_out = 0.0052
+            r_in = 0.0038
+            th_b = 0.0020
+            rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0010, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb1 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, -th_b*0.72, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb2 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_in, -th_b, math.sin(2*math.pi*k/n_bs)*r_in))) for k in range(n_bs)]
-            v_bc = bm9_btn.verts.new(ctr_b + Vector((0.0, -th_b*0.82, 0.0)))
+            v_bc = bm9_btn.verts.new(ctr_b + Vector((0.0, -th_b*0.84, 0.0)))
             new_bfs = []
             for k in range(n_bs):
                 kn = (k + 1) % n_bs

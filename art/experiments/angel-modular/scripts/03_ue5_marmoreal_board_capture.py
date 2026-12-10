@@ -124,6 +124,16 @@ def main():
     fill_front.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     fill_front.light_component.set_editor_property("cast_shadows", False)
 
+    # Gentle upward board-bounce fill (+26 deg pitch) so downward 55-deg lighting NEVER crushes eye sockets into black voids!
+    up_fill = u.EditorLevelLibrary.spawn_actor_from_class(
+        u.DirectionalLight, u.Vector(0, 0, 200), u.Rotator(pitch=26.0, yaw=-95.0, roll=0.0)
+    )
+    up_fill.set_actor_label("Board_UpwardFaceFill")
+    up_fill.light_component.set_editor_property("intensity", 0.78)
+    up_fill.light_component.set_editor_property("light_color", u.Color(246, 244, 240, 255))
+    up_fill.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
+    up_fill.light_component.set_editor_property("cast_shadows", False)
+
     sky = u.EditorLevelLibrary.spawn_actor_from_class(u.SkyLight, u.Vector(0, 0, 400), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0))
     cube_ib = u.load_asset("/Engine/EditorMaterials/AssetViewer/EpicQuadPanorama_CC+EV1")
     if cube_ib is not None:
@@ -247,7 +257,7 @@ def main():
         )
         sh_a.set_actor_label(f"{label}_SoftAOShadow")
         sh_a.static_mesh_component.set_static_mesh(plane_sm)
-        sh_a.set_actor_scale3d(u.Vector(0.64, 0.64, 1.0))
+        sh_a.set_actor_scale3d(u.Vector(0.56, 0.56, 1.0))
         sh_a.static_mesh_component.set_material(0, mat_soft_shadow)
         sh_a.static_mesh_component.set_cast_shadow(False)
         grp.append(sh_a)
