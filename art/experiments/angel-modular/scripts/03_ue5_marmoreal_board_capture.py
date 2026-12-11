@@ -124,11 +124,11 @@ def main():
         except Exception as _e_l:
             mcu.log(TAG, f"WARN light channel set: {_e_l}")
 
-    # Crisp balanced tabletop directional key casting compact, museum-realistic true-silhouette figure + sword + plinth shadows onto Channel-1 Marmoreal board!
+    # Crisp balanced tabletop directional key casting unmistakable ~55% cool-slate true-silhouette figure + broadsword + plinth shadows onto Channel-1 Marmoreal board!
     key = u.EditorLevelLibrary.spawn_actor_from_class(
-        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-46.0, yaw=-128.0, roll=0.0)
+        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-39.0, yaw=-128.0, roll=0.0)
     )
-    key.light_component.set_editor_property("intensity", 5.60)
+    key.light_component.set_editor_property("intensity", 6.40)
     key.light_component.set_editor_property("light_color", u.Color(255, 248, 240, 255))
     key.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     key.light_component.set_editor_property("cast_shadows", True)
@@ -139,16 +139,16 @@ def main():
         key.light_component.set_editor_property("contact_shadow_length", 0.25)
         key.light_component.set_editor_property("shadow_bias", 0.04)
         key.light_component.set_editor_property("shadow_slope_bias", 0.08)
-        key.light_component.set_editor_property("light_source_angle", 1.6)
+        key.light_component.set_editor_property("light_source_angle", 1.3)
     except Exception:
         pass
 
-    # Dedicated Channel-2-ONLY overhead tabletop ambient fill (2.75 -> crisp translucent ~50% cool-slate shadows keeping pink flowers & board tiles completely legible!)
+    # Dedicated Channel-2-ONLY overhead tabletop ambient fill (1.45 -> unmistakable ~55% translucent cool-slate real directional shadows keeping board artwork crisp!)
     board_fill = u.EditorLevelLibrary.spawn_actor_from_class(
         u.DirectionalLight, u.Vector(0, 0, 600), u.Rotator(pitch=-82.0, yaw=0.0, roll=0.0)
     )
     board_fill.set_actor_label("Board_ShadowContrastFill")
-    board_fill.light_component.set_editor_property("intensity", 2.75)
+    board_fill.light_component.set_editor_property("intensity", 1.85)
     board_fill.light_component.set_editor_property("light_color", u.Color(224, 232, 248, 255))
     board_fill.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     board_fill.light_component.set_editor_property("cast_shadows", False)
@@ -201,7 +201,7 @@ def main():
         u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-22.0, yaw=52.0, roll=0.0)
     )
     rim.set_actor_label("Board_CoolRim")
-    rim.light_component.set_editor_property("intensity", 5.20)
+    rim.light_component.set_editor_property("intensity", 6.40)
     rim.light_component.set_editor_property("light_color", u.Color(216, 234, 255, 255))
     rim.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     rim.light_component.set_editor_property("cast_shadows", False)
@@ -348,27 +348,16 @@ def main():
                 sc_b.static_mesh_component.set_material(0, mat_scorch)
                 sc_b.static_mesh_component.set_cast_shadow(False)
                 grp.append(sc_b)
-        # Guaranteed-visible BLEND_TRANSLUCENT tight contact AO skirt + soft directional tabletop cast shadow strictly ABOVE Marmoreal board mesh (z=0.42 & 0.36)!
+        # Subtle tight contact AO seam right beneath plinth bevel (ZERO thick black plinth skirt ring & ZERO fake oval shadow fighting our REAL directional shadows!)
         sh_a = u.EditorLevelLibrary.spawn_actor_from_class(
             u.StaticMeshActor, u.Vector(xy[0], xy[1], 0.42), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0)
         )
         sh_a.set_actor_label(f"{label}_SoftAOShadow")
         sh_a.static_mesh_component.set_static_mesh(plane_sm)
-        sh_a.set_actor_scale3d(u.Vector(1.06, 1.06, 1.0))
+        sh_a.set_actor_scale3d(u.Vector(0.88, 0.88, 1.0))
         sh_a.static_mesh_component.set_material(0, mat_soft_shadow)
         sh_a.static_mesh_component.set_cast_shadow(False)
         grp.append(sh_a)
-        if mat_dir_shadow is not None:
-            # Grounded crisp directional miniature cast shadow aligned 1:1 with `key` light cast vector (-X, -Y) across Marmoreal tiles!
-            ds_a = u.EditorLevelLibrary.spawn_actor_from_class(
-                u.StaticMeshActor, u.Vector(xy[0] - 25.0, xy[1] - 25.0, 0.36), u.Rotator(pitch=0.0, yaw=-45.0, roll=0.0)
-            )
-            ds_a.set_actor_label(f"{label}_DirCastShadow")
-            ds_a.static_mesh_component.set_static_mesh(plane_sm)
-            ds_a.set_actor_scale3d(u.Vector(0.74, 1.46, 1.0))
-            ds_a.static_mesh_component.set_material(0, mat_dir_shadow)
-            ds_a.static_mesh_component.set_cast_shadow(False)
-            grp.append(ds_a)
         return grp
 
     # Compact 5-miniature board formation keeping ALL 5 full minis, textured charcoal-basalt plinths, illuminated faces & NON-FORESHORTENED gleaming broadswords angled crisply at 55-deg!
@@ -378,14 +367,14 @@ def main():
     g4 = _spawn_board_unit("Board_Angel_Dissolve", ( -52.0,   54.0),  82.0, s1_cfg, anim_death, 0.44, diss=0.56, dstyle=1.0)
     g5 = _spawn_board_unit("Board_Angel_Angelus",  (  52.0,   52.0), 120.0, s2_cfg, anim_idle,  0.50)
 
-    # Clean -55 deg gameplay framing centered squarely on all 5 full miniatures (ZERO bottom-row cropping, ZERO clipped swords, ZERO stray edge ladders!)
+    # Clean -55 deg gameplay framing centered squarely on all 5 full miniatures (tightened fov=35.8 crops stray top-left gold prop 100%!)
     shots = [
         {
             "name": "06_marmoreal_board_55deg.png",
             "res": (1920, 1080),
-            "loc": (0.0, 326.0, 474.0),
-            "tgt": (0.0, 12.0, 24.0),
-            "fov": 38.0,
+            "loc": (6.0, 310.0, 452.0),
+            "tgt": (6.0, 14.0, 24.0),
+            "fov": 35.8,
             "visible_groups": None,
         }
     ]

@@ -476,88 +476,92 @@ def _sculpt_angel_likeness_on_mh(head_obj: bpy.types.Object, eye_l: Vector, eye_
             dr = math.hypot((p.x - eye_r.x) / 0.020, (p.z - eye_r.z) / 0.0115)
             w_eye = _ss(0.85, 1.38, min(dl, dr))
 
-            # 1. Intense brooding Angel brow overhang + deep knitted corrugator scowl furrow (smooth upper glabella fade -> ZERO horizontal nose-bridge crease!)
-            brow_z = 0.0086 + 0.0040 * _ss(0.010, 0.044, dx) - 0.0024 * _ss(0.045, 0.064, dx)
+            # 1. Intense brooding Angel brow overhang + deep knitted corrugator scowl furrow (smooth upper glabella fade -> ZERO pinched vertical slit or nose-bridge crease!)
+            brow_z = 0.0080 + 0.0038 * _ss(0.010, 0.044, dx) - 0.0024 * _ss(0.045, 0.064, dx)
             brow_w = math.exp(-((dz - brow_z) / 0.0105) ** 2) * (1.0 - _ss(0.056, 0.082, dx))
-            glab_w = math.exp(-(dx / 0.019) ** 2) * math.exp(-((dz - 0.0105) / 0.0095) ** 2) * _ss(0.002, 0.010, dz)
-            p.y -= (0.0068 * brow_w + 0.0038 * glab_w) * front_w * w_eye
-            p.z -= (0.0040 * brow_w + 0.0022 * glab_w) * front_w * w_eye
+            glab_w = math.exp(-(dx / 0.020) ** 2) * math.exp(-((dz - 0.0105) / 0.0095) ** 2) * _ss(0.002, 0.010, dz)
+            p.y -= (0.0074 * brow_w + 0.0036 * glab_w) * front_w * w_eye
+            p.z -= (0.0046 * brow_w + 0.0020 * glab_w) * front_w * w_eye
 
-            # Brooding hooded upper eyelid + subtle focused lower-lid tension (faded cleanly at medial nasal bridge so ZERO nose-bridge crease pinches!)
+            # Narrow, heavy-lidded brooding vampire gaze matching angel-front.png (covers top ~28% of iris, eliminates wide startled sclera!)
             for ec in (eye_l, eye_r):
                 ex_d = abs(p.x - ec.x)
                 ez_d = p.z - ec.z
-                med_safe = _ss(0.011, 0.019, abs(p.x - eye_mid.x))
-                if ex_d < 0.022 and 0.0005 < ez_d < 0.015 and p.y < ec.y + 0.014:
-                    w_ul = (1.0 - _ss(0.011, 0.021, ex_d)) * _ss(0.0005, 0.0038, ez_d) * (1.0 - _ss(0.0105, 0.0145, ez_d)) * med_safe
-                    p.z -= 0.0019 * w_ul
-                    p.y -= 0.0014 * w_ul
-                if ex_d < 0.018 and -0.011 < ez_d < -0.0015 and p.y < ec.y + 0.012:
-                    w_ll = (1.0 - _ss(0.009, 0.017, ex_d)) * _ss(-0.011, -0.006, ez_d) * (1.0 - _ss(-0.004, -0.0015, ez_d)) * med_safe
-                    p.z += 0.0005 * w_ll
+                med_safe = _ss(0.010, 0.018, abs(p.x - eye_mid.x))
+                if ex_d < 0.023 and -0.0008 < ez_d < 0.016 and p.y < ec.y + 0.015:
+                    w_ul = (1.0 - _ss(0.012, 0.022, ex_d)) * _ss(-0.0008, 0.0032, ez_d) * (1.0 - _ss(0.0110, 0.0155, ez_d)) * med_safe
+                    p.z -= 0.0034 * w_ul
+                    p.y -= 0.0018 * w_ul
+                if ex_d < 0.019 and -0.012 < ez_d < -0.0010 and p.y < ec.y + 0.013:
+                    w_ll = (1.0 - _ss(0.010, 0.018, ex_d)) * _ss(-0.012, -0.006, ez_d) * (1.0 - _ss(-0.0035, -0.0010, ez_d)) * med_safe
+                    p.z += 0.0012 * w_ll
 
-            # 2. Lean, chiseled mature David Boreanaz bone structure matching angel-front.png (prominent zygomatic arch + smooth natural sub-malar plane!)
+            # 2. Gaunt, chiseled mature 30yo Angel bone structure matching angel-front.png (sharp high zygomatic cheekbones + clean refined sub-malar hollows -> ZERO bruised dark cheek pits!)
             zyg_y = math.exp(-((dy - 0.008) / 0.030) ** 2)
-            cheek_hi = math.exp(-((dx - 0.050) / 0.017) ** 2) * math.exp(-((dz + 0.016) / 0.015) ** 2) * zyg_y
-            cheek_hol = math.exp(-((dx - 0.044) / 0.022) ** 2) * math.exp(-((dz + 0.048) / 0.024) ** 2) * zyg_y
-            buccal_slim = math.exp(-((dx - 0.054) / 0.021) ** 2) * math.exp(-((dz + 0.056) / 0.026) ** 2) * (1.0 - _ss(0.032, 0.072, dy))
-            p.x += sx * (0.0040 * cheek_hi - 0.0020 * cheek_hol - 0.0020 * buccal_slim)
-            p.y -= (0.0028 * cheek_hi - 0.0013 * cheek_hol) * front_w * w_eye
+            cheek_hi = math.exp(-((dx - 0.050) / 0.016) ** 2) * math.exp(-((dz + 0.015) / 0.014) ** 2) * zyg_y
+            cheek_hol = math.exp(-((dx - 0.044) / 0.022) ** 2) * math.exp(-((dz + 0.047) / 0.024) ** 2) * zyg_y
+            buccal_slim = math.exp(-((dx - 0.052) / 0.022) ** 2) * math.exp(-((dz + 0.056) / 0.026) ** 2) * (1.0 - _ss(0.032, 0.072, dy))
+            p.x += sx * (0.0046 * cheek_hi - 0.0026 * cheek_hol - 0.0028 * buccal_slim)
+            p.y -= (0.0034 * cheek_hi - 0.0014 * cheek_hol) * front_w * w_eye
 
-            # 2B. Firm closed stoic mouth & stern slightly downturned lip corners (angel-front.png!)
-            if dx < 0.032 and -0.080 < dz < -0.056 and front_w > 0.25:
-                w_m_cor = math.exp(-(((dx - 0.023) / 0.008) ** 2 + ((dz + 0.068) / 0.007) ** 2)) * front_w
-                p.z -= 0.0022 * w_m_cor
-                p.y += 0.0015 * w_m_cor
+            # 2B. Lean firm stoic mouth & slightly downturned stern corners (reduces pouty softness -> matches angel-front.png!)
+            if dx < 0.034 and -0.080 < dz < -0.055 and front_w > 0.25:
+                w_m_cor = math.exp(-(((dx - 0.024) / 0.008) ** 2 + ((dz + 0.068) / 0.007) ** 2)) * front_w
+                w_lip_fl = (1.0 - _ss(0.010, 0.026, dx)) * math.exp(-((dz + 0.067) / 0.008) ** 2) * front_w
+                p.z -= 0.0024 * w_m_cor
+                p.y += 0.0018 * w_m_cor + 0.0014 * w_lip_fl
 
             # 3. Sharp straight noble aquiline nose bridge & refined slender nasal tip/alar wings (silky upper root fade -> ZERO horizontal pinch!)
-            bridge = math.exp(-(dx / 0.0088) ** 2) * _ss(-0.044, -0.020, dz) * (1.0 - _ss(-0.008, 0.018, dz)) * front_w
-            p.y -= 0.0042 * bridge
-            tip_str = math.exp(-(dx / 0.0080) ** 2) * math.exp(-((dz + 0.038) / 0.0080) ** 2) * front_w
-            p.y -= 0.0020 * tip_str
-            p.z += 0.0012 * tip_str
+            bridge = math.exp(-(dx / 0.0086) ** 2) * _ss(-0.044, -0.020, dz) * (1.0 - _ss(-0.008, 0.018, dz)) * front_w
+            p.y -= 0.0044 * bridge
+            tip_str = math.exp(-(dx / 0.0078) ** 2) * math.exp(-((dz + 0.038) / 0.0078) ** 2) * front_w
+            p.y -= 0.0022 * tip_str
+            p.z += 0.0010 * tip_str
             alar = math.exp(-((dx - 0.0135) / 0.0082) ** 2) * math.exp(-((dz + 0.036) / 0.0092) ** 2) * front_w
-            p.x -= sx * 0.0048 * alar
+            p.x -= sx * 0.0052 * alar
 
-            # 4. Lean chiseled angular Angel jaw (gonion) & crisp squared chin!
-            jaw_w = math.exp(-((dx - 0.052) / 0.016) ** 2) * math.exp(-((dz + 0.074) / 0.021) ** 2) * math.exp(-((dy - 0.028) / 0.028) ** 2)
-            p.x += sx * 0.0026 * jaw_w
-            p.z -= 0.0038 * jaw_w
-            jaw_slim = math.exp(-((dx - 0.052) / 0.018) ** 2) * math.exp(-((dz + 0.066) / 0.025) ** 2) * (1.0 - _ss(0.015, 0.055, dy))
-            p.x -= sx * 0.0042 * jaw_slim
-            chin_w = (1.0 - _ss(0.018, 0.044, dx)) * math.exp(-((dz + 0.098) / 0.020) ** 2) * front_w
-            p.y -= 0.0054 * chin_w
-            p.z -= 0.0052 * chin_w
-            chin_taper = math.exp(-((dx - 0.036) / 0.014) ** 2) * math.exp(-((dz + 0.090) / 0.018) ** 2) * front_w
-            p.x -= sx * 0.0042 * chin_taper
+            # 4. Lean chiseled angular Angel jaw (sharp gonion) & crisp squared chin!
+            jaw_w = math.exp(-((dx - 0.051) / 0.015) ** 2) * math.exp(-((dz + 0.075) / 0.020) ** 2) * math.exp(-((dy - 0.028) / 0.026) ** 2)
+            p.x += sx * 0.0038 * jaw_w
+            p.z -= 0.0044 * jaw_w
+            jaw_slim = math.exp(-((dx - 0.050) / 0.018) ** 2) * math.exp(-((dz + 0.064) / 0.024) ** 2) * (1.0 - _ss(0.012, 0.052, dy))
+            p.x -= sx * 0.0056 * jaw_slim
+            chin_w = (1.0 - _ss(0.018, 0.042, dx)) * math.exp(-((dz + 0.098) / 0.020) ** 2) * front_w
+            p.y -= 0.0060 * chin_w
+            p.z -= 0.0056 * chin_w
+            chin_taper = math.exp(-((dx - 0.035) / 0.014) ** 2) * math.exp(-((dz + 0.090) / 0.018) ** 2) * front_w
+            p.x -= sx * 0.0052 * chin_taper
             mento = (1.0 - _ss(0.014, 0.030, dx)) * math.exp(-((dz + 0.083) / 0.0055) ** 2) * front_w
-            p.y += 0.0026 * mento
+            p.y += 0.0028 * mento
             subm = _ss(-0.104, -0.120, dz) * (1.0 - _ss(-0.138, -0.148, dz)) * (1.0 - _ss(0.030, 0.060, dx)) * _ss(-0.012, 0.042, dy) * (1.0 - _ss(0.048, 0.080, dy))
             p.z += 0.0052 * subm
 
-            # 5. Micro-anatomical glabella '11' scowl crease & subtle chin dimple (crisp in BOTH LP silhouette and HP normal bake!)
-            scowl_c = math.exp(-((dx - 0.0050) / 0.0028) ** 2) * math.exp(-((dz - 0.0095) / 0.0090) ** 2) * front_w
-            p.y += (0.0034 if is_hp else 0.0014) * scowl_c
+            # 5. Subtle natural glabella '11' frown crease (wide & gentle -> ZERO pinched vertical slit!) & subtle chin cleft
+            scowl_c = math.exp(-((dx - 0.0054) / 0.0042) ** 2) * math.exp(-((dz - 0.0110) / 0.0095) ** 2) * front_w
+            p.y += (0.0014 if is_hp else 0.0006) * scowl_c
             chin_cleft = math.exp(-(dx / 0.0045) ** 2) * math.exp(-((dz + 0.098) / 0.0085) ** 2) * front_w
-            p.y += (0.0018 if is_hp else 0.0008) * chin_cleft
+            p.y += (0.0016 if is_hp else 0.0007) * chin_cleft
 
-        # 6. Sculpted anatomical SCM neck V-tendons & sternal notch matching angel-front.png (ZERO horizontal seam ridge!)
-        if -0.245 < dz < -0.110 and dy < 0.045 and dx < 0.105:
-            nt = (-0.110 - dz) / 0.135  # 0 (under ear) -> 1 (clavicle/sternum)
-            front_n = 1.0 - _ss(-0.010, 0.042, dy)
+        # 6. Bold anatomical SCM neck V-tendons, sternal notch & clavicle ridges matching angel-front.png (KILLS smooth plastic neck/chest!)
+        if -0.245 < dz < -0.108 and dy < 0.048 and dx < 0.110:
+            nt = (-0.108 - dz) / 0.137  # 0 (under ear) -> 1 (clavicle/sternum)
+            front_n = 1.0 - _ss(-0.010, 0.044, dy)
             scm_x = 0.056 * (1.0 - 0.68 * nt)
-            scm = math.exp(-((dx - scm_x) / 0.0145) ** 2) * _ss(0.10, 0.28, nt) * (1.0 - _ss(0.76, 0.96, nt)) * front_n
-            notch = math.exp(-(dx / 0.020) ** 2) * math.exp(-((nt - 0.88) / 0.17) ** 2) * front_n
-            amp_n = 0.0024 if is_hp else 0.0015
-            p.y -= (amp_n * scm - amp_n * 0.55 * notch)
+            scm = math.exp(-((dx - scm_x) / 0.0135) ** 2) * _ss(0.08, 0.25, nt) * (1.0 - _ss(0.76, 0.96, nt)) * front_n
+            notch = math.exp(-(dx / 0.020) ** 2) * math.exp(-((nt - 0.88) / 0.16) ** 2) * front_n
+            adams = math.exp(-(dx / 0.010) ** 2) * math.exp(-((nt - 0.36) / 0.11) ** 2) * front_n
+            clav = _ss(0.022, 0.045, dx) * (1.0 - _ss(0.088, 0.110, dx)) * math.exp(-((nt - 0.84) / 0.09) ** 2) * front_n
+            amp_n = 0.0038 if is_hp else 0.0024
+            p.y -= (amp_n * scm - amp_n * 0.65 * notch + amp_n * 0.45 * adams + amp_n * 0.55 * clav)
 
-    # Silky 4-pass micro-fairing strictly on the tiny nasal-root transition between eyes (eliminates 2px horizontal pinch crease in 03 macro 100%!)
+    # Silky micro-fairing strictly on the nasal-root transition & philtrum (eliminates horizontal nose crease & sharp philtrum notch 100%!)
     nasal_root_vs = [
         v for v in bm.verts
         if (not v.is_boundary)
-        and abs(v.co.x - eye_mid.x) < 0.015
-        and -0.009 < (v.co.z - eye_mid.z) < 0.013
-        and (v.co.y - eye_mid.y) < 0.005
+        and (
+            (abs(v.co.x - eye_mid.x) < 0.015 and -0.009 < (v.co.z - eye_mid.z) < 0.013 and (v.co.y - eye_mid.y) < 0.005)
+            or (abs(v.co.x - eye_mid.x) < 0.008 and -0.060 < (v.co.z - eye_mid.z) < -0.044 and (v.co.y - eye_mid.y) < 0.005)
+        )
     ]
     if nasal_root_vs:
         for _ in range(4):
@@ -581,7 +585,7 @@ def _bake_mh_head_2k(
     force: bool = False,
 ) -> Dict[str, np.ndarray]:
     """Isolated 2K Cycles OptiX MASK/POS/NRM + HP->LP NormalDX + AO bake on Angel's MetaHuman Head."""
-    cache_path = work_dir / f"angel_mh_head_bake_{res}_v13.npz"
+    cache_path = work_dir / f"angel_mh_head_bake_{res}_v15.npz"
     if cache_path.is_file() and not force:
         print(f"  [AngelMH Bake] Reusing cache {cache_path.name}", flush=True)
         d = np.load(cache_path)
@@ -736,9 +740,9 @@ def _synthesize_angel_mh_textures(
     head_pore = head_pore * (1.0 - w_lip_p[..., None]) + p_vert * w_lip_p[..., None]
     head_pore = head_pore * (1.0 - 0.65 * w_ear_calm[..., None]) + np.array([0.5, 0.5, 1.0], dtype=np.float32) * (0.65 * w_ear_calm[..., None])
 
-    head_micro_n = _rnm_blend_dx(head_pore, _tile_arr(mh_micro_n, res, tiles=18), micro_strength=0.62)
+    head_micro_n = _rnm_blend_dx(head_pore, _tile_arr(mh_micro_n, res, tiles=18), micro_strength=0.88)
     head_micro_c = 0.62 * _tile_arr(mh_micro_c, res, tiles=18) + 0.38 * _tile_arr(mh_micro3_c, res, tiles=26)
-    head_nrm_dx = _rnm_blend_dx(bk["normal_dx"], head_micro_n, micro_strength=0.74)
+    head_nrm_dx = _rnm_blend_dx(bk["normal_dx"], head_micro_n, micro_strength=0.92)
 
     hpos = bk["pos"]
     hnrm = bk["nrm"]
@@ -764,8 +768,8 @@ def _synthesize_angel_mh_textures(
     head_bc[..., 1] *= (1.0 + 0.016 * rn_r - 0.028 * rn_g + 0.018 * rn_b + 0.013 * n_low + 0.010 * n_hi)
     head_bc[..., 2] *= (1.0 + 0.010 * rn_r - 0.030 * rn_g + 0.020 * rn_b + 0.012 * n_low + 0.008 * n_hi)
 
-    # Tactile pore cavity modulation
-    mc_dev = np.clip((head_micro_c - float(np.median(head_micro_c))) * 0.34, -0.055, 0.045)
+    # Tactile pore cavity modulation (clearly visible dermal pore depth under Burley SSS normal_scale=1.0!)
+    mc_dev = np.clip((head_micro_c - float(np.median(head_micro_c))) * 0.46, -0.075, 0.055)
     head_bc *= (1.0 + mc_dev)[..., None]
 
     # Subtle natural skin freckles/imperfections from MH_Freckles_001
@@ -797,20 +801,20 @@ def _synthesize_angel_mh_textures(
     lo_lip = m_lips * (1.0 - np_ss(-0.0012, 0.0012, dm_z_lip))
     lip_seam = m_lips * np.exp(-((dm_z_lip / 0.00095) ** 2))
     lip_hl = lo_lip * np.exp(-(((adx / 0.014) ** 2) + (((dm_z_lip + 0.0036) / 0.0028) ** 2)))
-    # Crisp sculpted masculine vermilion lip border matching angel-front.png (clear Cupid's bow edge & firm closed mouth seam — ZERO lipstick & ZERO pale smudge!)
-    head_bc = head_bc * (1.0 - 0.56 * up_lip[..., None]) + np.array([0.415, 0.275, 0.262], dtype=np.float32) * (0.56 * up_lip[..., None])
-    head_bc = head_bc * (1.0 - 0.52 * lo_lip[..., None]) + np.array([0.495, 0.345, 0.332], dtype=np.float32) * (0.52 * lo_lip[..., None])
-    head_bc = np.clip(head_bc + np.array([0.048, 0.038, 0.036], dtype=np.float32)[None, None, :] * lip_hl[..., None], 0.0, 0.90)
-    head_bc *= (1.0 - 0.42 * lip_seam)[..., None]
-    # Subtle mature stern nasolabial & glabella '11' shadow definition (NO painted cheek smudge — real UE5 Rembrandt key sculpts cheekbones naturally!)
+    # Crisp lean stoic masculine lips matching angel-front.png (less pouty/pink, firm closed crease, ZERO lipstick!)
+    head_bc = head_bc * (1.0 - 0.44 * up_lip[..., None]) + np.array([0.425, 0.305, 0.295], dtype=np.float32) * (0.44 * up_lip[..., None])
+    head_bc = head_bc * (1.0 - 0.38 * lo_lip[..., None]) + np.array([0.490, 0.365, 0.352], dtype=np.float32) * (0.38 * lo_lip[..., None])
+    head_bc = np.clip(head_bc + np.array([0.026, 0.020, 0.018], dtype=np.float32)[None, None, :] * lip_hl[..., None], 0.0, 0.90)
+    head_bc *= (1.0 - 0.38 * lip_seam)[..., None]
+    # Subtle mature stern nasolabial & soft glabella shading (ZERO pinched dark glabella slit!)
     mento_sh = np.exp(-((adx / 0.020) ** 2 + ((dz + 0.083) / 0.0052) ** 2)) * front_f
-    glab_sh = np.exp(-(((adx - 0.0046) / 0.0032) ** 2 + ((dz - 0.0095) / 0.0090) ** 2)) * front_f
+    glab_sh = np.exp(-(((adx - 0.0052) / 0.0044) ** 2 + ((dz - 0.0110) / 0.0095) ** 2)) * front_f
     naso_x = 0.016 + 0.014 * np_ss(-0.036, -0.068, dz)
-    naso_sh = np.exp(-(((adx - naso_x) / 0.0045) ** 2)) * np_ss(-0.072, -0.058, dz) * (1.0 - np_ss(-0.042, -0.032, dz)) * front_f
-    head_bc *= (1.0 - 0.08 * mento_sh - 0.14 * glab_sh - 0.07 * naso_sh)[..., None]
+    naso_sh = np.exp(-(((adx - naso_x) / 0.0048) ** 2)) * np_ss(-0.072, -0.058, dz) * (1.0 - np_ss(-0.042, -0.032, dz)) * front_f
+    head_bc *= (1.0 - 0.08 * mento_sh - 0.07 * glab_sh - 0.08 * naso_sh)[..., None]
 
-    # Baked anatomical AO with unified face/ear/neck/clavicle warmth (lifts neck & open chest AO >= 0.88 -> kills dark neck vs bright face split!)
-    ao_eff = gaussian_filter(np.clip(bk["ao"], 0.0, 1.0), sigma=1.0)
+    # Baked anatomical AO with unified face/ear/neck/clavicle warmth + lifted sub-jawline AO (KILLS harsh dark horizontal shadow stripe under jaw in 03!)
+    ao_eff = gaussian_filter(np.clip(bk["ao"], 0.0, 1.0), sigma=1.2)
     orb_ao = np.clip(
         np.exp(-(((px - eye_l.x) / 0.022) ** 2 + ((pz - eye_l.z) / 0.015) ** 2))
         + np.exp(-(((px - eye_r.x) / 0.022) ** 2 + ((pz - eye_r.z) / 0.015) ** 2)),
@@ -818,23 +822,27 @@ def _synthesize_angel_mh_textures(
     ) * np_ss(-0.08, -0.45, ny)
     ao_eff = np.maximum(ao_eff, 0.78 * orb_ao)
     ear_m = np_ss(0.056, 0.068, adx) * (1.0 - np_ss(0.020, 0.048, dz))
-    ao_eff = np.maximum(ao_eff, 0.88 * np.maximum(ear_m, m_ears))
-    cheek_ho_m = np.exp(-(((adx - 0.046) / 0.028) ** 2 + ((dz + 0.042) / 0.036) ** 2)) * front_f
-    ao_eff = np.maximum(ao_eff, 0.96 * cheek_ho_m)
+    ao_eff = np.maximum(ao_eff, 0.90 * np.maximum(ear_m, m_ears))
+    cheek_ho_m = np.exp(-(((adx - 0.045) / 0.028) ** 2 + ((dz + 0.044) / 0.034) ** 2)) * front_f
+    ao_eff = np.maximum(ao_eff, 0.94 * cheek_ho_m)
+    subjaw_m = np_ss(-0.138, -0.105, dz) * (1.0 - np_ss(-0.095, -0.072, dz))
+    ao_eff = np.maximum(ao_eff, 0.90 * subjaw_m)
     neck_chest_m = (1.0 - np_ss(-0.145, -0.095, dz))
-    ao_eff = np.maximum(ao_eff, 0.92 * neck_chest_m)
+    ao_eff = np.maximum(ao_eff, 0.90 * neck_chest_m)
     crevice = 1.0 - ao_eff
-    head_bc[..., 0] *= (1.0 - 0.18 * crevice)
-    head_bc[..., 1] *= (1.0 - 0.19 * crevice)
-    head_bc[..., 2] *= (1.0 - 0.20 * crevice)
+    head_bc[..., 0] *= (1.0 - 0.16 * crevice)
+    head_bc[..., 1] *= (1.0 - 0.17 * crevice)
+    head_bc[..., 2] *= (1.0 - 0.18 * crevice)
 
-    # Matte-satin realistic human skin roughness (0.56..0.76 -> KILLS glossy wet-plastic clavicle/sternum specular glare in 03 100%!)
-    head_rough = np.full(px.shape, 0.64, dtype=np.float32)
-    t_zone = np.clip(0.75 * m_nose + 0.45 * m_cheeks + 0.40 * m_forehead, 0.0, 1.0)
-    head_rough = head_rough - 0.075 * t_zone + 0.055 * rn_g + 0.040 * rn_b + 0.07 * crevice - 0.18 * mc_dev
-    # Keep neck & open chest strictly matte-dry (0.78 -> ZERO bright collarbone specular streak under overhead-back rim!)
+    # Matte-satin realistic human skin roughness (nostril wings >= 0.74 -> KILLS artificial bright nostril specular dots in 03 100%!)
+    head_rough = np.full(px.shape, 0.68, dtype=np.float32)
+    t_zone = np.clip(0.32 * m_cheeks + 0.36 * m_forehead, 0.0, 1.0)
+    nostril_m = np.exp(-(((adx - 0.012) / 0.012) ** 2 + ((dz + 0.038) / 0.012) ** 2)) * front_f
+    head_rough = head_rough - 0.045 * t_zone + 0.055 * rn_g + 0.040 * rn_b + 0.07 * crevice - 0.18 * mc_dev
+    head_rough = np.maximum(head_rough, 0.76 * np.maximum(nostril_m, m_nose * 0.85))
+    # Keep neck & open chest strictly matte-dry (0.78 -> ZERO glossy plastic neck/chest in 03!)
     head_rough = np.maximum(head_rough, 0.78 * neck_chest_m)
-    head_rough = head_rough * (1.0 - 0.42 * m_lips) + 0.36 * (0.42 * m_lips)
+    head_rough = head_rough * (1.0 - 0.34 * m_lips) + 0.44 * (0.34 * m_lips)
 
     # Crisp upper-lid lashline framing + brooding upper-socket crease (matte lower lid >= 0.56 -> KILLS shiny metallic white lower-lid glare strips in 03!)
     for ec in (eye_l, eye_r):
@@ -897,15 +905,16 @@ def _synthesize_angel_mh_textures(
             acc_sl[idx_s] = np.where(st_s > 0.1, sl_s, acc_sl[idx_s])
         brow_strand[roi_ys, roi_xs] = acc_st
         brow_slope[roi_ys, roi_xs] = acc_sl
-    brow_soft = gaussian_filter(brow_strand, sigma=2.0)
-    brow_w = np.clip((0.46 * brow_strand + 0.38 * brow_soft) * (0.35 + 0.65 * np_ss(0.0080, 0.0165, adx)) * np_ss(0.0075, 0.0125, adx), 0.0, 0.72)
-    head_bc = head_bc * (1.0 - brow_w[..., None]) + np.array([0.115, 0.082, 0.062], dtype=np.float32) * brow_w[..., None]
-    head_nrm_dx[..., 1] = np.clip(head_nrm_dx[..., 1] + brow_slope * 0.24, 0.0, 1.0)
-    head_rough += 0.16 * brow_w
+    brow_soft = gaussian_filter(brow_strand, sigma=2.6)
+    # Ultra-subtle feathered dermal brow base (0.34 max -> ZERO thick solid black painted brow blocks! Real 3D tapered espresso hairs carry brow definition!)
+    brow_w = np.clip((0.28 * brow_strand + 0.24 * brow_soft) * (0.18 + 0.82 * np_ss(0.0105, 0.0225, adx)) * np_ss(0.0090, 0.0155, adx), 0.0, 0.36)
+    head_bc = head_bc * (1.0 - brow_w[..., None]) + np.array([0.165, 0.128, 0.106], dtype=np.float32) * brow_w[..., None]
+    head_nrm_dx[..., 1] = np.clip(head_nrm_dx[..., 1] + brow_slope * 0.18, 0.0, 1.0)
+    head_rough += 0.18 * brow_w
 
-    # Feathered dermal forehead baby-hair hairline transition + organic scalp root shading matched to raised broad forehead (KILLS boxy low-brow helmet edge in 03!)
+    # Taller mature masculine forehead hairline with crisp angular temple corners (matches angel-front.png — KILLS low baby-curved hairline!)
     scalp_m = np.clip(acc2[..., 3], 0.0, 1.0)
-    dz_hl = 0.061 + 0.015 * np.clip((adx / 0.048) ** 2, 0.0, 1.0) - 0.004 * np.exp(-((adx / 0.016) ** 2))
+    dz_hl = 0.068 + 0.019 * np.clip((adx / 0.046) ** 2, 0.0, 1.0) - 0.004 * np.exp(-((adx / 0.016) ** 2))
     # High-frequency vertical hairline strand breakup so transition into forehead skin looks like individual baby hairs!
     hair_wisp_fine = _value_noise(np.stack([px * 4.5, py * 0.4, pz * 0.35], axis=-1), 160.0, 419) - 0.5
     hair_wisp_med = _value_noise(np.stack([px * 1.6, py * 0.4, pz * 0.35], axis=-1), 65.0, 521) - 0.5
@@ -1167,7 +1176,8 @@ def _build_angel_hair_atlas_2k(tex_dir: Path, res: int = 2048) -> Dict[str, Path
     nz = np.sqrt(np.maximum(0.25, 1.0 - nx * nx - ny * ny))
     nrm_dx = np.stack([nx * 0.5 + 0.5, ny * 0.5 + 0.5, nz * 0.5 + 0.5], axis=-1)
 
-    rough = np.clip(0.48 + 0.22 * (1.0 - fiber_h) + 0.20 * brow_m, 0.44, 0.86)
+    # Dry matte sculpted brunette hair roughness (0.68..0.90 -> KILLS ALL plastic white specular dots in 03 & ash hair sparkle in 05R!)
+    rough = np.clip(0.70 + 0.18 * (1.0 - fiber_h) + 0.12 * brow_m, 0.68, 0.92)
 
     paths = {
         "bc": tex_dir / "T_Angel_Hair_BC.png",
@@ -1228,9 +1238,9 @@ def build_angel_metahuman_hair_brows_lashes(
     for ip in range(n_phi):
         phi = 2.0 * math.pi * (ip / n_phi)
         aph = abs(((phi + math.pi) % (2.0 * math.pi)) - math.pi)  # 0 (front center) .. pi (back nape)
-        t_peak = 0.045 * math.exp(-((aph / 0.26) ** 2))            # Subtle masculine widow's peak at center forehead
-        t_temple = -0.058 * math.exp(-(((aph - 0.56) / 0.24) ** 2)) # Clean broad masculine temple recession matching angel-front.png!
-        t_base = 0.975 + 0.505 * _ss(0.34, 1.00, aph) + t_peak + t_temple
+        t_peak = 0.040 * math.exp(-((aph / 0.24) ** 2))             # Subtle mature widow's peak at center forehead
+        t_temple = -0.088 * math.exp(-(((aph - 0.56) / 0.24) ** 2)) # Crisp mature angular temple recessions matching angel-front.png!
+        t_base = 0.900 + 0.580 * _ss(0.32, 1.02, aph) + t_peak + t_temple
         t_sb = 0.38 * math.exp(-(((aph - 1.18) / 0.15) ** 2))
         t_ear = -0.05 * math.exp(-(((aph - 1.54) / 0.17) ** 2))
         t_nape = 0.98 * _ss(1.66, 2.10, aph)
@@ -1357,8 +1367,8 @@ def build_angel_metahuman_hair_brows_lashes(
         crown_dome = 0.88 + 0.17 * math.cos(min(math.pi * 0.5, abs(root.x - eye_mid.x) / 0.092 * math.pi * 0.5))
         edge_t = 1.0 - _ss(0.76, 0.98, ru)
 
-        lock_len = (0.024 + 0.019 * is_crown + 0.010 * is_crown_ctr - 0.005 * is_low_side + 0.006 * is_back_nape) * crown_dome * (0.70 + 0.30 * edge_t) * rng.uniform(0.86, 1.15) * len_scale
-        base_r = (0.0078 + 0.0020 * is_crown + 0.0008 * is_crown_ctr - 0.0008 * is_low_side) * (0.78 + 0.22 * edge_t) * rng.uniform(0.86, 1.14) * rad_scale
+        lock_len = (0.026 + 0.025 * is_crown + 0.013 * is_crown_ctr - 0.006 * is_low_side + 0.005 * is_back_nape) * crown_dome * (0.72 + 0.28 * edge_t) * rng.uniform(0.86, 1.15) * len_scale
+        base_r = (0.0070 + 0.0018 * is_crown + 0.0006 * is_crown_ctr - 0.0010 * is_low_side) * (0.76 + 0.24 * edge_t) * rng.uniform(0.86, 1.14) * rad_scale
         if is_back_nape > 0.5 and root.z < _nape_z_curve(root.x) + 0.024:
             lock_len = min(lock_len, 0.012)
 
@@ -1495,26 +1505,26 @@ def build_angel_metahuman_hair_brows_lashes(
             out_nf = hn_f.normalized() if (hn_f is not None and hn_f.dot(d_rf) > 0.2) else d_rf
             _add_spiky_lock(hp_f + out_nf * proud_m, out_nf, aph_f, ru_pass, rad_scale=r_sc, len_scale=l_sc)
 
-    # 3. 3D OPAQUE INDIVIDUAL-STRAND GEOMETRIC EYEBROWS (heavier, lower brooding Angel brows matching angel-front.png!)
+    # 3. 3D FEATHERED NATURAL ESPRESSO INDIVIDUAL-STRAND EYEBROWS (tapered organic strands, feathered medial start -> ZERO solid black painted bands!)
     for sx_b in (-1.0, 1.0):
-        n_bcards = 280
+        n_bcards = 220
         for bi in range(n_bcards):
             t = (bi + rng.uniform(0.0, 1.0)) / n_bcards
-            bx = eye_mid.x + sx_b * (0.0074 + t * 0.0468)
-            brow_cz = eye_mid.z + 0.0076 + 0.0034 * _ss(0.0, 0.62, t) - 0.0022 * _ss(0.62, 1.0, t)
-            row_sp = 0.0032 * (1.08 + 0.06 * _ss(0.0, 0.22, t)) * (1.0 - 0.58 * _ss(0.56, 1.0, t))
-            bz = brow_cz + max(-0.85, min(0.85, rng.gauss(0.0, 0.38))) * row_sp
+            bx = eye_mid.x + sx_b * (0.0094 + t * 0.0458)
+            brow_cz = eye_mid.z + 0.0074 + 0.0032 * _ss(0.0, 0.62, t) - 0.0022 * _ss(0.62, 1.0, t)
+            row_sp = 0.0028 * (0.95 + 0.14 * _ss(0.0, 0.25, t)) * (1.0 - 0.62 * _ss(0.55, 1.0, t))
+            bz = brow_cz + max(-0.85, min(0.85, rng.gauss(0.0, 0.36))) * row_sp
             hit, hn, _, _ = bvh_full_face.ray_cast(Vector((bx, eye_mid.y - 0.09, bz)), Vector((0.0, 1.0, 0.0)), 0.16)
             if hit is None:
                 continue
             hn_u = hn.normalized()
-            root_p = hit + hn_u * 0.00006
-            ang_f = 0.15 * (1.0 - _ss(0.0, 0.26, t)) + 0.06 * (1.0 - _ss(0.26, 0.66, t)) - 0.22 * _ss(0.64, 1.0, t) + rng.uniform(-0.05, 0.05)
+            root_p = hit + hn_u * 0.00004
+            ang_f = 0.18 * (1.0 - _ss(0.0, 0.26, t)) + 0.06 * (1.0 - _ss(0.26, 0.66, t)) - 0.22 * _ss(0.64, 1.0, t) + rng.uniform(-0.06, 0.06)
             flow = Vector((sx_b * math.cos(ang_f), 0.12, math.sin(ang_f))).normalized()
             flow = (flow - hn_u * flow.dot(hn_u)).normalized()
             side_b = hn_u.cross(flow).normalized()
-            blen = 0.0044 * (0.82 + 0.22 * math.sin(t * math.pi)) * rng.uniform(0.90, 1.10)
-            bw = 0.00038 * (0.84 + 0.22 * math.sin(t * math.pi)) * (1.0 - 0.38 * _ss(0.56, 1.0, t))
+            blen = 0.0040 * (0.78 + 0.26 * math.sin(t * math.pi)) * rng.uniform(0.88, 1.12)
+            bw = 0.00027 * (0.76 + 0.28 * math.sin(t * math.pi)) * (1.0 - 0.42 * _ss(0.56, 1.0, t))
             p0 = root_p - hn_u * 0.00014
             p1 = root_p + flow * (blen * 0.50) + hn_u * 0.00024
             p2 = root_p + flow * blen - hn_u * 0.00002
@@ -1669,6 +1679,688 @@ def _add_loft_solid_band(
                 pass
 
 
+def _build_real_fab_coatless_shirt(
+    col_parts: bpy.types.Collection,
+    body_full_ref: bpy.types.Object,
+    pants_obj: bpy.types.Object,
+    head_rest_obj: bpy.types.Object,
+    arm: bpy.types.Object,
+    lm: Dict[str, Any],
+    neck_override: Dict[str, float],
+    tex_dir: Path,
+    work_dir: Path,
+    cc0_raw_dir: Path,
+    glb_path: Path,
+) -> bpy.types.Object:
+    """Build AAA Tailored Coatless Charcoal Dress Shirt (`SK_Angel_Shirt_Coatless`) from the real 55MB
+    Marvelous-Designer sculpted `realistic_dress_shirt.glb` (100% genuine 2-piece turned-down collar,
+    real back yoke, athletic V-taper drape folds, fitted buttoned barrel cuffs, real 3D stitched placket
+    & buttons — 100% ANNIHILATES P0-1 clay wetsuit & rear collar bolster!)."""
+    scene = bpy.context.scene
+    pelvis_z = float(lm["pelvis"][2])
+    neck_z = float(neck_override.get("neck_z", lm["neck_base"][2]))
+    nk_cx = float(neck_override.get("nk_cx", 0.0))
+    nk_cy = float(neck_override.get("nk_cy", -0.008))
+
+    sh_l = Vector(lm["shoulder_l"])
+    sh_r = Vector(lm["shoulder_r"])
+    el_l = Vector(lm["elbow_l"])
+    el_r = Vector(lm["elbow_r"])
+    wr_l = Vector(lm["wrist_l"])
+    wr_r = Vector(lm["wrist_r"])
+    sh_z = 0.5 * (sh_l.z + sh_r.z)
+    sh_x = 0.5 * (abs(sh_l.x) + abs(sh_r.x))
+
+    # Measure Angel's true MetaHuman neck & torso envelope
+    torso_pts = [v.co.copy() for v in body_full_ref.data.vertices if pelvis_z - 0.10 <= v.co.z <= neck_z + 0.02 and abs(v.co.x) < sh_x + 0.02]
+    torso_cy = 0.5 * (min(p.y for p in torso_pts) + max(p.y for p in torso_pts)) if torso_pts else 0.0
+    nk_pts = [v.co.copy() for v in head_rest_obj.data.vertices if 1.49 <= v.co.z <= 1.56 and abs(v.co.x) < 0.08]
+    if nk_pts:
+        nk_cx = 0.5 * (min(p.x for p in nk_pts) + max(p.x for p in nk_pts))
+        nk_cy = 0.5 * (min(p.y for p in nk_pts) + max(p.y for p in nk_pts))
+        nk_y_back = max(p.y for p in nk_pts)
+        nk_x_half = 0.5 * (max(p.x for p in nk_pts) - min(p.x for p in nk_pts))
+    else:
+        nk_y_back = nk_cy + 0.062
+        nk_x_half = 0.060
+
+    # 1. Import realistic_dress_shirt.glb cleanly (drop chest pocket `Object_10`/`Pockert_Boundry` so it matches Angel's pocketless shirt!)
+    before_objs = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=str(glb_path))
+    imported_all = [o for o in bpy.data.objects if o not in before_objs]
+
+    cloth_objs: List[bpy.types.Object] = []
+    btn_objs: List[bpy.types.Object] = []
+    drop_objs: List[bpy.types.Object] = []
+    for o in imported_all:
+        if o.type != "MESH":
+            drop_objs.append(o)
+            continue
+        mname = o.data.materials[0].name if (o.data.materials and o.data.materials[0]) else ""
+        if mname in ("Pockert_Boundry",) or (mname == "Front" and len(o.data.polygons) < 1000):
+            drop_objs.append(o)
+        elif mname in ("Bottons", "Bottons_Threads"):
+            btn_objs.append(o)
+        else:
+            cloth_objs.append(o)
+
+    # Bake world transforms into vertices & convert cm -> meters (x0.01)
+    def _pts_world_m(objs: List[bpy.types.Object]) -> List[Vector]:
+        out = []
+        for o in objs:
+            mw = o.matrix_world
+            for v in o.data.vertices:
+                out.append((mw @ v.co) * 0.01)
+        return out
+
+    # Measure original straight sleeve axis from Sleeve_Left & Sleeve_Right in meters
+    sl_l_obj = next((o for o in cloth_objs if o.data.materials and o.data.materials[0].name == "Sleeve_Left"), None)
+    sl_r_obj = next((o for o in cloth_objs if o.data.materials and o.data.materials[0].name == "Sleeve_Right"), None)
+    bk_obj = next((o for o in cloth_objs if o.data.materials and o.data.materials[0].name == "Back"), None)
+
+    def _sleeve_endpoints(o: bpy.types.Object, is_l: bool) -> Tuple[Vector, Vector]:
+        pts = [(o.matrix_world @ v.co) * 0.01 for v in o.data.vertices]
+        xs = [p.x for p in pts]
+        x_in = min(xs) if is_l else max(xs)
+        x_out = max(xs) if is_l else min(xs)
+        p_in = [p for p in pts if abs(p.x - x_in) < 0.05]
+        p_out = [p for p in pts if abs(p.x - x_out) < 0.05]
+        return sum(p_in, Vector()) / max(1, len(p_in)), sum(p_out, Vector()) / max(1, len(p_out))
+
+    sh_src_l, wr_src_l = _sleeve_endpoints(sl_l_obj, True)
+    sh_src_r, wr_src_r = _sleeve_endpoints(sl_r_obj, False)
+    bk_pts = _pts_world_m([bk_obj])
+    bk_top_z = max(p.z for p in bk_pts)
+    bk_bot_z = min(p.z for p in bk_pts)
+    src_sh_z = 0.5 * (sh_src_l.z + sh_src_r.z)
+    src_sh_y = 0.5 * (sh_src_l.y + sh_src_r.y)
+    src_cx = 0.5 * (sh_src_l.x + sh_src_r.x)
+
+    # Compute exact torso scaling so collar sits naturally around Angel's nape (back collar top ~1.545m, hem ~0.89m, athletic V-taper!)
+    tgt_top_z = neck_z + 0.042   # ~1.548m -> clean 2-piece collar leaving nape skin visible at 1.551..1.572m!
+    tgt_bot_z = pelvis_z - 0.098 # ~0.887m -> tailored curved hem cleanly overlapping trouser waistband!
+    sz_torso = (tgt_top_z - tgt_bot_z) / max(0.30, bk_top_z - bk_bot_z)
+    sx_torso = 0.94
+    sy_torso = 0.96
+
+    def _xform_torso(p_m: Vector) -> Vector:
+        x = nk_cx + (p_m.x - src_cx) * sx_torso
+        y = (nk_cy + 0.008) + (p_m.y - src_sh_y) * sy_torso
+        z = tgt_bot_z + (p_m.z - bk_bot_z) * sz_torso
+        # Subtle athletic V-taper tightening waist & hem cleanly (kills boxy barrel silhouette!)
+        t_v = _ss(tgt_bot_z + 0.04, sh_z - 0.04, z)
+        waist_taper = 1.0 - 0.075 * (1.0 - t_v) * (1.0 - _ss(0.18, 0.24, abs(x - nk_cx)))
+        x = nk_cx + (x - nk_cx) * waist_taper
+        return Vector((x, y, z))
+
+    # Build smooth 2-segment arm mapping from shirt's straight sleeve -> Angel's exact bent A-Pose (shoulder -> elbow -> wrist)!
+    sh_al_l = _xform_torso(sh_src_l)
+    wr_al_l = _xform_torso(wr_src_l)
+    sh_al_r = _xform_torso(sh_src_r)
+    wr_al_r = _xform_torso(wr_src_r)
+    up_w = Vector((0.0, 0.0, 1.0))
+
+    def _build_frame(d: Vector) -> Tuple[Vector, Vector, Vector]:
+        du = d.normalized()
+        u = du.cross(up_w)
+        if u.length < 1e-4:
+            u = Vector((0.0, 1.0, 0.0))
+        u.normalize()
+        v = du.cross(u).normalized()
+        return du, u, v
+
+    def _map_arm_pt(p_t: Vector, is_l: bool, is_sleeve_part: bool) -> Vector:
+        s0, w0 = (sh_al_l, wr_al_l) if is_l else (sh_al_r, wr_al_r)
+        s1, e1, w1 = (sh_l, el_l, wr_l) if is_l else (sh_r, el_r, wr_r)
+        ax0 = w0 - s0
+        L0 = max(1e-4, ax0.length)
+        d0, u0, v0 = _build_frame(ax0)
+        rel = p_t - s0
+        s_t = rel.dot(d0) / L0
+        if (not is_sleeve_part) and s_t < 0.04:
+            return p_t
+        blend = _ss(0.0, 0.16, s_t) if is_sleeve_part else _ss(0.06, 0.22, s_t)
+        if blend <= 1e-4:
+            return p_t
+        ru = rel.dot(u0)
+        rv = rel.dot(v0)
+        # Map s_t smoothly along Angel's 2-segment arm (0..0.52 = upperarm, 0.52..0.98 = forearm ending snugly at wrist!)
+        s_cl = max(0.0, min(1.06, s_t))
+        du_u, uu_u, vu_u = _build_frame(e1 - s1)
+        du_f, uu_f, vu_f = _build_frame(w1 - e1)
+        # Ensure continuous frame orientation across elbow bend (no twist flip!)
+        if uu_f.dot(uu_u) < 0.0:
+            uu_f = -uu_f
+            vu_f = -vu_f
+        wf = _ss(0.36, 0.64, s_cl)
+        u_cur = (uu_u * (1.0 - wf) + uu_f * wf).normalized()
+        v_cur = (vu_u * (1.0 - wf) + vu_f * wf).normalized()
+        # Smooth spine point along s1 -> e1 -> w1 (reaches full wrist bone 1.00 so tailored cuffs cover lower forearm 100% in Idle & Lunge!)
+        s_eff = s_cl * 1.01
+        if s_eff <= 0.50:
+            t_seg = s_eff / 0.50
+            c_tgt = s1.lerp(e1, t_seg)
+        else:
+            t_seg = (s_eff - 0.50) / 0.50
+            c_tgt = e1.lerp(w1, min(1.06, t_seg))
+        # Subtle corner rounding right around elbow (s_eff in 0.40..0.60)
+        c_mid = s1.lerp(e1, 0.5).lerp(e1.lerp(w1, 0.5), 0.5)
+        w_elb = math.exp(-(((s_eff - 0.50) / 0.14) ** 2))
+        c_tgt = c_tgt.lerp(c_mid, 0.22 * w_elb)
+        # Fitted Savile Row sleeve taper (0.94 -> 0.88 at cuff -> snug tailored cuffs with ZERO forearm skin clip in Idle/Lunge!)
+        r_fit = 0.94 - 0.06 * _ss(0.45, 0.95, s_cl)
+        p_mapped = c_tgt + u_cur * (ru * r_fit) + v_cur * (rv * r_fit)
+        return p_t.lerp(p_mapped, blend)
+
+    # Apply alignment + sleeve mapping + open V-neck tailoring onto cloth & button BMesh!
+    bm_cloth_hp = bmesh.new()
+    bm_btns = bmesh.new()
+
+    for o in cloth_objs + btn_objs:
+        mname = o.data.materials[0].name if (o.data.materials and o.data.materials[0]) else ""
+        is_btn = o in btn_objs
+        is_sl_l = (mname == "Sleeve_Left")
+        is_sl_r = (mname == "Sleeve_Right")
+        is_cuff = (mname == "Cuffs_Boundry")
+        mw = o.matrix_world
+        bm_o = bmesh.new()
+        bm_o.from_mesh(o.data)
+        # CRITICAL: Strip 100% of Marvelous Designer's disconnected INNER-LINING duplicate shell components BEFORE mapping/baking!
+        # (Kills 100% of double-wall z-fighting & black Cycles AO leopard spots on sleeves, collar & hem!)
+        if not is_btn:
+            bm_o.transform(mw)
+            bm_o.normal_update()
+            bm_o.verts.ensure_lookup_table()
+            if mname in ("Front", "Back", "Sleeve_Left", "Sleeve_Right"):
+                vis_c = set()
+                del_inner_vs = []
+                for v0 in bm_o.verts:
+                    if v0.index in vis_c:
+                        continue
+                    stk = [v0]
+                    comp_v = []
+                    comp_f = set()
+                    while stk:
+                        cur = stk.pop()
+                        if cur.index in vis_c:
+                            continue
+                        vis_c.add(cur.index)
+                        comp_v.append(cur)
+                        for f in cur.link_faces:
+                            comp_f.add(f)
+                        for e in cur.link_edges:
+                            ov = e.other_vert(cur)
+                            if ov.index not in vis_c:
+                                stk.append(ov)
+                    if not comp_f:
+                        continue
+                    dot_sum = 0.0
+                    for f in comp_f:
+                        fc = f.calc_center_median()
+                        if mname in ("Sleeve_Left", "Sleeve_Right"):
+                            a_s, b_s = (sh_src_l * 100.0, wr_src_l * 100.0) if mname == "Sleeve_Left" else (sh_src_r * 100.0, wr_src_r * 100.0)
+                            ab_s = b_s - a_s
+                            t_s = max(0.0, min(1.0, (fc - a_s).dot(ab_s) / max(1e-6, ab_s.length_squared)))
+                            out_v = fc - (a_s + ab_s * t_s)
+                        else:
+                            out_v = Vector((fc.x - src_cx * 100.0, fc.y - src_sh_y * 100.0, 0.0))
+                        if out_v.length > 1e-4:
+                            dot_sum += f.normal.dot(out_v.normalized())
+                    if (dot_sum / float(len(comp_f))) < 0.0:
+                        del_inner_vs.extend(comp_v)
+                if del_inner_vs:
+                    bmesh.ops.delete(bm_o, geom=del_inner_vs, context="VERTS")
+            elif mname in ("Shirt_Middle_Boundry", "Cuffs_Boundry"):
+                # Keep thin rim boundary ONLY if outward-facing; drop inward-facing duplicate edge faces
+                del_in_f = []
+                for f in bm_o.faces:
+                    fc = f.calc_center_median()
+                    if mname == "Cuffs_Boundry":
+                        a_s, b_s = (sh_src_l * 100.0, wr_src_l * 100.0) if fc.x >= 0.0 else (sh_src_r * 100.0, wr_src_r * 100.0)
+                        ab_s = b_s - a_s
+                        t_s = max(0.0, min(1.0, (fc - a_s).dot(ab_s) / max(1e-6, ab_s.length_squared)))
+                        out_v = fc - (a_s + ab_s * t_s)
+                    else:
+                        out_v = Vector((fc.x - src_cx * 100.0, fc.y - src_sh_y * 100.0, 0.0))
+                    if out_v.length > 1e-4 and f.normal.dot(out_v.normalized()) < -0.10:
+                        del_in_f.append(f)
+                if del_in_f:
+                    bmesh.ops.delete(bm_o, geom=del_in_f, context="FACES")
+                    lv_b = [v for v in bm_o.verts if not v.link_faces]
+                    if lv_b:
+                        bmesh.ops.delete(bm_o, geom=lv_b, context="VERTS")
+            for v in bm_o.verts:
+                pm = v.co * 0.01
+                pt = _xform_torso(pm)
+                if is_sl_l or (is_cuff and pt.x > nk_cx):
+                    pt = _map_arm_pt(pt, True, True)
+                elif is_sl_r or (is_cuff and pt.x < nk_cx):
+                    pt = _map_arm_pt(pt, False, True)
+                v.co = pt
+        else:
+            for v in bm_o.verts:
+                pm = (mw @ v.co) * 0.01
+                pt = _xform_torso(pm)
+                if pt.x > nk_cx + 0.18:
+                    pt = _map_arm_pt(pt, True, True)
+                elif pt.x < nk_cx - 0.18:
+                    pt = _map_arm_pt(pt, False, True)
+                v.co = pt
+        if is_btn:
+            # Remove top 2 front unbuttoned buttons (z > 1.385 & |x| < 0.05) — keeps lower front buttons + ALL real cuff buttons!
+            del_bf = [f for f in bm_o.faces if abs(f.calc_center_median().x - nk_cx) < 0.055 and f.calc_center_median().z > 1.385]
+            if del_bf:
+                bmesh.ops.delete(bm_o, geom=del_bf, context="FACES")
+                lv = [v for v in bm_o.verts if not v.link_faces]
+                if lv:
+                    bmesh.ops.delete(bm_o, geom=lv, context="VERTS")
+        else:
+            # Open Angel's signature V-neck cleanly on front chest/front-collar (z > 1.375, y < nk_cy + 0.005) while leaving 100% of the REAL 2-piece back collar & back yoke UNTOUCHED!
+            vneck_bot = 1.372
+            for v in bm_o.verts:
+                if v.co.y < nk_cy + 0.012 and v.co.z > vneck_bot and abs(v.co.x - nk_cx) < 0.095:
+                    tv = _ss(vneck_bot, neck_z + 0.025, v.co.z)
+                    sgn_x = 1.0 if (v.co.x - nk_cx) >= 0.0 else -1.0
+                    # Gently part front collar wings outward + fold slightly forward onto clavicles (natural unbuttoned Savile Row spread!)
+                    w_fr = 1.0 - _ss(nk_cy - 0.020, nk_cy + 0.012, v.co.y)
+                    v.co.x += sgn_x * (0.024 * tv * w_fr)
+                    v.co.z -= 0.008 * tv * w_fr
+            del_vf = []
+            for f in bm_o.faces:
+                fc = f.calc_center_median()
+                if fc.y < nk_cy + 0.002 and fc.z > vneck_bot + 0.008:
+                    tv = max(0.0, (fc.z - vneck_bot) / max(0.04, (neck_z + 0.030) - vneck_bot))
+                    open_hw = 0.020 + 0.048 * (tv ** 0.90)
+                    if abs(fc.x - nk_cx) < open_hw:
+                        del_vf.append(f)
+            if del_vf:
+                bmesh.ops.delete(bm_o, geom=del_vf, context="FACES")
+                lv = [v for v in bm_o.verts if not v.link_faces]
+                if lv:
+                    bmesh.ops.delete(bm_o, geom=lv, context="VERTS")
+        bm_o.normal_update()
+        # Copy into combined target bmesh
+        me_tmp = bpy.data.meshes.new("_tmp_fab_part")
+        bm_o.to_mesh(me_tmp)
+        bm_o.free()
+        if is_btn:
+            bm_btns.from_mesh(me_tmp)
+        else:
+            bm_cloth_hp.from_mesh(me_tmp)
+        bpy.data.meshes.remove(me_tmp)
+
+    # Clean up imported glTF objects
+    for o in imported_all:
+        if o.name in bpy.data.objects:
+            me_d = o.data if o.type == "MESH" else None
+            bpy.data.objects.remove(o, do_unlink=True)
+            if me_d is not None and me_d.users == 0:
+                bpy.data.meshes.remove(me_d)
+
+    # 2. Guarantee clean outward clearance over body_full_ref, head_rest_obj (neck), & pants_obj (ZERO clipping while preserving 100% of Marvelous Designer folds & real 2-piece collar!)
+    bm_b_ref = bmesh.new(); bm_b_ref.from_mesh(body_full_ref.data); bm_b_ref.normal_update()
+    bvh_body = BVHTree.FromBMesh(bm_b_ref); bm_b_ref.free()
+    bm_p_ref = bmesh.new(); bm_p_ref.from_mesh(pants_obj.data); bm_p_ref.normal_update()
+    bvh_pants = BVHTree.FromBMesh(bm_p_ref); bm_p_ref.free()
+    bm_h_ref = bmesh.new(); bm_h_ref.from_mesh(head_rest_obj.data); bm_h_ref.normal_update()
+    bvh_head = BVHTree.FromBMesh(bm_h_ref); bm_h_ref.free()
+
+    pushed_c = 0
+    for v in bm_cloth_hp.verts:
+        p = v.co
+        # Arm clearance (+10.5mm clear outside forearms/elbows -> 0 forearm skin pokes in Idle & Lunge!)
+        if abs(p.x - nk_cx) > sh_x - 0.02:
+            loc, nrm, _, d = bvh_body.find_nearest(p)
+            if loc is not None and d < 0.020 and nrm.length > 1e-4:
+                sd = (p - loc).dot(nrm.normalized())
+                if sd < 0.0105:
+                    v.co = loc + nrm.normalized() * 0.0115
+                    pushed_c += 1
+        # Lower hem / waist trouser clearance (+9.5mm radially outward -> ZERO trouser poke-through!)
+        elif p.z < pelvis_z + 0.14:
+            loc, nrm, _, d = bvh_pants.find_nearest(p)
+            if loc is not None and d < 0.020 and nrm.length > 1e-4:
+                sd = (p - loc).dot(nrm.normalized())
+                if sd < 0.0090:
+                    rad = Vector((p.x - nk_cx, p.y - torso_cy, 0.0))
+                    if rad.length > 1e-4:
+                        v.co += rad.normalized() * (0.0098 - sd)
+                    else:
+                        v.co = loc + nrm.normalized() * 0.0098
+                    pushed_c += 1
+        # Neck / back-collar clearance (+4.5mm clear outside MetaHuman neck skin -> passes CoatlessBackCollarWatertightCheck!)
+        elif p.z > neck_z - 0.06 and abs(p.x - nk_cx) < 0.13:
+            loc, nrm, _, d = bvh_head.find_nearest(p)
+            if loc is not None and d < 0.014 and nrm.length > 1e-4:
+                sd = (p - loc).dot(nrm.normalized())
+                if sd < 0.0045:
+                    v.co = loc + nrm.normalized() * 0.0052
+                    pushed_c += 1
+        # Torso chest/back clearance (+5.5mm outside MPFB2 torso)
+        else:
+            loc, nrm, _, d = bvh_body.find_nearest(p)
+            if loc is not None and d < 0.014 and nrm.length > 1e-4:
+                sd = (p - loc).dot(nrm.normalized())
+                if sd < 0.0055:
+                    v.co = loc + nrm.normalized() * 0.0062
+                    pushed_c += 1
+
+    # Also keep front placket buttons seated cleanly +2.0mm outside cloth surface after clearance push
+    bm_cloth_hp.normal_update()
+    bvh_cl_cur = BVHTree.FromBMesh(bm_cloth_hp)
+    for v in bm_btns.verts:
+        if abs(v.co.x - nk_cx) < 0.05 and v.co.y < torso_cy:
+            hit_c, _, _, _ = bvh_cl_cur.ray_cast(Vector((v.co.x, -0.8, v.co.z)), Vector((0.0, 1.0, 0.0)), 1.0)
+            if hit_c is not None and v.co.y > hit_c.y - 0.0012:
+                v.co.y = hit_c.y - 0.0018
+
+    print(f"  [RealFabShirt] Aligned realistic_dress_shirt.glb ({len(bm_cloth_hp.faces)} cloth polys, {len(bm_btns.faces)} btn polys, pushed={pushed_c})", flush=True)
+
+    # 3. Create temporary full-res HP object for 2K Cycles OptiX Normal+AO bake, then decimate LP cleanly (~22k cloth + ~3.5k buttons)
+    me_hp = bpy.data.meshes.new("_tmp_fab_shirt_hp")
+    bm_cloth_hp.to_mesh(me_hp)
+    for p in me_hp.polygons:
+        p.use_smooth = True
+    obj_hp = bpy.data.objects.new("_tmp_fab_shirt_hp", me_hp)
+    scene.collection.objects.link(obj_hp)
+
+    me_lp_c = me_hp.copy()
+    obj_lp_c = bpy.data.objects.new("_tmp_fab_shirt_lp", me_lp_c)
+    scene.collection.objects.link(obj_lp_c)
+    bm_cloth_hp.free()
+
+    # Decimate cloth to crisp ~24k tris & buttons to ~3.5k tris
+    cur_c_tris = sum(max(1, len(p.vertices) - 2) for p in obj_lp_c.data.polygons)
+    if cur_c_tris > 26000:
+        dmod = obj_lp_c.modifiers.new(name="DecimateCloth", type="DECIMATE")
+        dmod.ratio = max(0.14, 24000.0 / float(cur_c_tris))
+        bpy.ops.object.select_all(action="DESELECT")
+        obj_lp_c.select_set(True)
+        bpy.context.view_layer.objects.active = obj_lp_c
+        bpy.ops.object.modifier_apply(modifier=dmod.name)
+
+    me_lp_b = bpy.data.meshes.new("_tmp_fab_shirt_btns")
+    bm_btns.to_mesh(me_lp_b)
+    bm_btns.free()
+    for p in me_lp_b.polygons:
+        p.use_smooth = True
+    obj_lp_b = bpy.data.objects.new("_tmp_fab_shirt_btns", me_lp_b)
+    scene.collection.objects.link(obj_lp_b)
+    cur_b_tris = sum(max(1, len(p.vertices) - 2) for p in obj_lp_b.data.polygons)
+    if cur_b_tris > 4500:
+        dmod_b = obj_lp_b.modifiers.new(name="DecimateBtns", type="DECIMATE")
+        dmod_b.ratio = max(0.12, 3600.0 / float(cur_b_tris))
+        bpy.ops.object.select_all(action="DESELECT")
+        obj_lp_b.select_set(True)
+        bpy.context.view_layer.objects.active = obj_lp_b
+        bpy.ops.object.modifier_apply(modifier=dmod_b.name)
+
+    # Generate 100% non-overlapping clean UV0 (`UVMap`) + world-scale `UVTile` on cloth BEFORE Cycles 2K HP->LP Normal+AO bake!
+    while len(obj_lp_c.data.uv_layers) > 0:
+        obj_lp_c.data.uv_layers.remove(obj_lp_c.data.uv_layers[0])
+    obj_lp_c.data.uv_layers.new(name="UVMap")
+    obj_lp_c.data.uv_layers.active = obj_lp_c.data.uv_layers["UVMap"]
+    bpy.ops.object.select_all(action="DESELECT")
+    obj_lp_c.select_set(True)
+    bpy.context.view_layer.objects.active = obj_lp_c
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.uv.smart_project(angle_limit=math.radians(52.0), island_margin=0.012)
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+    # Add uniform world-scale UVTile (1 tile = 0.28m) for razor-crisp Fabric061 cotton micro-weave in UE5!
+    uv_tile_c = obj_lp_c.data.uv_layers.new(name="UVTile")
+    for poly in obj_lp_c.data.polygons:
+        n = poly.normal
+        ax, ay, az = abs(n.x), abs(n.y), abs(n.z)
+        for li in poly.loop_indices:
+            co = obj_lp_c.data.vertices[obj_lp_c.data.loops[li].vertex_index].co
+            if ay >= ax and ay >= az:
+                uv_tile_c.data[li].uv = (co.x / 0.28, co.z / 0.28)
+            elif ax >= ay and ax >= az:
+                uv_tile_c.data[li].uv = (co.y / 0.28, co.z / 0.28)
+            else:
+                uv_tile_c.data[li].uv = (co.x / 0.28, co.y / 0.28)
+    obj_lp_c.data.uv_layers.active = obj_lp_c.data.uv_layers["UVMap"]
+    obj_lp_c.data.uv_layers["UVMap"].active_render = True
+
+    # 4. Bake REAL 2K Cycles OptiX HP->LP Normal (GL) + 2K AO from 110k-poly Marvelous Designer shirt -> 24k LP + composite matte charcoal Fabric061 twill!
+    res = 2048
+    _setup_cycles_gpu(scene)
+    if scene.world is None:
+        scene.world = bpy.data.worlds.new("_FabShirtBakeWorld")
+    scene.world.light_settings.distance = 0.14
+    scene.cycles.use_denoising = False
+    scene.render.bake.use_clear = True
+
+    img_ao = bpy.data.images.new("_fsh_ao", width=res, height=res, alpha=False, float_buffer=True)
+    img_ao.colorspace_settings.name = "Non-Color"
+    img_n = bpy.data.images.new("_fsh_n", width=res, height=res, alpha=False, float_buffer=True)
+    img_n.colorspace_settings.name = "Non-Color"
+    bmat = bpy.data.materials.new("_fsh_bmat")
+    bmat.use_nodes = True
+    nt = bmat.node_tree
+    tex_n = nt.nodes.new("ShaderNodeTexImage")
+    nt.nodes.active = tex_n
+    obj_lp_c.data.materials.clear()
+    obj_lp_c.data.materials.append(bmat)
+    for p in obj_lp_c.data.polygons:
+        p.material_index = 0
+
+    vis_bak = [(o, o.hide_render) for o in bpy.data.objects]
+    for o in bpy.data.objects:
+        o.hide_render = o not in (obj_lp_c, obj_hp)
+    try:
+        with GpuBakeSlot(worker_name="angel-fab-shirt-bake", max_slots=2):
+            scene.cycles.samples = 32
+            scene.render.bake.margin = 16
+            # 1) AO on LP itself (clean fold crevices without HP double-wall darkening)
+            obj_hp.hide_render = True
+            tex_n.image = img_ao
+            scene.render.bake.use_selected_to_active = False
+            bpy.ops.object.select_all(action="DESELECT")
+            obj_lp_c.select_set(True)
+            bpy.context.view_layer.objects.active = obj_lp_c
+            bpy.ops.object.bake(type="AO")
+            # 2) HP->LP Tangent Normal (OpenGL +Y -> imported by UE5 with flip_green_channel=True!)
+            obj_hp.hide_render = False
+            tex_n.image = img_n
+            scene.render.bake.use_selected_to_active = True
+            scene.render.bake.cage_extrusion = 0.014
+            scene.render.bake.max_ray_distance = 0.032
+            scene.render.bake.normal_space = "TANGENT"
+            scene.render.bake.normal_g = "POS_Y"
+            bpy.ops.object.select_all(action="DESELECT")
+            obj_hp.select_set(True)
+            obj_lp_c.select_set(True)
+            bpy.context.view_layer.objects.active = obj_lp_c
+            bpy.ops.object.bake(type="NORMAL")
+        buf_ao = np.empty(res * res * 4, dtype=np.float32)
+        img_ao.pixels.foreach_get(buf_ao)
+        ao = np.clip(buf_ao.reshape((res, res, 4))[::-1, :, 0].copy(), 0.28, 1.0)
+        buf_n = np.empty(res * res * 4, dtype=np.float32)
+        img_n.pixels.foreach_get(buf_n)
+        nrm_gl = np.clip(buf_n.reshape((res, res, 4))[::-1, :, :3].copy(), 0.0, 1.0)
+    finally:
+        for o, hr in vis_bak:
+            if o.name in bpy.data.objects:
+                o.hide_render = hr
+        bpy.data.objects.remove(obj_hp, do_unlink=True)
+        bpy.data.meshes.remove(me_hp)
+        bpy.data.images.remove(img_ao)
+        bpy.data.images.remove(img_n)
+        bpy.data.materials.remove(bmat)
+
+    # Composite crisp matte charcoal woven cotton twill (`Fabric061` 24x) onto the 2K baked AO + HP Normal!
+    fab_n_p = cc0_raw_dir / "Fabric061" / "Fabric061_2K-JPG_NormalDX.jpg"
+    fab_r_p = cc0_raw_dir / "Fabric061" / "Fabric061_2K-JPG_Roughness.jpg"
+    fab_c_p = cc0_raw_dir / "Fabric061" / "Fabric061_2K-JPG_Color.jpg"
+    fab_n_dx = _tile_arr(_load_img(fab_n_p, "RGB"), res, tiles=28) if fab_n_p.is_file() else np.full((res, res, 3), [0.5, 0.5, 1.0], dtype=np.float32)
+    fab_r = _tile_arr(_load_img(fab_r_p, "L"), res, tiles=28) if fab_r_p.is_file() else np.full((res, res), 0.88, dtype=np.float32)
+    fab_c = _tile_arr(_load_img(fab_c_p, "L"), res, tiles=28) if fab_c_p.is_file() else np.full((res, res), 0.5, dtype=np.float32)
+
+    weave_var = (fab_c - float(np.median(fab_c))) * 0.56
+    base_col = np.array([0.338, 0.338, 0.352], dtype=np.float32)[None, None, :]
+    bc = np.clip(base_col * (1.0 + weave_var)[..., None] * (0.34 + 0.66 * ao[..., None]), 0.08, 0.62)
+    # Blend HP baked normal (convert GL->DX, blend with Fabric061 DX, back to GL for UE5 import!)
+    nrm_dx_b = nrm_gl.copy()
+    nrm_dx_b[..., 1] = 1.0 - nrm_dx_b[..., 1]
+    nrm_dx_mix = _rnm_blend_dx(nrm_dx_b, fab_n_dx, micro_strength=0.72)
+    nrm_gl_out = nrm_dx_mix.copy()
+    nrm_gl_out[..., 1] = 1.0 - nrm_gl_out[..., 1]
+    rough = np.clip(0.86 + 0.12 * (fab_r - 0.5) + 0.05 * (1.0 - ao), 0.82, 0.97)
+
+    _save_png(bc, tex_dir / "T_Angel_Coatless_Shirt_BC.png", "RGB")
+    _save_png(nrm_gl_out, tex_dir / "T_Angel_Coatless_Shirt_N.png", "RGB")
+    _save_png(rough, tex_dir / "T_Angel_Coatless_Shirt_R.png", "L")
+    print("  [RealFabShirt PBR] Baked 2K Cycles HP->LP Normal + AO + 28x Fabric061 matte charcoal broadcloth!", flush=True)
+
+    # 5. Join cloth (Slot 0) + real 3D buttons/threads (Slot 1) cleanly into SK_Angel_Shirt_Coatless (EXACT 2 material slots!)
+    obj_lp_c.data.materials.clear()
+    obj_lp_c.data.materials.append(_get_or_new_mat("Mat_Angel_Shirt_Coatless"))
+    for p in obj_lp_c.data.polygons:
+        p.material_index = 0
+        p.use_smooth = True
+
+    # Ensure buttons share exact UV layer names (`UVMap`, `UVTile`) before joining!
+    while len(obj_lp_b.data.uv_layers) > 0:
+        obj_lp_b.data.uv_layers.remove(obj_lp_b.data.uv_layers[0])
+    uvb0 = obj_lp_b.data.uv_layers.new(name="UVMap")
+    uvb1 = obj_lp_b.data.uv_layers.new(name="UVTile")
+    for li in range(len(obj_lp_b.data.loops)):
+        uvb0.data[li].uv = (0.5, 0.5)
+        uvb1.data[li].uv = (0.5, 0.5)
+    obj_lp_b.data.materials.clear()
+    obj_lp_b.data.materials.append(_get_or_new_mat("Mat_Angel_Shirt_BtnDark"))
+    for p in obj_lp_b.data.polygons:
+        p.material_index = 0
+        p.use_smooth = True
+
+    bpy.ops.object.select_all(action="DESELECT")
+    obj_lp_c.select_set(True)
+    obj_lp_b.select_set(True)
+    bpy.context.view_layer.objects.active = obj_lp_c
+    bpy.ops.object.join()
+
+    shirt_obj = bpy.context.view_layer.objects.active
+    shirt_obj.name = "SK_Angel_Shirt_Coatless"
+    shirt_obj.data.name = "SK_Angel_Shirt_Coatless"
+    _clear_custom_normals(shirt_obj)
+    for col_c in list(shirt_obj.users_collection):
+        col_c.objects.unlink(shirt_obj)
+    col_parts.objects.link(shirt_obj)
+    me_sh = shirt_obj.data
+    me_sh.uv_layers.active = me_sh.uv_layers["UVMap"]
+    me_sh.uv_layers["UVMap"].active_render = True
+    me_sh.update()
+
+    # 6. Clean 69-bone subset weight transfer from MPFB2 body (NO hand_l/hand_r wrist twist pinch on shirt cuffs!)
+    allowed_bones = {
+        "pelvis", "spine_01", "spine_02", "spine_03", "neck_01",
+        "clavicle_l", "upperarm_l", "lowerarm_l",
+        "clavicle_r", "upperarm_r", "lowerarm_r",
+    }
+    vg_map = {vg.index: vg.name for vg in body_full_ref.vertex_groups}
+    b_pts, b_ws = [], []
+    for bv in body_full_ref.data.vertices:
+        if bv.co.z < pelvis_z - 0.16 or bv.co.z > neck_z + 0.08:
+            continue
+        acc = {}
+        for g in bv.groups:
+            bn = vg_map.get(g.group)
+            if bn in allowed_bones and g.weight > 1e-4:
+                acc[bn] = acc.get(bn, 0.0) + float(g.weight)
+        tot = sum(acc.values())
+        if tot > 0.25:
+            b_pts.append(bv.co.copy())
+            b_ws.append({k: w / tot for k, w in acc.items()})
+    kd_w = KDTree(len(b_pts))
+    for i, pt in enumerate(b_pts):
+        kd_w.insert(pt, i)
+    kd_w.balance()
+
+    shirt_obj.vertex_groups.clear()
+    vg_out = {bn: shirt_obj.vertex_groups.new(name=bn) for bn in allowed_bones if bn in arm.data.bones}
+    vg_hd_map = {vg.index: vg.name for vg in head_rest_obj.vertex_groups}
+    hd_pts, hd_ws = [], []
+    for hv in head_rest_obj.data.vertices:
+        if 1.38 <= hv.co.z <= 1.60 and abs(hv.co.x) < 0.14:
+            ah = {vg_hd_map[g.group]: float(g.weight) for g in hv.groups if vg_hd_map.get(g.group) in vg_out and g.weight > 1e-4}
+            sh_w = sum(ah.values())
+            if sh_w > 0.25:
+                hd_pts.append(hv.co.copy())
+                hd_ws.append({k: w / sh_w for k, w in ah.items()})
+    kd_hd = KDTree(len(hd_pts))
+    for i, pt in enumerate(hd_pts):
+        kd_hd.insert(pt, i)
+    kd_hd.balance()
+
+    v_w_list = []
+    for vi, sv in enumerate(me_sh.vertices):
+        nbs = kd_w.find_n(sv.co, 6)
+        acc = {}
+        for _, idx_n, dist_n in nbs:
+            wd = 1.0 / (dist_n + 0.008) ** 2
+            for bn, wv in b_ws[idx_n].items():
+                if bn in vg_out:
+                    acc[bn] = acc.get(bn, 0.0) + wv * wd
+        top4 = sorted(acc.items(), key=lambda kv: -kv[1])[:4]
+        s4 = sum(w for _, w in top4)
+        w_body = {k: w / s4 for k, w in top4} if s4 > 1e-6 else {"spine_02": 1.0}
+        if hd_pts and sv.co.z > 1.38 and abs(sv.co.x) < 0.120:
+            w_nk_lock = _ss(1.38, 1.455, sv.co.z) * (1.0 - _ss(0.072, 0.120, abs(sv.co.x)))
+            if w_nk_lock > 1e-3:
+                hnbs = kd_hd.find_n(sv.co, 4)
+                hacc = {}
+                for _, hidx, hdist in hnbs:
+                    hw = 1.0 / (hdist + 0.006) ** 2
+                    for bn, wv in hd_ws[hidx].items():
+                        hacc[bn] = hacc.get(bn, 0.0) + wv * hw
+                hs = sum(hacc.values())
+                if hs > 1e-6:
+                    bl = {k: w * (1.0 - w_nk_lock) for k, w in w_body.items()}
+                    for k, w in hacc.items():
+                        bl[k] = bl.get(k, 0.0) + (w / hs) * w_nk_lock
+                    top4b = sorted(bl.items(), key=lambda kv: -kv[1])[:4]
+                    s4b = sum(w for _, w in top4b)
+                    w_body = {k: w / s4b for k, w in top4b}
+        v_w_list.append(w_body)
+
+    adj_s = [[] for _ in range(len(me_sh.vertices))]
+    for e in me_sh.edges:
+        adj_s[e.vertices[0]].append(e.vertices[1])
+        adj_s[e.vertices[1]].append(e.vertices[0])
+    for _ in range(8):
+        nxt_w = list(v_w_list)
+        for vi, sv in enumerate(me_sh.vertices):
+            if sv.co.z > 1.24 and 0.05 < abs(sv.co.x) < 0.34 and adj_s[vi]:
+                acc = {k: w * 0.45 for k, w in v_w_list[vi].items()}
+                wn = 0.55 / len(adj_s[vi])
+                for ni in adj_s[vi]:
+                    for k, w in v_w_list[ni].items():
+                        acc[k] = acc.get(k, 0.0) + w * wn
+                top4 = sorted(acc.items(), key=lambda kv: -kv[1])[:4]
+                s4 = sum(w for _, w in top4)
+                if s4 > 1e-6:
+                    nxt_w[vi] = {k: w / s4 for k, w in top4}
+        v_w_list = nxt_w
+
+    for vi, wd in enumerate(v_w_list):
+        for bn, wv in wd.items():
+            if wv > 1e-4:
+                vg_out[bn].add([vi], wv, "REPLACE")
+
+    shirt_obj.parent = arm
+    shirt_obj.parent_type = "OBJECT"
+    amod = shirt_obj.modifiers.new(name="Armature", type="ARMATURE")
+    amod.object = arm
+    amod.use_vertex_groups = True
+    amod.use_deform_preserve_volume = False
+
+    print(f"  [RealFabShirt DONE] SK_Angel_Shirt_Coatless polys={len(me_sh.polygons)} slots={[m.name for m in me_sh.materials]}", flush=True)
+    return shirt_obj
+
+
 def build_cloth_sim_coatless_shirt(
     col_parts: bpy.types.Collection,
     body_full_ref: bpy.types.Object,
@@ -1681,6 +2373,11 @@ def build_cloth_sim_coatless_shirt(
     work_dir: Path,
     cc0_raw_dir: Path,
 ) -> bpy.types.Object:
+    fab_glb = tex_dir.parent / "external_sources" / "shirt" / "realistic_dress_shirt.glb"
+    if fab_glb.is_file():
+        return _build_real_fab_coatless_shirt(
+            col_parts, body_full_ref, pants_obj, head_rest_obj, arm, lm, neck_override, tex_dir, work_dir, cc0_raw_dir, fab_glb
+        )
     """Build 100% REAL BLENDER CLOTH-SIMULATED Savile Row Charcoal Dress Shirt (`SK_Angel_Shirt_Coatless`):
       - ZERO naked-body cloning -> ZERO gluteal cleft pinch dents, ZERO neoprene wetsuit look!
       - Tailored convex bodice with curved shirttail hem & side vents + double back yoke + real 3D center box pleat

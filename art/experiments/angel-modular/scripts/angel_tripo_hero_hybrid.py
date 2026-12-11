@@ -1989,12 +1989,47 @@ def build_classic_shirt_front_only(
             cloth_front_y = (sum(post_ys) / len(post_ys)) if post_ys else base_y
             btn_ctrs.append(Vector((pk.x, cloth_front_y - 0.0008, pk.z)))
 
-        # Seat 4 crisp tailored 12.4mm (r_out=6.2mm, proud 2.8mm chamfered profile!) dark-obsidian 3D dress-shirt buttons flush on flat placket
+        # Add a crisp 2.2cm wide, +2.2mm raised 3D tailored front button placket strip down Classic shirt centerline (elevates Classic buttons from sunken dark discs to crisp collector hardware!)
+        if btn_ctrs:
+            plk_z_hi = max(c.z for c in btn_ctrs) + 0.036
+            plk_z_lo = min(c.z for c in btn_ctrs) - 0.068
+            n_pl = 16
+            pl_rings = []
+            for ip in range(n_pl + 1):
+                zp = plk_z_lo + (ip / float(n_pl)) * (plk_z_hi - plk_z_lo)
+                near_p = [v.co for v in bm9_btn.verts if abs(v.co.x) < 0.018 and abs(v.co.z - zp) < 0.020 and v.co.y < -0.05]
+                yf = (sum(p.y for p in near_p) / len(near_p)) if near_p else btn_ctrs[0].y
+                xc_p = (sum(p.x for p in near_p) / len(near_p)) if near_p else 0.0
+                hw_p = 0.0115
+                pl_rings.append([
+                    bm9_btn.verts.new((xc_p - hw_p,        yf + 0.0008, zp)),
+                    bm9_btn.verts.new((xc_p - hw_p * 0.86, yf - 0.0020, zp)),
+                    bm9_btn.verts.new((xc_p,               yf - 0.0024, zp)),
+                    bm9_btn.verts.new((xc_p + hw_p * 0.86, yf - 0.0020, zp)),
+                    bm9_btn.verts.new((xc_p + hw_p,        yf + 0.0008, zp)),
+                ])
+            for ip in range(n_pl):
+                r0, r1 = pl_rings[ip], pl_rings[ip + 1]
+                for ci in range(4):
+                    try:
+                        fp = bm9_btn.faces.new((r0[ci], r0[ci + 1], r1[ci + 1], r1[ci]))
+                        fp.material_index = 0
+                        fp.smooth = True
+                        fp.normal_update()
+                        if fp.normal.y > 0.0:
+                            fp.normal_flip()
+                        for lpp in fp.loops:
+                            lpp[uv9_b].uv = (0.50, 0.50)
+                    except ValueError:
+                        pass
+
+        # Seat 4 crisp tailored 12.8mm (r_out=6.4mm, proud 3.2mm chamfered profile!) dark-obsidian 3D dress-shirt buttons flush on raised placket
         for ctr_b in btn_ctrs:
+            ctr_b = ctr_b + Vector((0.0, -0.0020, 0.0))
             n_bs = 24
-            r_out = 0.0062
+            r_out = 0.0064
             r_in = 0.0050
-            th_b = 0.0028
+            th_b = 0.0032
             rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0012, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb1 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, -th_b*0.72, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb2 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_in, -th_b, math.sin(2*math.pi*k/n_bs)*r_in))) for k in range(n_bs)]
@@ -2376,12 +2411,47 @@ def build_hybrid_shirt(
             cloth_front_y = (sum(post_ys) / len(post_ys)) if post_ys else base_y
             btn_ctrs.append(Vector((pk.x, cloth_front_y - 0.0008, pk.z)))
 
-        # Seat 4 crisp tailored 12.4mm (r_out=6.2mm, proud 2.8mm chamfered profile!) dark-obsidian 3D dress-shirt buttons flush on flat placket
+        # Add a crisp 2.2cm wide, +2.2mm raised 3D tailored front button placket strip down Classic shirt centerline (elevates Classic buttons from sunken dark discs to crisp collector hardware!)
+        if btn_ctrs:
+            plk_z_hi = max(c.z for c in btn_ctrs) + 0.036
+            plk_z_lo = min(c.z for c in btn_ctrs) - 0.068
+            n_pl = 16
+            pl_rings = []
+            for ip in range(n_pl + 1):
+                zp = plk_z_lo + (ip / float(n_pl)) * (plk_z_hi - plk_z_lo)
+                near_p = [v.co for v in bm9_btn.verts if abs(v.co.x) < 0.018 and abs(v.co.z - zp) < 0.020 and v.co.y < -0.05]
+                yf = (sum(p.y for p in near_p) / len(near_p)) if near_p else btn_ctrs[0].y
+                xc_p = (sum(p.x for p in near_p) / len(near_p)) if near_p else 0.0
+                hw_p = 0.0115
+                pl_rings.append([
+                    bm9_btn.verts.new((xc_p - hw_p,        yf + 0.0008, zp)),
+                    bm9_btn.verts.new((xc_p - hw_p * 0.86, yf - 0.0020, zp)),
+                    bm9_btn.verts.new((xc_p,               yf - 0.0024, zp)),
+                    bm9_btn.verts.new((xc_p + hw_p * 0.86, yf - 0.0020, zp)),
+                    bm9_btn.verts.new((xc_p + hw_p,        yf + 0.0008, zp)),
+                ])
+            for ip in range(n_pl):
+                r0, r1 = pl_rings[ip], pl_rings[ip + 1]
+                for ci in range(4):
+                    try:
+                        fp = bm9_btn.faces.new((r0[ci], r0[ci + 1], r1[ci + 1], r1[ci]))
+                        fp.material_index = 0
+                        fp.smooth = True
+                        fp.normal_update()
+                        if fp.normal.y > 0.0:
+                            fp.normal_flip()
+                        for lpp in fp.loops:
+                            lpp[uv9_b].uv = (0.50, 0.50)
+                    except ValueError:
+                        pass
+
+        # Seat 4 crisp tailored 12.8mm (r_out=6.4mm, proud 3.2mm chamfered profile!) dark-obsidian 3D dress-shirt buttons flush on raised placket
         for ctr_b in btn_ctrs:
+            ctr_b = ctr_b + Vector((0.0, -0.0020, 0.0))
             n_bs = 24
-            r_out = 0.0062
+            r_out = 0.0064
             r_in = 0.0050
-            th_b = 0.0028
+            th_b = 0.0032
             rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0012, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb1 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, -th_b*0.72, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb2 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_in, -th_b, math.sin(2*math.pi*k/n_bs)*r_in))) for k in range(n_bs)]
