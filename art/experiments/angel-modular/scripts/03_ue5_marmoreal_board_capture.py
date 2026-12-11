@@ -88,12 +88,21 @@ def main():
     board_a.set_actor_scale3d(u.Vector(8.91333, 5.77333, 1.0))
     board_a.static_mesh_component.set_material(0, mi_marm)
     board_a.static_mesh_component.set_cast_shadow(False)
-    # CRITICAL ROOT-CAUSE FIX (P0 #4 Marmoreal Directional Cast Shadows):
-    # Isolate board_a to Lighting Channel 1 ONLY so the 5 non-shadow-casting character sculpting lights (Channel 0)
-    # NEVER wash out `key`'s REAL true-silhouette directional cast shadows across the Marmoreal board tiles!
+    # UE 5.9 Python strips `b` prefix on boolean UPROPERTY fields: LightingChannels uses `channel0`, `channel1`, `channel2`!
+    def _make_lc(c0: bool, c1: bool, c2: bool = False):
+        lc = u.LightingChannels()
+        for base_n, val in (("channel0", c0), ("channel1", c1), ("channel2", c2)):
+            for prop_n in (base_n, f"b_{base_n}", f"b{base_n.capitalize()}"):
+                try:
+                    lc.set_editor_property(prop_n, bool(val))
+                    break
+                except Exception:
+                    continue
+        return lc
+
+    # Isolate board_a to Lighting Channels 1 & 2 ONLY so Channel-0 hero sculpting lights NEVER wash out `key`'s REAL true-silhouette directional cast shadows!
     try:
-        lc_board = u.LightingChannels(b_channel0=False, b_channel1=True, b_channel2=False)
-        board_a.static_mesh_component.set_editor_property("lighting_channels", lc_board)
+        board_a.static_mesh_component.set_editor_property("lighting_channels", _make_lc(False, True, True))
     except Exception as _e_lc:
         mcu.log(TAG, f"WARN board lighting_channels fallback: {_e_lc}")
 
@@ -109,17 +118,17 @@ def main():
         if isinstance(a, (u.DirectionalLight, u.SkyLight, u.PointLight, u.RectLight, u.PostProcessVolume)):
             a.destroy_actor()
 
-    def _set_light_channels(lt_comp, c0: bool, c1: bool):
+    def _set_light_channels(lt_comp, c0: bool, c1: bool, c2: bool = False):
         try:
-            lt_comp.set_editor_property("lighting_channels", u.LightingChannels(b_channel0=c0, b_channel1=c1, b_channel2=False))
+            lt_comp.set_editor_property("lighting_channels", _make_lc(c0, c1, c2))
         except Exception as _e_l:
             mcu.log(TAG, f"WARN light channel set: {_e_l}")
 
-    # High-contrast tabletop directional key casting RAZOR-CRISP true-silhouette figure + sword + plinth shadows onto Channel-1 Marmoreal board!
+    # Crisp balanced tabletop directional key casting compact, museum-realistic true-silhouette figure + sword + plinth shadows onto Channel-1 Marmoreal board!
     key = u.EditorLevelLibrary.spawn_actor_from_class(
-        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-31.0, yaw=-136.0, roll=0.0)
+        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-46.0, yaw=-128.0, roll=0.0)
     )
-    key.light_component.set_editor_property("intensity", 7.60)
+    key.light_component.set_editor_property("intensity", 5.60)
     key.light_component.set_editor_property("light_color", u.Color(255, 248, 240, 255))
     key.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     key.light_component.set_editor_property("cast_shadows", True)
@@ -127,11 +136,23 @@ def main():
     try:
         key.light_component.set_editor_property("dynamic_shadow_distance_movable_light", 2200.0)
         key.light_component.set_editor_property("dynamic_shadow_cascades", 4)
-        key.light_component.set_editor_property("contact_shadow_length", 0.22)
-        key.light_component.set_editor_property("shadow_bias", 0.06)
-        key.light_component.set_editor_property("shadow_slope_bias", 0.10)
+        key.light_component.set_editor_property("contact_shadow_length", 0.25)
+        key.light_component.set_editor_property("shadow_bias", 0.04)
+        key.light_component.set_editor_property("shadow_slope_bias", 0.08)
+        key.light_component.set_editor_property("light_source_angle", 1.6)
     except Exception:
         pass
+
+    # Dedicated Channel-2-ONLY overhead tabletop ambient fill (2.75 -> crisp translucent ~50% cool-slate shadows keeping pink flowers & board tiles completely legible!)
+    board_fill = u.EditorLevelLibrary.spawn_actor_from_class(
+        u.DirectionalLight, u.Vector(0, 0, 600), u.Rotator(pitch=-82.0, yaw=0.0, roll=0.0)
+    )
+    board_fill.set_actor_label("Board_ShadowContrastFill")
+    board_fill.light_component.set_editor_property("intensity", 2.75)
+    board_fill.light_component.set_editor_property("light_color", u.Color(224, 232, 248, 255))
+    board_fill.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
+    board_fill.light_component.set_editor_property("cast_shadows", False)
+    _set_light_channels(board_fill.light_component, False, False, True)
 
     # Hero-only (Channel 0) front fill & upward face bounce cleanly illuminating ALL 5 faces at 55-deg WITHOUT washing out board shadows!
     fill_front = u.EditorLevelLibrary.spawn_actor_from_class(
@@ -159,10 +180,10 @@ def main():
     if cube_ib is not None:
         sky.light_component.set_editor_property("source_type", u.SkyLightSourceType.SLS_SPECIFIED_CUBEMAP)
         sky.light_component.set_editor_property("cubemap", cube_ib)
-        sky.light_component.set_editor_property("intensity", 0.24)
+        sky.light_component.set_editor_property("intensity", 0.11)
     else:
         sky.light_component.set_editor_property("source_type", u.SkyLightSourceType.SLS_CAPTURED_SCENE)
-        sky.light_component.set_editor_property("intensity", 0.24)
+        sky.light_component.set_editor_property("intensity", 0.11)
     sky.light_component.set_editor_property("real_time_capture", False)
 
     # Hero-only (Channel 0) forged-steel catchlight + dual rims sculpting miniatures cleanly without washing out board cast shadows!
@@ -201,7 +222,7 @@ def main():
         u.DirectionalLight, u.Vector(0, 0, 420), u.Rotator(pitch=-38.0, yaw=142.0, roll=0.0)
     )
     plinth_rim.set_actor_label("Board_PlinthBevelCatchlight")
-    plinth_rim.light_component.set_editor_property("intensity", 4.35)
+    plinth_rim.light_component.set_editor_property("intensity", 5.40)
     plinth_rim.light_component.set_editor_property("light_color", u.Color(232, 242, 255, 255))
     plinth_rim.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     plinth_rim.light_component.set_editor_property("cast_shadows", False)
@@ -288,11 +309,24 @@ def main():
         rot = u.Rotator(pitch=0.0, yaw=yaw, roll=0.0)
         _, grp = mcu.spawn_modular_character(label, loc, rot, body_sk, parts_sk, sm_meshes, cfg, anim, t_anim, sm_meshes["SM_Angel_Pedestal"], mi_ped)
         # Scale body_actor, pedestal, and socket-attached prop uniformly (KEEP_WORLD prop attachment!)
+        # AND place ALL miniature meshes on BOTH Channel 0 + Channel 1 with cast_shadow=True so `key` casts
+        # 100% REAL TRUE-SILHOUETTE FIGURE + BROADSWORD SHADOWS directly onto Channel-1 Marmoreal tiles!
         grp[0].set_actor_scale3d(u.Vector(board_scale, board_scale, board_scale))
         grp[-1].set_actor_scale3d(u.Vector(board_scale, board_scale, board_scale))
+        lc_caster = _make_lc(True, True, False)
         for a in grp:
-            if a is not None and str(a.get_actor_label()).endswith("_Sword"):
+            if a is None:
+                continue
+            if str(a.get_actor_label()).endswith("_Sword"):
                 a.set_actor_scale3d(u.Vector(board_scale, board_scale, board_scale))
+            for comp_attr in ("skeletal_mesh_component", "static_mesh_component"):
+                mc = getattr(a, comp_attr, None)
+                if mc is not None:
+                    mc.set_cast_shadow(True)
+                    try:
+                        mc.set_editor_property("lighting_channels", lc_caster)
+                    except Exception:
+                        pass
         if hit_t > 0.0 or diss > 0.0:
             _set_cpd(grp, hit_tint=hit_t, dissolve=diss, dissolve_style=dstyle)
         if diss > 0.10 and sm_embers is not None:
@@ -304,6 +338,16 @@ def main():
                 em_a.static_mesh_component.set_material(0, mi_embers)
             em_a.static_mesh_component.set_cast_shadow(False)
             grp.append(em_a)
+            if mat_scorch is not None:
+                sc_b = u.EditorLevelLibrary.spawn_actor_from_class(
+                    u.StaticMeshActor, u.Vector(xy[0], xy[1], z_base + 0.18), rot
+                )
+                sc_b.set_actor_label(f"{label}_ScorchStain")
+                sc_b.static_mesh_component.set_static_mesh(plane_sm)
+                sc_b.set_actor_scale3d(u.Vector(0.36, 0.36, 1.0))
+                sc_b.static_mesh_component.set_material(0, mat_scorch)
+                sc_b.static_mesh_component.set_cast_shadow(False)
+                grp.append(sc_b)
         # Guaranteed-visible BLEND_TRANSLUCENT tight contact AO skirt + soft directional tabletop cast shadow strictly ABOVE Marmoreal board mesh (z=0.42 & 0.36)!
         sh_a = u.EditorLevelLibrary.spawn_actor_from_class(
             u.StaticMeshActor, u.Vector(xy[0], xy[1], 0.42), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0)

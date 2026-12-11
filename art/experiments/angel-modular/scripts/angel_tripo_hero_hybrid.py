@@ -1964,38 +1964,41 @@ def build_classic_shirt_front_only(
                         except ValueError:
                             pass
 
-        p9_front_c = [v.co.copy() for v in bm9_btn.verts if abs(v.co.x) < 0.024 and v.co.y < -0.05 and 1.04 <= v.co.z <= 1.36]
-        # Flatten Tripo's oversized baked button bosses cleanly behind placket plane & seat proud 12.4mm 3D beveled horn buttons STRICTLY IN FRONT OF cloth (KILLS cloth-swallowed black-hole donuts in 03!)
+        p9_front_c = [v.co.copy() for v in bm9_btn.verts if abs(v.co.x) < 0.034 and v.co.y < -0.05 and 1.03 <= v.co.z <= 1.37]
+        # Flatten BOTH Tripo's raised button boss AND its recessed 18mm circular perimeter moat (ZERO outer donut rings around Classic buttons in 03!)
         btn_ctrs: List[Vector] = []
         for bz_t in (1.320, 1.234, 1.156, 1.075):
             near_pts = [p for p in p9_front_c if abs(p.z - bz_t) < 0.015]
             if not near_pts:
                 continue
             pk = min(near_pts, key=lambda p: p.y)
-            sur_ys = [p.y for p in p9_front_c if 0.012 <= math.hypot(p.x - pk.x, p.z - pk.z) <= 0.024]
+            sur_ys = [p.y for p in p9_front_c if 0.020 <= math.hypot(p.x - pk.x, p.z - pk.z) <= 0.032]
             base_y = (sum(sur_ys) / len(sur_ys)) if sur_ys else (pk.y + 0.004)
+            loc_btn_vs = []
             for v in bm9_btn.verts:
                 d_b = math.hypot(v.co.x - pk.x, v.co.z - pk.z)
-                if d_b < 0.0155 and v.co.y < base_y + 0.001:
-                    w_fl = 1.0 - _smoothstep(0.003, 0.0155, d_b)
-                    v.co.y = v.co.y * (1.0 - 0.92 * w_fl) + (base_y + 0.0012) * (0.92 * w_fl)
-            # Re-measure exact frontmost cloth Y at button disc so button base rb0 sits STRICTLY proud (-1.8mm) in front of cloth!
-            post_ys = [v.co.y for v in bm9_btn.verts if v.co.y < -0.05 and math.hypot(v.co.x - pk.x, v.co.z - pk.z) < 0.011]
-            cloth_front_y = min(post_ys) if post_ys else base_y
-            btn_ctrs.append(Vector((pk.x, cloth_front_y - 0.0018, pk.z)))
+                if d_b < 0.0245 and v.co.y < -0.05:
+                    w_fl = 1.0 - _smoothstep(0.006, 0.0245, d_b)
+                    v.co.y = v.co.y * (1.0 - 0.98 * w_fl) + (base_y + 0.0005) * (0.98 * w_fl)
+                    if not v.is_boundary:
+                        loc_btn_vs.append(v)
+            if loc_btn_vs:
+                for _ in range(6):
+                    bmesh.ops.smooth_vert(bm9_btn, verts=loc_btn_vs, factor=0.52, use_axis_x=False, use_axis_y=True, use_axis_z=False)
+            post_ys = [v.co.y for v in bm9_btn.verts if v.co.y < -0.05 and math.hypot(v.co.x - pk.x, v.co.z - pk.z) < 0.010]
+            cloth_front_y = (sum(post_ys) / len(post_ys)) if post_ys else base_y
+            btn_ctrs.append(Vector((pk.x, cloth_front_y - 0.0008, pk.z)))
 
-        # Seat 4 crisp physical 12.4mm (r_out=6.2mm, proud 3.6mm bevel!) glossy obsidian-horn 3D buttons with NON-DEGENERATE circular UV disks!
-        # Maps onto dedicated glossy dark-horn corner [0.006..0.044, 0.006..0.044] of T_Tripo_shirt_front_BC/R (0 slot changes, razor-crisp 3D buttons in 03!)
+        # Seat 4 crisp tailored 12.4mm (r_out=6.2mm, proud 2.8mm chamfered profile!) dark-obsidian 3D dress-shirt buttons flush on flat placket
         for ctr_b in btn_ctrs:
             n_bs = 24
-            r_out = 0.0070
-            r_in = 0.0052
-            th_b = 0.0038
-            rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0010, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
-            rb1 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, -th_b*0.76, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
+            r_out = 0.0062
+            r_in = 0.0050
+            th_b = 0.0028
+            rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0012, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
+            rb1 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, -th_b*0.72, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb2 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_in, -th_b, math.sin(2*math.pi*k/n_bs)*r_in))) for k in range(n_bs)]
-            # Gently convex/domed button cap (-th_b * 1.05) + outward -Y normal_update() -> 100% KILLS inverted black crater holes in 03!
-            v_bc = bm9_btn.verts.new(ctr_b + Vector((0.0, -th_b*1.05, 0.0)))
+            v_bc = bm9_btn.verts.new(ctr_b + Vector((0.0, -th_b*1.04, 0.0)))
             new_bfs = []
             for k in range(n_bs):
                 kn = (k + 1) % n_bs
@@ -2348,38 +2351,41 @@ def build_hybrid_shirt(
                         except ValueError:
                             pass
 
-        p9_front_c = [v.co.copy() for v in bm9_btn.verts if abs(v.co.x) < 0.024 and v.co.y < -0.05 and 1.04 <= v.co.z <= 1.36]
-        # Flatten Tripo's oversized baked button bosses cleanly behind placket plane & seat proud 12.4mm 3D beveled horn buttons STRICTLY IN FRONT OF cloth (KILLS cloth-swallowed black-hole donuts in 03!)
+        p9_front_c = [v.co.copy() for v in bm9_btn.verts if abs(v.co.x) < 0.034 and v.co.y < -0.05 and 1.03 <= v.co.z <= 1.37]
+        # Flatten BOTH Tripo's raised button boss AND its recessed 18mm circular perimeter moat (ZERO outer donut rings around Classic buttons in 03!)
         btn_ctrs: List[Vector] = []
         for bz_t in (1.320, 1.234, 1.156, 1.075):
             near_pts = [p for p in p9_front_c if abs(p.z - bz_t) < 0.015]
             if not near_pts:
                 continue
             pk = min(near_pts, key=lambda p: p.y)
-            sur_ys = [p.y for p in p9_front_c if 0.012 <= math.hypot(p.x - pk.x, p.z - pk.z) <= 0.024]
+            sur_ys = [p.y for p in p9_front_c if 0.020 <= math.hypot(p.x - pk.x, p.z - pk.z) <= 0.032]
             base_y = (sum(sur_ys) / len(sur_ys)) if sur_ys else (pk.y + 0.004)
+            loc_btn_vs = []
             for v in bm9_btn.verts:
                 d_b = math.hypot(v.co.x - pk.x, v.co.z - pk.z)
-                if d_b < 0.0155 and v.co.y < base_y + 0.001:
-                    w_fl = 1.0 - _smoothstep(0.003, 0.0155, d_b)
-                    v.co.y = v.co.y * (1.0 - 0.92 * w_fl) + (base_y + 0.0012) * (0.92 * w_fl)
-            # Re-measure exact frontmost cloth Y at button disc so button base rb0 sits STRICTLY proud (-1.8mm) in front of cloth!
-            post_ys = [v.co.y for v in bm9_btn.verts if v.co.y < -0.05 and math.hypot(v.co.x - pk.x, v.co.z - pk.z) < 0.011]
-            cloth_front_y = min(post_ys) if post_ys else base_y
-            btn_ctrs.append(Vector((pk.x, cloth_front_y - 0.0018, pk.z)))
+                if d_b < 0.0245 and v.co.y < -0.05:
+                    w_fl = 1.0 - _smoothstep(0.006, 0.0245, d_b)
+                    v.co.y = v.co.y * (1.0 - 0.98 * w_fl) + (base_y + 0.0005) * (0.98 * w_fl)
+                    if not v.is_boundary:
+                        loc_btn_vs.append(v)
+            if loc_btn_vs:
+                for _ in range(6):
+                    bmesh.ops.smooth_vert(bm9_btn, verts=loc_btn_vs, factor=0.52, use_axis_x=False, use_axis_y=True, use_axis_z=False)
+            post_ys = [v.co.y for v in bm9_btn.verts if v.co.y < -0.05 and math.hypot(v.co.x - pk.x, v.co.z - pk.z) < 0.010]
+            cloth_front_y = (sum(post_ys) / len(post_ys)) if post_ys else base_y
+            btn_ctrs.append(Vector((pk.x, cloth_front_y - 0.0008, pk.z)))
 
-        # Seat 4 crisp physical 12.4mm (r_out=6.2mm, proud 3.6mm bevel!) glossy obsidian-horn 3D buttons with NON-DEGENERATE circular UV disks!
-        # Maps onto dedicated glossy dark-horn corner [0.006..0.044, 0.006..0.044] of T_Tripo_shirt_front_BC/R (0 slot changes, razor-crisp 3D buttons in 03!)
+        # Seat 4 crisp tailored 12.4mm (r_out=6.2mm, proud 2.8mm chamfered profile!) dark-obsidian 3D dress-shirt buttons flush on flat placket
         for ctr_b in btn_ctrs:
             n_bs = 24
-            r_out = 0.0070
-            r_in = 0.0052
-            th_b = 0.0038
-            rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0010, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
-            rb1 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, -th_b*0.76, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
+            r_out = 0.0062
+            r_in = 0.0050
+            th_b = 0.0028
+            rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0012, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
+            rb1 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, -th_b*0.72, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb2 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_in, -th_b, math.sin(2*math.pi*k/n_bs)*r_in))) for k in range(n_bs)]
-            # Gently convex/domed button cap (-th_b * 1.05) + outward -Y normal_update() -> 100% KILLS inverted black crater holes in 03!
-            v_bc = bm9_btn.verts.new(ctr_b + Vector((0.0, -th_b*1.05, 0.0)))
+            v_bc = bm9_btn.verts.new(ctr_b + Vector((0.0, -th_b*1.04, 0.0)))
             new_bfs = []
             for k in range(n_bs):
                 kn = (k + 1) % n_bs
