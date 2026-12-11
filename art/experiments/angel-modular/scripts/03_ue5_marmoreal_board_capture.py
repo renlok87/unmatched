@@ -154,22 +154,22 @@ def main():
     board_fill.light_component.set_editor_property("cast_shadows", False)
     _set_light_channels(board_fill.light_component, False, False, True)
 
-    # Hero-only (Channel 0) front fill & upward face bounce cleanly illuminating ALL 5 faces at 55-deg WITHOUT washing out board shadows!
+    # Hero-only (Channel 0) front fill & upward face bounce cleanly illuminating ALL 5 faces (incl. Coatless 06TR!) at 55-deg WITHOUT washing out board shadows!
     fill_front = u.EditorLevelLibrary.spawn_actor_from_class(
-        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-12.0, yaw=-104.0, roll=0.0)
+        u.DirectionalLight, u.Vector(0, 0, 500), u.Rotator(pitch=-10.0, yaw=-110.0, roll=0.0)
     )
-    fill_front.light_component.set_editor_property("intensity", 1.72)
-    fill_front.light_component.set_editor_property("light_color", u.Color(240, 245, 255, 255))
+    fill_front.light_component.set_editor_property("intensity", 2.15)
+    fill_front.light_component.set_editor_property("light_color", u.Color(242, 246, 255, 255))
     fill_front.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     fill_front.light_component.set_editor_property("cast_shadows", False)
     _set_light_channels(fill_front.light_component, True, False)
 
-    # Balanced hero-only (Channel 0) upward bounce fill (0.88 -> illuminates faces cleanly out of brow shadow WITHOUT blowing out V-neck chest skin!)
+    # Balanced hero-only (Channel 0) upward bounce fill (1.16 -> illuminates eyes & faces cleanly out of brow shadow WITHOUT blowing out V-neck chest skin!)
     up_fill = u.EditorLevelLibrary.spawn_actor_from_class(
-        u.DirectionalLight, u.Vector(0, 0, 200), u.Rotator(pitch=20.0, yaw=-102.0, roll=0.0)
+        u.DirectionalLight, u.Vector(0, 0, 200), u.Rotator(pitch=18.0, yaw=-108.0, roll=0.0)
     )
     up_fill.set_actor_label("Board_UpwardFaceFill")
-    up_fill.light_component.set_editor_property("intensity", 0.88)
+    up_fill.light_component.set_editor_property("intensity", 1.16)
     up_fill.light_component.set_editor_property("light_color", u.Color(248, 244, 240, 255))
     up_fill.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     up_fill.light_component.set_editor_property("cast_shadows", False)
@@ -344,7 +344,7 @@ def main():
                 )
                 sc_b.set_actor_label(f"{label}_ScorchStain")
                 sc_b.static_mesh_component.set_static_mesh(plane_sm)
-                sc_b.set_actor_scale3d(u.Vector(0.36, 0.36, 1.0))
+                sc_b.set_actor_scale3d(u.Vector(0.44, 0.44, 1.0))
                 sc_b.static_mesh_component.set_material(0, mat_scorch)
                 sc_b.static_mesh_component.set_cast_shadow(False)
                 grp.append(sc_b)

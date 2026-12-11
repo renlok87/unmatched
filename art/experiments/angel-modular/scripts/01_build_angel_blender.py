@@ -220,13 +220,13 @@ def prepare_fresh_body_textures() -> Dict[str, str]:
     boot_ao = np.where(v_p > 0.17, np.clip(boot_ao_l + boot_ao_r, 0.0, 1.0) * 0.095, 0.0)
     # Unified dark charcoal-basalt mottled stone plinth matching angel-front.png (#2D2C2E) across BOTH Studio & Marmoreal 06!
     # True basalt sRGB 0.295 decodes in UE5 SAMPLERTYPE_COLOR to 0.068 linear -> NEVER crushes to #000000 in Marmoreal shadows, with gleaming chiseled bevel catchlight at r_cap=0.334!
-    slate_top_v = np.clip(0.295 + h_slate_step * 0.042 - top_fiss * 0.052 - boot_ao * 0.58 + micro_gr * 0.30, 0.210, 0.375)
-    slate_side_v = np.clip(0.315 + h_slate_step * 0.040 - top_fiss * 0.044 + micro_gr * 0.30, 0.230, 0.390)
+    slate_top_v = np.clip(0.285 + h_slate_step * 0.045 - top_fiss * 0.052 - boot_ao * 0.58 + micro_gr * 0.30, 0.205, 0.370)
+    slate_side_v = np.clip(0.360 + h_slate_step * 0.056 - top_fiss * 0.048 + micro_gr * 0.30, 0.255, 0.445)
     slate_v = np.where(v_p > 0.155, slate_top_v, slate_side_v)
-    # Weathered dark charcoal basalt bevel rim (natural dark chiseled slate in studio 04 while Board_PlinthBevelCatchlight pops rims crisply in 06!)
-    rim_wear = np.where(v_p > 0.155, np.exp(-(((r_cap - 0.334) / 0.015) ** 2)) * 0.345, 0.0)
-    side_rim_wear = np.where(v_p <= 0.155, np.exp(-(((v_p - 0.098) / 0.016) ** 2)) * 0.310, 0.0)
-    slate_v = np.clip(slate_v + np.maximum(rim_wear, side_rim_wear), 0.200, 0.590)[..., None]
+    # Subtle natural dark-basalt chamfer highlight matching angel-front.png (ZERO chalky white painted ring in 02/04!)
+    rim_wear = np.where(v_p > 0.155, np.exp(-(((r_cap - 0.334) / 0.014) ** 2)) * 0.115, 0.0)
+    side_rim_wear = np.where(v_p <= 0.155, np.exp(-(((v_p - 0.098) / 0.015) ** 2)) * 0.085, 0.0)
+    slate_v = np.clip(slate_v + np.maximum(rim_wear, side_rim_wear), 0.205, 0.500)[..., None]
     slate_rgb = np.clip(slate_v * np.array([1.00, 0.99, 1.01], dtype=np.float32), 0.0, 1.0)
     slate_out = TEX_DIR / "T_Angel_Pedestal_Slate_BC.png"
     _save_np_rgba_png(slate_rgb, slate_out, is_noncolor=False)
@@ -306,7 +306,7 @@ def prepare_fresh_body_textures() -> Dict[str, str]:
     patina_mid = (patina_mid - patina_mid.mean()) / max(float(patina_mid.std()), 1e-6)
     whet_cross = np.sin(v_f * 320.0 + u_f * 10.0) * 0.0020 * in_blade_u
     edge_wear = honed_edge * np.clip(0.84 + 0.18 * patina_low, 0.60, 1.12)
-    steel_blade_v = np.clip(0.65 + fine_grain * 0.010 + patina_low * 0.024 + patina_mid * 0.016 + whet_cross + scratch * 0.10 - fuller_ao * 0.16 + edge_wear * 0.12, 0.44, 0.86)
+    steel_blade_v = np.clip(0.65 + fine_grain * 0.012 + patina_low * 0.026 + patina_mid * 0.018 + whet_cross + scratch * 0.12 - fuller_ao * 0.21 + edge_wear * 0.13, 0.42, 0.87)
     # Aged medieval forged-steel crevice patina & edge wear on faceted diamond crossguard & pommel (matching angel-front.png!)
     guard_pat = 0.50 + 0.50 * np.sin(v_f * 26.0 + patina_low * 3.2) * np.cos(u_f * 140.0)
     steel_guard_v = np.clip(0.56 + fine_grain * 0.014 + patina_low * 0.032 - guard_pat * 0.09 + scratch * 0.12, 0.40, 0.74)
@@ -314,14 +314,14 @@ def prepare_fresh_body_textures() -> Dict[str, str]:
     temper_w = np.clip(0.5 + 0.16 * patina_low, 0.0, 1.0)[..., None]
     cool_st = np.array([0.94, 0.96, 1.00], dtype=np.float32)[None, None, :]
     warm_st = np.array([0.97, 0.96, 0.95], dtype=np.float32)[None, None, :]
-    steel_rgb = np.clip(steel_v[..., None] * (cool_st * (1.0 - temper_w) + warm_st * temper_w), 0.44, 0.90)
+    steel_rgb = np.clip(steel_v[..., None] * (cool_st * (1.0 - temper_w) + warm_st * temper_w), 0.42, 0.90)
     sw_bc_out = TEX_DIR / "T_Angel_Sword_WeatheredSteel_BC.png"
     _save_np_rgba_png(steel_rgb, sw_bc_out, is_noncolor=False)
     out["sword_steel_bc"] = str(sw_bc_out)
     # Clean flat-ground forged steel micro-hammered normal (crisp reflections + tactile weathered steel patina!)
-    h_st = (0.5 + fine_grain * 0.0022 + patina_low * 0.0018 + patina_mid * 0.0014 + whet_cross * 0.04 + scratch * 0.012) * (1.0 - is_guard_strip) + (0.5 + fine_grain * 0.0026 + patina_low * 0.0020 + scratch * 0.012) * is_guard_strip
-    st_gx = (np.roll(h_st, -1, axis=1) - np.roll(h_st, 1, axis=1)) * 0.22
-    st_gy = (np.roll(h_st, -1, axis=0) - np.roll(h_st, 1, axis=0)) * 0.22
+    h_st = (0.5 + fine_grain * 0.0028 + patina_low * 0.0022 + patina_mid * 0.0018 + whet_cross * 0.04 + scratch * 0.014) * (1.0 - is_guard_strip) + (0.5 + fine_grain * 0.0030 + patina_low * 0.0024 + scratch * 0.014) * is_guard_strip
+    st_gx = (np.roll(h_st, -1, axis=1) - np.roll(h_st, 1, axis=1)) * 0.36
+    st_gy = (np.roll(h_st, -1, axis=0) - np.roll(h_st, 1, axis=0)) * 0.36
     st_gz = np.ones_like(h_st)
     st_gn = np.sqrt(st_gx * st_gx + st_gy * st_gy + st_gz * st_gz)
     sw_n_rgb = np.stack([(-st_gx / st_gn) * 0.5 + 0.5, (st_gy / st_gn) * 0.5 + 0.5, (st_gz / st_gn) * 0.5 + 0.5], axis=-1)
@@ -4084,22 +4084,22 @@ def build_tripo_angel_hero_parts(
                             hd_nl_map[sl_y0:sl_y1, sl_x0:sl_x1] = np.maximum(hd_nl_map[sl_y0:sl_y1, sl_x0:sl_x1], nail_w)
                         if palm_f > 0.08:
                             hd_pm_map[sl_y0:sl_y1, sl_x0:sl_x1] = np.maximum(hd_pm_map[sl_y0:sl_y1, sl_x0:sl_x1], palm_f)
-    # Unified cool pale-ivory matte dry hands with crisp knuckle/crease/nail relief & deep inter-finger palmar AO (kills smooth rubbery clay tubes in 03!)
-    hd_bc_clean = np.full_like(hd_bc_base, np.array([0.548, 0.484, 0.452], dtype=np.float32)[None, None, :])
-    hd_var = (hd_bc_base - np.median(hd_bc_base, axis=(0, 1), keepdims=True)) * 0.28
-    hd_bc_base = np.clip(hd_bc_clean + hd_var, 0.36, 0.72)
-    tint_r = 1.0 + 0.068 * hd_kn_map - 0.115 * hd_cr_map - 0.135 * hd_pm_map
-    tint_g = 1.0 + 0.018 * hd_kn_map - 0.125 * hd_cr_map - 0.145 * hd_pm_map
-    tint_b = 1.0 + 0.008 * hd_kn_map - 0.130 * hd_cr_map - 0.150 * hd_pm_map
+    # Unified cool pale-ivory matte dry hands matching head skin with crisp sculpted knuckle/crease/tendon/nail definition (03 macro!)
+    hd_bc_clean = np.full_like(hd_bc_base, np.array([0.568, 0.500, 0.464], dtype=np.float32)[None, None, :])
+    hd_var = (hd_bc_base - np.median(hd_bc_base, axis=(0, 1), keepdims=True)) * 0.26
+    hd_bc_base = np.clip(hd_bc_clean + hd_var, 0.38, 0.74)
+    tint_r = 1.0 + 0.082 * hd_kn_map - 0.145 * hd_cr_map - 0.155 * hd_pm_map
+    tint_g = 1.0 + 0.022 * hd_kn_map - 0.155 * hd_cr_map - 0.165 * hd_pm_map
+    tint_b = 1.0 + 0.010 * hd_kn_map - 0.160 * hd_cr_map - 0.170 * hd_pm_map
     tint_rgb = np.stack([tint_r, tint_g, tint_b], axis=-1)
-    hd_bc = np.clip(hd_bc_base * tint_rgb, 0.24, 0.76)
-    w_nl = np.clip((hd_nl_map - 0.12) / 0.26, 0.0, 0.88)[..., None]
-    nail_pale = np.array([0.70, 0.60, 0.57], dtype=np.float32)[None, None, :]
+    hd_bc = np.clip(hd_bc_base * tint_rgb, 0.22, 0.78)
+    w_nl = np.clip((hd_nl_map - 0.12) / 0.26, 0.0, 0.90)[..., None]
+    nail_pale = np.array([0.72, 0.62, 0.58], dtype=np.float32)[None, None, :]
     hd_bc = hd_bc * (1.0 - w_nl) + nail_pale * w_nl
-    hd_hmap = np.clip(0.50 + 0.52 * hd_kn_map - 0.36 * hd_cr_map + 0.28 * w_nl[..., 0], 0.08, 0.96)
-    hd_rmap = np.clip(0.76 - 0.06 * hd_kn_map + 0.08 * hd_cr_map - 0.40 * w_nl[..., 0], 0.30, 0.88)
-    hgx = (np.roll(hd_hmap, -1, axis=1) - np.roll(hd_hmap, 1, axis=1)) * 11.5
-    hgy = (np.roll(hd_hmap, -1, axis=0) - np.roll(hd_hmap, 1, axis=0)) * 11.5
+    hd_hmap = np.clip(0.50 + 0.64 * hd_kn_map - 0.46 * hd_cr_map + 0.32 * w_nl[..., 0], 0.05, 0.98)
+    hd_rmap = np.clip(0.74 - 0.08 * hd_kn_map + 0.10 * hd_cr_map - 0.42 * w_nl[..., 0], 0.28, 0.88)
+    hgx = (np.roll(hd_hmap, -1, axis=1) - np.roll(hd_hmap, 1, axis=1)) * 15.0
+    hgy = (np.roll(hd_hmap, -1, axis=0) - np.roll(hd_hmap, 1, axis=0)) * 15.0
     hgz = np.ones_like(hd_hmap)
     hgn = np.sqrt(hgx * hgx + hgy * hgy + hgz * hgz)
     hd_n_rgb = np.stack([(-hgx / hgn) * 0.5 + 0.5, (hgy / hgn) * 0.5 + 0.5, (hgz / hgn) * 0.5 + 0.5], axis=-1)
@@ -4679,16 +4679,15 @@ def build_ash_ember_cloud(col: bpy.types.Collection) -> bpy.types.Object:
     uv_lay = bm.loops.layers.uv.new("UVMap")
     rng = random.Random(6197)
 
-    # 1A. Low grounded organic settling ash drift on plinth top (75 soft overlapping horizontal ash dust patches, r<=0.39m, z=0.004..0.045m)
-    for mi in range(75):
+    # 1A. Dense sculpted grounded charred volcanic ash-pile mound on plinth top (125 overlapping ground-hugging charcoal ash layers, r<=0.39m, z=0.005..0.056m -> unmistakable charred ash bed grounding DeathSettle knee & boots in 05R & 06BL!)
+    for mi in range(125):
         ang_m = rng.uniform(-math.pi, math.pi)
-        r_m = rng.uniform(0.04, 0.34)
-        # Gentle organic asymmetric wind drift (+X) on plinth stone
-        cx_m = math.cos(ang_m) * r_m + rng.uniform(-0.02, 0.06)
+        r_m = rng.uniform(0.02, 0.36)
+        cx_m = math.cos(ang_m) * r_m + rng.uniform(-0.02, 0.05)
         cy_m = math.sin(ang_m) * (r_m * 0.90)
-        z_m = 0.005 + 0.028 * max(0.0, 1.0 - r_m / 0.38) + rng.uniform(0.0, 0.012)
-        rad_m = rng.uniform(0.075, 0.145) * (1.0 - 0.22 * (r_m / 0.38))
-        rm = Euler((rng.uniform(-0.18, 0.18), rng.uniform(-0.18, 0.18), rng.uniform(0.0, 6.28)), "XYZ").to_matrix()
+        z_m = 0.006 + 0.042 * max(0.0, 1.0 - r_m / 0.38) ** 1.3 + rng.uniform(0.0, 0.014)
+        rad_m = rng.uniform(0.080, 0.155) * (1.0 - 0.18 * (r_m / 0.38))
+        rm = Euler((rng.uniform(-0.26, 0.26), rng.uniform(-0.26, 0.26), rng.uniform(0.0, 6.28)), "XYZ").to_matrix()
         ctr_m = Vector((cx_m, cy_m, z_m))
         pts_m = [Vector((-rad_m, -rad_m, 0.0)), Vector((rad_m, -rad_m, 0.0)), Vector((rad_m, rad_m, 0.0)), Vector((-rad_m, rad_m, 0.0))]
         fm = bm.faces.new([bm.verts.new(ctr_m + rm @ p) for p in pts_m])
@@ -4916,13 +4915,13 @@ def _apply_sword_fist_pose(arm_obj: bpy.types.Object, left_fist: bool = False) -
                 "pinky_01_l": -2.5,
             }
         else:
-            # Relaxed natural inward-curled masculine off-hand matching angel-front.png & angel-side.png (ZERO stiff outward spindly claw!)
+            # Relaxed natural softly curved masculine off-hand matching angel-front.png & angel-side.png (softer organic finger cadence!)
             curl_l = {
-                "index_01_l":  24.0, "index_02_l": 32.0, "index_03_l": 20.0,
-                "middle_01_l": 30.0, "middle_02_l": 38.0, "middle_03_l": 24.0,
-                "ring_01_l":   36.0, "ring_02_l":   44.0, "ring_03_l":   28.0,
-                "pinky_01_l":  42.0, "pinky_02_l":  48.0, "pinky_03_l":  30.0,
-                "thumb_01_l":  20.0, "thumb_02_l":  16.0, "thumb_03_l":  10.0,
+                "index_01_l":  18.0, "index_02_l": 26.0, "index_03_l": 16.0,
+                "middle_01_l": 23.0, "middle_02_l": 32.0, "middle_03_l": 20.0,
+                "ring_01_l":   28.0, "ring_02_l":   36.0, "ring_03_l":   22.0,
+                "pinky_01_l":  34.0, "pinky_02_l":  38.0, "pinky_03_l":  22.0,
+                "thumb_01_l":  16.0, "thumb_02_l":  14.0, "thumb_03_l":   8.0,
             }
             splay_l = {
                 "index_01_l":  0.5,
@@ -5646,10 +5645,10 @@ def build_dramatic_hit_react(arm_tgt: bpy.types.Object, anim_name: str = "Anim_A
         "upperarm_r": (-32.0, -14.0, -14.0),
         "lowerarm_r": (-42.0, -12.0,  -4.0),
         "hand_r":     (-52.0, -76.0, -14.0),
-        # Left forearm raised in clean diagonal chest guard (avoids open cuff staring straight into camera in 05M!)
-        "upperarm_l": (-40.0,  16.0, -18.0),
-        "lowerarm_l": (-66.0,  20.0, -44.0),
-        "hand_l":     (-50.0,  14.0, -36.0),
+        # Left forearm raised in clean open defensive guard so fingers read crisply proud outside sleeve cuff in 05M!
+        "upperarm_l": (-36.0,  22.0, -16.0),
+        "lowerarm_l": (-54.0,  18.0, -32.0),
+        "hand_l":     (-28.0,  12.0, -16.0),
     }
 
     keyframes = [(0, pose_idle), (7, pose_stagger), (11, pose_stagger), (out_frames, pose_idle)]
@@ -5790,32 +5789,37 @@ def build_vampire_death_settle(arm_tgt: bpy.types.Object, anim_name: str = "Anim
     # Right boot planted flat forward with RIGHT KNEE HIGH UP (vertical shin!), LEFT KNEE visibly resting ON TOP of the stone plinth (horizontal shin behind it -> ZERO optical illusion of sinking shins!),
     # agonized head thrown BACK & SIDEWAYS (-30 deg pitch, -10 deg roll, +22 deg yaw) readable from BOTH 05R & 55-deg 06BL!
     p_arch = {
-        # DEEPLY COLLAPSED FALLEN-WARRIOR VAMPIRE ASH-DEFEAT (head bowed sharply chin-to-chest & turned away in defeat — ZERO upright forward stare!
-        # Left arm clutching inward onto chest/knee — ZERO awkward sideways outstretched arm; charred volcanic broadsword lowered compactly!)
-        "pelvis":     ( 28.0,  -4.0,  18.0),
-        "spine_01":   ( 30.0,  -5.0,  18.0),
-        "spine_02":   ( 34.0,  -5.0,  20.0),
-        "spine_03":   ( 36.0,  -5.0,  22.0),
-        "neck_01":    ( 26.0,  -6.0,  16.0),
-        "head":       ( 34.0,  -8.0,  22.0),
-        # Right leg planted flat forward-center at EXACT level with kneeling left knee (ball_r.z ~0.045m & knee_l.z ~0.072m -> BOTH firmly grounded on z=0.000m plinth top!)
-        "thigh_r":    (-72.0,   8.0,  22.0),
-        "calf_r":     ( 50.0,   2.0,  22.0),
-        "foot_r":     (  4.0,   0.0,  22.0),
-        "ball_r":     (  0.0,   0.0,  22.0),
-        # Left leg kneeling DOWN solidly ON TOP of stone plinth alongside planted right boot!
-        "thigh_l":    ( -4.0,  -4.0,  10.0),
-        "calf_l":     (102.0,  -4.0,  52.0),
-        "foot_l":     ( 78.0,   0.0,  52.0),
-        "ball_l":     ( 58.0,   0.0,  52.0),
-        # Right charred volcanic broadsword lowered compactly in exhausted diagonal brace (proj55 >= 0.78!)
-        "upperarm_r": (-16.0, -24.0, -14.0),
-        "lowerarm_r": (-26.0, -22.0, -12.0),
-        "hand_r":     (-46.0, -68.0, -22.0),
-        # Left arm pulled INWARD across chest/knee in clean side profile (ZERO hollow open cuff staring straight into camera in 05R!)
-        "upperarm_l": (-32.0,  24.0, -12.0),
-        "lowerarm_l": (-56.0,  16.0, -28.0),
-        "hand_l":     (-36.0,  12.0, -20.0),
+        # GROUNDED FALLEN-WARRIOR VAMPIRE ASH-DEFEAT (KILLS ALL P0-2 defects in 05R & 06BL!):
+        # - Moderate smooth torso bow (20..24 deg + smooth clavicles) -> ZERO sharp origami triangular shoulder/collar peaks in 06BL!
+        # - Kneeling left shin angled DOWNWARD (`calf_l=82 deg`, `ball_l=0 deg`) -> left knee AND left boot BOTH rest solidly on the charred plinth (ZERO mid-air dangling shin!)
+        # - Right sword arm opened cleanly outward (`upperarm_r -32 deg`) -> ZERO right forearm/thigh crowding!
+        # - Left arm braced downward-forward -> cuff angled AWAY from 55-deg camera with solid ashen left hand cleanly legible!
+        "pelvis":     ( 20.0,  -4.0,  16.0),
+        "spine_01":   ( 22.0,  -4.0,  16.0),
+        "spine_02":   ( 24.0,  -4.0,  18.0),
+        "spine_03":   ( 24.0,  -4.0,  20.0),
+        "clavicle_l": (  6.0,  -5.0,  14.0),
+        "clavicle_r": (  6.0,   5.0,  14.0),
+        "neck_01":    ( 20.0,  -5.0,  16.0),
+        "head":       ( 28.0,  -6.0,  20.0),
+        # Right leg planted flat forward-center DEAD-FLUSH onto charred plinth top (exact Z match with kneeling left knee!)
+        "thigh_r":    (-76.0,   6.0,  16.0),
+        "calf_r":     ( 32.0,   2.0,  16.0),
+        "foot_r":     (  0.0,   0.0,  16.0),
+        "ball_r":     (  0.0,   0.0,  16.0),
+        # Left leg kneeling DEAD-FLUSH ON TOP of charred ash bed with shin & instep flat horizontal (ball_l NEVER dips below knee -> 0cm hover!)
+        "thigh_l":    ( -6.0,  -4.0,  14.0),
+        "calf_l":     ( 90.0,  -4.0,  24.0),
+        "foot_l":     ( 92.0,   0.0,  24.0),
+        "ball_l":     ( 90.0,   0.0,  24.0),
+        # Right charred volcanic broadsword held cleanly clear of right thigh in exhausted diagonal brace (proj55 >= 0.78!)
+        "upperarm_r": (-18.0, -32.0, -18.0),
+        "lowerarm_r": (-24.0, -26.0, -14.0),
+        "hand_r":     (-44.0, -66.0, -20.0),
+        # Left arm braced downward toward plinth/left knee (points sleeve cuff DOWNWARD away from BOTH 05R & 06BL cameras -> solid pale hand!)
+        "upperarm_l": ( -8.0,  36.0,  -6.0),
+        "lowerarm_l": (-18.0,  26.0,  -8.0),
+        "hand_l":     (-12.0,  18.0,  -6.0),
     }
     # Final settled collapse onto one knee inside plinth (f32)
     p_end = {

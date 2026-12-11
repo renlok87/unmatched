@@ -2175,8 +2175,8 @@ def build_hardsurface_sword_and_socket(
     fwd_b = (R_hr_inv @ fwd_neg_y).normalized()
     fwd_b = (fwd_b - up_b * fwd_b.dot(up_b)).normalized()
 
-    # Seat sword cleanly inside the 4-finger fist hollow (+2.0mm palm_in clears pinky clip; -12.0mm seats index snugly right beneath crossguard ricasso with 0mm gap!)
-    pos_m = palm_ctr_rest + palm_in_dir * 0.0205 + finger_dir_rest * 0.0085 - up_b * 0.0120
+    # Seat sword cleanly inside the 4-finger fist hollow (+2.0mm palm_in clears pinky clip; -7.5mm leaves ergonomic 4-5mm wrapped-leather thumb clearance below crossguard & keeps quillon clear of cuff!)
+    pos_m = palm_ctr_rest + palm_in_dir * 0.0205 + finger_dir_rest * 0.0085 - up_b * 0.0075
 
     sockets = {
         "Socket_HandR_Sword": {
