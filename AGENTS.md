@@ -23,6 +23,12 @@ Usage notes:
 <available_skills>
 
 <skill>
+<name>metahuman-character-pipeline</name>
+<description>Основной обязательный пайплайн создания 3D-моделей человекоподобных персонажей Unmatched (герои и помощники) БЕЗ Tripo3D-статуи тела: LLM-бриф миологии головы и тела, 100% реальное тело и лицо UE 5.9 MetaHuman (Head_LOD1 + Body_LOD0 + Lookdev_UHM 4K + Burley SSS), библиотека волос Blender 5.2 Procedural Hair Nodes (Hair Cards + 3D-брови и ресницы), анимации Fab.com (7 клипов @ 24fps), модульное одевание поверх анимированного тела (Cloth-Sim, конформные обмотки, Fab/авторская/изолированная Tripo-деталь экипировки, 3+ скина), CPD 12/13/14, live-рендеры UE 5.9 (включая Marmoreal 55°), строгий zero-fallback аудит и слепой AAA-аудит до ~9.0/10 (8.80+, SHIP, 0 P0). Триггеры — «сгенерируй 3D-модель», «новая 3D-фигура», «новый герой / помощник», «модель через MetaHuman», «персонаж без Tripo», «следующий персонаж из ростера», «metahuman-character-pipeline».</description>
+<location>project</location>
+</skill>
+
+<skill>
 <name>3d-model-pipeline</name>
 <description>Сквозной пайплайн новой 3D-фигуры Unmatched (герой, помощник, крылатое существо-бипед, проп). Этапы — концепт-лист в Gemini, генерация в Tripo3D Studio, сборка H2 в Blender, приёмка с коэффициентом и доработкой, анимация с VFX/SFX и упаковка с подключением в Unreal. Триггеры — «сгенерируй 3D-модель», «новый герой / помощник / существо / проп», «новая фигура», «3D model pipeline», «модель через Tripo», «концепт-лист героя». Статический проп (бочка, фонарь, ящик) — да, до импорта в UE; его размещение в раскладке доски — нет. НЕ для окружения, задников и сцен досок и размещения пропов в EnvLayouts (Marmoreal/Sarpedon — трек ENV-MAPS) и НЕ для разовых правок существующих ассетов.</description>
 <location>project</location>
@@ -230,7 +236,7 @@ GPT Astra (`gpt-6-astra`) in skills, docs, tools and memory, until those are rew
 | Music, including hero themes and musical stings | **[Google Flow Music](https://www.flowmusic.app/)** directly in the adjacent pinned Chrome tab in the «Наталья» profile (user decision 2026-11-29) | — |
 | Video generation, including animation and VFX references | **[Google Flow](https://flow.google.com/)** directly in the pinned video tab in the same Chrome profile (user decision 2026-11-29) | — |
 | SFX, voice | **SYNTX** (existing subscription, MCP `syntx-ai`), **stiva.ai** (including ElevenLabs SFX), or the Google services built into Gemini | — |
-| 3D generation | Tripo3D Studio, unchanged | — |
+| 3D generation | **Primary for humanoid heroes & sidekicks:** `metahuman-character-pipeline` (UE 5.9 MetaHuman body & face + Blender 5.2 Procedural Hair + Fab.com animations + modular Blender/Cloth-Sim/Fab gear, `0%` Tripo full-body statues). **Tripo3D Studio** ONLY for isolated gear/ornaments/props or non-humanoid creatures | Full-body Tripo3D humanoid statues & clay body placeholders |
 
 - Never call Codex or ChatGPT: no `codex exec`, no ChatGPT app, no Sol or Astra acceptor. The tool lanes were ported
   on 2026-10-20: `sheet_acceptance.py` and `ue7a/run_clip_acceptors.py` default to the Opus path (prepare → Workflow
@@ -279,6 +285,24 @@ GPT Astra (`gpt-6-astra`) in skills, docs, tools and memory, until those are rew
   Gemini services are new to the pipeline. `tools/art/visual/ledger.py` knows them as subscriptions: a `terms` row
   before the first use of a model, then `add --service Gemini|stiva.ai --generations N` (templates T-GEMINI-IMG,
   T-GEMINI-AUDIO, T-STIVA-AUDIO); `add --service Codex` is refused.
+
+## Primary 3D character generation pipeline — MetaHuman Zero-Tripo (user decision 2026-12-11, binding)
+
+The user's words on 2026-12-11: «Напиши отдельный скилл, который закрепляет правила над реализацией модели через MetaHuman и так далее, который ты применил для этой модели. Сделай его основным правилом для проекта для генерации 3D моделей, закрепи в правилах основных, затем commit и push.» Earlier on 2026-12-10/11: «без модели в Трипа ... Используя только силы своей LLM, ты должен по ассетам составить бриф для блендера для создания персонажа ... Используй для этого библиотеку MetaHuman. Для волос тоже должна быть отдельная библиотека ... Тело должно быть из MetaHuman ... Нужно, чтобы оценка была в районе девяти.»
+
+**This rule is the PRIMARY default standard for generating 3D character models in Unmatched** and supersedes full-body Tripo3D statue generation in `3d-model-pipeline` and `character-model-polish` for every human / humanoid hero and sidekick.
+
+- **Canonical skill:** `.agents/skills/metahuman-character-pipeline/SKILL.md` (mirrored in `.claude/skills/metahuman-character-pipeline/SKILL.md`), with calibrated guardrails in `references/calibrated-guardrails.md` and the blind QA rubric in `references/blind-qa-rubric.md`.
+- **Gold-standard reference implementation:** `#09 Muhammad Ali` (`art/experiments/muhammad-ali-modular/`, commit `9d86a383d`, strict `blend_qa_audit.json = PASS / 0 P0`, `ue5_qa_audit.json = PASS / 0 P0`, cold blind AAA QA R38 **`8.94 / 10.00` — `SHIP`, `0 P0`**).
+- **Mandatory rules for every new humanoid 3D character:**
+  1. **`0%` Tripo3D full-body / statue & `0%` clay body placeholder:** never generate a humanoid character's body or head as a Tripo statue, and never substitute procedural clay anatomy.
+  2. **LLM-authored anatomical brief first:** author `art/experiments/<hero-slug>-modular/BLENDER_CHARACTER_BRIEF.md` + `contract/character_breakdown.json` + `contract/lookdev_bible.json` detailing head/face myology, exact height/weight/fat/muscularity constraints, body muscle map, hair library spec, animation spec, and 3+ modular skins.
+  3. **`100%` REAL UE 5.9 `MetaHumanCharacter` body & face:** export real `MetaHuman_Body_LOD0`, `MetaHuman_Head_LOD1`, 5-finger hands, 3D eyes/eyelids/lashes, and native 4K `Lookdev_UHM` dermal maps from an isolated temporary UE 5.9 project (`%TEMP%\Temp<Hero>MH`, never modifying `Unmatched.uproject`); weld the neck collar 100% watertight and bake 2K HP→LP Normal/AO on the intact welded mesh.
+  4. **Real hair library:** build hair, 3D brows, and upper lashes from **Blender 5.2 Essentials Procedural Hair Node Assets** (`procedural_hair_node_assets.blend` → Hair Cards + 2K Strand Atlas + smooth hairline/temple fade) — never plastic/clay hair helmets.
+  5. **Real Fab.com humanoid animations:** retarget downloaded Fab.com packs onto the 69-bone `ARM_Hero_Master` rig (7 clips @ 24 fps: `Idle`, `WalkCycle`, `LungeAttack` with exact `US08ContactAnimNotify`, `HitReact`, `DefenseBlock`, `DeathSettle`, `Victory`) with dual-foot grounding strictly inside the two-tier slate pedestal (`Z = [0, +21.0 cm]`).
+  6. **Modular dressing & `3+` skins (`0%` cross-hero reuse):** dress the animated body modularly (`SK_<Hero>_<Part>`) using Blender Cloth-Sim (with live `Idle` clearance verification and zero post-clamp smoothing), conformal MetaHuman-cloned tight wraps, custom Blender modeling, downloaded Fab.com gear, or isolated Tripo3D ornaments/props **only for standalone accessories/props — never for body/face**. Each hero keeps isolated `/Game/Experiments/<HeroKey>Modular/` assets, `SSP_<Hero>_Skin` Burley SSS, native CPD 12/13/14, `LOD0-lock`, `never_stream=True`, and `0.0 cm` sockets.
+  7. **Strict zero-fallback UE 5.9 audit & cold blind AAA QA (`~9.0 / 10`):** capture all 6 live UE 5.9 renders (including strictly read-only `/Game/S08/Maps/S08Arena` 55° Marmoreal board integration), pass `work/blend_qa_audit.json` (`PASS`, `0 P0`) and `work/ue5_qa_audit.json` (`PASS`, `0 P0`), inspect 200% macro crops before review, and iterate until a fresh zero-hint blind AAA Art Director awards **`>= 8.80 / 10.00` (`SHIP`, `0 P0`)** before approving in `docs/art-pipeline/modular-next-level.json`.
+- **When legacy `3d-model-pipeline` / Tripo3D still applies:** static environment/board props (barrels, lanterns, crates), non-humanoid monsters/creatures where MetaHuman anatomy does not apply, or isolated decorative props/weapons attached as standalone modular parts onto a MetaHuman character.
 
 ## 3D pipeline parallelism (user complaint 2026-10-21, binding)
 
