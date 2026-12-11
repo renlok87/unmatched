@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "hero_slug": "muhammad-ali",
+  "hero_key": "MuhammadAli",
+  "asset_id": "ASSET-MUHAMMAD-ALI-001",
+  "fighter_name": "Muhammad Ali",
+  "combat_archetype": "unarmed_heavyweight_boxer",
+  "zero_tripo_body": true,
+  "zero_cross_hero_reuse": true,
+  "anatomy": {
+    "provider": "metahuman_ue5",
+    "gender": "male",
+    "target_height_m": 1.91,
+    "reference_weight_kg": 97.0,
+    "body_fat_pct": 9.0,
+    "pedestal_height_m": 0.21,
+    "pedestal_radius_m": 0.555,
+    "bounds_top_m": 2.12,
+    "metahuman_constraints": {
+      "height": 191.0,
+      "masculine/feminine": -2.0,
+      "muscularity": 1.65,
+      "fat": -0.65,
+      "across_shoulder": 48.5,
+      "chest": 113.0,
+      "waist": 83.5,
+      "hip": 99.0,
+      "neck": 42.5,
+      "neck_base": 45.5,
+      "bicep": 39.5,
+      "forearm": 32.5,
+      "wrist": 18.5,
+      "hand_circumference": 22.5,
+      "thigh": 61.5,
+      "knee": 39.0,
+      "calf": 40.5
+    }
+  },
+  "hair_library": {
+    "provider": "blender_5_2_procedural_hair_nodes",
+    "asset_blend": "C:/Program Files/Blender Foundation/Blender 5.2/5.2/datafiles/assets/nodes/procedural_hair_node_assets.blend",
+    "style": "short_coiled_afro_boxer_fade",
+    "crown_length_m": 0.021,
+    "temple_fade_length_m": 0.006,
+    "target_cards": 2000,
+    "atlas_res": 2048,
+    "includes_3d_brows": true,
+    "includes_metahuman_eyelashes": true
+  },
+  "animation_library": {
+    "provider": "fab_motifect_combat_and_free_anim_pack",
+    "fps": 24,
+    "lunge_contact_frame": 7,
+    "idle_frames": 60,
+    "clips": {
+      "Idle": {"frames": 60, "source": "A_Combat_idle.fbx + ali_guard_rhythm"},
+      "WalkCycle": {"frames": 24, "source": "ali_butterfly_footwork"},
+      "LungeAttack": {"frames": 16, "contact_frame": 7, "source": "jab_right.fbx"},
+      "DefenseBlock": {"frames": 24, "source": "block_high.fbx"},
+      "HitReact": {"frames": 20, "source": "hit_react_face.fbx"},
+      "DeathSettle": {"frames": 32, "source": "knocked_to_knees.fbx"},
+      "Victory": {"frames": 36, "source": "ali_champion_raise"}
+    }
+  },
+  "modules": [
+    {"id": "Body", "mesh": "SK_MuhammadAli_Body", "mode": "leader_body", "source": "metahuman_ue5 + hp_muscle_face_sculpt"},
+    {"id": "Hair", "mesh": "SK_MuhammadAli_Hair", "mode": "rigid_bone", "bone": "head", "source": "blender_procedural_hair_cards"},
+    {"id": "Trunks", "mesh": "SK_MuhammadAli_Trunks", "mode": "skinned_transfer", "source": "blender_cloth_sewing_sim"},
+    {"id": "Gloves", "mesh": "SK_MuhammadAli_Gloves", "mode": "skinned_transfer", "source": "blender_4k_sculpted_leather_laced"},
+    {"id": "Boots", "mesh": "SK_MuhammadAli_Boots", "mode": "skinned_transfer", "source": "blender_4k_high_top_laced"},
+    {"id": "Towel", "mesh": "SK_MuhammadAli_Towel", "mode": "skinned_transfer", "source": "blender_cloth_sim_shoulder_drape"},
+    {"id": "HandWraps", "mesh": "SK_MuhammadAli_HandWraps", "mode": "skinned_transfer", "source": "blender_3d_cotton_wraps"},
+    {"id": "Pedestal", "mesh": "SM_MuhammadAli_Pedestal", "mode": "static_pedestal", "source": "blender_two_tier_slate"}
+  ]
+}

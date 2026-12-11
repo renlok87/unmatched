@@ -1,0 +1,162 @@
+{
+  "schema": "unmatched.modular-next-level/1",
+  "updatedAt": "2026-12-11",
+  "policy": {
+    "graphicsSettingKey": "nextLevelModels",
+    "graphicsSettingTab": "graphics",
+    "graphicsSettingDefault": false,
+    "heroSelectShowcase": "Витрина при выборе героя всегда остаётся видео-анимацией из Google Flow (showcaseVideoPath); модульные 3D-фигуры Next Level её не подменяют.",
+    "gameplayDefault": "По умолчанию в партии остаются миниатюры TabletopMetal; апрувнутые модели Next Level — задел для следующей итерации геймплея, включаются opt-in в параметрах графики.",
+    "admissionRule": "Допуск в Next Level открывается только при одновременном прохождении обоих строгих аудитов (work/blend_qa_audit.json PASS 0 P0 и work/ue5_qa_audit.json PASS 0 P0) и явном статусе reviewStatus = \"approved\"."
+  },
+  "models": [
+    {
+      "id": "dr-watson-modular",
+      "assetId": "ASSET-DR-WATSON-001",
+      "heroKey": "dr-watson",
+      "fighterKey": "DrWatson",
+      "fighterName": "Dr. Watson",
+      "role": "sidekick",
+      "reviewStatus": "approved",
+      "reviewedBy": "user",
+      "reviewedAt": "2026-12-02",
+      "ueRoot": "/Game/Experiments/DrWatsonModular",
+      "ueLevel": "/Game/Experiments/DrWatsonModular/L_DrWatsonModularShowcase",
+      "skins": [
+        "Classic 221B Physician",
+        "Afghan Veteran / Night Watch",
+        "Clinic / Study (Coatless & Hatless)"
+      ],
+      "reviewNote": "Blender strict audit PASS (0 P0), UE5 audit PASS (0 P0, 79 bones, 3 sockets @ 0.0 cm), 4 hand macros and live Simulate (Alt+S) verified. Ready in Next Level catalog; combat clips (HitReact/DeathSettle/DefenseBlock/Victory) scheduled for next combat pass."
+    },
+    {
+      "id": "sherlock-holmes-modular",
+      "assetId": "ASSET-SHERLOCK-HOLMES-001",
+      "heroKey": "sherlock-holmes",
+      "fighterKey": "SherlockHolmes",
+      "fighterName": "Sherlock Holmes",
+      "role": "hero",
+      "reviewStatus": "approved",
+      "reviewedBy": "user",
+      "reviewedAt": "2026-12-02",
+      "ueRoot": "/Game/Experiments/SherlockHolmesModular",
+      "ueLevel": "/Game/Experiments/SherlockHolmesModular/L_SherlockHolmesModularShowcase",
+      "skins": [
+        "Classic 221B",
+        "Baskerville Noir",
+        "Study 221B (Coatless)"
+      ],
+      "reviewNote": "Blender strict audit PASS, UE5 audit PASS (83 bones, 0 P0), combat & retarget verification audits PASS. Wired in S08HeroesV2.json behind opt-in Next Level graphics setting."
+    },
+    {
+      "id": "sinbad-modular",
+      "assetId": "ASSET-SINBAD-001",
+      "heroKey": "sinbad",
+      "fighterKey": "Sinbad",
+      "fighterName": "Sinbad",
+      "role": "hero",
+      "reviewStatus": "approved",
+      "reviewedBy": "user",
+      "reviewedAt": "2026-12-02",
+      "ueRoot": "/Game/Experiments/SinbadModular",
+      "ueLevel": "/Game/Experiments/SinbadModular/L_SinbadModularShowcase",
+      "skins": [
+        "Classic Voyager",
+        "Crimson Corsair",
+        "Deck Sailor (Vestless)"
+      ],
+      "reviewNote": "Blender strict audit PASS, UE5 audit PASS (77 bones, 0 P0), live Simulate verified. Wired in S08HeroesV2.json behind opt-in Next Level graphics setting."
+    },
+    {
+      "id": "the-porter-modular",
+      "assetId": "ASSET-THE-PORTER-001",
+      "heroKey": "the-porter",
+      "fighterKey": "ThePorter",
+      "fighterName": "The Porter",
+      "role": "sidekick",
+      "reviewStatus": "approved",
+      "reviewedBy": "user",
+      "reviewedAt": "2026-12-02",
+      "ueRoot": "/Game/Experiments/ThePorterModular",
+      "ueLevel": "/Game/Experiments/ThePorterModular/L_ThePorterModularShowcase",
+      "skins": [
+        "Classic Porter",
+        "Caravan Merchant",
+        "Unburdened Dockhand (Basketless)"
+      ],
+      "reviewNote": "Blender strict audit PASS, UE5 audit PASS (76 bones, 0 P0), live Simulate verified. Wired in S08HeroesV2.json behind opt-in Next Level graphics setting."
+    },
+    {
+      "id": "dr-jekyll-modular",
+      "assetId": "ASSET-DR-JEKYLL-001",
+      "heroKey": "dr-jekyll",
+      "fighterKey": "DrJekyll",
+      "fighterName": "Dr. Jekyll",
+      "role": "hero",
+      "reviewStatus": "pending-validation",
+      "ueRoot": "/Game/Experiments/DrJekyllModular",
+      "ueLevel": "/Game/Experiments/DrJekyllModular/L_DrJekyllModularShowcase",
+      "skins": [
+        "Classic Victorian",
+        "Aristocrat",
+        "Lab Coatless"
+      ],
+      "reviewNote": "Awaiting strict blend_qa_audit.json and ue5_qa_audit.json (0 P0) before approval into Next Level graphics tier."
+    },
+    {
+      "id": "angel-modular",
+      "assetId": "ASSET-ANGEL-001",
+      "heroKey": "angel",
+      "fighterKey": "Angel",
+      "fighterName": "Angel",
+      "role": "hero",
+      "reviewStatus": "pending-validation",
+      "ueRoot": "/Game/Experiments/AngelModular",
+      "ueLevel": "/Game/Experiments/AngelModular/L_AngelModularShowcase",
+      "skins": [
+        "Sunnydale Trench",
+        "Angelus Blood Noir",
+        "L.A. Investigations (Coatless)"
+      ],
+      "reviewNote": "Hybrid rapid roster-sculpt modular prototype (tools/art/rapid_modular/tripo_modular_kit.py, ~1m52s repeatable compute): 1:1 concept-faithful Head+GlossyEyes+TallSpikyHair, Structured Popped-Collar Men's Leather Trench Coat (4K/2K PBR + symmetric A-pose sleeves + unified upper weights), and Diamond-Crossguard Broadsword from Angel's h2-tripo GLB + 69-bone MPFB2 CC0 rig/hands + 360-deg Fab Shirt/Leather-Trousers/Boots + 7 retargeted Fab combat clips (118.6k tris, 5 wearable parts, Socket_HandR_Sword @ 0.0 cm, US08ContactAnimNotify @ 0.3333s, M_FabPBR_V2 + native CPD 12/13/14, studio + Marmoreal 55-deg verified). Zero reuse of other heroes. Wired in S08HeroesV2.json & DefaultGame.ini."
+    },
+    {
+      "id": "ancient-leshen-modular",
+      "assetId": "ASSET-ANCIENT-LESHEN-001",
+      "heroKey": "ancient-leshen",
+      "fighterKey": "AncientLeshen",
+      "fighterName": "Ancient Leshen",
+      "role": "hero",
+      "reviewStatus": "approved",
+      "reviewedBy": "blind-qa-8x-ship+stage6-3r",
+      "reviewedAt": "2026-12-10",
+      "ueRoot": "/Game/Experiments/AncientLeshenModular",
+      "ueLevel": "/Game/Experiments/AncientLeshenModular/L_AncientLeshenModularShowcase",
+      "skins": [
+        "Ancient Forest",
+        "Winter Frostwood",
+        "Ashen Blight"
+      ],
+      "reviewNote": "Hybrid rapid-modular forest spirit (tools/art/rapid_modular/tripo_modular_kit.py, 2m31s repeatable compute): 186,001 tris, 69-bone MPFB2 CC0 rig, 8 LOD0-locked SKs + 4 SMs (incl. 3 perched Fab crows & Z=[0,11.8]cm slate plinth above TeamRing), 7 combat clips @ 24fps (Idle 56f, LungeAttack Contact @ 0.3333s), 49/49 never_stream textures, 4 sockets @ 0.0cm, native CPD 12/13/14 (.t3d graph verified), 8 consecutive zero-hint blind visual QA SHIPs (peak 9.1/10), 18/18 Stage 6 findings resolved, 5/5 UE5 Automation PASS, 42 ElevenLabs VO + 4 stings + 6 ElevenLabs SFX (DTH-ANCIENTLESHEN, FX-LESHEN-CROWS, FX-LESHEN-HEART). Zero reuse of other heroes. Wired in S08HeroesV2.json & DefaultGame.ini."
+    },
+    {
+      "id": "muhammad-ali-modular",
+      "assetId": "ASSET-MUHAMMAD-ALI-001",
+      "heroKey": "muhammad-ali",
+      "fighterKey": "MuhammadAli",
+      "fighterName": "Muhammad Ali",
+      "role": "hero",
+      "reviewStatus": "approved",
+      "reviewedBy": "blind-qa-r38-ship-8.94",
+      "reviewedAt": "2026-12-11",
+      "ueRoot": "/Game/Experiments/MuhammadAliModular",
+      "ueLevel": "/Game/Experiments/MuhammadAliModular/L_MuhammadAliModularShowcase",
+      "skins": [
+        "The Greatest (Classic Ring)",
+        "Rumble in the Jungle (Championship Gold)",
+        "5th Street Gym (Sparring)"
+      ],
+      "reviewNote": "0% Tripo body, 0% cross-hero reuse, 100% real UE 5.9 MetaHuman body & face (MHC_AliBoxer_Body_LOD0 + Head_LOD1, 92/92 watertight collar weld, Lookdev_UHM 4K dermal pores, Burley MSM_SUBSURFACE_PROFILE) + Blender 5.2 Procedural Hair Nodes (4C coiled hair cards + 64 3D brow cards + upper lashes) + 7 Fab.com Motifect boxing clips @ 24fps (LungeAttack Contact @ 0.2917s) + Cloth-Sim Rumble terrycloth ring towel & conformal MetaHuman-cloned cotton hand wraps over 5-finger hands + 2-tier Z=[0,21.0]cm slate plinth. 8 LOD0-locked meshes, 47/47 never_stream textures, hand.R socket @ 0.0cm, native CPD 12/13/14 graph-verified, blend_qa_audit.json PASS (0 P0), ue5_qa_audit.json PASS (0 P0, 0 missing uassets), live 55-deg Marmoreal board verified, and cold zero-hint blind AAA QA R38 SHIP @ 8.94/10 (0 P0). Wired in S08HeroesV2.json."
+    }
+  ]
+}

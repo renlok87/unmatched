@@ -1,0 +1,162 @@
+{
+  "status": "PASS",
+  "verdict": "PASS",
+  "p0_issues": [],
+  "hero": "MuhammadAli",
+  "asset_id": "ASSET-MUHAMMAD-ALI-001",
+  "tripo_body_pct": 0,
+  "project_hero_reuse_pct": 0,
+  "body": "/Game/Experiments/MuhammadAliModular/Meshes/SK_MuhammadAli_Body",
+  "skeleton": "/Game/Experiments/MuhammadAliModular/Meshes/SK_MuhammadAli_Body_Skeleton.SK_MuhammadAli_Body_Skeleton",
+  "master_material": "/Game/Experiments/MuhammadAliModular/Materials/M_MuhammadAliPBR_V2.M_MuhammadAliPBR_V2",
+  "cpd_bindings": {
+    "expression_count": 50,
+    "cpd_indices": {
+      "CPD_HitTint": 12,
+      "CPD_Dissolve": 13,
+      "CPD_DissolveStyle": 14
+    },
+    "verified_by_graph": true
+  },
+  "figure_top_uu": 214.04,
+  "bounds_top_uu": 214.04,
+  "live_hair_max_z_cm": 214.04,
+  "pedestal_bounds_z_cm": [
+    0.0,
+    21.0
+  ],
+  "modular_scale": 0.4111,
+  "hand_r_socket_verified": true,
+  "live_socket_readback": {
+    "sockets": {
+      "hand.R": {
+        "parent_bone": "hand_r",
+        "live_readback_error_cm": 0.0
+      }
+    },
+    "max_error_cm": 0.0
+  },
+  "max_socket_readback_error_cm": 0.0,
+  "lod0_locked_meshes": {
+    "SK_Body": 1,
+    "SM_Pedestal": 1,
+    "SK_Hair": 1,
+    "SK_Trunks": 1,
+    "SK_Gloves": 1,
+    "SK_Boots": 1,
+    "SK_Towel": 1,
+    "SK_HandWraps": 1
+  },
+  "textures_never_stream_verified": 47,
+  "parts_verified": [
+    "Hair",
+    "Trunks",
+    "Gloves",
+    "Boots",
+    "Towel",
+    "HandWraps"
+  ],
+  "props_verified": [],
+  "clips_verified": {
+    "Idle": 2.5,
+    "Walk": 1.0,
+    "LungeAttack": 0.6667,
+    "HitReact": 0.8333,
+    "DeathSettle": 1.3333,
+    "DefenseBlock": 1.0,
+    "Victory": 1.5
+  },
+  "lunge_contact_notify_sec": [
+    0.2917
+  ],
+  "skins_verified": [
+    {
+      "id": "classic",
+      "displayName": "The Greatest (Classic Ring)",
+      "hiddenParts": [
+        "Towel",
+        "HandWraps"
+      ],
+      "materials_verified": 22
+    },
+    {
+      "id": "rumble_gold",
+      "displayName": "Rumble in the Jungle (Championship Gold)",
+      "hiddenParts": [
+        "HandWraps"
+      ],
+      "materials_verified": 22
+    },
+    {
+      "id": "gym_5th_street",
+      "displayName": "5th Street Gym (Sparring)",
+      "hiddenParts": [
+        "Gloves",
+        "Towel"
+      ],
+      "materials_verified": 22
+    }
+  ],
+  "live_skin_and_cpd_runtime_verified": {
+    "skins_tested": {
+      "classic": {
+        "slots_bound": 22,
+        "visible_parts": 4,
+        "visible_props": 0
+      },
+      "rumble_gold": {
+        "slots_bound": 22,
+        "visible_parts": 5,
+        "visible_props": 0
+      },
+      "gym_5th_street": {
+        "slots_bound": 22,
+        "visible_parts": 4,
+        "visible_props": 0
+      }
+    },
+    "cpd_12_13_14_written": true
+  },
+  "renders_verified": {
+    "01_turnaround_4views.png": {
+      "width": 1920,
+      "height": 1080,
+      "bytes": 3090912
+    },
+    "02_closeup_head_hands.png": {
+      "width": 1920,
+      "height": 1920,
+      "bytes": 4419821
+    },
+    "03_animations_strip.png": {
+      "width": 2048,
+      "height": 620,
+      "bytes": 1624447
+    },
+    "04_skins_strip.png": {
+      "width": 1920,
+      "height": 1080,
+      "bytes": 3090912
+    },
+    "05_combat_vfx_hittint_dissolve.png": {
+      "width": 1920,
+      "height": 1080,
+      "bytes": 3090912
+    },
+    "06_marmoreal_board_55deg.png": {
+      "width": 1920,
+      "height": 1080,
+      "bytes": 4252804
+    }
+  },
+  "git_hygiene": {
+    "protected_clean": true,
+    "checked": [
+      "unreal/Unmatched/Content/S08/Maps/S08Arena.umap",
+      ".agents/skills/character-model-polish/scripts/modular_common_ue5.py"
+    ]
+  },
+  "uasset_refs_total": 81,
+  "uasset_refs_unique": 55,
+  "uasset_refs_missing": 0
+}
