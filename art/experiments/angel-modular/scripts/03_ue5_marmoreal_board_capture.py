@@ -196,12 +196,12 @@ def main():
     rim_w.light_component.set_editor_property("cast_shadows", False)
     _set_light_channels(rim_w.light_component, True, False)
 
-    # Dedicated hero/plinth-only (Channel 0) 38-deg slate bevel catchlight so ALL 5 dark-charcoal beveled plinth rims gleam crisply off black Marmoreal rings!
+    # Dedicated hero/plinth-only (Channel 0) 38-deg slate bevel catchlight so ALL 5 weathered basalt plinth rims gleam crisply off black Marmoreal rings!
     plinth_rim = u.EditorLevelLibrary.spawn_actor_from_class(
         u.DirectionalLight, u.Vector(0, 0, 420), u.Rotator(pitch=-38.0, yaw=142.0, roll=0.0)
     )
     plinth_rim.set_actor_label("Board_PlinthBevelCatchlight")
-    plinth_rim.light_component.set_editor_property("intensity", 3.45)
+    plinth_rim.light_component.set_editor_property("intensity", 4.35)
     plinth_rim.light_component.set_editor_property("light_color", u.Color(232, 242, 255, 255))
     plinth_rim.light_component.set_editor_property("mobility", u.ComponentMobility.MOVABLE)
     plinth_rim.light_component.set_editor_property("cast_shadows", False)
@@ -315,13 +315,13 @@ def main():
         sh_a.static_mesh_component.set_cast_shadow(False)
         grp.append(sh_a)
         if mat_dir_shadow is not None:
-            # Grounded elongated directional miniature cast shadow aligned 1:1 with `key` light cast vector (-X, -Y) across Marmoreal tiles!
+            # Grounded crisp directional miniature cast shadow aligned 1:1 with `key` light cast vector (-X, -Y) across Marmoreal tiles!
             ds_a = u.EditorLevelLibrary.spawn_actor_from_class(
-                u.StaticMeshActor, u.Vector(xy[0] - 28.0, xy[1] - 28.0, 0.36), u.Rotator(pitch=0.0, yaw=-45.0, roll=0.0)
+                u.StaticMeshActor, u.Vector(xy[0] - 25.0, xy[1] - 25.0, 0.36), u.Rotator(pitch=0.0, yaw=-45.0, roll=0.0)
             )
             ds_a.set_actor_label(f"{label}_DirCastShadow")
             ds_a.static_mesh_component.set_static_mesh(plane_sm)
-            ds_a.set_actor_scale3d(u.Vector(0.84, 1.52, 1.0))
+            ds_a.set_actor_scale3d(u.Vector(0.74, 1.46, 1.0))
             ds_a.static_mesh_component.set_material(0, mat_dir_shadow)
             ds_a.static_mesh_component.set_cast_shadow(False)
             grp.append(ds_a)

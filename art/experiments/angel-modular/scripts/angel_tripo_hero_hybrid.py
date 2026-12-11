@@ -1919,11 +1919,11 @@ def build_classic_shirt_front_only(
                 v_top9.co.z = 1.520 + (v_top9.co.z - 1.520) * 0.15
                 if v_top9.co.y > 0.02:
                     v_top9.co.y -= 0.008 * _smoothstep(0.02, 0.08, v_top9.co.y)
-        # 8-pass gentle volume-preserving Taubin fairing on Classic shirt upper V-neck collar zone (1.38..1.52) -> smooths jagged low-poly collarbone triangles in 03!
+        # 12-pass gentle volume-preserving Taubin fairing on Classic shirt upper V-neck collar zone (1.38..1.52) -> crisps crumpled viewer-left collar tip & collarbone triangles in 03!
         up_sh9 = [v for v in bm9_btn.verts if (not v.is_boundary) and 1.38 <= v.co.z <= 1.525 and v.co.y < 0.055 and len(v.link_edges) >= 3]
         if up_sh9:
-            for _ in range(8):
-                for lam9 in (0.34, -0.35):
+            for _ in range(12):
+                for lam9 in (0.36, -0.37):
                     u9_pos = []
                     for v in up_sh9:
                         avg9 = sum((e.other_vert(v).co for e in v.link_edges), Vector()) / float(len(v.link_edges))
@@ -1988,9 +1988,9 @@ def build_classic_shirt_front_only(
         # Maps onto dedicated glossy dark-horn corner [0.006..0.044, 0.006..0.044] of T_Tripo_shirt_front_BC/R (0 slot changes, razor-crisp 3D buttons in 03!)
         for ctr_b in btn_ctrs:
             n_bs = 24
-            r_out = 0.0062
-            r_in = 0.0044
-            th_b = 0.0036
+            r_out = 0.0070
+            r_in = 0.0052
+            th_b = 0.0038
             rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0010, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb1 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, -th_b*0.76, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb2 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_in, -th_b, math.sin(2*math.pi*k/n_bs)*r_in))) for k in range(n_bs)]
@@ -2303,11 +2303,11 @@ def build_hybrid_shirt(
                 v_top9.co.z = 1.520 + (v_top9.co.z - 1.520) * 0.15
                 if v_top9.co.y > 0.02:
                     v_top9.co.y -= 0.008 * _smoothstep(0.02, 0.08, v_top9.co.y)
-        # 8-pass gentle volume-preserving Taubin fairing on Classic shirt upper V-neck collar zone (1.38..1.52) -> smooths jagged low-poly collarbone triangles in 03!
+        # 12-pass gentle volume-preserving Taubin fairing on Classic shirt upper V-neck collar zone (1.38..1.52) -> crisps crumpled viewer-left collar tip & collarbone triangles in 03!
         up_sh9 = [v for v in bm9_btn.verts if (not v.is_boundary) and 1.38 <= v.co.z <= 1.525 and v.co.y < 0.055 and len(v.link_edges) >= 3]
         if up_sh9:
-            for _ in range(8):
-                for lam9 in (0.34, -0.35):
+            for _ in range(12):
+                for lam9 in (0.36, -0.37):
                     u9_pos = []
                     for v in up_sh9:
                         avg9 = sum((e.other_vert(v).co for e in v.link_edges), Vector()) / float(len(v.link_edges))
@@ -2372,9 +2372,9 @@ def build_hybrid_shirt(
         # Maps onto dedicated glossy dark-horn corner [0.006..0.044, 0.006..0.044] of T_Tripo_shirt_front_BC/R (0 slot changes, razor-crisp 3D buttons in 03!)
         for ctr_b in btn_ctrs:
             n_bs = 24
-            r_out = 0.0062
-            r_in = 0.0044
-            th_b = 0.0036
+            r_out = 0.0070
+            r_in = 0.0052
+            th_b = 0.0038
             rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0010, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb1 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, -th_b*0.76, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb2 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_in, -th_b, math.sin(2*math.pi*k/n_bs)*r_in))) for k in range(n_bs)]
