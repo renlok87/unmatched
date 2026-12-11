@@ -304,25 +304,24 @@ def main():
                 em_a.static_mesh_component.set_material(0, mi_embers)
             em_a.static_mesh_component.set_cast_shadow(False)
             grp.append(em_a)
-        # Guaranteed-visible BLEND_TRANSLUCENT tight contact AO ring (0.98 scale) grounding EVERY plinth edge onto Marmoreal!
-        # Real true-silhouette directional cast shadows from `key` (Channel 0+1) project cleanly across the Channel-1 Marmoreal board tiles!
+        # Guaranteed-visible BLEND_TRANSLUCENT tight contact AO skirt + soft directional tabletop cast shadow strictly ABOVE Marmoreal board mesh (z=0.42 & 0.36)!
         sh_a = u.EditorLevelLibrary.spawn_actor_from_class(
-            u.StaticMeshActor, u.Vector(xy[0], xy[1], 0.24), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0)
+            u.StaticMeshActor, u.Vector(xy[0], xy[1], 0.42), u.Rotator(pitch=0.0, yaw=0.0, roll=0.0)
         )
         sh_a.set_actor_label(f"{label}_SoftAOShadow")
         sh_a.static_mesh_component.set_static_mesh(plane_sm)
-        sh_a.set_actor_scale3d(u.Vector(0.98, 0.98, 1.0))
+        sh_a.set_actor_scale3d(u.Vector(1.06, 1.06, 1.0))
         sh_a.static_mesh_component.set_material(0, mat_soft_shadow)
         sh_a.static_mesh_component.set_cast_shadow(False)
         grp.append(sh_a)
         if mat_dir_shadow is not None:
-            # Subtle soft directional penumbra reinforcement aligned 1:1 with `key` light cast vector (-X, -Y) right next to plinth base!
+            # Grounded elongated directional miniature cast shadow aligned 1:1 with `key` light cast vector (-X, -Y) across Marmoreal tiles!
             ds_a = u.EditorLevelLibrary.spawn_actor_from_class(
-                u.StaticMeshActor, u.Vector(xy[0] - 24.0, xy[1] - 24.0, 0.18), u.Rotator(pitch=0.0, yaw=-45.0, roll=0.0)
+                u.StaticMeshActor, u.Vector(xy[0] - 28.0, xy[1] - 28.0, 0.36), u.Rotator(pitch=0.0, yaw=-45.0, roll=0.0)
             )
             ds_a.set_actor_label(f"{label}_DirCastShadow")
             ds_a.static_mesh_component.set_static_mesh(plane_sm)
-            ds_a.set_actor_scale3d(u.Vector(0.62, 1.18, 1.0))
+            ds_a.set_actor_scale3d(u.Vector(0.84, 1.52, 1.0))
             ds_a.static_mesh_component.set_material(0, mat_dir_shadow)
             ds_a.static_mesh_component.set_cast_shadow(False)
             grp.append(ds_a)
@@ -333,7 +332,7 @@ def main():
     g2 = _spawn_board_unit("Board_Angel_Lunge",    (   8.0,  -40.0),  94.0, s1_cfg, anim_lunge, 0.333)
     g3 = _spawn_board_unit("Board_Angel_Coatless", (  96.0,   -8.0), 140.0, s3_cfg, anim_idle,  0.50)
     g4 = _spawn_board_unit("Board_Angel_Dissolve", ( -52.0,   54.0),  82.0, s1_cfg, anim_death, 0.44, diss=0.56, dstyle=1.0)
-    g5 = _spawn_board_unit("Board_Angel_Angelus",  (  52.0,   52.0), 138.0, s2_cfg, anim_idle,  0.50)
+    g5 = _spawn_board_unit("Board_Angel_Angelus",  (  52.0,   52.0), 120.0, s2_cfg, anim_idle,  0.50)
 
     # Clean -55 deg gameplay framing centered squarely on all 5 full miniatures (ZERO bottom-row cropping, ZERO clipped swords, ZERO stray edge ladders!)
     shots = [

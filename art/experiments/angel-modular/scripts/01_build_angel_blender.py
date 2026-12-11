@@ -223,10 +223,10 @@ def prepare_fresh_body_textures() -> Dict[str, str]:
     slate_top_v = np.clip(0.295 + h_slate_step * 0.042 - top_fiss * 0.052 - boot_ao * 0.58 + micro_gr * 0.30, 0.210, 0.375)
     slate_side_v = np.clip(0.315 + h_slate_step * 0.040 - top_fiss * 0.044 + micro_gr * 0.30, 0.230, 0.390)
     slate_v = np.where(v_p > 0.155, slate_top_v, slate_side_v)
-    # Exact UV radius of r_top=0.422m is 0.422/1.24 = 0.340! Paint crisp carved bevel highlight right at r_cap=0.334 & side upper bevel v_p=0.098!
-    rim_wear = np.where(v_p > 0.155, np.exp(-(((r_cap - 0.334) / 0.014) ** 2)) * 0.300, 0.0)
-    side_rim_wear = np.where(v_p <= 0.155, np.exp(-(((v_p - 0.098) / 0.015) ** 2)) * 0.275, 0.0)
-    slate_v = np.clip(slate_v + np.maximum(rim_wear, side_rim_wear), 0.200, 0.625)[..., None]
+    # Crisp bright weathered stone bevel rim separating ALL 5 dark basalt plinths cleanly off thick black Marmoreal ink rings in 06!
+    rim_wear = np.where(v_p > 0.155, np.exp(-(((r_cap - 0.334) / 0.015) ** 2)) * 0.560, 0.0)
+    side_rim_wear = np.where(v_p <= 0.155, np.exp(-(((v_p - 0.098) / 0.016) ** 2)) * 0.500, 0.0)
+    slate_v = np.clip(slate_v + np.maximum(rim_wear, side_rim_wear), 0.220, 0.780)[..., None]
     slate_rgb = np.clip(slate_v * np.array([1.00, 0.99, 1.01], dtype=np.float32), 0.0, 1.0)
     slate_out = TEX_DIR / "T_Angel_Pedestal_Slate_BC.png"
     _save_np_rgba_png(slate_rgb, slate_out, is_noncolor=False)
@@ -299,36 +299,34 @@ def prepare_fresh_body_textures() -> Dict[str, str]:
     fuller_ao = _gf_sw(fuller_ao.astype(np.float32), sigma=2.5)
     honed_edge = np.clip((du_bl - 0.22) / 0.14, 0.0, 1.0) * in_blade_u
     is_guard_strip = (u_f < 0.060).astype(np.float32)
-    # AUTHENTIC HAND-FORGED MEDIEVAL CARBON STEEL matching angel-front.png (subtle mottled forge patina + crisp bright honed edge micro-wear + heat-darkened fuller -> ZERO sterile mirror CG!)
-    patina_low = np.fft.ifft2(np.fft.fft2(raw_gr) * np.exp(-((sfx_m / 0.018) ** 2 + (sfy_m / 0.018) ** 2))).real.astype(np.float32)
+    # SILKY MICRO-HONED FORGED MEDIEVAL STEEL matching angel-front.png (ZERO coarse mid-frequency leopard-spot vertical streaks in 03!)
+    patina_low = np.fft.ifft2(np.fft.fft2(raw_gr) * np.exp(-((sfx_m / 0.012) ** 2 + (sfy_m / 0.012) ** 2))).real.astype(np.float32)
     patina_low = (patina_low - patina_low.mean()) / max(float(patina_low.std()), 1e-6)
-    patina_mid = np.fft.ifft2(np.fft.fft2(raw_gr) * np.exp(-((np.sqrt(sfx_m * sfx_m + sfy_m * sfy_m) - 0.048) / 0.022) ** 2)).real.astype(np.float32)
-    patina_mid = (patina_mid - patina_mid.mean()) / max(float(patina_mid.std()), 1e-6)
-    whet_cross = np.sin(v_f * 260.0 + u_f * 14.0) * 0.0018 * in_blade_u
-    edge_wear = honed_edge * np.clip(0.72 + 0.28 * patina_mid, 0.45, 1.12)
-    steel_blade_v = np.clip(0.65 + fine_grain * 0.007 + patina_low * 0.013 + patina_mid * 0.006 + whet_cross + scratch * 0.12 - fuller_ao * 0.16 + edge_wear * 0.10, 0.44, 0.84)
-    steel_guard_v = np.clip(0.60 + fine_grain * 0.010 + patina_low * 0.012 + patina_mid * 0.006 + scratch * 0.16, 0.46, 0.74)
+    whet_cross = np.sin(v_f * 320.0 + u_f * 10.0) * 0.0014 * in_blade_u
+    edge_wear = honed_edge * np.clip(0.84 + 0.16 * patina_low, 0.62, 1.08)
+    steel_blade_v = np.clip(0.67 + fine_grain * 0.004 + patina_low * 0.006 + whet_cross + scratch * 0.06 - fuller_ao * 0.15 + edge_wear * 0.11, 0.48, 0.85)
+    steel_guard_v = np.clip(0.62 + fine_grain * 0.006 + patina_low * 0.007 + scratch * 0.08, 0.48, 0.74)
     steel_v = steel_blade_v * (1.0 - is_guard_strip) + steel_guard_v * is_guard_strip
-    temper_w = np.clip(0.5 + 0.22 * patina_low, 0.0, 1.0)[..., None]
-    cool_st = np.array([0.93, 0.96, 1.01], dtype=np.float32)[None, None, :]
-    warm_st = np.array([0.98, 0.96, 0.94], dtype=np.float32)[None, None, :]
-    steel_rgb = np.clip(steel_v[..., None] * (cool_st * (1.0 - temper_w) + warm_st * temper_w), 0.42, 0.91)
+    temper_w = np.clip(0.5 + 0.14 * patina_low, 0.0, 1.0)[..., None]
+    cool_st = np.array([0.94, 0.96, 1.00], dtype=np.float32)[None, None, :]
+    warm_st = np.array([0.97, 0.96, 0.95], dtype=np.float32)[None, None, :]
+    steel_rgb = np.clip(steel_v[..., None] * (cool_st * (1.0 - temper_w) + warm_st * temper_w), 0.46, 0.90)
     sw_bc_out = TEX_DIR / "T_Angel_Sword_WeatheredSteel_BC.png"
     _save_np_rgba_png(steel_rgb, sw_bc_out, is_noncolor=False)
     out["sword_steel_bc"] = str(sw_bc_out)
     # Clean flat-ground forged steel normal (razor-straight blade reflections, ZERO wavy vertical striping in 03!)
-    h_st = (0.5 + fine_grain * 0.002 + patina_low * 0.0015 + whet_cross * 0.05 + scratch * 0.012) * (1.0 - is_guard_strip) + (0.5 + fine_grain * 0.003 + patina_low * 0.002 + scratch * 0.015) * is_guard_strip
-    st_gx = (np.roll(h_st, -1, axis=1) - np.roll(h_st, 1, axis=1)) * 0.18
-    st_gy = (np.roll(h_st, -1, axis=0) - np.roll(h_st, 1, axis=0)) * 0.18
+    h_st = (0.5 + fine_grain * 0.0012 + patina_low * 0.0010 + whet_cross * 0.03 + scratch * 0.008) * (1.0 - is_guard_strip) + (0.5 + fine_grain * 0.002 + patina_low * 0.0015 + scratch * 0.010) * is_guard_strip
+    st_gx = (np.roll(h_st, -1, axis=1) - np.roll(h_st, 1, axis=1)) * 0.14
+    st_gy = (np.roll(h_st, -1, axis=0) - np.roll(h_st, 1, axis=0)) * 0.14
     st_gz = np.ones_like(h_st)
     st_gn = np.sqrt(st_gx * st_gx + st_gy * st_gy + st_gz * st_gz)
     sw_n_rgb = np.stack([(-st_gx / st_gn) * 0.5 + 0.5, (st_gy / st_gn) * 0.5 + 0.5, (st_gz / st_gn) * 0.5 + 0.5], axis=-1)
     sw_n_out = TEX_DIR / "T_Angel_Sword_Forged_N.png"
     _save_np_rgba_png(sw_n_rgb, sw_n_out, is_noncolor=True)
     out["sword_forged_n"] = str(sw_n_out)
-    # Authentic weathered forged medieval steel roughness (0.20 honed edge, 0.28 satin flat, 0.42 fuller, 0.30 guard -> ZERO bright chrome glare or fuller specular aliasing!)
-    sw_r_blade = 0.28 + fuller_ao * 0.14 - honed_edge * 0.08 + fine_grain * 0.016 + patina_low * 0.016 + patina_mid * 0.012
-    sw_r_guard = 0.30 + fine_grain * 0.016 + patina_low * 0.015 + patina_mid * 0.010
+    # Authentic weathered forged medieval steel roughness (0.20 honed edge, 0.28 satin flat, 0.42 fuller, 0.30 guard -> ZERO streaks or aliasing!)
+    sw_r_blade = 0.28 + fuller_ao * 0.14 - honed_edge * 0.08 + fine_grain * 0.010 + patina_low * 0.010
+    sw_r_guard = 0.30 + fine_grain * 0.010 + patina_low * 0.010
     sw_r = np.clip(sw_r_blade * (1.0 - is_guard_strip) + sw_r_guard * is_guard_strip, 0.19, 0.48)
     sw_r_out = TEX_DIR / "T_Angel_Sword_Forged_R.png"
     _save_np_rgba_png(np.stack([sw_r, sw_r, sw_r], axis=-1), sw_r_out, is_noncolor=True)
@@ -4075,20 +4073,20 @@ def build_tripo_angel_hero_parts(
                             hd_nl_map[sl_y0:sl_y1, sl_x0:sl_x1] = np.maximum(hd_nl_map[sl_y0:sl_y1, sl_x0:sl_x1], nail_w)
                         if palm_f > 0.08:
                             hd_pm_map[sl_y0:sl_y1, sl_x0:sl_x1] = np.maximum(hd_pm_map[sl_y0:sl_y1, sl_x0:sl_x1], palm_f)
-    # Crisp anatomical vampire hand shading matching MetaHuman Head 1:1 (defined knuckle crests, subtle dorsal tendons, inter-knuckle creases & glossy pale-rose nails!)
-    hd_bc_clean = np.full_like(hd_bc_base, np.array([0.640, 0.578, 0.540], dtype=np.float32)[None, None, :])
-    hd_var = (hd_bc_base - np.median(hd_bc_base, axis=(0, 1), keepdims=True)) * 0.35
-    hd_bc_base = np.clip(hd_bc_clean + hd_var, 0.42, 0.78)
-    tint_r = 1.0 + 0.052 * hd_kn_map - 0.048 * hd_cr_map - 0.036 * hd_pm_map
-    tint_g = 1.0 + 0.006 * hd_kn_map - 0.056 * hd_cr_map - 0.046 * hd_pm_map
-    tint_b = 1.0 - 0.002 * hd_kn_map - 0.058 * hd_cr_map - 0.048 * hd_pm_map
+    # Unified warm-ivory matte-satin hands matching MetaHuman Head 1:1 (defined knuckle crests, subtle dorsal tendons, inter-knuckle creases & satin-rose nails — ZERO waxy plastic!)
+    hd_bc_clean = np.full_like(hd_bc_base, np.array([0.558, 0.482, 0.440], dtype=np.float32)[None, None, :])
+    hd_var = (hd_bc_base - np.median(hd_bc_base, axis=(0, 1), keepdims=True)) * 0.32
+    hd_bc_base = np.clip(hd_bc_clean + hd_var, 0.38, 0.72)
+    tint_r = 1.0 + 0.056 * hd_kn_map - 0.052 * hd_cr_map - 0.040 * hd_pm_map
+    tint_g = 1.0 + 0.008 * hd_kn_map - 0.060 * hd_cr_map - 0.048 * hd_pm_map
+    tint_b = 1.0 - 0.002 * hd_kn_map - 0.062 * hd_cr_map - 0.050 * hd_pm_map
     tint_rgb = np.stack([tint_r, tint_g, tint_b], axis=-1)
-    hd_bc = np.clip(hd_bc_base * tint_rgb, 0.36, 0.82)
-    w_nl = np.clip((hd_nl_map - 0.14) / 0.28, 0.0, 0.84)[..., None]
-    nail_pale = np.array([0.78, 0.69, 0.67], dtype=np.float32)[None, None, :]
+    hd_bc = np.clip(hd_bc_base * tint_rgb, 0.32, 0.76)
+    w_nl = np.clip((hd_nl_map - 0.14) / 0.28, 0.0, 0.86)[..., None]
+    nail_pale = np.array([0.70, 0.59, 0.56], dtype=np.float32)[None, None, :]
     hd_bc = hd_bc * (1.0 - w_nl) + nail_pale * w_nl
-    hd_hmap = np.clip(0.50 + 0.68 * hd_kn_map - 0.38 * hd_cr_map + 0.28 * w_nl[..., 0], 0.06, 0.98)
-    hd_rmap = np.clip(0.54 - 0.18 * hd_kn_map + 0.08 * hd_cr_map - 0.36 * w_nl[..., 0], 0.16, 0.74)
+    hd_hmap = np.clip(0.50 + 0.72 * hd_kn_map - 0.42 * hd_cr_map + 0.32 * w_nl[..., 0], 0.06, 0.98)
+    hd_rmap = np.clip(0.66 - 0.12 * hd_kn_map + 0.08 * hd_cr_map - 0.40 * w_nl[..., 0], 0.22, 0.78)
     hgx = (np.roll(hd_hmap, -1, axis=1) - np.roll(hd_hmap, 1, axis=1)) * 16.5
     hgy = (np.roll(hd_hmap, -1, axis=0) - np.roll(hd_hmap, 1, axis=0)) * 16.5
     hgz = np.ones_like(hd_hmap)
@@ -4208,14 +4206,14 @@ def build_tripo_angel_hero_parts(
             if any(g.group == t1_vg.index and g.weight > 0.05 for g in new_body.data.vertices[vi].groups)
             and any(g.group == hr_vg.index and g.weight > 0.05 for g in new_body.data.vertices[vi].groups)
         ]
-        # Expand 2 rings around thumb base web
+        # Expand 3 rings around thumb base web & run 7 passes -> silky anatomical thenar web with ZERO sharp pink skin crease below crossguard!
         web_set = set(th_web_vs)
-        for _ in range(2):
+        for _ in range(3):
             for vi in list(web_set):
                 web_set.update(adj_hr.get(vi, []))
         if web_set:
             w_cur = {vi: {g.group: g.weight for g in new_body.data.vertices[vi].groups if g.weight > 1e-4} for vi in hand_vids_r}
-            for _ in range(4):
+            for _ in range(7):
                 w_nxt = dict(w_cur)
                 for vi in web_set:
                     nbs = adj_hr.get(vi, [])
@@ -4403,14 +4401,14 @@ def build_tripo_angel_hero_parts(
         du_b = (u_grid - 0.025) / 0.019
         dv_b = (v_grid - 0.025) / 0.019
         rr_b = np.sqrt(du_b * du_b + dv_b * dv_b)
-        # Subtle turned dark smoky-horn rim + recessed dish + 4 faint stitched thread holes
-        horn_base = np.array([0.058, 0.062, 0.072], dtype=np.float32)[None, None, :]
-        rim_hi = np.exp(-(((rr_b - 0.80) / 0.16) ** 2)) * 0.042
-        dish_sh = np.clip(1.0 - 0.24 * np.exp(-((rr_b / 0.52) ** 2)), 0.74, 1.0)
+        # Sculpted 3D beveled dark smoky-charcoal horn rim + subtle dish + 4 crisp thread holes (matching angel-front.png charcoal buttons — ZERO black pits!)
+        horn_base = np.array([0.235, 0.240, 0.262], dtype=np.float32)[None, None, :]
+        rim_hi = np.exp(-(((rr_b - 0.78) / 0.18) ** 2)) * 0.155
+        dish_sh = np.clip(1.0 - 0.22 * np.exp(-((rr_b / 0.50) ** 2)), 0.76, 1.0)
         holes = np.zeros_like(rr_b)
         for hx_o, hy_o in ((-0.20, -0.20), (0.20, -0.20), (-0.20, 0.20), (0.20, 0.20)):
             holes += np.exp(-(((du_b - hx_o) ** 2 + (dv_b - hy_o) ** 2) / (0.095 ** 2)))
-        btn_rgb = np.clip(horn_base * dish_sh[..., None] + rim_hi[..., None] - np.clip(holes, 0.0, 1.0)[..., None] * 0.030, 0.018, 0.18)
+        btn_rgb = np.clip(horn_base * dish_sh[..., None] + rim_hi[..., None] - np.clip(holes, 0.0, 1.0)[..., None] * 0.075, 0.095, 0.48)
         sfbc_arr[by0_b:bh_b, 0:bx1_b] = btn_rgb.astype(np.float32)
         # Clean baked jet-black inner-collar occlusion bleed pixels on T_Tripo_shirt_front_BC.png (kills dark jagged neck-collar spots in 03_face_neck.png!)
         if sk_shirt.data.uv_layers:
@@ -4436,11 +4434,11 @@ def build_tripo_angel_hero_parts(
     if sf_r_p.is_file():
         sfr_arr = _load_png_rgb_topdown(sf_r_p, is_noncolor=True)
         bh_r, bw_r, _ = sfr_arr.shape
-        # Keep matte cotton fabric >= 0.88 roughness while glossy dark horn button corner sits at 0.04 (maps to MI rmin=0.18 specular gleam!)
+        # Keep matte cotton fabric >= 0.88 roughness while sculpted smoky-horn buttons sit at satin 0.30 (kills black-mirror backdrop reflection in 03!)
         sfr_ch = np.maximum(sfr_arr[..., 1], 0.88)
         by0_r = max(0, int((1.0 - 0.058) * bh_r))
         bx1_r = min(bw_r, max(8, int(0.058 * bw_r)))
-        sfr_ch[by0_r:bh_r, 0:bx1_r] = 0.04
+        sfr_ch[by0_r:bh_r, 0:bx1_r] = 0.30
         _save_np_rgba_png(np.stack([sfr_ch, sfr_ch, sfr_ch], axis=-1).astype(np.float32), sf_r_p, is_noncolor=True)
         print("  [ClassicShirtButtonsPBR] Painted glossy obsidian-horn button UV corner (BC + R=0.04 vs matte cloth >=0.88)!", flush=True)
 
@@ -4806,7 +4804,7 @@ def _apply_sword_fist_pose(arm_obj: bpy.types.Object, left_fist: bool = False) -
         "middle_01_r": 62.0, "middle_02_r": 76.0, "middle_03_r": 48.0,
         "ring_01_r": 64.0, "ring_02_r": 70.0, "ring_03_r": 42.0,
         "pinky_01_r": 62.0, "pinky_02_r": 66.0, "pinky_03_r": 38.0,
-        "thumb_01_r": 20.0, "thumb_02_r": 28.0, "thumb_03_r": 14.0,
+        "thumb_01_r": 32.0, "thumb_02_r": 26.0, "thumb_03_r": 20.0,
     }
     splay_deg = {
         "index_01_r": 2.2,
@@ -4818,8 +4816,8 @@ def _apply_sword_fist_pose(arm_obj: bpy.types.Object, left_fist: bool = False) -
     axis_thumb_w = None
     if th1_db is not None:
         th1_dir = (th1_db.tail_local - th1_db.head_local).normalized()
-        # Clean +2.5mm separation between thumb tip & index middle phalanx (ZERO squished thumb-index pinch in 03!)
-        grip_target = idx_r.head_local.lerp(mid_r.head_local, 0.44) + palm_in * 0.032 + finger_dir_rest * 0.048
+        # Cross right thumb cleanly across FRONT of hilt onto index/middle phalanx (idx_r.tail_local moves -X toward fingers instead of pulling +X toward body!)
+        grip_target = idx_r.tail_local.lerp(mid_r.tail_local, 0.25) + palm_in * 0.022
         target_dir = (grip_target - th1_db.head_local).normalized()
         ax_t = th1_dir.cross(target_dir)
         if ax_t.length > 1e-4:
@@ -4873,13 +4871,13 @@ def _apply_sword_fist_pose(arm_obj: bpy.types.Object, left_fist: bool = False) -
                 "pinky_01_l": -2.5,
             }
         else:
-            # Natural relaxed weighted masculine hand matching angel-front.png (soft cohesive gravity curl, ZERO splayed claw!)
+            # Natural relaxed weighted masculine off-hand matching angel-front.png (effortless open readiness, ZERO stiff claw!)
             curl_l = {
-                "index_01_l": 26.0, "index_02_l": 30.0, "index_03_l": 20.0,
-                "middle_01_l": 32.0, "middle_02_l": 34.0, "middle_03_l": 22.0,
-                "ring_01_l": 38.0, "ring_02_l": 38.0, "ring_03_l": 24.0,
-                "pinky_01_l": 44.0, "pinky_02_l": 42.0, "pinky_03_l": 28.0,
-                "thumb_01_l": 22.0, "thumb_02_l": 18.0, "thumb_03_l": 10.0,
+                "index_01_l": 19.0, "index_02_l": 23.0, "index_03_l": 14.0,
+                "middle_01_l": 24.0, "middle_02_l": 27.0, "middle_03_l": 16.0,
+                "ring_01_l": 29.0, "ring_02_l": 31.0, "ring_03_l": 18.0,
+                "pinky_01_l": 35.0, "pinky_02_l": 34.0, "pinky_03_l": 20.0,
+                "thumb_01_l": 24.0, "thumb_02_l": 18.0, "thumb_03_l": 10.0,
             }
             splay_l = {
                 "index_01_l": -0.5,
@@ -4887,12 +4885,12 @@ def _apply_sword_fist_pose(arm_obj: bpy.types.Object, left_fist: bool = False) -
                 "ring_01_l": 0.3,
                 "pinky_01_l": 0.6,
             }
-        # Exact anatomical left-thumb opposition axis toward index middle phalanx (ZERO stiff sideways-jutting thumb!)
+        # Exact anatomical left-thumb opposition axis toward index middle phalanx (natural relaxed curved ready-hand matching angel-front.png!)
         th1_l_db = bones.get("thumb_01_l")
         axis_thumb_l_w = None
         if th1_l_db is not None:
             th1_l_dir = (th1_l_db.tail_local - th1_l_db.head_local).normalized()
-            th_tgt_l = idx_l.head_local.lerp(mid_l.head_local, 0.30) + palm_in_l * 0.028 + f_dir_l * 0.036
+            th_tgt_l = idx_l.head_local.lerp(mid_l.head_local, 0.25) + palm_in_l * 0.036 + f_dir_l * 0.044
             tgt_l_dir = (th_tgt_l - th1_l_db.head_local).normalized()
             ax_tl = th1_l_dir.cross(tgt_l_dir)
             if ax_tl.length > 1e-4:
@@ -5417,8 +5415,7 @@ def build_lunge_attack(arm_tgt: bpy.types.Object, anim_name: str = "Anim_Angel_L
             fr = arm_tgt.pose.bones.get("foot_r")
             cl = arm_tgt.pose.bones.get("calf_l")
             cr = arm_tgt.pose.bones.get("calf_r")
-            # Include BOTH feet AND kneeling knees (with 6.8cm patella/trouser radius!) so knees & shins NEVER sink into the stone plinth!
-            clear_zs = [float((arm_tgt.matrix_world @ fb.head).z) - 0.018 for fb in (fl, fr, bl, br) if fb is not None]
+            clear_zs = [float((arm_tgt.matrix_world @ fb.head).z) - 0.018 for fb in (bl, br, fl, fr) if fb is not None]
             clear_zs += [float((arm_tgt.matrix_world @ kb.head).z) - 0.068 for kb in (cl, cr) if kb is not None]
             dz_fix = (-min(clear_zs) + 0.004) if clear_zs else 0.0
             dx_fix, dy_fix = 0.0, 0.0
@@ -5666,8 +5663,7 @@ def build_dramatic_hit_react(arm_tgt: bpy.types.Object, anim_name: str = "Anim_A
             fr = arm_tgt.pose.bones.get("foot_r")
             cl = arm_tgt.pose.bones.get("calf_l")
             cr = arm_tgt.pose.bones.get("calf_r")
-            # Include BOTH feet AND kneeling knees (with 6.8cm patella/trouser radius!) so knees & shins NEVER sink into the stone plinth!
-            clear_zs = [float((arm_tgt.matrix_world @ fb.head).z) - 0.018 for fb in (fl, fr, bl, br) if fb is not None]
+            clear_zs = [float((arm_tgt.matrix_world @ fb.head).z) - 0.018 for fb in (bl, br, fl, fr) if fb is not None]
             clear_zs += [float((arm_tgt.matrix_world @ kb.head).z) - 0.068 for kb in (cl, cr) if kb is not None]
             dz_fix = (-min(clear_zs) + 0.004) if clear_zs else 0.0
             dx_fix, dy_fix = 0.0, 0.0
@@ -5855,10 +5851,11 @@ def build_vampire_death_settle(arm_tgt: bpy.types.Object, anim_name: str = "Anim
             fr = arm_tgt.pose.bones.get("foot_r")
             cl = arm_tgt.pose.bones.get("calf_l")
             cr = arm_tgt.pose.bones.get("calf_r")
-            # Include BOTH feet AND kneeling knees (with 6.8cm patella/trouser radius!) so knees & shins NEVER sink into the stone plinth!
-            clear_zs = [float((arm_tgt.matrix_world @ fb.head).z) - 0.018 for fb in (fl, fr, bl, br) if fb is not None]
-            clear_zs += [float((arm_tgt.matrix_world @ kb.head).z) - 0.068 for kb in (cl, cr) if kb is not None]
-            dz_fix = (-min(clear_zs) + 0.004) if clear_zs else 0.0
+            # EXACT combat-boot sole (-0.098m from ankle!), toe-ball (-0.048m), and kneeling patella (-0.088m) ground clearance -> ZERO plinth sinking in 05R!
+            clear_zs = [float((arm_tgt.matrix_world @ fb.head).z) - 0.098 for fb in (fl, fr) if fb is not None]
+            clear_zs += [float((arm_tgt.matrix_world @ bb.head).z) - 0.048 for bb in (bl, br) if bb is not None]
+            clear_zs += [float((arm_tgt.matrix_world @ kb.head).z) - 0.088 for kb in (cl, cr) if kb is not None]
+            dz_fix = (-min(clear_zs) + 0.012) if clear_zs else 0.0
             dx_fix, dy_fix = 0.0, 0.0
             if bl is not None and br is not None and fl is not None and fr is not None and cl is not None:
                 cpts_k = [arm_tgt.matrix_world @ b.head for b in (br, fr, cl, bl, fl)]
@@ -5873,7 +5870,7 @@ def build_vampire_death_settle(arm_tgt: bpy.types.Object, anim_name: str = "Anim
             if cp1:
                 cp1.rotation_mode = "QUATERNION"
                 # Sweep disintegrating coat tails cleanly backward-outward & ABOVE the charcoal stone plinth during the one-knee kneel!
-                cp1.rotation_quaternion = Euler((math.radians(46.0 * w_arch), math.radians(16.0 * sgn_s * w_arch), math.radians(-12.0 * sgn_s * w_arch)), "XYZ").to_quaternion()
+                cp1.rotation_quaternion = Euler((math.radians(56.0 * w_arch), math.radians(18.0 * sgn_s * w_arch), math.radians(-12.0 * sgn_s * w_arch)), "XYZ").to_quaternion()
             cp2 = arm_tgt.pose.bones.get(f"cape_{side}_02")
             if cp2:
                 cp2.rotation_mode = "QUATERNION"

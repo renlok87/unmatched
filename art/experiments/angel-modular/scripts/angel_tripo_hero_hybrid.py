@@ -819,6 +819,17 @@ def build_tripo_coat(
             w_rp = _smoothstep(0.052, 0.082, p.x) * _smoothstep(0.020, 0.055, p.y) * _smoothstep(1.500, 1.548, p.z)
             v.co.x += 0.0045 * w_rp
             v.co.y += 0.0030 * w_rp
+    # Recess inner double-walled back coat-skirt lining vertices cleanly -3.5mm INWARD (-Y) so inner wall NEVER pokes through outer leather coat back in 04R!
+    bm_c0.normal_update()
+    in_bk_vs = set()
+    for f_bk in bm_c0.faces:
+        fc_bk = f_bk.calc_center_median()
+        if fc_bk.y > 0.055 and fc_bk.z < 1.38 and f_bk.normal.y < -0.18:
+            for v_bk in f_bk.verts:
+                if not v_bk.is_boundary and v_bk.co.z > 0.16:
+                    in_bk_vs.add(v_bk)
+    for v_bk in in_bk_vs:
+        v_bk.co.y -= 0.0035
     chest_c0 = [
         v for v in bm_c0.verts
         if (not v.is_boundary)
@@ -1902,7 +1913,24 @@ def build_classic_shirt_front_only(
                             if uv_fb is not None:
                                 lp_e[uv9_b].uv = uv_fb
 
-        # Watertight 3.5mm SOLID 2-sided dark-charcoal inner collar backing gussets (strictly tucked inside upturned coat collar |x|<=0.090, sloped top z<=1.546 -> ZERO outer collar tab!)
+        # Trim/tuck any ragged upper Classic shirt collar tips strictly below upturned coat collar (z <= 1.524 -> KILLS bright pale-grey collar sliver behind Angel's jaw in 03!)
+        for v_top9 in bm9_btn.verts:
+            if v_top9.co.z > 1.520:
+                v_top9.co.z = 1.520 + (v_top9.co.z - 1.520) * 0.15
+                if v_top9.co.y > 0.02:
+                    v_top9.co.y -= 0.008 * _smoothstep(0.02, 0.08, v_top9.co.y)
+        # 8-pass gentle volume-preserving Taubin fairing on Classic shirt upper V-neck collar zone (1.38..1.52) -> smooths jagged low-poly collarbone triangles in 03!
+        up_sh9 = [v for v in bm9_btn.verts if (not v.is_boundary) and 1.38 <= v.co.z <= 1.525 and v.co.y < 0.055 and len(v.link_edges) >= 3]
+        if up_sh9:
+            for _ in range(8):
+                for lam9 in (0.34, -0.35):
+                    u9_pos = []
+                    for v in up_sh9:
+                        avg9 = sum((e.other_vert(v).co for e in v.link_edges), Vector()) / float(len(v.link_edges))
+                        u9_pos.append((v, v.co + (avg9 - v.co) * lam9))
+                    for v, np9_v in u9_pos:
+                        v.co = np9_v
+        # Watertight 3.5mm SOLID 2-sided dark-charcoal inner collar backing gussets strictly tucked low inside upturned coat collar (|x|<=0.072, z<=1.514 -> ZERO pale rim behind jaw in 03!)
         for sgn_g in (-1.0, 1.0):
             for y_off_g, want_ny_neg in ((0.0, True), (0.0045, False)):
                 g_cols = 4
@@ -1913,10 +1941,10 @@ def build_classic_shirt_front_only(
                     row_g = []
                     for ci in range(g_cols):
                         tx = ci / float(g_cols - 1)
-                        xv = sgn_g * (0.042 + tx * 0.048)
-                        z_top_g = 1.548 - 0.022 * tx
-                        zv = 1.432 + tz * (z_top_g - 1.432)
-                        yv = 0.016 + y_off_g + 0.014 * tx + 0.008 * tz
+                        xv = sgn_g * (0.040 + tx * 0.032)
+                        z_top_g = 1.514 - 0.020 * tx
+                        zv = 1.430 + tz * (z_top_g - 1.430)
+                        yv = 0.018 + y_off_g + 0.012 * tx + 0.006 * tz
                         row_g.append(bm9_btn.verts.new((xv, yv, zv)))
                     g_grid.append(row_g)
                 for ri in range(g_rows - 1):
@@ -1937,7 +1965,7 @@ def build_classic_shirt_front_only(
                             pass
 
         p9_front_c = [v.co.copy() for v in bm9_btn.verts if abs(v.co.x) < 0.024 and v.co.y < -0.05 and 1.04 <= v.co.z <= 1.36]
-        # Flatten Tripo's oversized 18mm baked button bosses smoothly back to placket plane BEFORE seating sleek 10.4mm tailored dress-shirt buttons!
+        # Flatten Tripo's oversized baked button bosses cleanly behind placket plane & seat proud 12.4mm 3D beveled horn buttons STRICTLY IN FRONT OF cloth (KILLS cloth-swallowed black-hole donuts in 03!)
         btn_ctrs: List[Vector] = []
         for bz_t in (1.320, 1.234, 1.156, 1.075):
             near_pts = [p for p in p9_front_c if abs(p.z - bz_t) < 0.015]
@@ -1948,10 +1976,13 @@ def build_classic_shirt_front_only(
             base_y = (sum(sur_ys) / len(sur_ys)) if sur_ys else (pk.y + 0.004)
             for v in bm9_btn.verts:
                 d_b = math.hypot(v.co.x - pk.x, v.co.z - pk.z)
-                if d_b < 0.0145 and v.co.y < base_y:
-                    w_fl = 1.0 - _smoothstep(0.004, 0.0145, d_b)
-                    v.co.y = v.co.y * (1.0 - 0.85 * w_fl) + base_y * (0.85 * w_fl)
-            btn_ctrs.append(Vector((pk.x, base_y - 0.0018, pk.z)))
+                if d_b < 0.0155 and v.co.y < base_y + 0.001:
+                    w_fl = 1.0 - _smoothstep(0.003, 0.0155, d_b)
+                    v.co.y = v.co.y * (1.0 - 0.92 * w_fl) + (base_y + 0.0012) * (0.92 * w_fl)
+            # Re-measure exact frontmost cloth Y at button disc so button base rb0 sits STRICTLY proud (-1.8mm) in front of cloth!
+            post_ys = [v.co.y for v in bm9_btn.verts if v.co.y < -0.05 and math.hypot(v.co.x - pk.x, v.co.z - pk.z) < 0.011]
+            cloth_front_y = min(post_ys) if post_ys else base_y
+            btn_ctrs.append(Vector((pk.x, cloth_front_y - 0.0018, pk.z)))
 
         # Seat 4 crisp physical 12.4mm (r_out=6.2mm, proud 3.6mm bevel!) glossy obsidian-horn 3D buttons with NON-DEGENERATE circular UV disks!
         # Maps onto dedicated glossy dark-horn corner [0.006..0.044, 0.006..0.044] of T_Tripo_shirt_front_BC/R (0 slot changes, razor-crisp 3D buttons in 03!)
@@ -1963,16 +1994,19 @@ def build_classic_shirt_front_only(
             rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0010, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb1 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, -th_b*0.76, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb2 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_in, -th_b, math.sin(2*math.pi*k/n_bs)*r_in))) for k in range(n_bs)]
-            v_bc = bm9_btn.verts.new(ctr_b + Vector((0.0, -th_b*0.82, 0.0)))
+            # Gently convex/domed button cap (-th_b * 1.05) + outward -Y normal_update() -> 100% KILLS inverted black crater holes in 03!
+            v_bc = bm9_btn.verts.new(ctr_b + Vector((0.0, -th_b*1.05, 0.0)))
             new_bfs = []
             for k in range(n_bs):
                 kn = (k + 1) % n_bs
                 new_bfs.append(bm9_btn.faces.new((rb0[k], rb0[kn], rb1[kn], rb1[k])))
                 new_bfs.append(bm9_btn.faces.new((rb1[k], rb1[kn], rb2[kn], rb2[k])))
-                new_bfs.append(bm9_btn.faces.new((rb2[k], rb2[kn], v_bc)))
+                new_bfs.append(bm9_btn.faces.new((rb2[kn], rb2[k], v_bc)))
+            bm9_btn.normal_update()
             for bf in new_bfs:
                 bf.material_index = 0
                 bf.smooth = True
+                bf.normal_update()
                 if bf.normal.y > 0.0:
                     bf.normal_flip()
                 for lp in bf.loops:
@@ -2263,7 +2297,24 @@ def build_hybrid_shirt(
                             if uv_fb is not None:
                                 lp_e[uv9_b].uv = uv_fb
 
-        # Watertight 3.5mm SOLID 2-sided dark-charcoal inner collar backing gussets (strictly tucked inside upturned coat collar |x|<=0.090, sloped top z<=1.546 -> ZERO outer collar tab!)
+        # Trim/tuck any ragged upper Classic shirt collar tips strictly below upturned coat collar (z <= 1.524 -> KILLS bright pale-grey collar sliver behind Angel's jaw in 03!)
+        for v_top9 in bm9_btn.verts:
+            if v_top9.co.z > 1.520:
+                v_top9.co.z = 1.520 + (v_top9.co.z - 1.520) * 0.15
+                if v_top9.co.y > 0.02:
+                    v_top9.co.y -= 0.008 * _smoothstep(0.02, 0.08, v_top9.co.y)
+        # 8-pass gentle volume-preserving Taubin fairing on Classic shirt upper V-neck collar zone (1.38..1.52) -> smooths jagged low-poly collarbone triangles in 03!
+        up_sh9 = [v for v in bm9_btn.verts if (not v.is_boundary) and 1.38 <= v.co.z <= 1.525 and v.co.y < 0.055 and len(v.link_edges) >= 3]
+        if up_sh9:
+            for _ in range(8):
+                for lam9 in (0.34, -0.35):
+                    u9_pos = []
+                    for v in up_sh9:
+                        avg9 = sum((e.other_vert(v).co for e in v.link_edges), Vector()) / float(len(v.link_edges))
+                        u9_pos.append((v, v.co + (avg9 - v.co) * lam9))
+                    for v, np9_v in u9_pos:
+                        v.co = np9_v
+        # Watertight 3.5mm SOLID 2-sided dark-charcoal inner collar backing gussets strictly tucked low inside upturned coat collar (|x|<=0.072, z<=1.514 -> ZERO pale rim behind jaw in 03!)
         for sgn_g in (-1.0, 1.0):
             for y_off_g, want_ny_neg in ((0.0, True), (0.0045, False)):
                 g_cols = 4
@@ -2274,10 +2325,10 @@ def build_hybrid_shirt(
                     row_g = []
                     for ci in range(g_cols):
                         tx = ci / float(g_cols - 1)
-                        xv = sgn_g * (0.042 + tx * 0.048)
-                        z_top_g = 1.548 - 0.022 * tx
-                        zv = 1.432 + tz * (z_top_g - 1.432)
-                        yv = 0.016 + y_off_g + 0.014 * tx + 0.008 * tz
+                        xv = sgn_g * (0.040 + tx * 0.032)
+                        z_top_g = 1.514 - 0.020 * tx
+                        zv = 1.430 + tz * (z_top_g - 1.430)
+                        yv = 0.018 + y_off_g + 0.012 * tx + 0.006 * tz
                         row_g.append(bm9_btn.verts.new((xv, yv, zv)))
                     g_grid.append(row_g)
                 for ri in range(g_rows - 1):
@@ -2298,7 +2349,7 @@ def build_hybrid_shirt(
                             pass
 
         p9_front_c = [v.co.copy() for v in bm9_btn.verts if abs(v.co.x) < 0.024 and v.co.y < -0.05 and 1.04 <= v.co.z <= 1.36]
-        # Flatten Tripo's oversized 18mm baked button bosses smoothly back to placket plane BEFORE seating sleek 10.4mm tailored dress-shirt buttons!
+        # Flatten Tripo's oversized baked button bosses cleanly behind placket plane & seat proud 12.4mm 3D beveled horn buttons STRICTLY IN FRONT OF cloth (KILLS cloth-swallowed black-hole donuts in 03!)
         btn_ctrs: List[Vector] = []
         for bz_t in (1.320, 1.234, 1.156, 1.075):
             near_pts = [p for p in p9_front_c if abs(p.z - bz_t) < 0.015]
@@ -2309,10 +2360,13 @@ def build_hybrid_shirt(
             base_y = (sum(sur_ys) / len(sur_ys)) if sur_ys else (pk.y + 0.004)
             for v in bm9_btn.verts:
                 d_b = math.hypot(v.co.x - pk.x, v.co.z - pk.z)
-                if d_b < 0.0145 and v.co.y < base_y:
-                    w_fl = 1.0 - _smoothstep(0.004, 0.0145, d_b)
-                    v.co.y = v.co.y * (1.0 - 0.85 * w_fl) + base_y * (0.85 * w_fl)
-            btn_ctrs.append(Vector((pk.x, base_y - 0.0018, pk.z)))
+                if d_b < 0.0155 and v.co.y < base_y + 0.001:
+                    w_fl = 1.0 - _smoothstep(0.003, 0.0155, d_b)
+                    v.co.y = v.co.y * (1.0 - 0.92 * w_fl) + (base_y + 0.0012) * (0.92 * w_fl)
+            # Re-measure exact frontmost cloth Y at button disc so button base rb0 sits STRICTLY proud (-1.8mm) in front of cloth!
+            post_ys = [v.co.y for v in bm9_btn.verts if v.co.y < -0.05 and math.hypot(v.co.x - pk.x, v.co.z - pk.z) < 0.011]
+            cloth_front_y = min(post_ys) if post_ys else base_y
+            btn_ctrs.append(Vector((pk.x, cloth_front_y - 0.0018, pk.z)))
 
         # Seat 4 crisp physical 12.4mm (r_out=6.2mm, proud 3.6mm bevel!) glossy obsidian-horn 3D buttons with NON-DEGENERATE circular UV disks!
         # Maps onto dedicated glossy dark-horn corner [0.006..0.044, 0.006..0.044] of T_Tripo_shirt_front_BC/R (0 slot changes, razor-crisp 3D buttons in 03!)
@@ -2324,16 +2378,19 @@ def build_hybrid_shirt(
             rb0 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, 0.0010, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb1 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_out, -th_b*0.76, math.sin(2*math.pi*k/n_bs)*r_out))) for k in range(n_bs)]
             rb2 = [bm9_btn.verts.new(ctr_b + Vector((math.cos(2*math.pi*k/n_bs)*r_in, -th_b, math.sin(2*math.pi*k/n_bs)*r_in))) for k in range(n_bs)]
-            v_bc = bm9_btn.verts.new(ctr_b + Vector((0.0, -th_b*0.82, 0.0)))
+            # Gently convex/domed button cap (-th_b * 1.05) + outward -Y normal_update() -> 100% KILLS inverted black crater holes in 03!
+            v_bc = bm9_btn.verts.new(ctr_b + Vector((0.0, -th_b*1.05, 0.0)))
             new_bfs = []
             for k in range(n_bs):
                 kn = (k + 1) % n_bs
                 new_bfs.append(bm9_btn.faces.new((rb0[k], rb0[kn], rb1[kn], rb1[k])))
                 new_bfs.append(bm9_btn.faces.new((rb1[k], rb1[kn], rb2[kn], rb2[k])))
-                new_bfs.append(bm9_btn.faces.new((rb2[k], rb2[kn], v_bc)))
+                new_bfs.append(bm9_btn.faces.new((rb2[kn], rb2[k], v_bc)))
+            bm9_btn.normal_update()
             for bf in new_bfs:
                 bf.material_index = 0
                 bf.smooth = True
+                bf.normal_update()
                 if bf.normal.y > 0.0:
                     bf.normal_flip()
                 for lp in bf.loops:
