@@ -106,7 +106,7 @@ bool FS08HuntsmanVoiceRuntimeTest::RunTest(const FString&) {
   const double Start = FPlatformTime::Seconds();
   TWeakObjectPtr<AS08FlowGameMode> Weak(Board);
   AddCommand(new FFunctionLatentCommand([this, Weak, Plan, Start, OwnerId, Output, Original, bRu,
-                                         Next = .4, Index = 0]() mutable {
+                                         Next = .4, Index = 0, bWaitForEnd = false]() mutable {
     AS08FlowGameMode* M = Weak.Get();
     if (!M || !M->AudioDirector) {
       AddError(TEXT("lost the audio test world"));
@@ -115,6 +115,19 @@ bool FS08HuntsmanVoiceRuntimeTest::RunTest(const FString&) {
     const double Elapsed = FPlatformTime::Seconds() - Start;
     if (Elapsed < Next) return false;
     US08AudioDirectorComponent& A = *M->AudioDirector;
+    // Duration is a lower bound. On a loaded machine the mixer can lag behind wall time.
+    // Wait for the component's actual completion and leave a quiet tail before the next take or stop.
+    if (bWaitForEnd) {
+      if (A.VoAudio && A.VoAudio->IsPlaying()) {
+        if (Elapsed < Next + 8.0) return false;
+        AddError(Plan[Index - 1].Line.Id + TEXT(" did not finish playing"));
+        Index = Plan.Num();
+      } else {
+        Next = Elapsed + .38;
+        bWaitForEnd = false;
+        return false;
+      }
+    }
     if (Index == Plan.Num()) {
       M->StopAudioRecording(TEXT("huntsman-vo"));
       M->StopMatchVoice(TEXT("huntsman-vo"));
@@ -158,15 +171,27 @@ bool FS08HuntsmanVoiceRuntimeTest::RunTest(const FString&) {
         if (D.SoundClass != TEXT("VO") || D.BankId != TEXT("REPLY")) continue;
         TestTrue(TEXT("delayed answer after the call on the correct side"), D.Tag == TEXT("HUNTSMAN") &&
                  D.bAnswer && D.VoiceOwnerId == OwnerId && D.DueMs > M->NowMs() + Take.Seconds * 1000);
-        // Ordinary benchmark ticks intentionally suppress VO. Dispatch it in our next test tick.
-        D.DueMs = MAX_int64;
+        // Simulate a due time reached before the audio hardware has finished the call.
+        D.DueMs = M->NowMs();
         ++Queued;
       }
       TestEqual(TEXT("one answer queued"), Queued, 1);
+      {
+        TGuardValue<bool> PlayVoice(M->bBench, false);
+        M->TickAudioRuntime();
+      }
+      FS08DelayedSound* Reply = A.DelayedSounds.FindByPredicate([&](const FS08DelayedSound& D) {
+        return D.SoundClass == TEXT("VO") && D.BankId == TEXT("REPLY") && D.VoiceOwnerId == OwnerId;
+      });
+      TestTrue(TEXT("the answer waits for actual audio completion"), Reply && A.VoAudio &&
+               A.VoAudio->IsPlaying() && A.VoAudio->GetSound() == Played);
+      // Normal benchmark ticks mute VO. Dispatch it explicitly after Red finishes.
+      if (Reply) Reply->DueMs = MAX_int64;
     }
     FS08Trace::Write(FString::Printf(TEXT("HUNTSMAN-VO take=%s seconds=%.3f start=%.3f lang=%s subtitle=%d"),
         *L.Id, Take.Seconds, Elapsed, bRu ? TEXT("ru") : TEXT("en"), Text.IsEmpty() ? 0 : 1));
-    Next = Elapsed + Take.Seconds + .38;
+    Next = Elapsed + Take.Seconds;
+    bWaitForEnd = true;
     return false;
   }));
   return true;

@@ -36,6 +36,10 @@
 #include "Widgets/Text/STextBlock.h"
 
 namespace {
+bool IsHuntsmanReply(const FS08DelayedSound& D) {
+  return D.SoundClass == TEXT("VO") && D.Tag == TEXT("HUNTSMAN") && D.BankId == TEXT("REPLY");
+}
+
 FString SpeakerName(const FString& Key, bool bRu) {
   if (Key == TEXT("ARTHUR")) return bRu ? TEXT("Король Артур")
                                         : TEXT("King Arthur");
@@ -340,6 +344,17 @@ void AS08FlowGameMode::TickAudioRuntime() {
       ++I;
       continue;
     }
+    if (IsHuntsmanReply(A.DelayedSounds[I])) {
+      // Game time can advance while the device starves. Never cut off Red or replay a stale exchange.
+      if (Now - A.DelayedSounds[I].DueMs > 1000) {
+        A.DelayedSounds.RemoveAt(I);
+        continue;
+      }
+      if (A.VoAudio && A.VoAudio->IsPlaying()) {
+        ++I;
+        continue;
+      }
+    }
     const FS08DelayedSound D = A.DelayedSounds[I];
     A.DelayedSounds.RemoveAt(I);
     if (D.SoundClass == TEXT("VO")) {
@@ -491,6 +506,8 @@ void AS08FlowGameMode::OfferVoLine(const FString& Event, const FString& SpeakerK
   A.bVoPlaying = true;
   const int32 LenMs = FMath::RoundToInt(Sound->GetDuration() * 1000.0f);
   A.Vo.Started(NowMs(), LenMs);
+  // Another audible line supersedes a pending answer to the previous speaker.
+  A.DelayedSounds.RemoveAll(IsHuntsmanReply);
   // Only an audible call can invite the sidekick. Leave a scheduled opponent introduction intact.
   if (S08AudioCues::CallsHuntsman(D.LineId) && S08AudioCues::HasHuntsmanPair(MatchState.Fighters, VoiceOwnerId) &&
       !A.DelayedSounds.ContainsByPredicate([](const FS08DelayedSound& Pending) {
