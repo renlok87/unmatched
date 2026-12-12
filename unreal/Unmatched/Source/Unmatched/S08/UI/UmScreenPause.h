@@ -75,6 +75,9 @@ struct UNMATCHED_API FUmPauseModel {
   int32 WindowMode = 1;
   FIntPoint Resolution = FIntPoint(1920, 1080);
   TArray<FIntPoint> Resolutions = {FIntPoint(1920, 1080)};
+  /** Opt-in Next Level modular AAA models in matches (off by default; hero-select showcase always keeps Flow video). */
+  bool bNextLevelModels = false;
+  TArray<FUmSettingRowModel> SkinRows;
   /** Board weather mode: auto | clear | off (auto by default). */
   FString WeatherMode = TEXT("auto");
   bool bClassS = false;
@@ -85,7 +88,8 @@ struct UNMATCHED_API FUmPauseModel {
            Language == O.Language && UiScale == O.UiScale && UiScaleMin == O.UiScaleMin && bRuleHints == O.bRuleHints &&
            KeyHints == O.KeyHints && bKeyChips == O.bKeyChips && AnimSpeed == O.AnimSpeed && bReducedMotion == O.bReducedMotion &&
            Graphics == O.Graphics && WindowMode == O.WindowMode && Resolution == O.Resolution &&
-           Resolutions == O.Resolutions && WeatherMode == O.WeatherMode &&
+           Resolutions == O.Resolutions && bNextLevelModels == O.bNextLevelModels && SkinRows == O.SkinRows &&
+           WeatherMode == O.WeatherMode &&
            bClassS == O.bClassS;
   }
 };

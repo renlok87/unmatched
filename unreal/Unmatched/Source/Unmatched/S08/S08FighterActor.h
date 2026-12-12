@@ -91,8 +91,19 @@ public:
   /** A skeletal art sculpt is shown: the isolated Medusa candidate or a -ArtPreviewHeroesV2 figure
    *  (without the flag this equals HasMedusaCandidate()). */
   bool HasArtSculpt() const { return bMedusaVisual || bHeroV2Visual; }
-  /** Wave 5c-B: a -ArtPreviewHeroesV2 figure (SK_<Hero>_H2LD / SK_Harpy_H3LD) is shown. */
+  /** Wave 5c-B: a -ArtPreviewHeroesV2 figure (SK_<Hero>_H2LD / SK_Harpy_H3LD / modular AAA figure) is shown. */
   bool IsHeroV2() const { return bHeroV2Visual; }
+  /** True when the fighter is rendered as a multi-part AAA modular figure (LeaderPose wearables + socketed props). */
+  bool IsModularFigure() const { return bModularVisual; }
+  /** Runtime 1-click modular skin switch (visibility toggles + per-slot MI overrides). False if not modular or unknown SkinId. */
+  UFUNCTION(BlueprintCallable, Category = "Unmatched|Modular")
+  bool SetModularSkin(const FString& SkinId);
+  const FString& GetActiveModularSkin() const { return ActiveModularSkinId; }
+  TArray<FString> GetModularSkinIds() const;
+  int32 GetModularPartCount() const { return ModularParts.Num(); }
+  int32 GetModularPropCount() const { return ModularProps.Num(); }
+  TArray<USkeletalMeshComponent*> GetModularPartComponents() const;
+  TArray<UStaticMeshComponent*> GetModularPropComponents() const;
   const S08HeroesV2::FHeroSpec* GetHeroV2Spec() const { return bHeroV2Visual ? HeroV2Spec : nullptr; }
   S08HeroesV2::EClip GetHeroClip() const { return HeroClip; }
   /** Yaw / uniform scale applied to the v2 figure (0 / 0 when none). */
@@ -208,7 +219,7 @@ public:
    *  ends), while an attack holds the target angle (AN-24 / AN-25) and for a dead figure (ВР-06: death never turns). */
   void ApplyRestFacing(const TCHAR* Src, bool bLegacy, const FVector& CameraPos, bool bHasEnemy,
                        const FVector& NearestEnemyPos, const FString& EnemyId);
-  /** VC C1 (ВР-VC-01): this figure's rest offset cap - S08Facing::RestMaxOffDeg of its v2 hero (Medusa 10, else 45). */
+  /** VC C1 (ВР-VC-01): resting angles also respect narrower modular caps. */
   double RestCapDeg() const;
   /** AN-24 (ВР-06): the attacker turns to face TargetWorldPos over Ms (the remaining face window): the direction to
    *  the target clamped to +-90 deg from the camera axis (S08Facing::AttackYaw, ВР-AN02 - never the back), holding
@@ -426,10 +437,28 @@ public:
   }
   bool bBenchWorldIcon = false;
 private:
+  // AAA modular hero runtime components (LeaderPose wearables + USkeletalMeshSocket props attached to ArtBody).
+  UPROPERTY()
+  TArray<TObjectPtr<USkeletalMeshComponent>> ModularParts;
+  TArray<FString> ModularPartIds;
+  UPROPERTY()
+  TArray<TObjectPtr<UStaticMeshComponent>> ModularProps;
+  TArray<FString> ModularPropIds;
+  bool bModularVisual = false;
+  FString ActiveModularSkinId;
+  FString CachedModularKey;
+  float MeshForwardYaw() const {
+    return bModularVisual && HeroV2Spec ? HeroV2Spec->Modular.ForwardYawDeg : 0.0f;
+  }
+
   bool BindFx();
   void TickHitTint();
-  /** Loads and applies the v2 figure; false (nothing changed) when an asset is missing. */
+  /** Loads and applies the v2 figure (or AAA modular figure when configured & enabled); false when an asset is missing. */
   bool ApplyHeroV2(const S08HeroesV2::FHeroSpec& Spec, const FVector& CellCenter, USkeletalMesh*& OutMesh);
+  bool ApplyHeroModular(const S08HeroesV2::FHeroSpec& Spec, const FVector& CellCenter, USkeletalMesh*& OutMesh);
+  void ClearModularComponents();
+  void ApplyModularCpdFloat(int32 Index, float Value);
+  void ApplyModularDissolve(float Progress, S08HeroesV2::EDissolveStyle Style);
   void PlayHeroClip(S08HeroesV2::EClip Clip, S08HeroesV2::EEvent Event, int32 Seq, float PlayRate = 1.0f);
   void OnHeroClipFinished();
   void OnDeathHoldFinished();

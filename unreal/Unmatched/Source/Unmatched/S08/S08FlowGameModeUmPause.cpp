@@ -25,6 +25,8 @@
 
 #include "S08ArtLook.h"
 #include "S08BoardActor.h"
+#include "S08FighterActor.h"
+#include "UI/UmWorldLayer.h"
 #include "S08DisplaySettings.h"
 #include "S08Render.h"
 #include "S08TraceLog.h"
@@ -273,7 +275,21 @@ void AS08FlowGameMode::ApplyUmPauseSetting(FName Key, const FString& Value) {
   US08UserSettings* Settings = US08UserSettings::Get();
   if (!Settings) return;
   const FString K = Key.ToString();
-  if (K == TEXT("windowMode") || K == TEXT("resolution")) {
+  if (K.StartsWith(TEXT("skin."))) {
+    if (!BoardActor) return;
+    bool bApplied = false;
+    for (const FS08BoardFighter& Fighter : BoardActor->GetFighters()) {
+      AS08FighterActor* Actor = BoardActor->FindFighterActor(Fighter.Id);
+      if (!Fighter.IsAlive() || !Actor || !Actor->IsModularFigure()) continue;
+      const S08HeroesV2::FHeroSpec* Spec = Actor->GetHeroV2Spec();
+      if (!Spec || !K.Mid(5).Equals(Spec->Key, ESearchCase::IgnoreCase)) continue;
+      if (!Actor->SetModularSkin(Value)) return;
+      Settings->ModularSkins.Add(Spec->Key, Actor->GetActiveModularSkin());
+      bApplied = true;
+    }
+    if (!bApplied) return;
+    Settings->Save();
+  } else if (K == TEXT("windowMode") || K == TEXT("resolution")) {
     FString Error;
     if (!S08Display::Apply(Key, Value, Error)) {
       FS08Trace::Write(FString::Printf(TEXT("SETTINGS refused %s=%s error=%s"), *K, *Value, *Error));
@@ -399,9 +415,30 @@ void AS08FlowGameMode::TickUmPause(const FString& Route) {
       M.bKeyChips = US08UserSettings::KeyHintsShown(M.KeyHints, Settings->CompletedMatches);
       M.AnimSpeed = S08Motion::SpeedName(Settings->GetSavedMotion().Speed);
       M.bReducedMotion = Settings->bReducedMotion;
+      M.bNextLevelModels = Settings->bNextLevelModels;
       M.WeatherMode = US08UserSettings::WeatherModeNow();
     }
     M.Language = UmPsCulture();
+    if (BoardActor && S08HeroesV2::ModularEnabled()) {
+      for (const FS08BoardFighter& Fighter : BoardActor->GetFighters()) {
+        AS08FighterActor* Actor = BoardActor->FindFighterActor(Fighter.Id);
+        if (!Fighter.IsAlive() || !Actor || !Actor->IsModularFigure()) continue;
+        const S08HeroesV2::FHeroSpec* Spec = Actor->GetHeroV2Spec();
+        if (!Spec || Spec->Modular.Skins.Num() < 2) continue;
+        FUmSettingRowModel Row;
+        Row.Key = FName(*(TEXT("skin.") + Spec->Key));
+        if (M.SkinRows.ContainsByPredicate([&](const auto& R) { return R.Key == Row.Key; })) continue;
+        Row.Label = UmWorldLayer::DisplayName(Fighter);
+        Row.Kind = EUmSettingKind::Chips;
+        for (const S08HeroesV2::FModularSkinSpec& Skin : Spec->Modular.Skins) {
+          if (Skin.LabelEn.IsEmpty() || Skin.LabelRu.IsEmpty()) break;
+          if (Actor->GetActiveModularSkin() == Skin.Id) Row.Selected = Row.Chips.Num();
+          Row.Chips.Add(FText::AsCultureInvariant(M.Language == TEXT("ru") ? Skin.LabelRu : Skin.LabelEn));
+          Row.ChipValues.Add(Skin.Id);
+        }
+        if (Row.Selected >= 0 && Row.Chips.Num() == Spec->Modular.Skins.Num()) M.SkinRows.Add(MoveTemp(Row));
+      }
+    }
     M.UiScaleMin = FMath::Min(Scale.Window.X, Scale.Window.Y) > 0 && FMath::Min(Scale.Window.X, Scale.Window.Y) < 1080 ? 100 : 75;  // ВР-62
     M.Graphics = UmPsGraphicsLevel();
     const FS08DisplaySettings Display = S08Display::Read();

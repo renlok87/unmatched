@@ -79,8 +79,9 @@ struct UNMATCHED_API FS08FigureFxChannels {
   double GetFlashMs() const { return bFlashOn ? FlashMs : 0.0; }
   const S08FigureFx::FRimPulse& GetRimPulse() const { return Rim; }
 
-  // ---- the world part: CPD writes on the bound body, the 60 Hz timer on the owner, the fig-fx traces ----
-  void Bind(AActor* InOwner, UPrimitiveComponent* InBody, const FString& InTraceId);
+  // ---- the world part: CPD writes on the bound body (+ optional modular parts/props), the 60 Hz timer on the owner ----
+  void Bind(AActor* InOwner, UPrimitiveComponent* InBody, const FString& InTraceId,
+            const TArray<UPrimitiveComponent*>* InExtras = nullptr);
   /** Start* at the world clock + Kick + the trace with the scheduled values (reduced motion read here). */
   void PlayFlash(double Ms);
   void PlayRim(const S08FigureFx::FRimPulse& Pulse);
@@ -103,6 +104,7 @@ private:
 
   TWeakObjectPtr<AActor> Owner;
   TWeakObjectPtr<UPrimitiveComponent> Body;
+  TArray<TWeakObjectPtr<UPrimitiveComponent>> ExtraPrimitives;
   FString TraceId;
   FTimerHandle Timer;
   // flash

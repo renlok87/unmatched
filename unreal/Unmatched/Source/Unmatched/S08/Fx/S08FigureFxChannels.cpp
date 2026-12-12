@@ -118,17 +118,32 @@ bool FS08FigureFxChannels::Advance(double NowS) {
   return bActive;
 }
 
-void FS08FigureFxChannels::Bind(AActor* InOwner, UPrimitiveComponent* InBody, const FString& InTraceId) {
+void FS08FigureFxChannels::Bind(AActor* InOwner, UPrimitiveComponent* InBody, const FString& InTraceId,
+                                const TArray<UPrimitiveComponent*>* InExtras) {
   Owner = InOwner;
   Body = InBody;
   TraceId = InTraceId;
+  ExtraPrimitives.Reset();
+  if (InExtras) {
+    ExtraPrimitives.Reserve(InExtras->Num());
+    for (UPrimitiveComponent* Extra : *InExtras) {
+      if (Extra && Extra != InBody) ExtraPrimitives.Add(Extra);
+    }
+  }
   // VC C3 (ВР-VC-18): the cue overlay goes on at the bind (CPD 15-17 at 0 = invisible), not at the figure's first cue -
   // set at the first cue, its pipeline compiled (PSO precache) during that cue, and the first pulse of a figure that had
   // no cue before (the enemy defender's FX-17 rim on the attacker's client) was not drawn at all. Kept, as before.
   if (!S08CombatFx::FigureCueLegacy()) {
-    if (UMeshComponent* Mesh = Cast<UMeshComponent>(InBody)) {
-      UMaterialInterface* Cue = LoadObject<UMaterialInterface>(nullptr, S08FigureFx::CueOverlayPath);
-      if (Cue && Mesh->GetOverlayMaterial() != Cue) Mesh->SetOverlayMaterial(Cue);
+    UMaterialInterface* Cue = LoadObject<UMaterialInterface>(nullptr, S08FigureFx::CueOverlayPath);
+    if (Cue) {
+      if (UMeshComponent* Mesh = Cast<UMeshComponent>(InBody)) {
+        if (Mesh->GetOverlayMaterial() != Cue) Mesh->SetOverlayMaterial(Cue);
+      }
+      for (const TWeakObjectPtr<UPrimitiveComponent>& WeakExtra : ExtraPrimitives) {
+        if (UMeshComponent* Mesh = Cast<UMeshComponent>(WeakExtra.Get())) {
+          if (Mesh->GetOverlayMaterial() != Cue) Mesh->SetOverlayMaterial(Cue);
+        }
+      }
     }
   }
 }
@@ -226,30 +241,37 @@ void FS08FigureFxChannels::Tick() {
 void FS08FigureFxChannels::Write() const {
   UPrimitiveComponent* B = Body.Get();
   if (!B) return;
-  if (S08CombatFx::FigureCueLegacy()) {
-    // -S08FigureCueLegacy: the Z-2 path - the flash and the fresnel rim inside M_UM_Figure_v2 (CPD 5-10)
-    S08HeroesV2::SetFxFlash(B, S08HeroesV2::FxFlashColor(), FlashValue);
-    S08HeroesV2::SetRim(B, RimValue, RimWidthValue);
-    return;
-  }
-  // VS-6 F2 (ВР-VS6-14, the Z-2 leftovers): the M_FX_FigureCue overlay draws the flash and the rim as a depth contour
-  // (no inner folds) from its own CPD 15-17; the opaque master keeps its CPD 5-10 at the neutral 0 (its Fix group and
-  // its shaders untouched), and a translucent overlay is not in the Lumen scene (the field keeps its light)
-  S08HeroesV2::SetFxFlash(B, S08HeroesV2::FxFlashColor(), 0.0f);
-  S08HeroesV2::SetRim(B, 0.0f, 0.0f);
-  B->SetCustomPrimitiveDataFloat(S08FigureFx::CueFlashCpdIndex, FlashValue);
-  B->SetCustomPrimitiveDataFloat(S08FigureFx::CueRimCpdIndex, RimValue);
-  B->SetCustomPrimitiveDataFloat(S08FigureFx::CueRimWidthCpdIndex, RimWidthValue);
-  if (UMeshComponent* Mesh = Cast<UMeshComponent>(B)) {
-    // AUD-P1-24: attach CueOverlay once per mesh and cache weakly (eliminates 60 Hz LoadObject per figure).
-    if ((FlashValue > 0.0f || RimValue > 0.0f) && !Mesh->GetOverlayMaterial()) {
-      static TWeakObjectPtr<UMaterialInterface> CachedCueOverlay;
-      UMaterialInterface* Cue = CachedCueOverlay.Get();
-      if (!Cue) {
-        Cue = LoadObject<UMaterialInterface>(nullptr, S08FigureFx::CueOverlayPath);
-        CachedCueOverlay = Cue;
-      }
-      if (Cue) Mesh->SetOverlayMaterial(Cue);
+  auto ApplyToPrimitive = [&](UPrimitiveComponent* Prim) {
+    if (!Prim) return;
+    if (S08CombatFx::FigureCueLegacy()) {
+      // -S08FigureCueLegacy: the Z-2 path - the flash and the fresnel rim inside M_UM_Figure_v2 (CPD 5-10)
+      S08HeroesV2::SetFxFlash(Prim, S08HeroesV2::FxFlashColor(), FlashValue);
+      S08HeroesV2::SetRim(Prim, RimValue, RimWidthValue);
+      return;
     }
+    // VS-6 F2 (ВР-VS6-14, the Z-2 leftovers): the M_FX_FigureCue overlay draws the flash and the rim as a depth contour
+    // (no inner folds) from its own CPD 15-17; the opaque master keeps its CPD 5-10 at the neutral 0 (its Fix group and
+    // its shaders untouched), and a translucent overlay is not in the Lumen scene (the field keeps its light)
+    S08HeroesV2::SetFxFlash(Prim, S08HeroesV2::FxFlashColor(), 0.0f);
+    S08HeroesV2::SetRim(Prim, 0.0f, 0.0f);
+    Prim->SetCustomPrimitiveDataFloat(S08FigureFx::CueFlashCpdIndex, FlashValue);
+    Prim->SetCustomPrimitiveDataFloat(S08FigureFx::CueRimCpdIndex, RimValue);
+    Prim->SetCustomPrimitiveDataFloat(S08FigureFx::CueRimWidthCpdIndex, RimWidthValue);
+    if (UMeshComponent* Mesh = Cast<UMeshComponent>(Prim)) {
+      // AUD-P1-24: attach CueOverlay once per mesh and cache weakly (eliminates 60 Hz LoadObject per figure).
+      if ((FlashValue > 0.0f || RimValue > 0.0f) && !Mesh->GetOverlayMaterial()) {
+        static TWeakObjectPtr<UMaterialInterface> CachedCueOverlay;
+        UMaterialInterface* Cue = CachedCueOverlay.Get();
+        if (!Cue) {
+          Cue = LoadObject<UMaterialInterface>(nullptr, S08FigureFx::CueOverlayPath);
+          CachedCueOverlay = Cue;
+        }
+        if (Cue) Mesh->SetOverlayMaterial(Cue);
+      }
+    }
+  };
+  ApplyToPrimitive(B);
+  for (const TWeakObjectPtr<UPrimitiveComponent>& WeakExtra : ExtraPrimitives) {
+    ApplyToPrimitive(WeakExtra.Get());
   }
 }

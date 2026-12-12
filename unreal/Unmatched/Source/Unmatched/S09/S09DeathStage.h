@@ -114,6 +114,15 @@ public:
   /** When the screen is due now (-1: no game over, or a hero's fall is still pending). */
   int64 DueMs(bool bHeroFallPending) const;
 
+  /** Once per match, after lethal staging and the last hero have cleared.
+   *  The gesture can use the existing second before the modal, without delaying it. */
+  bool TakeVictoryCue(int64 NowMs, bool bHeroFallPending) {
+    if (bVictoryTaken || GameOverMs < 0 || bHeroFallPending || NowMs < HeroGoneMs || NowMs < HeldStagingEndMs ||
+        (bShown && NowMs != ShownMs)) return false;
+    bVictoryTaken = true;
+    return true;
+  }
+
 private:
   int64 GameOverMs = -1;
   int64 HeroGoneMs = -1;
@@ -121,5 +130,6 @@ private:
   // run I acceptance: the latest staging end seen after GAME_OVER. The staging goes inactive on the very tick it ends,
   // which is the tick the held screen opens - the gate keeps the end so that tick still knows (and traces) the hold.
   int64 HeldStagingEndMs = -1;
+  bool bVictoryTaken = false;
   bool bShown = false;
 };

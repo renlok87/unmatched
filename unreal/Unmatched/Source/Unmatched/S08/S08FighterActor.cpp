@@ -10,6 +10,7 @@
 #include "S08IconMotion.h"
 #include "S08Render.h"
 #include "S08TraceLog.h"
+#include "S08UserSettings.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -31,10 +32,20 @@
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
+#include "Misc/PackageName.h"
 #include "UObject/ConstructorHelpers.h"
 
 namespace {
-S08HeroesV2::EDissolveStyle FighterDissolveStyle(const S08HeroesV2::FHeroSpec* Spec) {
+// Registry entries may precede their optional content pack. Reject a partial
+// assembly before showing it or applying materials from the wrong skeleton.
+template <typename T>
+T* LoadFigureAsset(const FString& Path) {
+  if (Path.IsEmpty() || !FPackageName::DoesPackageExist(FPackageName::ObjectPathToPackageName(Path))) return nullptr;
+  return LoadObject<T>(nullptr, *Path);
+}
+
+S08HeroesV2::EDissolveStyle FighterDissolveStyle(const S08HeroesV2::FHeroSpec* Spec, bool bModular = false) {
+  if (bModular) return S08HeroesV2::DissolveStyle();
   return Spec && Spec->Stage == TEXT("TabletopMetal") ? S08HeroesV2::EDissolveStyle::Fade
                                                        : S08HeroesV2::DissolveStyle();
 }
@@ -300,7 +311,11 @@ void AS08FighterActor::ApplyFighter(const FS08BoardFighter& InFighter,
       Timers.ClearTimer(DeathHideTimer);
       Timers.ClearTimer(DissolveTimer);
     }
-    S08HeroesV2::SetDissolve(ArtBody, ArtBase, 0.0f, DeathStyle);
+    if (bModularVisual) {
+      ApplyModularDissolve(0.0f, DeathStyle);
+    } else {
+      S08HeroesV2::SetDissolve(ArtBody, ArtBase, 0.0f, DeathStyle);
+    }
   }
   if (bHeroV2Visual && Fighter.Health <= 0 && (bWasOnBoard || bDeathHold)) {
     if (!bDeathHold && !bDeathDone) BeginHeroDeath();
@@ -318,6 +333,7 @@ void AS08FighterActor::ApplyFighter(const FS08BoardFighter& InFighter,
       S08HeroesV2::Find(bArtPreview, S08HeroesV2::FlagEnabled(), Fighter.Name, RosterSlug);
   USkeletalMesh* V2Mesh = nullptr;
   const bool bHeroV2 = V2Spec && ApplyHeroV2(*V2Spec, CellCenter, V2Mesh);
+  if (!bHeroV2 && bModularVisual) ClearModularComponents();
   // The candidate is a Medusa sculpt, not a substitute for Arthur, Merlin or
   // the three Harpies. Keep their honest grey blockouts in this pilot - except
   // in the opt-in -ArtPreviewAllMedusa review (ART-004 T2.2): six copies of
@@ -417,10 +433,14 @@ void AS08FighterActor::ApplyFighter(const FS08BoardFighter& InFighter,
         : (BlockoutMesh ? BlockoutMesh->GetBounds()
                         : FBoxSphereBounds(FVector::ZeroVector, FVector(15.0f, 15.0f, 27.5f), 30.0f));
     const float Scale = bVisualArt ? ArtScale : 1.0f;
-    const float Top = FMath::Max(10.0f, static_cast<float>(MeshBounds.Origin.Z + MeshBounds.BoxExtent.Z) * Scale);
-    const float Radius = FMath::Clamp(
-        0.5f * static_cast<float>(MeshBounds.BoxExtent.X + MeshBounds.BoxExtent.Y) * Scale,
-        8.0f * Scale, 20.0f * Scale);
+    const float Top = bModularVisual && HeroV2Spec
+        ? FMath::Max(10.0f, HeroV2Spec->Modular.BoundsTopUU * Scale)
+        : FMath::Max(10.0f, static_cast<float>(MeshBounds.Origin.Z + MeshBounds.BoxExtent.Z) * Scale);
+    const float Radius = bModularVisual
+        ? FMath::Clamp(0.5f * static_cast<float>(MeshBounds.BoxExtent.X + MeshBounds.BoxExtent.Y) * Scale,
+                       14.0f, 22.0f)
+        : FMath::Clamp(0.5f * static_cast<float>(MeshBounds.BoxExtent.X + MeshBounds.BoxExtent.Y) * Scale,
+                       8.0f * Scale, 20.0f * Scale);
     const float HalfHeight = FMath::Max(Radius, Top * 0.5f);
     FigureHeightUU = Top;
     ClickCapsule->SetCapsuleSize(Radius, HalfHeight);
@@ -595,7 +615,14 @@ void AS08FighterActor::ApplyFighter(const FS08BoardFighter& InFighter,
   SetActorEnableCollision(Fighter.IsAlive());
   if (bHeroV2 && Fighter.IsAlive()) {
     // AUD-P1-19: ensure dissolve/pedestal fade CPD stays at 0.0 on living/revived figures before bench override.
-    if (bRevivedFromDeath) S08HeroesV2::SetDissolve(ArtBody, ArtBase, 0.0f, FighterDissolveStyle(V2Spec));
+    if (bRevivedFromDeath) {
+      const S08HeroesV2::EDissolveStyle Style = FighterDissolveStyle(V2Spec, bModularVisual);
+      if (bModularVisual) {
+        ApplyModularDissolve(0.0f, Style);
+      } else {
+        S08HeroesV2::SetDissolve(ArtBody, ArtBase, 0.0f, Style);
+      }
+    }
     const S08HeroesV2::FClipChoice Choice = S08HeroesV2::NextClip(HeroClip, S08HeroesV2::EEvent::Spawn);
     if (Choice.bRestart) PlayHeroClip(Choice.Clip, S08HeroesV2::EEvent::Spawn, -1);
     ApplyBenchDissolve();
@@ -661,7 +688,8 @@ void AS08FighterActor::ApplyRestFacing(const TCHAR* Src, bool bLegacy, const FVe
 }
 
 double AS08FighterActor::RestCapDeg() const {
-  return S08Facing::RestMaxOffDeg(bHeroV2Visual && HeroV2Spec ? *HeroV2Spec->Key : nullptr);
+  const double Cap = S08Facing::RestMaxOffDeg(bHeroV2Visual && HeroV2Spec ? *HeroV2Spec->Key : nullptr);
+  return bModularVisual && HeroV2Spec ? FMath::Min(Cap, static_cast<double>(HeroV2Spec->Modular.RestMaxOffDeg)) : Cap;
 }
 
 void AS08FighterActor::StartFacingTurn(double WantYawDeg, double Ms) {
@@ -705,7 +733,9 @@ void AS08FighterActor::AdvanceFacingTurn(float DeltaSeconds) {
 }
 
 float AS08FighterActor::GetShownFigureYawDeg() const {
-  if (bHeroV2Visual && ArtBody) return static_cast<float>(ArtBody->GetRelativeRotation().Yaw);
+  if (bHeroV2Visual && ArtBody) {
+    return FRotator::NormalizeAxis(ArtBody->GetRelativeRotation().Yaw + MeshForwardYaw());
+  }
   if (bMedusaVisual && ArtBody) return static_cast<float>(ArtBody->GetRelativeRotation().Yaw + 90.0);
   if (bBlockoutVisible && ArtPlaceholder) return static_cast<float>(ArtPlaceholder->GetRelativeRotation().Yaw + 90.0);
   return FacingYawDeg;
@@ -774,6 +804,9 @@ void AS08FighterActor::PlayMove(const FS08MovePlan& Plan, const FS08MoveAnimPara
   MoveSeqStartMs = NowMs;
   LogicalCenter = Plan.Destination();
   bMoving = true;
+  if (bModularVisual && MovePlan.Kind != ES08MoveKind::Place) {
+    NotifyHeroAnimEvent(S08HeroesV2::EEvent::MoveStart, -1);
+  }
   if (!bArtFigureVisible) {
     // The grey mannequin has no sized click capsule: one around the box keeps the click on the logical cell.
     ClickCapsule->SetCapsuleSize(Fighter.bIsHero ? 30.0f : 25.0f, FMath::Max(30.0f, FigureHeightUU * 0.5f));
@@ -818,16 +851,23 @@ void AS08FighterActor::ApplyMovePose(const FS08MovePose& Pose) {
   ApplyFigureFacing(Pose.YawDeg, Pose.LeanDeg);
   if (MovePlan.Kind == ES08MoveKind::Place && bHeroV2Visual && HeroV2Spec && ArtBody) {
     // Place (04 §6.3): fade out on the old cell, fade in on the new one - the DE-011 dissolve MIC in its fade style.
-    if (Pose.Fade > 0.0 && !bMoveFading) {
-      if (UMaterialInterface* Mic = LoadObject<UMaterialInterface>(
-              nullptr, *S08HeroesV2::DissolveMaterialPath(*HeroV2Spec, Look))) {
-        for (int32 Slot = 0; Slot < ArtBody->GetNumMaterials(); ++Slot) ArtBody->SetMaterial(Slot, Mic);
-        ApplyHeroMaterialMids();  // AN-32: the fix rides the Place fade MIC too
-        bMoveFading = true;
+    if (bModularVisual) {
+      bMoveFading = Pose.Fade > 0.0 || bMoveFading;
+      if (bMoveFading) {
+        ApplyModularDissolve(static_cast<float>(Pose.Fade), S08HeroesV2::EDissolveStyle::Fade);
       }
-    }
-    if (bMoveFading) {
-      S08HeroesV2::SetDissolve(ArtBody, ArtBase, static_cast<float>(Pose.Fade), S08HeroesV2::EDissolveStyle::Fade);
+    } else {
+      if (Pose.Fade > 0.0 && !bMoveFading) {
+        if (UMaterialInterface* Mic = LoadObject<UMaterialInterface>(
+                nullptr, *S08HeroesV2::DissolveMaterialPath(*HeroV2Spec, Look))) {
+          for (int32 Slot = 0; Slot < ArtBody->GetNumMaterials(); ++Slot) ArtBody->SetMaterial(Slot, Mic);
+          ApplyHeroMaterialMids();  // AN-32: the fix rides the Place fade MIC too
+          bMoveFading = true;
+        }
+      }
+      if (bMoveFading) {
+        S08HeroesV2::SetDissolve(ArtBody, ArtBase, static_cast<float>(Pose.Fade), S08HeroesV2::EDissolveStyle::Fade);
+      }
     }
   }
 }
@@ -836,7 +876,9 @@ void AS08FighterActor::EndMove() {
   bMoving = false;
   if (bMoveFading) {
     bMoveFading = false;
-    if (HeroV2Spec && ArtBody) {
+    if (bModularVisual) {
+      ApplyModularDissolve(0.0f, S08HeroesV2::EDissolveStyle::Fade);
+    } else if (HeroV2Spec && ArtBody) {
       if (UMaterialInterface* BodyMi = LoadObject<UMaterialInterface>(
               nullptr, *S08HeroesV2::BodyMaterialPath(*HeroV2Spec, Look))) {
         for (int32 Slot = 0; Slot < ArtBody->GetNumMaterials(); ++Slot) ArtBody->SetMaterial(Slot, BodyMi);
@@ -844,6 +886,9 @@ void AS08FighterActor::EndMove() {
       S08HeroesV2::SetDissolve(ArtBody, ArtBase, 0.0f, S08HeroesV2::EDissolveStyle::Fade);
       ApplyHeroMaterialMids();  // AN-32: the body MI is back
     }
+  }
+  if (bModularVisual) {
+    NotifyHeroAnimEvent(S08HeroesV2::EEvent::MoveEnd, -1);
   }
   ClickCapsule->SetUsingAbsoluteLocation(false);
   ClickCapsule->SetRelativeLocation(FVector(0.0f, 0.0f, ClickCapsule->GetUnscaledCapsuleHalfHeight()));
@@ -857,10 +902,11 @@ void AS08FighterActor::EndMove() {
 void AS08FighterActor::ApplyFigureFacing(double YawDeg, double LeanDeg) {
   FacingYawDeg = static_cast<float>(YawDeg);
   FacingLeanDeg = static_cast<float>(LeanDeg);
-  // Rig v2 faces +X (its yaw is the world facing); the Medusa candidate and the ART-003 blockouts face +Y.
+  // Lean about the world-facing axis. Only the mesh needs the import correction.
   if (bHeroV2Visual) {
-    ArtBody->SetRelativeRotation(FS08MoveAnim::FigureRotation(YawDeg, LeanDeg, 0.0));
-    ArtBase->SetRelativeRotation(FRotator(0.0, YawDeg, 0.0));
+    const double Offset = -MeshForwardYaw();
+    ArtBody->SetRelativeRotation(FS08MoveAnim::FigureRotation(YawDeg, LeanDeg, Offset));
+    ArtBase->SetRelativeRotation(FRotator(0.0, YawDeg + Offset, 0.0));
   } else if (bMedusaVisual) {
     ArtBody->SetRelativeRotation(FS08MoveAnim::FigureRotation(YawDeg, LeanDeg, -90.0));
     ArtBase->SetRelativeRotation(FRotator(0.0, YawDeg - 90.0, 0.0));
@@ -873,8 +919,17 @@ void AS08FighterActor::ApplyBenchDissolve() {
   using namespace S08HeroesV2;
   const float Progress = BenchDissolveProgress();
   if (Progress < 0.0f || !HeroV2Spec || !ArtBody) return;
+  const EDissolveStyle Style = FighterDissolveStyle(HeroV2Spec, bModularVisual);
+  if (bModularVisual) {
+    ApplyModularDissolve(Progress, Style);
+    if (!bBenchDissolveTraced) {
+      bBenchDissolveTraced = true;
+      FS08Trace::Write(FString::Printf(TEXT("ARTPREVIEW dissolve bench fighter=%s progress=%.2f style=%s mi=modular-cpd"),
+                                       *Fighter.Id, Progress, DissolveStyleName(Style)));
+    }
+    return;
+  }
   const FString Path = DissolveMaterialPath(*HeroV2Spec, Look);
-  const EDissolveStyle Style = FighterDissolveStyle(HeroV2Spec);
   UMaterialInterface* Mic = LoadObject<UMaterialInterface>(nullptr, *Path);
   if (Mic) {
     for (int32 Slot = 0; Slot < ArtBody->GetNumMaterials(); ++Slot) ArtBody->SetMaterial(Slot, Mic);
@@ -889,10 +944,257 @@ void AS08FighterActor::ApplyBenchDissolve() {
   }
 }
 
+void AS08FighterActor::ClearModularComponents() {
+  // Changing the graphics setting keeps the same FHeroSpec but changes the skeleton.
+  // Never carry over the old Idle, an outstanding clip timer, or extra material slots.
+  if (bModularVisual) {
+    if (UWorld* World = GetWorld()) World->GetTimerManager().ClearTimer(HeroClipTimer);
+    HeroClips.Reset();
+    HeroClip = S08HeroesV2::EClip::None;
+    ArtBody->EmptyOverrideMaterials();
+    ArtBase->EmptyOverrideMaterials();
+    HeroMaterialMids.Reset();
+  }
+  for (TObjectPtr<USkeletalMeshComponent>& Part : ModularParts) {
+    if (Part) Part->DestroyComponent();
+  }
+  ModularParts.Reset();
+  ModularPartIds.Reset();
+  for (TObjectPtr<UStaticMeshComponent>& Prop : ModularProps) {
+    if (Prop) Prop->DestroyComponent();
+  }
+  ModularProps.Reset();
+  ModularPropIds.Reset();
+  bModularVisual = false;
+  ActiveModularSkinId.Reset();
+  CachedModularKey.Reset();
+}
+
+void AS08FighterActor::ApplyModularCpdFloat(int32 Index, float Value) {
+  for (TObjectPtr<USkeletalMeshComponent>& Part : ModularParts) {
+    if (Part) Part->SetCustomPrimitiveDataFloat(Index, Value);
+  }
+  for (TObjectPtr<UStaticMeshComponent>& Prop : ModularProps) {
+    if (Prop) Prop->SetCustomPrimitiveDataFloat(Index, Value);
+  }
+}
+
+void AS08FighterActor::ApplyModularDissolve(float Progress, S08HeroesV2::EDissolveStyle Style) {
+  const float P = FMath::Clamp(Progress, 0.0f, 1.0f);
+  const float StyleVal = static_cast<float>(static_cast<uint8>(Style));
+  S08HeroesV2::SetDissolve(ArtBody, ArtBase, P, Style);
+  if (ArtBase) {
+    ArtBase->SetCustomPrimitiveDataFloat(S08HeroesV2::DissolveCpdIndex, P);
+    ArtBase->SetCustomPrimitiveDataFloat(S08HeroesV2::DissolveStyleCpdIndex, StyleVal);
+  }
+  ApplyModularCpdFloat(S08HeroesV2::DissolveCpdIndex, P);
+  ApplyModularCpdFloat(S08HeroesV2::DissolveStyleCpdIndex, StyleVal);
+}
+
+TArray<FString> AS08FighterActor::GetModularSkinIds() const {
+  TArray<FString> Ids;
+  if (!bModularVisual || !HeroV2Spec) return Ids;
+  for (const S08HeroesV2::FModularSkinSpec& S : HeroV2Spec->Modular.Skins) Ids.Add(S.Id);
+  return Ids;
+}
+
+TArray<USkeletalMeshComponent*> AS08FighterActor::GetModularPartComponents() const {
+  TArray<USkeletalMeshComponent*> Out;
+  for (const TObjectPtr<USkeletalMeshComponent>& P : ModularParts) {
+    if (P) Out.Add(P.Get());
+  }
+  return Out;
+}
+
+TArray<UStaticMeshComponent*> AS08FighterActor::GetModularPropComponents() const {
+  TArray<UStaticMeshComponent*> Out;
+  for (const TObjectPtr<UStaticMeshComponent>& P : ModularProps) {
+    if (P) Out.Add(P.Get());
+  }
+  return Out;
+}
+
+bool AS08FighterActor::SetModularSkin(const FString& SkinId) {
+  if (!bModularVisual || !HeroV2Spec) return false;
+  const S08HeroesV2::FModularSkinSpec* Skin = HeroV2Spec->Modular.FindSkin(SkinId);
+  if (!Skin) return false;
+
+  // Resolve first. A missing material or a stale module ID must leave the current skin intact.
+  TMap<FName, UMeshComponent*> Targets;
+  Targets.Add(TEXT("Body"), ArtBody.Get());
+  Targets.Add(TEXT("Pedestal"), ArtBase.Get());
+  for (int32 I = 0; I < ModularParts.Num(); ++I) Targets.Add(FName(*ModularPartIds[I]), ModularParts[I].Get());
+  for (int32 I = 0; I < ModularProps.Num(); ++I) Targets.Add(FName(*ModularPropIds[I]), ModularProps[I].Get());
+  TMap<FString, UMaterialInterface*> Loaded;
+  for (const auto& Pair : Skin->MaterialOverrides) {
+    UMeshComponent* Target = Targets.FindRef(FName(*Pair.Key));
+    if (!Target || Pair.Value.Num() > Target->GetNumMaterials()) return false;
+    for (const FString& Path : Pair.Value) {
+      if (Loaded.Contains(Path)) continue;
+      UMaterialInterface* Mat = LoadFigureAsset<UMaterialInterface>(Path);
+      if (!Mat) return false;
+      Loaded.Add(Path, Mat);
+    }
+  }
+  for (const auto& Target : Targets) Target.Value->EmptyOverrideMaterials();
+  for (const auto& Pair : Skin->MaterialOverrides) {
+    UMeshComponent* Target = Targets.FindRef(FName(*Pair.Key));
+    for (int32 Slot = 0; Slot < Pair.Value.Num(); ++Slot) {
+      Target->SetMaterial(Slot, Loaded.FindChecked(Pair.Value[Slot]));
+    }
+  }
+  auto IsVisible = [](const FString& Id, const TArray<FString>& Hidden) {
+    return !Hidden.ContainsByPredicate([&](const FString& S) { return S.Equals(Id, ESearchCase::IgnoreCase); });
+  };
+  for (int32 I = 0; I < ModularParts.Num(); ++I) {
+    ModularParts[I]->SetVisibility(IsVisible(ModularPartIds[I], Skin->HiddenParts));
+  }
+  for (int32 I = 0; I < ModularProps.Num(); ++I) {
+    ModularProps[I]->SetVisibility(IsVisible(ModularPropIds[I], Skin->HiddenProps));
+  }
+  ActiveModularSkinId = Skin->Id;
+  BindFx();
+  FS08Trace::Write(FString::Printf(TEXT("ARTPREVIEW modular skin fighter=%s hero=%s skin=%s"),
+                                   *Fighter.Id, *HeroV2Spec->Key, *ActiveModularSkinId));
+  return true;
+}
+
+bool AS08FighterActor::ApplyHeroModular(const S08HeroesV2::FHeroSpec& Spec, const FVector& CellCenter,
+                                        USkeletalMesh*& OutMesh) {
+  using namespace S08HeroesV2;
+  OutMesh = nullptr;
+  const FModularHeroSpec& Mod = Spec.Modular;
+  const bool bRebuild = !bModularVisual || CachedModularKey != Spec.Key || HeroV2Spec != &Spec;
+  USkeletalMesh* BodyMesh = bRebuild ? LoadFigureAsset<USkeletalMesh>(Mod.BodyMeshPath)
+                                     : ArtBody->GetSkeletalMeshAsset();
+  if (!BodyMesh || !BodyMesh->GetSkeleton()) return false;
+  UStaticMesh* Pedestal = bRebuild ? LoadFigureAsset<UStaticMesh>(Mod.PedestalMeshPath) : ArtBase->GetStaticMesh().Get();
+  if (!Mod.PedestalMeshPath.IsEmpty() && !Pedestal) return false;
+
+  if (bRebuild) {
+    ClearModularComponents();
+    HeroClips.Reset();
+    HeroClips.SetNum(ClipCount);
+  }
+  int32 ClipsLoaded = 0;
+  for (const EClip Clip : {EClip::Idle, EClip::Walk, EClip::LungeAttack, EClip::HitReact, EClip::DeathSettle,
+                           EClip::DefenseBlock, EClip::Victory}) {
+    TObjectPtr<UAnimSequenceBase>& Slot = HeroClips[static_cast<int32>(Clip)];
+    if (bRebuild) {
+      const FString Path = ModularClipPath(Spec, Clip);
+      if (Path.IsEmpty() && Clip != EClip::Idle) continue;
+      Slot = LoadFigureAsset<UAnimSequenceBase>(Path);
+      if (!Slot || Slot->GetSkeleton() != BodyMesh->GetSkeleton()) return false;
+    }
+    if (Slot) ++ClipsLoaded;
+  }
+  HeroV2Spec = &Spec;
+  HeroV2Yaw = FigureYawDeg(CellCenter.Y);
+  HeroV2Scale = ModularScale(Spec);
+  if (bRebuild) {
+    bModularVisual = true;
+    HeroMaterialMids.Reset();
+    ArtBody->EmptyOverrideMaterials();
+    ArtBody->SetSkeletalMeshAsset(BodyMesh);
+    ArtBody->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+    HeroClip = EClip::None;
+
+    for (const FModularPartSpec& PartSpec : Mod.Parts) {
+      USkeletalMesh* PartMesh = LoadFigureAsset<USkeletalMesh>(PartSpec.MeshPath);
+      if (!PartMesh || PartMesh->GetSkeleton() != BodyMesh->GetSkeleton()) return false;
+      const FName CompName = MakeUniqueObjectName(this, USkeletalMeshComponent::StaticClass(),
+                                                  *FString::Printf(TEXT("ModPart_%s"), *PartSpec.Id));
+      USkeletalMeshComponent* PartComp = NewObject<USkeletalMeshComponent>(this, CompName);
+      PartComp->SetupAttachment(ArtBody);
+      PartComp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+      PartComp->SetSkeletalMeshAsset(PartMesh);
+      PartComp->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+      PartComp->SetLightingChannels(true, bHeroLitChannels, false);
+      PartComp->RegisterComponent();
+      PartComp->SetRelativeTransform(FTransform::Identity);
+      PartComp->SetLeaderPoseComponent(ArtBody, /*bForceUpdate=*/true);
+      ModularParts.Add(PartComp);
+      ModularPartIds.Add(PartSpec.Id);
+    }
+
+    for (const FModularPropSpec& PropSpec : Mod.Props) {
+      UStaticMesh* PropMesh = LoadFigureAsset<UStaticMesh>(PropSpec.MeshPath);
+      if (!PropMesh || !ArtBody->DoesSocketExist(FName(*PropSpec.SocketName))) return false;
+      const FName CompName = MakeUniqueObjectName(this, UStaticMeshComponent::StaticClass(),
+                                                  *FString::Printf(TEXT("ModProp_%s"), *PropSpec.Id));
+      UStaticMeshComponent* PropComp = NewObject<UStaticMeshComponent>(this, CompName);
+      PropComp->SetupAttachment(ArtBody, FName(*PropSpec.SocketName));
+      PropComp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+      PropComp->SetStaticMesh(PropMesh);
+      PropComp->SetLightingChannels(true, bHeroLitChannels, false);
+      PropComp->RegisterComponent();
+      PropComp->AttachToComponent(ArtBody, FAttachmentTransformRules::SnapToTargetNotIncludingScale,
+                                  FName(*PropSpec.SocketName));
+      PropComp->SetRelativeScale3D(FVector::OneVector);
+      ModularProps.Add(PropComp);
+      ModularPropIds.Add(PropSpec.Id);
+    }
+
+    CachedModularKey = Spec.Key;
+  }
+
+  if (bRebuild || ArtBase->GetStaticMesh() != Pedestal) {
+    ArtBase->EmptyOverrideMaterials();
+    ArtBase->SetStaticMesh(Pedestal);
+  }
+  const FRotator InitialRotation(0.0f, HeroV2Yaw - Mod.ForwardYawDeg, 0.0f);
+  ArtBody->SetRelativeRotation(InitialRotation);
+  ArtBase->SetRelativeRotation(InitialRotation);
+  ArtBody->SetRelativeScale3D(FVector(HeroV2Scale));
+  ArtBase->SetRelativeScale3D(FVector(HeroV2Scale));
+  if (bRebuild) {
+    const FString InitialSkin = !Mod.DefaultSkin.IsEmpty()
+        ? Mod.DefaultSkin
+        : (Mod.Skins.Num() > 0 ? Mod.Skins[0].Id : FString());
+    // Bench captures are reproducible regardless of the player's saved skin.
+    FString Preferred;
+    if (FParse::Param(FCommandLine::Get(), TEXT("Bench"))) {
+      FString Override, Key, Id;
+      if (FParse::Value(FCommandLine::Get(), TEXT("BenchModularSkin="), Override) &&
+          Override.Split(TEXT(":"), &Key, &Id) && Key == Spec.Key) Preferred = Id;
+    } else if (!GIsAutomationTesting) {
+      if (const US08UserSettings* Settings = US08UserSettings::Get()) {
+        Preferred = Settings->ModularSkins.FindRef(Spec.Key);
+      }
+    }
+    if (InitialSkin.IsEmpty()) {
+      BindFx();
+    } else if ((Preferred.IsEmpty() || !SetModularSkin(Preferred)) && !SetModularSkin(InitialSkin)) {
+      return false;
+    }
+  }
+
+  OutMesh = BodyMesh;
+  const FString Key = FString::Printf(TEXT("modular|%s|%s|%.1f|%.4f"), *Spec.Key, *ActiveModularSkinId, HeroV2Yaw,
+                                      HeroV2Scale);
+  if (Key != HeroV2TraceKey) {
+    HeroV2TraceKey = Key;
+    FS08Trace::Write(FString::Printf(
+        TEXT("ARTPREVIEW heroesV2 fighter=%s modular=1 skin=%s parts=%d props=%d yaw=%.1f scale=%.4f clips=%d/7 budget=%.1f"),
+        *Fighter.Id, *ActiveModularSkinId, ModularParts.Num(), ModularProps.Num(), HeroV2Yaw, HeroV2Scale, ClipsLoaded,
+        Spec.BudgetUU));
+  }
+  return true;
+}
+
 bool AS08FighterActor::ApplyHeroV2(const S08HeroesV2::FHeroSpec& Spec, const FVector& CellCenter,
                                    USkeletalMesh*& OutMesh) {
   using namespace S08HeroesV2;
   OutMesh = nullptr;
+  if (Spec.HasModular() && ModularEnabled()) {
+    if (ApplyHeroModular(Spec, CellCenter, OutMesh)) return true;
+    FS08Trace::Write(FString::Printf(TEXT("ARTPREVIEW modular unavailable fighter=%s key=%s fallback=registry"),
+                                     *Fighter.Id, *Spec.Key));
+    ClearModularComponents();
+    HeroClips.Reset();
+  } else if (bModularVisual) {
+    ClearModularComponents();
+  }
   const FString MeshPathV2 = MeshPath(Spec);
   const FString PedestalPathV2 = PedestalPath(Spec);
   const FString BodyMiPath = BodyMaterialPath(Spec, Look);
@@ -995,6 +1297,12 @@ void AS08FighterActor::NotifyHeroAnimEvent(S08HeroesV2::EEvent Event, int32 Seq,
   if (!bHeroV2Visual) return;
   const S08HeroesV2::FClipChoice Choice = S08HeroesV2::NextClip(HeroClip, Event);
   if (!Choice.bRestart) return;
+  // Extended clips (Walk / DefenseBlock / Victory) are optional: non-modular heroes without them stay cleanly on Idle.
+  if (Choice.Clip == S08HeroesV2::EClip::Walk || Choice.Clip == S08HeroesV2::EClip::DefenseBlock ||
+      Choice.Clip == S08HeroesV2::EClip::Victory) {
+    const int32 Idx = static_cast<int32>(Choice.Clip);
+    if (!HeroClips.IsValidIndex(Idx) || !HeroClips[Idx]) return;
+  }
   // DE-025 (SD-49): only the lunge follows the animation speed; HitReact (with its tint) and the rest never do.
   const bool bScaled = Choice.Clip == S08HeroesV2::EClip::LungeAttack && PlayRate > 0.0f;
   PlayHeroClip(Choice.Clip, Event, Seq, bScaled ? PlayRate : 1.0f);
@@ -1020,7 +1328,8 @@ void AS08FighterActor::PlayHeroClip(S08HeroesV2::EClip Clip, S08HeroesV2::EEvent
   if (UWorld* World = GetWorld()) {
     FTimerManager& Timers = World->GetTimerManager();
     Timers.ClearTimer(HeroClipTimer);
-    if (Clip == EClip::LungeAttack || Clip == EClip::HitReact) {
+    if (Clip == EClip::LungeAttack || Clip == EClip::HitReact || Clip == EClip::DefenseBlock ||
+        Clip == EClip::Victory) {
       Timers.SetTimer(HeroClipTimer, this, &AS08FighterActor::OnHeroClipFinished, FMath::Max(Len / Rate, 0.05f),
                       false);
     }
@@ -1078,6 +1387,12 @@ FBox AS08FighterActor::GetV2FigureBox() const {
   if (!bHeroV2Visual) return Out;
   if (ArtBody) Out += ArtBody->Bounds.GetBox();
   if (ArtBase) Out += ArtBase->Bounds.GetBox();
+  for (const TObjectPtr<USkeletalMeshComponent>& Part : ModularParts) {
+    if (Part && Part->IsVisible()) Out += Part->Bounds.GetBox();
+  }
+  for (const TObjectPtr<UStaticMeshComponent>& Prop : ModularProps) {
+    if (Prop && Prop->IsVisible()) Out += Prop->Bounds.GetBox();
+  }
   return Out;
 }
 
@@ -1187,7 +1502,7 @@ void AS08FighterActor::ApplyHeroMaterials(const FS08HeroMaterialFix* Fix) {
 }
 
 void AS08FighterActor::ApplyHeroMaterialMids() {
-  if (!bHeroV2Visual || !ArtBody) {
+  if (!bHeroV2Visual || !ArtBody || bModularVisual) {
     HeroMaterialMids.Reset();
     return;
   }
@@ -1238,7 +1553,11 @@ int32 AS08FighterActor::GetLungeContactMs(FString& OutSource) const {
       ? HeroClips[static_cast<int32>(EClip::LungeAttack)].Get() : nullptr;
   const float Notify = NotifyContactSeconds(Lunge);
   OutSource = Notify >= 0.0f ? TEXT("notify") : TEXT("profile");
-  return FMath::RoundToInt(ContactSeconds(*HeroV2Spec, Lunge) * 1000.0f);
+  const float Secs = Notify >= 0.0f
+      ? Notify
+      : (bModularVisual ? static_cast<float>(HeroV2Spec->Modular.LungeContactFrame) / ClipFps
+                        : ProfileContactSeconds(*HeroV2Spec));
+  return FMath::RoundToInt(Secs * 1000.0f);
 }
 
 FString AS08FighterActor::GetHeroClipAssetName(S08HeroesV2::EClip Clip) const {
@@ -1261,8 +1580,20 @@ void AS08FighterActor::PlayHitTint(float Seconds) {
 
 // ---- Z-2 FX-05/06/17/19: one-line entry points; the channels live in Fx/S08FigureFxChannels (ВР-Z2R-01)
 bool AS08FighterActor::BindFx() {
-  if (!bHeroV2Visual || !ArtBody) return false;
-  FxChannels.Bind(this, ArtBody, Fighter.Id);
+  if ((!bHeroV2Visual && !bModularVisual) || !ArtBody) return false;
+  if (bModularVisual && (ModularParts.Num() > 0 || ModularProps.Num() > 0)) {
+    TArray<UPrimitiveComponent*> Extras;
+    Extras.Reserve(ModularParts.Num() + ModularProps.Num());
+    for (TObjectPtr<USkeletalMeshComponent>& Part : ModularParts) {
+      if (Part) Extras.Add(Part.Get());
+    }
+    for (TObjectPtr<UStaticMeshComponent>& Prop : ModularProps) {
+      if (Prop) Extras.Add(Prop.Get());
+    }
+    FxChannels.Bind(this, ArtBody, Fighter.Id, &Extras);
+  } else {
+    FxChannels.Bind(this, ArtBody, Fighter.Id);
+  }
   return true;
 }
 
@@ -1305,6 +1636,7 @@ void AS08FighterActor::TickHitTint() {
   }
   HitTintValue = Value;
   ArtBody->SetCustomPrimitiveDataFloat(S08HeroesV2::HitTintCpdIndex, Value);
+  if (bModularVisual) ApplyModularCpdFloat(S08HeroesV2::HitTintCpdIndex, Value);
   if (T >= HitTintSeconds) World->GetTimerManager().ClearTimer(HitTintTimer);
 }
 
@@ -1346,15 +1678,16 @@ void AS08FighterActor::BeginHeroDeath() {
   // MIC, fade by default, ash only with -S08DissolveAsh) -> hidden. A missing MIC hides the figure when the still ends.
   const UAnimSequenceBase* Anim = HeroClips.IsValidIndex(static_cast<int32>(EClip::DeathSettle))
       ? HeroClips[static_cast<int32>(EClip::DeathSettle)].Get() : nullptr;
-  const FString MicPath = HeroV2Spec ? DissolveMaterialPath(*HeroV2Spec, Look) : FString();
+  const FString MicPath = (HeroV2Spec && !bModularVisual) ? DissolveMaterialPath(*HeroV2Spec, Look) : FString();
   DissolveMaterial = MicPath.IsEmpty() ? nullptr : LoadObject<UMaterialInterface>(nullptr, *MicPath);
+  const bool bHasDissolve = bModularVisual || (DissolveMaterial != nullptr);
   if (HeroV2Spec) {
-    DeathPlan = MakeDeathPlan(*HeroV2Spec, Anim ? Anim->GetPlayLength() : 0.0f, DissolveMaterial != nullptr);
+    DeathPlan = MakeDeathPlan(*HeroV2Spec, Anim ? Anim->GetPlayLength() : 0.0f, bHasDissolve);
   } else {
     DeathPlan = FDeathPlan();
     DeathPlan.SettleSeconds = Anim ? Anim->GetPlayLength() : 0.0f;
   }
-  DeathStyle = FighterDissolveStyle(HeroV2Spec);
+  DeathStyle = FighterDissolveStyle(HeroV2Spec, bModularVisual);
   bDissolving = false;
   DissolveValue = 0.0f;
   UWorld* World = GetWorld();
@@ -1362,8 +1695,8 @@ void AS08FighterActor::BeginHeroDeath() {
   FS08Trace::Write(FString::Printf(
       TEXT("ARTPREVIEW anim fighter=%s death hold=%.3f settle=%.3f still=%.3f dissolve=%.3f style=%s mi=%s"),
       *Fighter.Id, DeathPlan.GoneSeconds(), DeathPlan.SettleSeconds, DeathPlan.StillSeconds,
-      DeathPlan.DissolveSeconds, DissolveMaterial ? DissolveStyleName(DeathStyle) : TEXT("none"),
-      DissolveMaterial ? *DissolveMaterial->GetName() : TEXT("missing")));
+      DeathPlan.DissolveSeconds, bHasDissolve ? DissolveStyleName(DeathStyle) : TEXT("none"),
+      bModularVisual ? TEXT("modular-cpd") : (DissolveMaterial ? *DissolveMaterial->GetName() : TEXT("missing"))));
   const float StillEnd = DeathPlan.DissolveStartSeconds();
   if (World && StillEnd > 0.0f) {
     World->GetTimerManager().SetTimer(DeathHideTimer, this, &AS08FighterActor::OnDeathStillFinished, StillEnd, false);
@@ -1375,31 +1708,37 @@ void AS08FighterActor::BeginHeroDeath() {
 bool AS08FighterActor::GetDeathPlan(S08HeroesV2::FDeathPlan& OutPlan, FString& OutStyle) const {
   if (!bDeathHold) return false;
   OutPlan = DeathPlan;
-  OutStyle = DissolveMaterial ? S08HeroesV2::DissolveStyleName(DeathStyle) : TEXT("none");
+  OutStyle = (DissolveMaterial || bModularVisual) ? S08HeroesV2::DissolveStyleName(DeathStyle) : TEXT("none");
   return true;
 }
 
 void AS08FighterActor::OnDeathStillFinished() {
   using namespace S08HeroesV2;
   if (!bDeathHold) return;
-  if (DeathPlan.DissolveSeconds <= 0.0f || !DissolveMaterial || !ArtBody) {
+  if (DeathPlan.DissolveSeconds <= 0.0f || (!DissolveMaterial && !bModularVisual) || !ArtBody) {
     // cue-table CUE-013 fallback: no dissolve material - the figure hides when the still ends.
     FS08Trace::Write(FString::Printf(TEXT("ARTPREVIEW anim fighter=%s death dissolve=missing fallback=hide"),
                                      *Fighter.Id));
     OnDeathHoldFinished();
     return;
   }
-  // The dissolve MIC is a child of the body MI (DE-011): the look is identical at progress 0, then the figure
-  // dissolves; the pedestal greys out with the same progress (CPD_Fade) and goes with the figure.
-  for (int32 Slot = 0; Slot < ArtBody->GetNumMaterials(); ++Slot) ArtBody->SetMaterial(Slot, DissolveMaterial);
-  ApplyHeroMaterialMids();  // AN-32: the fix rides the dissolve MIC too
   bDissolving = true;
   DissolveValue = 0.0f;
-  SetDissolve(ArtBody, ArtBase, 0.0f, DeathStyle);
+  if (bModularVisual) {
+    // Modular AAA materials compile CPD_Dissolve / CPD_DissolveStyle natively across Body, wearables, and props.
+    ApplyModularDissolve(0.0f, DeathStyle);
+  } else {
+    // The dissolve MIC is a child of the body MI (DE-011): the look is identical at progress 0, then the figure
+    // dissolves; the pedestal greys out with the same progress (CPD_Fade) and goes with the figure.
+    for (int32 Slot = 0; Slot < ArtBody->GetNumMaterials(); ++Slot) ArtBody->SetMaterial(Slot, DissolveMaterial);
+    ApplyHeroMaterialMids();  // AN-32: the fix rides the dissolve MIC too
+    SetDissolve(ArtBody, ArtBase, 0.0f, DeathStyle);
+  }
   UpdateBaseDigit();  // AN-31: the digit hides from the start of the dissolve
   FS08Trace::Write(FString::Printf(TEXT("ARTPREVIEW anim fighter=%s death dissolve ms=%d style=%s mi=%s"), *Fighter.Id,
                                    FMath::RoundToInt(DeathPlan.DissolveSeconds * 1000.0f),
-                                   DissolveStyleName(DeathStyle), *DissolveMaterial->GetName()));
+                                   DissolveStyleName(DeathStyle),
+                                   bModularVisual ? TEXT("modular-cpd") : *DissolveMaterial->GetName()));
   if (UWorld* World = GetWorld()) {
     World->GetTimerManager().SetTimer(DissolveTimer, this, &AS08FighterActor::TickDissolve, 1.0f / 60.0f, true);
   }
@@ -1414,7 +1753,11 @@ void AS08FighterActor::TickDissolve() {
 void AS08FighterActor::StepDissolve(float SecondsSinceFall) {
   if (!bDissolving) return;
   DissolveValue = S08HeroesV2::DissolveProgressAt(DeathPlan, SecondsSinceFall);
-  S08HeroesV2::SetDissolve(ArtBody, ArtBase, DissolveValue, DeathStyle);
+  if (bModularVisual) {
+    ApplyModularDissolve(DissolveValue, DeathStyle);
+  } else {
+    S08HeroesV2::SetDissolve(ArtBody, ArtBase, DissolveValue, DeathStyle);
+  }
   if (DissolveValue >= 1.0f) OnDeathHoldFinished();
 }
 
@@ -1593,6 +1936,17 @@ void AS08FighterActor::ApplyHeroLight(const FS08HeroLightSpec* Spec, int32 Layer
   HeroLightSpec = *Spec;
   const int32 Want = FMath::Clamp(FMath::Min(LayerCount, Spec->Layers()), 0, MaxLightsPerFigure);
   const float Height = GetFigureHeightUU();
+  // The per-actor copy keeps board profiles, rim, pulse and the light budget unchanged.
+  if (bModularVisual && HeroV2Spec && HeroV2Spec->Modular.KeyLightScale > 1.0f) {
+    FS08HeroLightLayer& Key = HeroLightSpec.Key;
+    Key.Lux = FMath::Min(50.0f, Key.Lux * HeroV2Spec->Modular.KeyLightScale);
+    // Contain the stronger key around this figure. All rigs share lighting channel 1.
+    const float Distance = S08HeroLight::Place(HeroLightSpec, Key, Height).DistanceUU;
+    const float Limit = FMath::RadiansToDegrees(FMath::Atan2(Height * .82f, Distance));
+    Key.OuterConeDeg = FMath::Min(Key.OuterConeDeg, Limit);
+    Key.InnerConeDeg = FMath::Min(Key.InnerConeDeg, Key.OuterConeDeg * .72f);
+    Spec = &HeroLightSpec;
+  }
   const FString RigKey = FString::Printf(TEXT("%s|%d|%.2f"), *Spec->Signature(), Want, Height);
   if (RigKey != HeroLightRigKey) {
     HeroLightRigKey = RigKey;
@@ -1672,11 +2026,23 @@ void AS08FighterActor::SetHeroLitChannels(bool bLit, bool bPedestal) {
                                       static_cast<UPrimitiveComponent*>(Body.Get())}) {
     if (Figure) Figure->SetLightingChannels(true, bLit, false);
   }
+  for (TObjectPtr<USkeletalMeshComponent>& Part : ModularParts) {
+    if (Part) Part->SetLightingChannels(true, bLit, false);
+  }
+  for (TObjectPtr<UStaticMeshComponent>& Prop : ModularProps) {
+    if (Prop) Prop->SetLightingChannels(true, bLit, false);
+  }
   if (ArtBase) ArtBase->SetLightingChannels(true, bPedestalLit, false);
 }
 
 TArray<const UPrimitiveComponent*> AS08FighterActor::GetHeroLitPrimitives() const {
   TArray<const UPrimitiveComponent*> Out = {ArtBody.Get(), ArtPlaceholder.Get(), Body.Get()};
+  for (const TObjectPtr<USkeletalMeshComponent>& Part : ModularParts) {
+    if (Part) Out.Add(Part.Get());
+  }
+  for (const TObjectPtr<UStaticMeshComponent>& Prop : ModularProps) {
+    if (Prop) Out.Add(Prop.Get());
+  }
   if (bHeroLitPedestal) Out.Add(ArtBase.Get());
   return Out;
 }

@@ -639,8 +639,20 @@ void AS08FlowGameMode::TickDeathStage() {
   // A death at the snapshot (staged=0) may land while an earlier combat is still staged: the screen waits for it.
   const int64 StagingEndMs = MatchPresentation->CombatStage.IsActive() ? MatchPresentation->CombatStage.GetEndMs() : -1;
   FString Line;
-  if (MatchPresentation->ResultGate.Update(NowMs(), Hud.SequenceNumber, Hud.bGameOver, bHeroFallPending, MatchPresentation->DeathStage.LatestHeroGoneMs(),
-                        Line, StagingEndMs)) {
+  const int64 Now = NowMs();
+  FS09ResultGate& Gate = MatchPresentation->ResultGate;
+  const bool bShowResult = Gate.Update(Now, Hud.SequenceNumber, Hud.bGameOver, bHeroFallPending,
+                                       MatchPresentation->DeathStage.LatestHeroGoneMs(), Line, StagingEndMs);
+  if (BoardActor && Hud.bGameOver && Hud.bWinnerKnown && !Hud.bDraw && !Hud.bOutcomeUnknown &&
+      !S08IconMotion::IsReducedMotion() && !S08Motion::Current().SnapsMoves() &&
+      Gate.TakeVictoryCue(Now, bHeroFallPending)) {
+    for (const FS08BoardFighter& F : MatchState.Fighters) {
+      if (F.IsAlive() && !F.bDefeated && F.OwnerId == Hud.WinnerPlayerId) {
+        BoardActor->NotifyFighterAnimEvent(F.Id, S08HeroesV2::EEvent::Victory, Hud.SequenceNumber);
+      }
+    }
+  }
+  if (bShowResult) {
     FS08Trace::Write(Line);
     PlayResultSting(Hud.SequenceNumber, NowMs());  // DE-032 (SD-51 p. 5): the sting starts with the screen
     RefreshHud();

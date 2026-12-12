@@ -8,6 +8,10 @@
 bool AS08FighterActor::BenchDissolveAt(float Progress) {
   using namespace S08HeroesV2;
   if (!HeroV2Spec || !ArtBody || !bHeroV2Visual) return false;
+  if (bModularVisual) {
+    ApplyModularDissolve(FMath::Clamp(Progress, 0.0f, 1.0f), DissolveStyle());
+    return true;
+  }
   UMaterialInterface* Mic = LoadObject<UMaterialInterface>(nullptr, *DissolveMaterialPath(*HeroV2Spec, Look));
   if (!Mic) return false;
   for (int32 Slot = 0; Slot < ArtBody->GetNumMaterials(); ++Slot) ArtBody->SetMaterial(Slot, Mic);

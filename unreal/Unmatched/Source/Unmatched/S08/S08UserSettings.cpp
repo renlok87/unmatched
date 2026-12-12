@@ -59,6 +59,8 @@ void US08UserSettings::SetToDefaults() {
   KeyHintsMode = TEXT("auto");
   CompletedMatches = 0;
   Language = TEXT("ru");
+  bNextLevelModels = false;
+  ModularSkins.Reset();
   WeatherMode = TEXT("auto");
 }
 
@@ -124,6 +126,28 @@ FString US08UserSettings::ResolveLanguage(const FString& Saved, const TCHAR* Com
 }
 
 FString US08UserSettings::DescribeLanguage() const { return FString::Printf(TEXT("language=%s"), *NormalizeLanguage(Language)); }
+
+bool US08UserSettings::ResolveNextLevelModels(bool bSaved, const TCHAR* CommandLine) {
+  if (CommandLine) {
+    if (FParse::Param(CommandLine, TEXT("S08ModularLegacy"))) return false;
+    if (FParse::Param(CommandLine, TEXT("S08ModularNextLevel"))) return true;
+    FString Value;
+    if (FParse::Value(CommandLine, TEXT("S08NextLevelModels="), Value)) {
+      bool Flag = false;
+      if (ParseBool(Value, Flag)) return Flag;
+    }
+  }
+  return bSaved;
+}
+
+bool US08UserSettings::NextLevelModelsNow() {
+  const US08UserSettings* Settings = Get();
+  return ResolveNextLevelModels(Settings ? Settings->bNextLevelModels : false, FCommandLine::Get());
+}
+
+FString US08UserSettings::DescribeNextLevel() const {
+  return FString::Printf(TEXT("nextLevelModels=%d"), bNextLevelModels ? 1 : 0);
+}
 
 FString US08UserSettings::NormalizeWeatherMode(const FString& Mode) {
   const FString T = Mode.TrimStartAndEnd();
@@ -263,7 +287,8 @@ bool US08UserSettings::ApplySetting(const FString& Name, const FString& Value, F
       {TEXT("reduced"), &US08UserSettings::bReducedMotion}, {TEXT("shake"), &US08UserSettings::bScreenShake},
       {TEXT("ruleHints"), &US08UserSettings::bRuleHints},   {TEXT("masterMute"), &US08UserSettings::bMasterMuted},
       {TEXT("ambienceMute"), &US08UserSettings::bAmbienceMuted}, {TEXT("subtitles"), &US08UserSettings::bSubtitles},
-      {TEXT("describeSounds"), &US08UserSettings::bDescribeSounds}};
+      {TEXT("describeSounds"), &US08UserSettings::bDescribeSounds},
+      {TEXT("nextLevelModels"), &US08UserSettings::bNextLevelModels}};
   for (const FBoolSetting& B : Bools) {
     if (!Name.Equals(B.Name, ESearchCase::IgnoreCase)) continue;
     if (!ParseBool(Value, Flag)) {

@@ -30,6 +30,10 @@ namespace S08HeroesV2 {
 
 /** Rollback flag (ART-DEFAULT): -S08HeroesLegacy keeps the pre-default figures (Medusa candidate, ART-003 blockouts). */
 inline const TCHAR* const LegacyFlagName = TEXT("S08HeroesLegacy");
+/** Rollback flag for AAA modular multi-part figures: -S08ModularLegacy forces TabletopMetal even if Next Level is on. */
+inline const TCHAR* const ModularLegacyFlagName = TEXT("S08ModularLegacy");
+/** Opt-in CLI flag for AAA modular multi-part figures (equivalent to enabling Next Level in Graphics settings). */
+inline const TCHAR* const ModularNextLevelFlagName = TEXT("S08ModularNextLevel");
 /** The former opt-in flag -ArtPreviewHeroesV2: still accepted (scripts pass it), a no-op - v2 is the default. */
 inline const TCHAR* const FlagName = TEXT("ArtPreviewHeroesV2");
 
@@ -42,9 +46,14 @@ constexpr bool Decide(bool bLegacyFlag, bool bAllMedusaReview) { return !bLegacy
 UNMATCHED_API bool FlagEnabled();
 /** True when -S08HeroesLegacy is on the command line (the trace names the reason of a legacy run). */
 UNMATCHED_API bool LegacyRequested();
+/** True when AAA modular figures are enabled for heroes with a "modular" spec block
+ *  (opt-in via Graphics -> Next Level models or -S08ModularNextLevel; off by default; -S08ModularLegacy forces off). */
+UNMATCHED_API bool ModularEnabled();
 /** Automation tests only: force the flag on/off (Reset -> read the command line again). */
 UNMATCHED_API void SetFlagOverrideForTest(bool bEnabled);
 UNMATCHED_API void ResetFlagOverrideForTest();
+UNMATCHED_API void SetModularOverrideForTest(bool bEnabled);
+UNMATCHED_API void ResetModularOverrideForTest();
 
 /** Rig v2 faces +X at yaw 0; the legacy candidate (and the S08 cell yaw 0/180) faces +Y.
  *  FRotator(0, LegacyYaw + 90, 0) maps +X onto the direction FRotator(0, LegacyYaw, 0) maps +Y to.
@@ -69,14 +78,14 @@ struct FDeathPlan {
   float GoneSeconds() const { return SettleSeconds + StillSeconds + DissolveSeconds; }
 };
 
-enum class EClip : uint8 { None, Idle, LungeAttack, HitReact, DeathSettle };
-constexpr int32 ClipCount = 5;
-enum class EEvent : uint8 { Spawn, Attack, Damaged, Defeated, ClipFinished };
+enum class EClip : uint8 { None, Idle, LungeAttack, HitReact, DeathSettle, Walk, DefenseBlock, Victory };
+constexpr int32 ClipCount = 8;
+enum class EEvent : uint8 { Spawn, Attack, Damaged, Defeated, ClipFinished, MoveStart, MoveEnd, Blocked, Victory };
 
 UNMATCHED_API const TCHAR* ClipName(EClip Clip);
 UNMATCHED_API const TCHAR* EventName(EEvent Event);
-/** Only Idle loops; LungeAttack / HitReact return to Idle; DeathSettle holds its last frame. */
-inline bool ClipLoops(EClip Clip) { return Clip == EClip::Idle; }
+/** Idle and Walk loop; LungeAttack / HitReact / DefenseBlock / Victory return to Idle; DeathSettle holds its last frame. */
+inline bool ClipLoops(EClip Clip) { return Clip == EClip::Idle || Clip == EClip::Walk; }
 
 /** Clip to play after Event while Current plays. bRestart = (re)start the clip now.
  *  A defeated fighter stays in DeathSettle whatever arrives later (a late damage cue of the
@@ -95,6 +104,58 @@ UNMATCHED_API float IdlePhase(const FString& FighterId);
 inline float LegacyFigureYawDeg(double CellY) { return CellY < 0.0 ? 0.0f : 180.0f; }
 /** Yaw of a rig v2 figure on the same cell (same world facing as the legacy figure). */
 inline float FigureYawDeg(double CellY) { return LegacyFigureYawDeg(CellY) + FacingYawOffsetDeg; }
+
+/** Wearable LeaderPose skeletal module attached to the modular hero's ArtBody. */
+struct FModularPartSpec {
+  FString Id;
+  FString MeshPath;
+};
+
+/** Socket-attached rigid StaticMesh prop/accessory on a real USkeletalMeshSocket of ArtBody. */
+struct FModularPropSpec {
+  FString Id;
+  FString MeshPath;
+  FString SocketName;
+};
+
+/** 1-click runtime skin preset for a modular hero (visibility toggles + per-slot MI overrides). */
+struct FModularSkinSpec {
+  FString Id;
+  FString DisplayName;
+  // Optional short, localized labels for the in-match graphics selector.
+  FString LabelEn;
+  FString LabelRu;
+  TArray<FString> HiddenParts;
+  TArray<FString> HiddenProps;
+  TMap<FString, TArray<FString>> MaterialOverrides;
+};
+
+/** Optional AAA modular figure definition parsed from the "modular" object in S08HeroesV2.json. */
+struct FModularHeroSpec {
+  bool bEnabled = false;
+  FString BodyMeshPath;
+  FString PedestalMeshPath;
+  FString DefaultSkin;
+  // Local forward measured on import. Rest/attack yaw stays in world-facing degrees.
+  float ForwardYawDeg = 0.0f;
+  // Board presentation only. Never widen the standard facing limit or add another light.
+  float RestMaxOffDeg = 45.0f;
+  float KeyLightScale = 1.0f;
+  float FigureTopUU = 180.0f;
+  float BoundsTopUU = 185.0f;
+  int32 LungeContactFrame = 8;
+  TArray<FModularPartSpec> Parts;
+  TArray<FModularPropSpec> Props;
+  TArray<FModularSkinSpec> Skins;
+  TMap<EClip, FString> ClipPaths;
+
+  const FModularSkinSpec* FindSkin(const FString& SkinId) const {
+    for (const FModularSkinSpec& S : Skins) {
+      if (S.Id.Equals(SkinId, ESearchCase::IgnoreCase)) return &S;
+    }
+    return nullptr;
+  }
+};
 
 struct FHeroSpec {
   FString FighterName;  // FS08BoardFighter::Name (server data), case-insensitive
@@ -128,6 +189,9 @@ struct FHeroSpec {
   int32 LungeFrames = 14;    // duration in 24 fps intervals, not including the first key
   int32 HitFrames = 10;
   int32 DeathFrames = 21;
+  FModularHeroSpec Modular;  // optional match model, enabled by Next Level
+
+  bool HasModular() const { return Modular.bEnabled && !Modular.BodyMeshPath.IsEmpty(); }
 };
 
 /** The stored fighter registry. References are stable for the life of the process. */
@@ -142,6 +206,10 @@ UNMATCHED_API const FHeroSpec* Find(bool bArtBoard, bool bHeroesV2, const FStrin
 
 /** Scale that brings the measured figure top to the budget: BudgetUU / FigureTopUU, clamped to [0.5, 2]. */
 UNMATCHED_API float FigureScale(const FHeroSpec& Spec);
+/** Scale for a 180 cm AAA modular figure normalized to the hero's board BudgetUU, clamped to [0.25, 2]. */
+UNMATCHED_API float ModularScale(const FHeroSpec& Spec);
+/** Clip object path configured inside Spec.Modular.ClipPaths (empty when absent). */
+UNMATCHED_API FString ModularClipPath(const FHeroSpec& Spec, EClip Clip);
 
 // Asset paths (object paths without the ".Name" suffix, as LoadObject takes them).
 UNMATCHED_API FString MeshPath(const FHeroSpec& Spec);
@@ -279,7 +347,7 @@ struct FBenchClipPoseSpec {
   bool bQuarter = false;  // q<pct> (a percent of the clip) instead of a frame number
   int32 Value = 0;        // frame index at ClipFps, or the percent 0..100
 };
-/** Parses "<Clip>@<f1>,<f2>[;<Clip>@...]": Clip in Idle | LungeAttack | HitReact | DeathSettle, frames >= 0,
+/** Parses "<Clip>@<f1>,<f2>[;<Clip>@...]": any registered clip name, frames >= 0,
  *  q percents 0..100. False (OutError, Out empty) on any other token - the bench then runs without poses. */
 UNMATCHED_API bool ParseBenchClipPoses(const FString& Text, TArray<FBenchClipPoseSpec>& Out, FString& OutError);
 /** The pose time (s) of a spec against one figure's clip length: frame / ClipFps, or pct% of the clip. */

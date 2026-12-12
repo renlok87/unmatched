@@ -126,8 +126,8 @@ bool FUmScreensPauseModelTest::RunTest(const FString& Parameters) {
   }
   for (const FUmSettingRowModel& R : Game) TestFalse(TEXT("no shake row"), R.Key == FName(TEXT("shake")));
   const TArray<FUmSettingRowModel> Gfx = UmPause::Rows(M, EUmPauseTab::Graphics);
-  TestEqual(TEXT("graphics: quality, window mode, resolution and weather"), Gfx.Num(), 4);
-  if (Gfx.Num() == 4) {
+  TestEqual(TEXT("graphics: quality, window mode, resolution, next level models and weather"), Gfx.Num(), 5);
+  if (Gfx.Num() == 5) {
     TestEqual(TEXT("«Высокое» selected"), Gfx[0].Selected, 0);
     TestEqual(TEXT("the values 2 / 1 / 0"), FString::Join(Gfx[0].ChipValues, TEXT(",")), FString(TEXT("2,1,0")));
     TestEqual(TEXT("the note"), Gfx[0].Note.ToString(), FString(TEXT("Масштаб экрана 100 % и лимит 60 кадров/с не меняются")));
@@ -135,9 +135,12 @@ bool FUmScreensPauseModelTest::RunTest(const FString& Parameters) {
     TestEqual(TEXT("three window modes"), Gfx[1].ChipValues.Num(), 3);
     TestEqual(TEXT("resolution row"), Gfx[2].Key, FName(TEXT("resolution")));
     TestTrue(TEXT("current resolution is selectable"), Gfx[2].Selected >= 0);
-    TestEqual(TEXT("weather row"), Gfx[3].Key, FName(TEXT("weather")));
-    TestEqual(TEXT("weather auto selected"), Gfx[3].Selected, 0);
-    TestEqual(TEXT("weather values auto/clear/off"), FString::Join(Gfx[3].ChipValues, TEXT(",")), FString(TEXT("auto,clear,off")));
+    TestEqual(TEXT("nextLevelModels row"), Gfx[3].Key, FName(TEXT("nextLevelModels")));
+    TestTrue(TEXT("nextLevelModels off by default"), Gfx[3].Kind == EUmSettingKind::Check && !Gfx[3].bOn);
+    TestEqual(TEXT("nextLevelModels note"), Gfx[3].Note.ToString(), FString(TEXT("Детальные фигурки и смена облика в матче")));
+    TestEqual(TEXT("weather row"), Gfx[4].Key, FName(TEXT("weather")));
+    TestEqual(TEXT("weather auto selected"), Gfx[4].Selected, 0);
+    TestEqual(TEXT("weather values auto/clear/off"), FString::Join(Gfx[4].ChipValues, TEXT(",")), FString(TEXT("auto,clear,off")));
   }
   // ---- the modal cap of 04 §1.8
   TestEqual(TEXT("1080p cap 800"), UmPause::MaxModalHSu(FVector2D(1920.0, 1080.0), false), 800.0f);
@@ -171,6 +174,18 @@ bool FUmScreensPauseModelTest::RunTest(const FString& Parameters) {
   TestEqual(TEXT("flag pseudo"), US08UserSettings::ResolveLanguage(TEXT("en"), TEXT("-S08Lang=pseudo")), FString(TEXT("pseudo")));
   TestEqual(TEXT("bad flag keeps the saved"), US08UserSettings::ResolveLanguage(TEXT("en"), TEXT("-S08Lang=xx")), FString(TEXT("en")));
   TestEqual(TEXT("unknown saved -> ru"), US08UserSettings::NormalizeLanguage(TEXT("fr")), FString(TEXT("ru")));
+  // ---- the Next Level models graphics setting (opt-in, off by default)
+  TestFalse(TEXT("nextLevelModels default off"), Probe->bNextLevelModels);
+  TestTrue(TEXT("nextLevelModels=1"), Probe->ApplySetting(TEXT("nextLevelModels"), TEXT("1"), Error) && Probe->bNextLevelModels);
+  TestEqual(TEXT("describe nextLevel"), Probe->DescribeNextLevel(), FString(TEXT("nextLevelModels=1")));
+  TestFalse(TEXT("Describe keeps its text (no nextLevelModels)"), Probe->Describe().Contains(TEXT("nextLevelModels")));
+  Probe->SetToDefaults();
+  TestFalse(TEXT("defaults: nextLevelModels off"), Probe->bNextLevelModels);
+  TestFalse(TEXT("ResolveNextLevelModels default false"), US08UserSettings::ResolveNextLevelModels(false, TEXT("-game")));
+  TestTrue(TEXT("ResolveNextLevelModels saved true"), US08UserSettings::ResolveNextLevelModels(true, TEXT("-game")));
+  TestTrue(TEXT("ResolveNextLevelModels CLI -S08ModularNextLevel"), US08UserSettings::ResolveNextLevelModels(false, TEXT("-S08ModularNextLevel")));
+  TestTrue(TEXT("ResolveNextLevelModels CLI -S08NextLevelModels=on"), US08UserSettings::ResolveNextLevelModels(false, TEXT("-S08NextLevelModels=on")));
+  TestFalse(TEXT("ResolveNextLevelModels CLI -S08ModularLegacy beats saved"), US08UserSettings::ResolveNextLevelModels(true, TEXT("-S08ModularLegacy")));
   // ---- board weather setting (auto | clear | off)
   TestEqual(TEXT("weather default auto"), Probe->WeatherMode, FString(TEXT("auto")));
   TestTrue(TEXT("weather=clear"), Probe->ApplySetting(TEXT("weather"), TEXT("CLEAR"), Error) && Probe->WeatherMode == TEXT("clear"));
@@ -321,6 +336,30 @@ bool FUmScreensPauseTreeTest::RunTest(const FString& Parameters) {
       if (Index >= 0) R->SimulateChip(Index);
       TestEqual(TEXT("resolution commit"), Commits.Last(), FString(TEXT("resolution=2560x1440")));
     } else AddError(TEXT("resolution row missing"));
+    if (UUmSettingRow* R = P->FindRow(TEXT("nextLevelModels"))) {
+      TestEqual(TEXT("nextLevelModels «выкл»"), R->GetValueText(), FString(TEXT("выкл")));
+      R->SimulateToggle();  // true targets the separate audio-mute button
+      TestEqual(TEXT("nextLevelModels commit"), Commits.Last(), FString(TEXT("nextLevelModels=1")));
+    } else AddError(TEXT("nextLevelModels row missing"));
+    FUmSettingRowModel Outfit;
+    Outfit.Key = TEXT("skin.Huntsman");
+    Outfit.Kind = EUmSettingKind::Chips;
+    Outfit.Label = FText::AsCultureInvariant(TEXT("Охотник"));
+    Outfit.Chips = {FText::AsCultureInvariant(TEXT("Лес")), FText::AsCultureInvariant(TEXT("Зима")),
+                    FText::AsCultureInvariant(TEXT("Привал"))};
+    Outfit.ChipValues = {TEXT("classic"), TEXT("winter_wolf"), TEXT("camp_hatless")};
+    Outfit.Selected = 0;
+    M.SkinRows.Add(Outfit);
+    P->ApplyModel(M);
+    if (UUmSettingRow* R = P->FindRow(TEXT("skin.Huntsman"))) {
+      TestEqual(TEXT("default outfit chip"), R->GetValueText(), FString(TEXT("Лес")));
+      R->SimulateChip(1);
+      TestEqual(TEXT("winter outfit selected"), Commits.Last(), FString(TEXT("skin.Huntsman=winter_wolf")));
+      R->SimulateChip(2);
+      TestEqual(TEXT("uncapped outfit selected"), Commits.Last(), FString(TEXT("skin.Huntsman=camp_hatless")));
+    } else AddError(TEXT("skin selection row missing"));
+    M.SkinRows.Reset();
+    P->ApplyModel(M);
     if (UUmSettingRow* R = P->FindRow(TEXT("weather"))) {
       TestEqual(TEXT("weather «Авто»"), R->GetValueText(), FString(TEXT("Авто")));
       R->SimulateChip(2);

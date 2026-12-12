@@ -203,6 +203,22 @@ public:
   /** "language=<ru|en>" - kept out of Describe, whose exact text other tests pin. */
   FString DescribeLanguage() const;
 
+  /** Next Level graphics option (opt-in, off by default): enables approved AAA modular 3D figures in matches
+   *  while hero-select showcase always keeps Google Flow video animations.
+   *  Flags: -S08ModularLegacy forces off; -S08ModularNextLevel or -S08NextLevelModels=on|off overrides saved. */
+  UPROPERTY(config)
+  bool bNextLevelModels = false;
+  /** Local visual choices by fighter key. They never change the shared match state. */
+  UPROPERTY(config)
+  TMap<FString, FString> ModularSkins;
+
+  /** Effective Next Level models flag for a saved value + command line. */
+  static bool ResolveNextLevelModels(bool bSaved, const TCHAR* CommandLine);
+  /** Effective Next Level models flag of this process. */
+  static bool NextLevelModelsNow();
+  /** "nextLevelModels=<0|1>" - kept out of Describe, whose exact text other tests pin. */
+  FString DescribeNextLevel() const;
+
   /** Board weather mode (docs/art-pipeline/WEATHER-SYSTEM-PLAN.md §5.5): auto (deterministic per GameId+MapSlug) |
    *  clear (map base clear preset) | off (all weather VFX/audio disabled); auto by default.
    *  Console: s08.Settings weather=auto|clear|off; CLI: -S08Weather=<preset|auto|clear|off>. */

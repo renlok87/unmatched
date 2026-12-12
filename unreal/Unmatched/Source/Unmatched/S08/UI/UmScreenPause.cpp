@@ -168,6 +168,10 @@ TArray<FUmSettingRowModel> Rows(const FUmPauseModel& M, EUmPauseTab Tab) {
       }
       if (M.WindowMode == 1) Resolution.Note = S(TEXT("settings.graphics.resolution.desktop"));
       Out.Add(MoveTemp(Resolution));
+      FUmSettingRowModel NextLevel = Check(TEXT("nextLevelModels"), TEXT("settings.graphics.next_level_models"), M.bNextLevelModels);
+      NextLevel.Note = S(TEXT("settings.graphics.next_level_models.note"));
+      Out.Add(MoveTemp(NextLevel));
+      Out.Append(M.SkinRows);
       FUmSettingRowModel Weather = Chips(TEXT("weather"), TEXT("settings.graphics.weather"),
                                          {{TEXT("settings.graphics.weather.auto"), TEXT("auto")},
                                           {TEXT("settings.graphics.weather.clear"), TEXT("clear")},

@@ -5,6 +5,7 @@
 #include "S08Contracts.h"
 #include "S08HudTokens.generated.h"
 #include "S08IconMotion.h"
+#include "S08UserSettings.h"
 #include "Animation/AnimSequenceBase.h"
 #include "Components/PrimitiveComponent.h"
 #include "Dom/JsonObject.h"
@@ -20,6 +21,7 @@ namespace S08HeroesV2 {
 namespace {
 // -1 = read the command line, 0/1 = automation override.
 int32 GFlagOverride = -1;
+int32 GModularOverride = -1;
 }  // namespace
 
 bool FlagEnabled() {
@@ -30,9 +32,19 @@ bool FlagEnabled() {
 
 bool LegacyRequested() { return FParse::Param(FCommandLine::Get(), LegacyFlagName); }
 
+bool ModularEnabled() {
+  if (GModularOverride >= 0) return GModularOverride == 1;
+  if (FParse::Param(FCommandLine::Get(), ModularLegacyFlagName)) return false;
+  return US08UserSettings::NextLevelModelsNow();
+}
+
 void SetFlagOverrideForTest(bool bEnabled) { GFlagOverride = bEnabled ? 1 : 0; }
 
 void ResetFlagOverrideForTest() { GFlagOverride = -1; }
+
+void SetModularOverrideForTest(bool bEnabled) { GModularOverride = bEnabled ? 1 : 0; }
+
+void ResetModularOverrideForTest() { GModularOverride = -1; }
 
 const TCHAR* ClipName(EClip Clip) {
   switch (Clip) {
@@ -40,6 +52,9 @@ const TCHAR* ClipName(EClip Clip) {
     case EClip::LungeAttack: return TEXT("LungeAttack");
     case EClip::HitReact: return TEXT("HitReact");
     case EClip::DeathSettle: return TEXT("DeathSettle");
+    case EClip::Walk: return TEXT("Walk");
+    case EClip::DefenseBlock: return TEXT("DefenseBlock");
+    case EClip::Victory: return TEXT("Victory");
     default: return TEXT("None");
   }
 }
@@ -50,6 +65,10 @@ const TCHAR* EventName(EEvent Event) {
     case EEvent::Attack: return TEXT("attack");
     case EEvent::Damaged: return TEXT("damaged");
     case EEvent::Defeated: return TEXT("defeated");
+    case EEvent::MoveStart: return TEXT("moveStart");
+    case EEvent::MoveEnd: return TEXT("moveEnd");
+    case EEvent::Blocked: return TEXT("blocked");
+    case EEvent::Victory: return TEXT("victory");
     default: return TEXT("clipFinished");
   }
 }
@@ -73,15 +92,36 @@ FClipChoice NextClip(EClip Current, EEvent Event) {
       Out.Clip = EClip::LungeAttack;
       Out.bRestart = true;
       break;
+    case EEvent::Blocked:
+      Out.Clip = EClip::DefenseBlock;
+      Out.bRestart = true;
+      break;
+    case EEvent::Victory:
+      Out.Clip = EClip::Victory;
+      Out.bRestart = true;
+      break;
+    case EEvent::MoveStart:
+      Out.Clip = EClip::Walk;
+      Out.bRestart = Current != EClip::Walk;
+      break;
+    case EEvent::MoveEnd:
+      if (Current == EClip::Walk) {
+        Out.Clip = EClip::Idle;
+        Out.bRestart = true;
+      } else {
+        Out.Clip = Current;
+      }
+      break;
     case EEvent::Spawn:
       // Every board sync re-applies the fighter: only a figure with no clip yet starts Idle; a running
-      // LungeAttack / HitReact / Idle is left alone.
+      // LungeAttack / HitReact / Walk / DefenseBlock / Idle is left alone.
       Out.Clip = Current == EClip::None ? EClip::Idle : Current;
       Out.bRestart = Current == EClip::None;
       break;
     case EEvent::ClipFinished:
-      // Only a finished one-shot returns to Idle; a stale timer on Idle / None changes nothing.
-      if (Current == EClip::LungeAttack || Current == EClip::HitReact) {
+      // Only a finished one-shot returns to Idle; a stale timer on Idle / Walk / None changes nothing.
+      if (Current == EClip::LungeAttack || Current == EClip::HitReact || Current == EClip::DefenseBlock ||
+          Current == EClip::Victory) {
         Out.Clip = EClip::Idle;
         Out.bRestart = true;
       } else {
@@ -134,6 +174,189 @@ bool IsPathToken(const FString& Value) {
     if (!((Ch >= 'a' && Ch <= 'z') || (Ch >= 'A' && Ch <= 'Z') || (Ch >= '0' && Ch <= '9') || Ch == '_')) {
       return false;
     }
+  }
+  return true;
+}
+
+bool ParseModular(const FJsonObject& ModJson, FModularHeroSpec& Mod, FString& Error) {
+  auto CheckObjPath = [&](const FString& Path, const TCHAR* Field) -> bool {
+    if (Path.IsEmpty() || Path != Path.TrimStartAndEnd() || !FPackageName::IsValidObjectPath(Path)) {
+      Error = FString::Printf(TEXT("modular.%s must be a valid Unreal object path"), Field);
+      return false;
+    }
+    return true;
+  };
+  if (ModJson.HasField(TEXT("enabled"))) {
+    if (!ModJson.HasTypedField<EJson::Boolean>(TEXT("enabled")) ||
+        !ModJson.TryGetBoolField(TEXT("enabled"), Mod.bEnabled)) {
+      Error = TEXT("modular.enabled must be a boolean");
+      return false;
+    }
+  } else {
+    Mod.bEnabled = true;
+  }
+  if (!ModJson.HasTypedField<EJson::String>(TEXT("bodyMeshPath")) ||
+      !ModJson.TryGetStringField(TEXT("bodyMeshPath"), Mod.BodyMeshPath) ||
+      !CheckObjPath(Mod.BodyMeshPath, TEXT("bodyMeshPath"))) {
+    return false;
+  }
+  if (ModJson.HasField(TEXT("pedestalMeshPath"))) {
+    if (!ModJson.HasTypedField<EJson::String>(TEXT("pedestalMeshPath")) ||
+        !ModJson.TryGetStringField(TEXT("pedestalMeshPath"), Mod.PedestalMeshPath) ||
+        !CheckObjPath(Mod.PedestalMeshPath, TEXT("pedestalMeshPath"))) {
+      return false;
+    }
+  }
+  if (ModJson.HasField(TEXT("defaultSkin"))) {
+    if (!ModJson.HasTypedField<EJson::String>(TEXT("defaultSkin")) ||
+        !ModJson.TryGetStringField(TEXT("defaultSkin"), Mod.DefaultSkin) || Mod.DefaultSkin.IsEmpty()) {
+      Error = TEXT("modular.defaultSkin must be a non-empty string");
+      return false;
+    }
+  }
+  double NumVal = 0.0;
+  auto OptionalNumber = [&](const TCHAR* Field, double Min, double Max, float& Value) {
+    if (!ModJson.HasField(Field)) return true;
+    double Number = 0.0;
+    if (!ModJson.HasTypedField<EJson::Number>(Field) || !ModJson.TryGetNumberField(Field, Number) ||
+        !FMath::IsFinite(Number) || Number < Min || Number > Max) {
+      Error = FString::Printf(TEXT("modular.%s must be between %g and %g"), Field, Min, Max);
+      return false;
+    }
+    Value = static_cast<float>(Number);
+    return true;
+  };
+  if (!OptionalNumber(TEXT("forwardYawDeg"), -180.0, 180.0, Mod.ForwardYawDeg) ||
+      !OptionalNumber(TEXT("restMaxOffDeg"), 0.0, 45.0, Mod.RestMaxOffDeg) ||
+      !OptionalNumber(TEXT("keyLightScale"), 1.0, 4.0, Mod.KeyLightScale)) {
+    return false;
+  }
+  if (ModJson.HasField(TEXT("figureTopUU"))) {
+    if (!ModJson.HasTypedField<EJson::Number>(TEXT("figureTopUU")) ||
+        !ModJson.TryGetNumberField(TEXT("figureTopUU"), NumVal) || !FMath::IsFinite(NumVal) || NumVal <= 0.0) {
+      Error = TEXT("modular.figureTopUU must be positive");
+      return false;
+    }
+    Mod.FigureTopUU = static_cast<float>(NumVal);
+  }
+  if (ModJson.HasField(TEXT("boundsTopUU"))) {
+    if (!ModJson.HasTypedField<EJson::Number>(TEXT("boundsTopUU")) ||
+        !ModJson.TryGetNumberField(TEXT("boundsTopUU"), NumVal) || !FMath::IsFinite(NumVal) || NumVal <= 0.0) {
+      Error = TEXT("modular.boundsTopUU must be positive");
+      return false;
+    }
+    Mod.BoundsTopUU = static_cast<float>(NumVal);
+  }
+  if (ModJson.HasField(TEXT("lungeContactFrame"))) {
+    if (!ModJson.HasTypedField<EJson::Number>(TEXT("lungeContactFrame")) ||
+        !ModJson.TryGetNumberField(TEXT("lungeContactFrame"), NumVal) || !FMath::IsFinite(NumVal) || NumVal < 1.0 ||
+        NumVal != static_cast<int32>(NumVal)) {
+      Error = TEXT("modular.lungeContactFrame must be a positive whole frame");
+      return false;
+    }
+    Mod.LungeContactFrame = static_cast<int32>(NumVal);
+  }
+  if (const TArray<TSharedPtr<FJsonValue>>* PartsArr = nullptr; ModJson.TryGetArrayField(TEXT("parts"), PartsArr)) {
+    for (const TSharedPtr<FJsonValue>& Item : *PartsArr) {
+      if (!Item.IsValid() || Item->Type != EJson::Object || !Item->AsObject().IsValid()) {
+        Error = TEXT("modular.parts entries must be objects");
+        return false;
+      }
+      const FJsonObject& Obj = *Item->AsObject();
+      FModularPartSpec Part;
+      if (!Obj.TryGetStringField(TEXT("id"), Part.Id) || Part.Id.IsEmpty() ||
+          !Obj.TryGetStringField(TEXT("meshPath"), Part.MeshPath) || !CheckObjPath(Part.MeshPath, TEXT("parts.meshPath"))) {
+        if (Error.IsEmpty()) Error = TEXT("modular.parts entries need id and meshPath");
+        return false;
+      }
+      Mod.Parts.Add(MoveTemp(Part));
+    }
+  }
+  if (const TArray<TSharedPtr<FJsonValue>>* PropsArr = nullptr; ModJson.TryGetArrayField(TEXT("props"), PropsArr)) {
+    for (const TSharedPtr<FJsonValue>& Item : *PropsArr) {
+      if (!Item.IsValid() || Item->Type != EJson::Object || !Item->AsObject().IsValid()) {
+        Error = TEXT("modular.props entries must be objects");
+        return false;
+      }
+      const FJsonObject& Obj = *Item->AsObject();
+      FModularPropSpec Prop;
+      if (!Obj.TryGetStringField(TEXT("id"), Prop.Id) || Prop.Id.IsEmpty() ||
+          !Obj.TryGetStringField(TEXT("socketName"), Prop.SocketName) || Prop.SocketName.IsEmpty() ||
+          !Obj.TryGetStringField(TEXT("meshPath"), Prop.MeshPath) || !CheckObjPath(Prop.MeshPath, TEXT("props.meshPath"))) {
+        if (Error.IsEmpty()) Error = TEXT("modular.props entries need id, meshPath, socketName");
+        return false;
+      }
+      Mod.Props.Add(MoveTemp(Prop));
+    }
+  }
+  const TSharedPtr<FJsonObject>* ClipsObj = nullptr;
+  if (!ModJson.TryGetObjectField(TEXT("clips"), ClipsObj) || !ClipsObj || !ClipsObj->IsValid()) {
+    Error = TEXT("modular.clips must be an object");
+    return false;
+  }
+  for (const EClip C : {EClip::Idle, EClip::Walk, EClip::LungeAttack, EClip::HitReact, EClip::DeathSettle,
+                        EClip::DefenseBlock, EClip::Victory}) {
+    const TCHAR* Name = ClipName(C);
+    if (!(*ClipsObj)->HasField(Name)) continue;
+    FString Path;
+    if (!(*ClipsObj)->TryGetStringField(Name, Path) || !CheckObjPath(Path, Name)) {
+      if (Error.IsEmpty()) Error = FString::Printf(TEXT("modular.clips.%s must be a valid object path"), Name);
+      return false;
+    }
+    Mod.ClipPaths.Add(C, MoveTemp(Path));
+  }
+  if (!Mod.ClipPaths.Contains(EClip::Idle)) {
+    Error = TEXT("modular.clips must include Idle");
+    return false;
+  }
+  if (const TArray<TSharedPtr<FJsonValue>>* SkinsArr = nullptr; ModJson.TryGetArrayField(TEXT("skins"), SkinsArr)) {
+    for (const TSharedPtr<FJsonValue>& Item : *SkinsArr) {
+      if (!Item.IsValid() || Item->Type != EJson::Object || !Item->AsObject().IsValid()) {
+        Error = TEXT("modular.skins entries must be objects");
+        return false;
+      }
+      const FJsonObject& Obj = *Item->AsObject();
+      FModularSkinSpec Skin;
+      if (!Obj.TryGetStringField(TEXT("id"), Skin.Id) || Skin.Id.IsEmpty()) {
+        Error = TEXT("modular.skins entries need a non-empty id");
+        return false;
+      }
+      Obj.TryGetStringField(TEXT("displayName"), Skin.DisplayName);
+      Obj.TryGetStringField(TEXT("labelEn"), Skin.LabelEn);
+      Obj.TryGetStringField(TEXT("labelRu"), Skin.LabelRu);
+      if (const TArray<TSharedPtr<FJsonValue>>* HiddenParts = nullptr; Obj.TryGetArrayField(TEXT("hiddenParts"), HiddenParts)) {
+        for (const TSharedPtr<FJsonValue>& V : *HiddenParts) {
+          FString S;
+          if (V.IsValid() && V->TryGetString(S) && !S.IsEmpty()) Skin.HiddenParts.Add(MoveTemp(S));
+        }
+      }
+      if (const TArray<TSharedPtr<FJsonValue>>* HiddenProps = nullptr; Obj.TryGetArrayField(TEXT("hiddenProps"), HiddenProps)) {
+        for (const TSharedPtr<FJsonValue>& V : *HiddenProps) {
+          FString S;
+          if (V.IsValid() && V->TryGetString(S) && !S.IsEmpty()) Skin.HiddenProps.Add(MoveTemp(S));
+        }
+      }
+      if (const TSharedPtr<FJsonObject>* MatsObj = nullptr; Obj.TryGetObjectField(TEXT("materials"), MatsObj) && MatsObj && MatsObj->IsValid()) {
+        for (const TPair<FString, TSharedPtr<FJsonValue>>& Pair : (*MatsObj)->Values) {
+          if (!Pair.Value.IsValid() || Pair.Value->Type != EJson::Array) {
+            Error = TEXT("modular.skins.materials values must be string arrays");
+            return false;
+          }
+          TArray<FString> Paths;
+          for (const TSharedPtr<FJsonValue>& MV : Pair.Value->AsArray()) {
+            FString MP;
+            if (!MV.IsValid() || !MV->TryGetString(MP) || !CheckObjPath(MP, TEXT("skins.materials"))) return false;
+            Paths.Add(MoveTemp(MP));
+          }
+          Skin.MaterialOverrides.Add(Pair.Key, MoveTemp(Paths));
+        }
+      }
+      Mod.Skins.Add(MoveTemp(Skin));
+    }
+  }
+  if (!Mod.DefaultSkin.IsEmpty() && !Mod.FindSkin(Mod.DefaultSkin)) {
+    Error = TEXT("modular.defaultSkin must match one of modular.skins");
+    return false;
   }
   return true;
 }
@@ -249,6 +472,14 @@ bool ParseFighter(const FJsonObject& Json, FHeroSpec& Spec, FString& Error) {
     return false;
   }
   Spec.LungeContactFrame = static_cast<int32>(Contact);
+  if (Json.HasField(TEXT("modular"))) {
+    const TSharedPtr<FJsonObject>* ModObj = nullptr;
+    if (!Json.TryGetObjectField(TEXT("modular"), ModObj) || !ModObj || !ModObj->IsValid()) {
+      Error = TEXT("modular must be an object");
+      return false;
+    }
+    if (!ParseModular(**ModObj, Spec.Modular, Error)) return false;
+  }
   return true;
 }
 }  // namespace
@@ -343,6 +574,16 @@ const FHeroSpec* Find(bool bArtBoard, bool bHeroesV2, const FString& FighterName
 float FigureScale(const FHeroSpec& Spec) {
   if (Spec.FigureTopUU <= 0.0f) return 1.0f;
   return FMath::Clamp(Spec.BudgetUU / Spec.FigureTopUU, 0.5f, 2.0f);
+}
+
+float ModularScale(const FHeroSpec& Spec) {
+  const float Top = Spec.Modular.FigureTopUU > 0.0f ? Spec.Modular.FigureTopUU : 180.0f;
+  return FMath::Clamp(Spec.BudgetUU / Top, 0.25f, 2.0f);
+}
+
+FString ModularClipPath(const FHeroSpec& Spec, EClip Clip) {
+  if (const FString* Found = Spec.Modular.ClipPaths.Find(Clip)) return *Found;
+  return FString();
 }
 
 static FString StageRoot(const FHeroSpec& Spec) {
@@ -457,7 +698,8 @@ bool ParseBenchClipPoses(const FString& Text, TArray<FBenchClipPoseSpec>& Out, F
     }
     const FString ClipName = Block.Left(At).TrimStartAndEnd();
     EClip Clip = EClip::None;
-    for (const EClip Candidate : {EClip::Idle, EClip::LungeAttack, EClip::HitReact, EClip::DeathSettle}) {
+    for (const EClip Candidate : {EClip::Idle, EClip::LungeAttack, EClip::HitReact, EClip::DeathSettle,
+                                  EClip::Walk, EClip::DefenseBlock, EClip::Victory}) {
       if (ClipName.Equals(S08HeroesV2::ClipName(Candidate), ESearchCase::IgnoreCase)) Clip = Candidate;
     }
     if (Clip == EClip::None) {
