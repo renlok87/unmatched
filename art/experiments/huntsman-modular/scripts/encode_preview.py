@@ -11,8 +11,9 @@ from pathlib import Path
 from PIL import Image, ImageStat
 
 BASE = Path(__file__).resolve().parents[1]
-SCRATCH = BASE / "scratch"
-OUT = BASE / "export/huntsman_motion.mp4"
+BOARD = os.environ.get("H17_BOARD_REEL") == "1"
+SCRATCH = BASE / ("scratch/board" if BOARD else "scratch")
+OUT = BASE / ("export/board" if BOARD else "export") / "huntsman_motion.mp4"
 FRAMES = SCRATCH / "reel"
 
 
@@ -69,6 +70,8 @@ def titles(cuts):
 
     label("17", "georgia.ttf", 62, 31, 36, "d7bb86")
     label("HUNTSMAN", "georgia.ttf", 119, 31, 36)
+    if BOARD:
+        label("GAME LOD0", "seguisb.ttf", 382, 38, 21, "d7bb86")
     for i, cut in enumerate(cuts, 1):
         start = cut["from_frame"]
         end = start + cut["duration"] - 1
@@ -82,6 +85,9 @@ def main():
     data = json.loads((SCRATCH / "motion_frames.json").read_text())
     if data["status"] != "OK" or data["max_attachment_error_cm"] > 0.001:
         raise RuntimeError(data)
+    if BOARD:
+        assert data["board_meshes"] == json.loads((BASE / "contract/board_manifest.json").read_text())["meshes"]
+        assert data["board_packages"] == json.loads((BASE / "work/board_unreal.json").read_text())["delivery"]
     assert data["master_sha256"] == digest(BASE / "work/huntsman_dressed_master.blend")
     assert data["showcase_sha256"] == digest(
         BASE.parents[2] / "unreal/Unmatched/Content/Experiments/HuntsmanModular/L_HuntsmanModularShowcase.umap"
@@ -167,7 +173,9 @@ def main():
         assert (check["width"], check["height"], check["codec_name"]) == (1920, 1080, "h264")
         os.replace(movie, OUT)
     data.update(movie=OUT.name, stream=check, sha256=digest(OUT), timeline=cuts)
-    (BASE / "work/motion_preview.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    (BASE / ("work/board_motion.json" if BOARD else "work/motion_preview.json")).write_text(
+        json.dumps(data, indent=2) + "\n", encoding="utf-8"
+    )
     print(OUT, check)
 
 

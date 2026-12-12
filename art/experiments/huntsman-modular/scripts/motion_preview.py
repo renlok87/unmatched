@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import hashlib
+import importlib
 import json
 import math
 import os
@@ -16,8 +17,10 @@ from lookdev import BASE, DATA
 from ue_content import LEVEL, SOCKET, load_assets
 from ue_studio import character, set_cpd_on_group
 
-DEST = BASE / "scratch/reel"
-REPORT = BASE / "scratch/motion_frames.json"
+BOARD = os.environ.get("H17_BOARD_REEL") == "1"
+CAPTURES = BASE / ("scratch/board" if BOARD else "scratch")
+DEST = CAPTURES / "reel"
+REPORT = CAPTURES / "motion_frames.json"
 TEST = os.environ.get("HUNTSMAN_REEL_CHECK") == "1"
 SIZE = (1536, 864) if TEST else (3072, 1728)
 CAST = [("camp_hatless", 166.0, -34.0), ("classic", 0.0, 4.0), ("winter_wolf", -166.0, 43.0)]
@@ -165,7 +168,16 @@ def main():
         if a.get_actor_label().startswith("Huntsman_"):
             a.set_actor_hidden_in_game(True)
             a.set_is_temporarily_hidden_in_editor(True)
-    film = Reel(world, load_assets())
+    DEST.mkdir(parents=True, exist_ok=True)
+    assets = load_assets(board=BOARD)
+    film = Reel(world, assets)
+    if BOARD:
+        if not all("/Board/" in p for p in assets[-1]["meshes"].values()):
+            raise RuntimeError("Wrong game assets for board reel")
+        sync = importlib.import_module("06_sync_s08_heroes_v2")
+        sync.verify_board()
+        film.audit["board_meshes"] = assets[-1]["meshes"]
+        film.audit["board_packages"] = sync.board_checksums()
     film.audit["showcase_sha256"] = level_hash
 
 

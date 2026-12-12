@@ -14,6 +14,8 @@ import subprocess
 BASE = Path(__file__).resolve().parents[1]
 GAME = BASE.parents[2] / "unreal/Unmatched"
 MODEL = "Experiments/HuntsmanModular/"
+BOARD = MODEL + "Board/"
+STUDIO = MODEL + "Meshes/"
 REGISTRY = Path("Config/Heroes/S08HeroesV2.json")
 MOUNT = "../../../Unmatched/Content/"
 
@@ -33,7 +35,20 @@ def board_surfaces(game):
 
 def required_files(game):
     content = game / "Content"
-    models = {p.relative_to(content).as_posix() for p in (content / MODEL).rglob("*.uasset")}
+    expected = {
+        path.removeprefix("/Game/") + ".uasset"
+        for path in read(BASE / "contract/board_manifest.json")["meshes"].values()
+    }
+    actual = {p.relative_to(content).as_posix() for p in (content / BOARD).rglob("*.uasset")}
+    if len(expected) != 15 or actual != expected:
+        raise ValueError("Game mesh inventory does not match the board manifest")
+    # Keep the common skeleton and physics asset, omit all 15 dense showcase meshes.
+    models = {
+        p.relative_to(content).as_posix()
+        for p in (content / MODEL).rglob("*.uasset")
+        if not p.is_relative_to(content / STUDIO)
+    }
+    models.update({STUDIO + f"SK_Huntsman_Body_{kind}.uasset" for kind in ("Skeleton", "PhysicsAsset")})
     audio = {
         v["package"].removeprefix("/Game/") + ".uasset"
         for group in read(BASE / "work/soundwaves.json")["banks"]
@@ -59,6 +74,10 @@ def inspect_container(rows, required):
         path = row["Filename"].removeprefix(MOUNT)
         if path.startswith(MODEL) and path.endswith(".umap"):
             raise ValueError(f"Authoring level shipped in game: {path}")
+        if path.startswith(STUDIO) and path.endswith((".uasset", ".ubulk")) and path not in wanted:
+            raise ValueError(f"Studio geometry shipped in game: {path}")
+        if path.startswith(BOARD) and path.endswith((".uasset", ".ubulk")) and path not in wanted:
+            raise ValueError(f"Unexpected board geometry: {path}")
         if path not in wanted:
             continue
         kind = "BulkData" if path.endswith(".ubulk") else "ExportBundleData"

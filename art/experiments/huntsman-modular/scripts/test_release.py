@@ -209,7 +209,8 @@ class HuntsmanRelease(unittest.TestCase):
     def test_runtime_content_and_cook(self):
         self.assertEqual(sync.delivery_checksums(game_only=True), {"ue": live["delivery"]["ue"]})
         config = (sync.GAME / "Config/DefaultGame.ini").read_text("utf-8-sig").splitlines()
-        dirs = {sync.ROOT + "/" + name for name in ("Animations", "Materials", "Meshes", "Textures")}
+        dirs = {sync.ROOT + "/" + name for name in ("Animations", "Materials", "Board", "Textures")}
+        self.assertNotIn(f'+DirectoriesToAlwaysCook=(Path="{sync.ROOT}/Meshes")', config)
         for directory in dirs | {"/Game/Audio"}:
             self.assertEqual(config.count(f'+DirectoriesToAlwaysCook=(Path="{directory}")'), 1)
         pack = sync.runtime(doc)
@@ -226,6 +227,91 @@ class HuntsmanRelease(unittest.TestCase):
             self.assertTrue(any(path.startswith(d + "/") for d in dirs), path)
             asset = sync.GAME / "Content" / (path.removeprefix("/Game/") + ".uasset")
             self.assertTrue(asset.is_file(), asset)
+
+    def test_board_draw_budget_and_sections(self):
+        sync.verify_board()
+        report = read("work/board_unreal.json")
+        meshes = report["meshes"]
+        board = sync.board_contract(doc)
+        build = read("work/board_build.json")
+        self.assertEqual(set(meshes), set(doc["meshes"]))
+        self.assertEqual(len(meshes), 15)
+        self.assertEqual(report["skeleton"], doc["skeleton"])
+        self.assertEqual(report["socket"]["bones_count"], 69)
+        self.assertLessEqual(report["socket"]["max_error_cm"], 0.0001)
+        self.assertEqual(report["dependencies"]["foreign_game_references"], [])
+        self.assertEqual(report["dependencies"]["packages"], live["delivery"]["ue"]["count"] + len(meshes))
+        self.assertEqual(sync.runtime(doc)["clips"], sync.runtime(doc, board=False)["clips"])
+        for part, m in meshes.items():
+            self.assertEqual(m["lods"], 1)
+            self.assertLess(m["triangles"], m["original_triangles"])
+            self.assertGreaterEqual(m["triangles"], m["blender_triangles"] * 0.975)
+            self.assertLessEqual(m["triangles"], m["blender_triangles"])
+            self.assertEqual(m["blender_triangles"], build["meshes"][part]["triangles"])
+            self.assertEqual(m["sections"], len(board["slots"][part]))
+            self.assertEqual(
+                board["meshes"][part], sync.ROOT + "/Board/" + Path(doc["meshes"][part]).name + "_Board"
+            )
+            for skin in board["materials"]:
+                expected = [
+                    doc["materials"][skin][part][doc["slots"][part].index(mat)] for mat in board["slots"][part]
+                ]
+                self.assertEqual(board["materials"][skin][part], expected)
+        for skin in sync.runtime(doc)["skins"]:
+            summary = report["skins"][skin["id"]]
+            parts = set(meshes).difference(skin["hiddenParts"]).difference(skin["hiddenProps"])
+            self.assertEqual(set(report["wardrobe"]["skins_tested"][skin["id"]]["visible"]), parts)
+            total = sum(meshes[name]["triangles"] for name in parts)
+            base = meshes["Pedestal"]["triangles"]
+            original = sum(meshes[name]["original_triangles"] for name in parts)
+            self.assertEqual(total, summary["visible_triangles"])
+            self.assertEqual(total - base, summary["figure"])
+            self.assertEqual(original, summary["original"])
+            self.assertLessEqual(total, 45_000)
+            self.assertLessEqual(base, 2_500)
+            self.assertGreaterEqual(1 - total / original, 0.90)
+            self.assertLessEqual(build["triangles_including_base"][skin["id"]], 45_000)
+
+    def test_board_deformation_and_contacts(self):
+        build = read("work/board_build.json")
+        contacts = read("work/board_clearance.json")
+        self.assertEqual(build["status"], "PASS")
+        self.assertEqual(build["source_sha256"], read("work/master_readback.json")["sha256"])
+        self.assertEqual(contacts["master_sha256"], build["board_sha256"])
+        self.assertLessEqual(build["max_bind_basis_adjustment"], 0.00002)
+        self.assertEqual(len(set(build["fbx_sha256"].values())), 15)
+        board = read("contract/board_manifest.json")
+        self.assertEqual(board["fbx_sha256"], build["fbx_sha256"])
+        local = sync.BASE / "export/board/fbx"
+        if local.is_dir():
+            from board_bind import check_fbx_surface
+
+            for part, name in board["meshes"].items():
+                path = local / (Path(name).name + ".fbx")
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), build["fbx_sha256"][part])
+                check_fbx_surface(path, build["meshes"][part]["triangles"])
+        self.assertEqual(build["bones"], 69)
+        self.assertEqual(contacts["status"], "PASS")
+        self.assertFalse(contacts["overlaps"])
+        self.assertEqual(sum(contacts["samples"].values()), 423)
+        self.assertEqual(sum(contacts["interpolated_midpoints"].values()), 208)
+        self.assertEqual(set(build["actions"]), set(doc["clips"]))
+        for part, row in build["meshes"].items():
+            self.assertEqual(row["triangles"], sum(row["sections"].values()))
+            self.assertEqual(row.get("zero_weight_verts", 0), 0)
+            self.assertEqual(row.get("invalid_bone_groups", 0), 0)
+            self.assertLessEqual(row.get("max_bone_influences", 0), 4)
+            self.assertEqual(row["nan_verts"] + row["nonfinite_uv"], 0)
+            self.assertEqual(row["uv_layers"], blender["meshes"][Path(doc["meshes"][part]).name]["uv_layers"])
+        for row in build["actions"].values():
+            self.assertFalse(any(row["triangle_intersections"].values()))
+            self.assertLessEqual(row["max_sole_radius_cm"], 51.3)
+            self.assertTrue(all(abs(z - 21) < 0.01 for z in row["sole_min_cm"] + row["sole_max_cm"]))
+            self.assertGreaterEqual(row["min_grounded_vertices_per_boot"], 6)
+            self.assertGreaterEqual(row["grip_edge_clearance_mm"], 0)
+            self.assertGreater(row["prop_min_z_cm"], 21)
+        for skin, height in build["height_uu"].items():
+            self.assertTrue(67.199 <= height <= 73.599, skin)
 
     def test_huntsman_audio(self):
         expected = {"CMB-LUNGE-HUNTSMAN": 3, "CMB-HIT-HUNTSMAN": 3, "CMB-BLOCK-HUNTSMAN": 2, "DTH-HUNTSMAN": 2}
@@ -337,6 +423,11 @@ class HuntsmanRelease(unittest.TestCase):
                 cook.inspect_container(rows, paths)
         with self.assertRaisesRegex(ValueError, "Authoring level"):
             cook.inspect_container(rows + [{"Filename": cook.MOUNT + cook.MODEL + "Preview.umap"}], paths)
+
+        with self.assertRaisesRegex(ValueError, "Studio geometry"):
+            cook.inspect_container(
+                rows + [{"Filename": cook.MOUNT + cook.STUDIO + "SK_Huntsman_Body.uasset"}], paths
+            )
 
     def test_bench_fixtures(self):
         for name in ("Marmoreal", "Sarpedon"):

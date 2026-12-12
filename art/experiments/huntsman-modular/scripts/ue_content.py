@@ -196,8 +196,12 @@ def import_assets():
     return sk, sm, an, skins, manifest
 
 
-def load_assets():
+def load_assets(*, board=False):
     doc = json.loads(FILE.read_text(encoding="utf8"))
+    if board:
+        from importlib import import_module
+
+        doc = import_module("06_sync_s08_heroes_v2").board_contract(doc)
     sk = {k: checked(p) for k, p in doc["meshes"].items() if MODULES[k].startswith("SK_")}
     sm = {MODULES[k]: checked(p) for k, p in doc["meshes"].items() if MODULES[k].startswith("SM_")}
     clips = {k: checked(v) for k, v in doc["clips"].items()}

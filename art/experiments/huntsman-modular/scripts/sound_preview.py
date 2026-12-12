@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import json
 from pathlib import Path
 import subprocess
@@ -15,6 +16,8 @@ BASE = Path(__file__).resolve().parents[1]
 CONTENT = BASE.parents[2] / "unreal/Unmatched/Content"
 EXPORT = BASE / "export"
 AUDIO = EXPORT / "audio"
+BOARD = os.environ.get("H17_BOARD_REEL") == "1"
+MOVIES = EXPORT / "board" if BOARD else EXPORT
 WAVS = AUDIO / "final/sfx"
 READBACK = AUDIO / "readback"
 RATE = 48000
@@ -115,8 +118,8 @@ def video_hash(path):
 
 
 def preview():
-    timing = read(BASE / "work/motion_preview.json")
-    source = EXPORT / timing["movie"]
+    timing = read(BASE / ("work/board_motion.json" if BOARD else "work/motion_preview.json"))
+    source = MOVIES / timing["movie"]
     if digest(source) != timing["sha256"] or timing["fps"] != 24:
         raise ValueError("Stale source reel")
     timeline = {x["name"]: x["from_frame"] for x in timing["timeline"]}
@@ -139,7 +142,7 @@ def preview():
     add("DeathSettle", 32, "DTH-DISSOLVE", 1, -5)
     mix = AUDIO / "reel_mix.wav"
     write(mix, track)
-    out = EXPORT / "huntsman_motion_sound.mp4"
+    out = MOVIES / "huntsman_motion_sound.mp4"
     subprocess.run(
         [
             "ffmpeg",
@@ -185,5 +188,5 @@ if __name__ == "__main__":
     report = audit()
     (BASE / "work/soundwaves.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print("Verified all ten SoundWaves")
-    if (EXPORT / "huntsman_motion.mp4").exists():
+    if (MOVIES / "huntsman_motion.mp4").exists():
         preview()

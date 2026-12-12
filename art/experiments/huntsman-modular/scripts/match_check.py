@@ -115,7 +115,7 @@ def verify_trace(out, tag, trace):
     )
     if skin:
         capsule = re.search(
-            rf"click capsule fighter={FIGHTER} mesh=SK_Huntsman_Body .*?radius=([\d.]+) halfHeight=([\d.]+) top=([\d.]+) bodyCollision=0",
+            rf"click capsule fighter={FIGHTER} mesh=SK_Huntsman_Body_Board .*?radius=([\d.]+) halfHeight=([\d.]+) top=([\d.]+) bodyCollision=0",
             fighter_lines,
         )
         need(capsule, "Click capsule")

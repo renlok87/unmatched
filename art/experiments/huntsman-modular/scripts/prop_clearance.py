@@ -28,8 +28,7 @@ def triangles(data):
     return ids.reshape(-1, 3)
 
 
-def measure():
-    master = WORK / "huntsman_dressed_master.blend"
+def measure(master=WORK / "huntsman_dressed_master.blend", destination=WORK / "prop_clearance.json"):
     with master.open("rb") as f:
         digest = hashlib.file_digest(f, "sha256").hexdigest()
     bpy.ops.wm.open_mainfile(filepath=str(master))
@@ -114,7 +113,7 @@ def measure():
         report["samples"][take] = n
         print("Prop check", take, n, "poses, cumulative overlaps", len(report["overlaps"]), flush=True)
     report["status"] = "FAIL" if report["overlaps"] else "PASS"
-    (WORK / "prop_clearance.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")
+    destination.write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")
     if report["overlaps"]:
         raise RuntimeError("Check contact against the saved wardrobe")
     print("Saved prop clearance PASS", sum(report["samples"].values()), "poses", flush=True)

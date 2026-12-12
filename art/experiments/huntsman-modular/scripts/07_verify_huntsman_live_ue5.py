@@ -271,7 +271,7 @@ def verify_captures():
     return seals
 
 
-def verify_dependencies():
+def verify_dependencies(include_board=True):
     ar = u.AssetRegistryHelpers.get_asset_registry()
     opts = u.AssetRegistryDependencyOptions()
     opts.set_editor_property("include_hard_package_references", True)
@@ -281,6 +281,8 @@ def verify_dependencies():
     folder = sync.GAME / "Content" / ROOT.removeprefix("/Game/")
     for file in folder.rglob("*"):
         if file.suffix in (".uasset", ".umap"):
+            if not include_board and file.relative_to(folder).parts[0] == "Board":
+                continue
             path = ROOT + "/" + file.relative_to(folder).with_suffix("").as_posix()
             packages.add(path)
             deps = ar.get_dependencies(u.Name(path), opts)
@@ -509,10 +511,10 @@ def verify():
     u.log("[HUNTSMAN_QA] Seven clips and frame 7 Contact verified")
     looks = shaders(doc)
     u.log("[HUNTSMAN_QA] Shaders, texture settings and graph exports verified")
-    wardrobe = runtime_skin_test(meshes, row["modular"])
+    wardrobe = runtime_skin_test(meshes, sync.runtime(doc, board=False))
     for key, scene in master["scenes"].items():
         assert scene["visible"] == wardrobe["skins_tested"][key]["visible"], key
-    deps = verify_dependencies()
+    deps = verify_dependencies(include_board=False)
     seals = verify_captures()
     delivery = sync.delivery_checksums()
     assert delivery["ue"]["count"] == deps["packages"]

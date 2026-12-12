@@ -65,6 +65,9 @@ def delivery_checksums(*, game_only=False):
             continue
         manifest = {}
         for path in root.rglob("*"):
+            # Board meshes have their own manifest. Keep the signed studio delivery verifiable.
+            if name == "ue" and path.relative_to(root).parts[0] == "Board":
+                continue
             if path.suffix.lower() in extensions and path.is_file():
                 with path.open("rb") as stream:
                     manifest[path.relative_to(root).as_posix()] = hashlib.file_digest(stream, "sha256").hexdigest()
@@ -141,7 +144,65 @@ def link_master():
     stamp.write_text(json.dumps(identity(dst)), encoding="utf-8")
 
 
-def runtime(doc):
+def board_checksums():
+    root = GAME / "Content/Experiments/HuntsmanModular/Board"
+    paths = read_json("contract/board_manifest.json")["meshes"]
+    expected = {Path(path).name + ".uasset" for path in paths.values()}
+    files = [p for p in root.rglob("*") if p.suffix in {".umap", ".uasset"} and p.is_file()]
+    if len(files) != 15 or {p.relative_to(root).as_posix() for p in files} != expected:
+        raise ValueError("Missing or extra Huntsman board assets")
+    return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(files)}
+
+
+def board_contract(doc):
+    board = read_json("contract/board_manifest.json")
+    if set(board["slots"]) != set(doc["slots"]) or set(board["meshes"]) != set(doc["meshes"]):
+        raise ValueError("Incomplete game wardrobe")
+    for name, path in board["meshes"].items():
+        expected = ROOT + "/Board/" + doc["meshes"][name].split("/")[-1] + "_Board"
+        slots = board["slots"][name]
+        if (
+            path != expected
+            or not slots
+            or len(set(slots)) != len(slots)
+            or not set(slots) <= set(doc["slots"][name])
+        ):
+            raise ValueError(f"Unexpected game mesh or material slots for {name}")
+    # Only the game variants omit masked skin and tiny decorative sections.
+    # Resolve overrides by slot name, not by layout index in the source mesh.
+    materials = {
+        skin: {
+            name: [rows[name][doc["slots"][name].index(slot)] for slot in slots]
+            for name, slots in board["slots"].items()
+        }
+        for skin, rows in doc["materials"].items()
+    }
+    return {**doc, **board, "materials": materials}
+
+
+def verify_board():
+    report = read_json("work/board_unreal.json")
+    build = read_json("work/board_build.json")
+    for audit in (report, build):
+        if audit["status"] != "PASS" or audit["source_sha256"] != read_json("work/master_readback.json")["sha256"]:
+            raise ValueError("Rebuild and verify the game LOD from the approved master")
+    manifest = read_json("contract/board_manifest.json")
+    if not report["board_sha256"] == build["board_sha256"] == manifest["board_sha256"]:
+        raise ValueError("Game audits belong to different builds")
+    if manifest["fbx_sha256"] != build["fbx_sha256"] or set(build["fbx_sha256"]) != set(build["meshes"]):
+        raise ValueError("Game FBX set does not match the Blender build")
+    if report["delivery"] != board_checksums():
+        raise ValueError("Game LOD changed after Unreal verification")
+    if set(report["skins"]) != set(DATA["skins"]):
+        raise ValueError("Missing game skin")
+    for name, skin in report["skins"].items():
+        if not (0 < skin["base"] <= 2500 and 0 < skin["figure"] <= skin["visible_triangles"] <= 45000):
+            raise ValueError(f"{name} exceeds its in-game budget")
+
+
+def runtime(doc, *, board=True):
+    if board:
+        doc = board_contract(doc)
     meshes = doc["meshes"]
     parts = [dict(id=k, meshPath=v) for k, v in meshes.items() if k not in ("Body", "Axe", "Pedestal")]
     skins = [
@@ -315,6 +376,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     manifest = read_json("contract/ue_manifest.json")
     verify_content(manifest)
+    verify_board()
     update(REGISTRY, lambda t: registered(t, manifest), args.check)
     if not args.check:
         link_previews()
