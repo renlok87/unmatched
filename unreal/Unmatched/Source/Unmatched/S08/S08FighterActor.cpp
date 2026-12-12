@@ -801,6 +801,9 @@ void AS08FighterActor::PlayMove(const FS08MovePlan& Plan, const FS08MoveAnimPara
   bFaceHold = bFacePending = false;
   MovePlan = Plan;
   MoveParams = Params;
+  // Set the angle once per move. Replaying the travelling pose on a snapshot
+  // must not multiply the lean again or rotate planted feet into the base.
+  if (bModularVisual && HeroV2Spec) MoveParams.TravelLeanDeg *= HeroV2Spec->Modular.MovementLeanScale;
   MoveSeqStartMs = NowMs;
   LogicalCenter = Plan.Destination();
   bMoving = true;
@@ -944,7 +947,43 @@ void AS08FighterActor::ApplyBenchDissolve() {
   }
 }
 
+void AS08FighterActor::RefreshModularContactArc() {
+  if (!ModularContactArc) return;
+  UStaticMeshComponent* Anchor = ModularArcAnchor.Get();
+  if (!bModularVisual || HeroClip != S08HeroesV2::EClip::LungeAttack || !HeroV2Spec || !Anchor ||
+      !Anchor->IsVisible() || bDeathHold || DissolveValue > 0.f || !S08CueFx::FxEnabled() ||
+      S08IconMotion::IsReducedMotion()) {
+    if (ModularContactArc->IsVisible()) ModularContactArc->SetVisibility(false);
+    return;
+  }
+
+  // Finalized pose time makes the arc follow slow/fast playback, a held bench pose and interruptions.
+  // A five-frame pulse peaks on the same contact frame as the notify. Interpolate for high refresh rates.
+  const float Delta = ArtBody->GetPosition() * S08HeroesV2::ClipFps - HeroV2Spec->Modular.LungeContactFrame;
+  if (Delta <= -3.f || Delta >= 3.f) {
+    ModularContactArc->SetVisibility(false);
+    return;
+  }
+  constexpr float Keys[] = {0.f, .29f, .72f, 1.f, .61f, .23f, 0.f};
+  const float T = Delta + 3.f;
+  const int32 I = FMath::Clamp(FMath::FloorToInt(T), 0, 5);
+  const float Scale = FMath::Lerp(Keys[I], Keys[I + 1], T - I);
+  const FTransform Socket = ArtBody->GetSocketTransform(Anchor->GetAttachSocketName(), RTS_Component);
+  const FVector Center = Socket.TransformPositionNoScale(FVector(0, 0, 21)) + FVector(-9, 4, 1);
+  ModularContactArc->SetRelativeTransform(FTransform(FRotator(0., -18., -43. - 7. * Delta), Center, FVector(Scale)));
+  ModularContactArc->SetVisibility(true);
+}
+
 void AS08FighterActor::ClearModularComponents() {
+  if (ModularArcPoseHandle.IsValid()) {
+    ArtBody->UnregisterOnBoneTransformsFinalizedDelegate(ModularArcPoseHandle);
+    ModularArcPoseHandle.Reset();
+  }
+  if (ModularContactArc) {
+    ModularContactArc->DestroyComponent();
+    ModularContactArc = nullptr;
+    ModularArcAnchor.Reset();
+  }
   // Changing the graphics setting keeps the same FHeroSpec but changes the skeleton.
   // Never carry over the old Idle, an outstanding clip timer, or extra material slots.
   if (bModularVisual) {
@@ -1133,6 +1172,22 @@ bool AS08FighterActor::ApplyHeroModular(const S08HeroesV2::FHeroSpec& Spec, cons
       PropComp->SetRelativeScale3D(FVector::OneVector);
       ModularProps.Add(PropComp);
       ModularPropIds.Add(PropSpec.Id);
+      if (!PropSpec.ContactArcPath.IsEmpty()) {
+        UStaticMesh* Arc = LoadFigureAsset<UStaticMesh>(PropSpec.ContactArcPath);
+        if (!Arc) return false;
+        ModularArcAnchor = PropComp;
+        ModularContactArc = NewObject<UStaticMeshComponent>(this);
+        ModularContactArc->SetupAttachment(ArtBody);
+        ModularContactArc->SetVisibility(false);
+        ModularContactArc->SetCastShadow(false);
+        ModularContactArc->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        ModularContactArc->SetGenerateOverlapEvents(false);
+        ModularContactArc->SetCanEverAffectNavigation(false);
+        ModularContactArc->SetStaticMesh(Arc);
+        ModularContactArc->RegisterComponent();
+        ModularArcPoseHandle = ArtBody->RegisterOnBoneTransformsFinalizedDelegate(
+            FOnBoneTransformsFinalizedMultiCast::FDelegate::CreateUObject(this, &AS08FighterActor::RefreshModularContactArc));
+      }
     }
 
     CachedModularKey = Spec.Key;
@@ -1325,6 +1380,7 @@ void AS08FighterActor::PlayHeroClip(S08HeroesV2::EClip Clip, S08HeroesV2::EEvent
   ArtBody->SetPlayRate(Rate);  // explicit: a new clip never inherits the lunge rate
   if (Phase > 0.0f) ArtBody->SetPosition(Phase * Len, false);
   HeroClip = Clip;
+  if (ModularContactArc) ModularContactArc->SetVisibility(false);
   if (UWorld* World = GetWorld()) {
     FTimerManager& Timers = World->GetTimerManager();
     Timers.ClearTimer(HeroClipTimer);

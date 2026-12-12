@@ -2425,7 +2425,372 @@
       "artHubAssetId": "ASSET-LITTLE-RED-001",
       "ownerHeroSlug": "little-red",
       "artHubPreview": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-06/marmoreal/K2-LittleRed.png",
-      "showcaseMeshPath": "/Game/PipelineCandidates/LittleRed/HP2/little-red-h2-tripo-d6fc3621-parts14-clean.little-red-h2-tripo-d6fc3621-parts14-clean"
+      "showcaseMeshPath": "/Game/PipelineCandidates/LittleRed/HP2/little-red-h2-tripo-d6fc3621-parts14-clean.little-red-h2-tripo-d6fc3621-parts14-clean",
+      "modular": {
+        "enabled": true,
+        "bodyMeshPath": "/Game/Experiments/LittleRedModular/Meshes/SK_LittleRed_Body",
+        "pedestalMeshPath": "/Game/Experiments/LittleRedModular/Meshes/SM_LittleRed_Pedestal",
+        "defaultSkin": "classic",
+        "forwardYawDeg": 0.0783,
+        "restMaxOffDeg": 15.0,
+        "movementLeanScale": 0.0,
+        "keyLightScale": 2.6,
+        "figureTopUU": 193.1419,
+        "boundsTopUU": 193.1419,
+        "lungeContactFrame": 7,
+        "parts": [
+          {
+            "id": "HairUnderHood",
+            "meshPath": "/Game/Experiments/LittleRedModular/Meshes/SK_LittleRed_HairUnderHood"
+          },
+          {
+            "id": "HairBare",
+            "meshPath": "/Game/Experiments/LittleRedModular/Meshes/SK_LittleRed_HairBare"
+          },
+          {
+            "id": "Blouse",
+            "meshPath": "/Game/Experiments/LittleRedModular/Meshes/SK_LittleRed_Blouse"
+          },
+          {
+            "id": "Bodice",
+            "meshPath": "/Game/Experiments/LittleRedModular/Meshes/SK_LittleRed_Bodice"
+          },
+          {
+            "id": "Skirt",
+            "meshPath": "/Game/Experiments/LittleRedModular/Meshes/SK_LittleRed_Skirt"
+          },
+          {
+            "id": "Apron",
+            "meshPath": "/Game/Experiments/LittleRedModular/Meshes/SK_LittleRed_Apron"
+          },
+          {
+            "id": "Boots",
+            "meshPath": "/Game/Experiments/LittleRedModular/Meshes/SK_LittleRed_Boots"
+          },
+          {
+            "id": "Cape",
+            "meshPath": "/Game/Experiments/LittleRedModular/Meshes/SK_LittleRed_Cape"
+          },
+          {
+            "id": "Hood",
+            "meshPath": "/Game/Experiments/LittleRedModular/Meshes/SK_LittleRed_Hood"
+          },
+          {
+            "id": "WolfTrim",
+            "meshPath": "/Game/Experiments/LittleRedModular/Meshes/SK_LittleRed_WolfTrim"
+          }
+        ],
+        "props": [
+          {
+            "id": "Axe",
+            "meshPath": "/Game/Experiments/LittleRedModular/Meshes/SM_LittleRed_Axe",
+            "socketName": "Socket_HandR_Axe",
+            "contactArcPath": "/Game/Experiments/LittleRedModular/Meshes/SM_LittleRed_Slash"
+          },
+          {
+            "id": "Basket",
+            "meshPath": "/Game/Experiments/LittleRedModular/Meshes/SM_LittleRed_Basket",
+            "socketName": "Socket_HandL_Basket"
+          }
+        ],
+        "clips": {
+          "Idle": "/Game/Experiments/LittleRedModular/Animations/Anim_LittleRed_Idle",
+          "Walk": "/Game/Experiments/LittleRedModular/Animations/Anim_LittleRed_WalkCycle",
+          "LungeAttack": "/Game/Experiments/LittleRedModular/Animations/Anim_LittleRed_LungeAttack",
+          "HitReact": "/Game/Experiments/LittleRedModular/Animations/Anim_LittleRed_HitReact",
+          "DefenseBlock": "/Game/Experiments/LittleRedModular/Animations/Anim_LittleRed_DefenseBlock",
+          "DeathSettle": "/Game/Experiments/LittleRedModular/Animations/Anim_LittleRed_DeathSettle",
+          "Victory": "/Game/Experiments/LittleRedModular/Animations/Anim_LittleRed_Victory"
+        },
+        "skins": [
+          {
+            "id": "classic",
+            "displayName": "Red Riding Hood",
+            "labelEn": "Red Riding Hood",
+            "labelRu": "Красная Шапочка",
+            "hiddenParts": [
+              "HairBare",
+              "WolfTrim"
+            ],
+            "hiddenProps": [],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Head_Shared",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Body_Shared",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Body_Shared",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_InvisibleMask",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Eye_Shared",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_InvisibleMask",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Lashes_Shared"
+              ],
+              "HairUnderHood": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Hair_Shared",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Brows_Shared"
+              ],
+              "HairBare": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Hair_Shared",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Brows_Shared"
+              ],
+              "Blouse": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Linen_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Ivory_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Brass_classic"
+              ],
+              "Bodice": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Leather_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Welt_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Brass_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Cord_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Belt_classic"
+              ],
+              "Skirt": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Skirt_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Petticoat_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Welt_classic"
+              ],
+              "Apron": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Apron_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Embroidery_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Ivory_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Ribbon_classic"
+              ],
+              "Boots": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Boot_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Sole_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Brass_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Cord_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Belt_classic"
+              ],
+              "Cape": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Wool_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_WoolEdge_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Brass_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Bronze_classic"
+              ],
+              "Hood": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Hood_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_WoolEdge_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_WoolShadow_classic"
+              ],
+              "WolfTrim": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Fur_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_FurTip_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Brass_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Welt_classic"
+              ],
+              "Axe": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Wood_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Steel_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_BladeEdge_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Belt_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Brass_classic"
+              ],
+              "Basket": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Basket_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Willow_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Check_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Embroidery_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Berry_classic"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Slate_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_SlateEdge_classic"
+              ]
+            }
+          },
+          {
+            "id": "wolf_hunter",
+            "displayName": "Deepwood Wolf-Slayer",
+            "labelEn": "Wolf Hunter",
+            "labelRu": "Охотница",
+            "hiddenParts": [
+              "HairBare"
+            ],
+            "hiddenProps": [],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Head_Shared",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Body_Shared",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Body_Shared",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_InvisibleMask",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Eye_Shared",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_InvisibleMask",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Lashes_Shared"
+              ],
+              "HairUnderHood": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Hair_Shared",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Brows_Shared"
+              ],
+              "HairBare": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Hair_Shared",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Brows_Shared"
+              ],
+              "Blouse": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Linen_wolf_hunter",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Ivory_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Brass_wolf_hunter"
+              ],
+              "Bodice": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Leather_wolf_hunter",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Welt_wolf_hunter",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Brass_wolf_hunter",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Cord_wolf_hunter",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Belt_wolf_hunter"
+              ],
+              "Skirt": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Skirt_wolf_hunter",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Petticoat_wolf_hunter",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Welt_wolf_hunter"
+              ],
+              "Apron": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Apron_wolf_hunter",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Embroidery_wolf_hunter",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Ivory_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Ribbon_classic"
+              ],
+              "Boots": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Boot_wolf_hunter",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Sole_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Brass_wolf_hunter",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Cord_wolf_hunter",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Belt_wolf_hunter"
+              ],
+              "Cape": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Wool_wolf_hunter",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_WoolEdge_wolf_hunter",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Brass_wolf_hunter",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Bronze_classic"
+              ],
+              "Hood": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Hood_wolf_hunter",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_WoolEdge_wolf_hunter",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_WoolShadow_wolf_hunter"
+              ],
+              "WolfTrim": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Fur_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_FurTip_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Brass_wolf_hunter",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Welt_wolf_hunter"
+              ],
+              "Axe": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Wood_wolf_hunter",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Steel_wolf_hunter",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_BladeEdge_wolf_hunter",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Belt_wolf_hunter",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Brass_wolf_hunter"
+              ],
+              "Basket": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Basket_wolf_hunter",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Willow_wolf_hunter",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Check_wolf_hunter",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Embroidery_wolf_hunter",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Berry_classic"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Slate_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_SlateEdge_classic"
+              ]
+            }
+          },
+          {
+            "id": "village_hoodless",
+            "displayName": "Hoodless / Capeless",
+            "labelEn": "Village",
+            "labelRu": "Без плаща",
+            "hiddenParts": [
+              "HairUnderHood",
+              "Cape",
+              "Hood",
+              "WolfTrim"
+            ],
+            "hiddenProps": [],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Head_Shared",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Body_Shared",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Body_Shared",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_InvisibleMask",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Eye_Shared",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_InvisibleMask",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Lashes_Shared"
+              ],
+              "HairUnderHood": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Hair_Shared",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Brows_Shared"
+              ],
+              "HairBare": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Hair_Shared",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Brows_Shared"
+              ],
+              "Blouse": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Linen_village_hoodless",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Ivory_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Brass_classic"
+              ],
+              "Bodice": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Leather_village_hoodless",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Welt_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Brass_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Cord_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Belt_classic"
+              ],
+              "Skirt": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Skirt_village_hoodless",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Petticoat_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Welt_classic"
+              ],
+              "Apron": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Apron_village_hoodless",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Embroidery_village_hoodless",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Ivory_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Ribbon_classic"
+              ],
+              "Boots": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Boot_village_hoodless",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Sole_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Brass_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Cord_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Belt_classic"
+              ],
+              "Cape": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Wool_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_WoolEdge_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Brass_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Bronze_classic"
+              ],
+              "Hood": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Hood_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_WoolEdge_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_WoolShadow_classic"
+              ],
+              "WolfTrim": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Fur_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_FurTip_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Brass_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Welt_classic"
+              ],
+              "Axe": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Wood_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Steel_village_hoodless",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_BladeEdge_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Belt_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Brass_classic"
+              ],
+              "Basket": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Basket_village_hoodless",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Willow_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Check_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Embroidery_village_hoodless",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Berry_classic"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_Slate_classic",
+                "/Game/Experiments/LittleRedModular/Materials/Skins/MI_LittleRed_SlateEdge_classic"
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "fighterName": "Sun Wukong",

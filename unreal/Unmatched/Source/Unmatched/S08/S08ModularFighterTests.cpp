@@ -26,6 +26,13 @@
 #include "Misc/AutomationTest.h"
 #include "Misc/FileHelper.h"
 #include "Misc/PackageName.h"
+#include "Misc/ScopeExit.h"
+#include "Engine/StaticMesh.h"
+#include "Fx/S08CueFx.h"
+#include "S08IconMotion.h"
+#include "Engine/SkinnedAsset.h"
+#include "Rendering/SkeletalMeshRenderData.h"
+#include "Rendering/SkeletalMeshLODRenderData.h"
 
 namespace S08ModularTest {
 
@@ -539,6 +546,379 @@ bool FS08ModularHuntsmanTest::RunTest(const FString&) {
   }
   A->Destroy();
   DestroyTestWorld(World);
+  return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08LittleRedBoardTest, "Unmatched.S08.Modular.LittleRed",
+                                 EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FS08LittleRedBoardTest::RunTest(const FString&) {
+  using namespace S08HeroesV2;
+  using namespace S08ModularTest;
+  FV2FlagScope V2(true);
+  FModularFlagScope Modular(true);
+  const FHeroSpec* Spec = Find(true, true, TEXT("Little Red"), TEXT("little-red"));
+  if (!TestTrue(TEXT("Little Red registered"), Spec && Spec->bHero && HasBodyPackage(Spec))) return false;
+
+  UWorld* World = CreateTestWorld(TEXT("LittleRedTestWorld"));
+  if (!TestNotNull(TEXT("test world"), World)) return false;
+  ON_SCOPE_EXIT { DestroyTestWorld(World); };
+  const FVector Cell(120., -50., 3.);
+  AS08FighterActor* A = World->SpawnActor<AS08FighterActor>(AS08FighterActor::StaticClass(), Cell, FRotator::ZeroRotator);
+  if (!TestNotNull(TEXT("spawn"), A)) return false;
+  A->SetTeam(ES08TeamSlot::P2, ES08TeamSlot::P2, ES08TeamColorMode::Absolute);
+  FS08BoardFighter Live = MakeFighter(TEXT("f-1-hero"), TEXT("Little Red"), true, TEXT("little-red"), 3, 5);
+  A->ApplyFighter(Live, Cell, false, true);
+  USkeletalMeshComponent* Body = A->GetArtBodyComponent();
+  if (!TestTrue(TEXT("modular figure loaded"), Body && A->IsModularFigure())) return false;
+  TestTrue(TEXT("click capsule height"), FMath::IsNearlyEqual(A->GetFigureHeightUU(), 84.513f, .01f));
+  TestTrue(TEXT("click radius bounded"), A->GetClickRadiusUU() >= 14.f && A->GetClickRadiusUU() <= 22.f);
+  TestTrue(TEXT("body does not intercept clicks"), Body->GetCollisionEnabled() == ECollisionEnabled::NoCollision);
+  TestEqual(TEXT("initial clip"), A->GetHeroClip(), EClip::Idle);
+  TestEqual(TEXT("skin count"), Spec->Modular.Skins.Num(), 3);
+  const auto Parts = A->GetModularPartComponents();
+  const auto Props = A->GetModularPropComponents();
+  if (!TestEqual(TEXT("parts"), Parts.Num(), 10) || !TestEqual(TEXT("props"), Props.Num(), 2) ||
+      !TestEqual(TEXT("registered parts"), Spec->Modular.Parts.Num(), Parts.Num())) return false;
+
+  USkeletalMeshComponent* Boots = nullptr;
+  USkeletalMeshComponent* Apron = nullptr;
+  TMap<FString, const UPrimitiveComponent*> Components;
+  Components.Add(TEXT("Body"), Body);
+  Components.Add(TEXT("Pedestal"), A->GetHeroPedestal());
+  for (int32 I = 0; I < Parts.Num(); ++I) {
+    const FString& Id = Spec->Modular.Parts[I].Id;
+    Components.Add(Id, Parts[I]);
+    TestTrue(*Id, Parts[I]->LeaderPoseComponent.Get() == Body && Parts[I]->GetAttachParent() == Body);
+    if (Id == TEXT("Boots")) Boots = Parts[I];
+    if (Id == TEXT("Apron")) Apron = Parts[I];
+  }
+  for (const auto& Prop : Spec->Modular.Props) {
+    const FName Socket(*Prop.SocketName);
+    UStaticMeshComponent* const* Found = Props.FindByPredicate([Socket](auto* P) { return P->GetAttachSocketName() == Socket; });
+    if (!TestTrue(*Prop.Id, Found && Body->DoesSocketExist(Socket))) return false;
+    TestEqual(*Prop.Id, Body->GetSocketBoneName(Socket), FName(Prop.Id == TEXT("Axe") ? TEXT("hand_r") : TEXT("hand_l")));
+    TestTrue(*Prop.Id, (*Found)->GetAttachParent() == Body && (*Found)->GetRelativeScale3D().Equals(FVector::OneVector));
+    Components.Add(Prop.Id, *Found);
+  }
+  for (const FString& Id : {FString(TEXT("wolf_hunter")), FString(TEXT("village_hoodless")), FString(TEXT("classic"))}) {
+    const FModularSkinSpec* Skin = Spec->Modular.FindSkin(Id);
+    if (!TestTrue(*Id, Skin && A->SetModularSkin(Id))) return false;
+    TestTrue(*Id, !Skin->LabelEn.IsEmpty() && !Skin->LabelRu.IsEmpty());
+    A->ApplyFighter(Live, Cell, false, true);
+    TestEqual(TEXT("skin survives a board snapshot"), A->GetActiveModularSkin(), Id);
+    int32 FigureTriangles = 0;
+    int32 BaseTriangles = 0;
+    for (const auto& Entry : Components) {
+      const UPrimitiveComponent* Mesh = Entry.Value;
+      const auto* Slots = Skin->MaterialOverrides.Find(Entry.Key);
+      if (!TestTrue(*Entry.Key, Mesh && Slots && Slots->Num() == Mesh->GetNumMaterials())) return false;
+      TestEqual(*Entry.Key, Mesh->IsVisible(), !Skin->HiddenParts.Contains(Entry.Key) && !Skin->HiddenProps.Contains(Entry.Key));
+      TestTrue(*Entry.Key, Mesh->GetCollisionEnabled() == ECollisionEnabled::NoCollision);
+      if (Mesh->IsVisible()) {
+        int32 Faces = 0;
+        if (const auto* Skinned = Cast<USkeletalMeshComponent>(Mesh)) {
+          const auto* Data = Skinned->GetSkinnedAsset() ? Skinned->GetSkinnedAsset()->GetResourceForRendering() : nullptr;
+          if (!TestTrue(*Entry.Key, Data && Data->LODRenderData.Num() == 1)) return false;
+          Faces = Data->LODRenderData[0].GetTotalFaces();
+        } else if (const auto* Static = Cast<UStaticMeshComponent>(Mesh)) {
+          if (!TestTrue(*Entry.Key, Static->GetStaticMesh() != nullptr)) return false;
+          Faces = Static->GetStaticMesh()->GetNumTriangles(0);
+        }
+        TestTrue(*Entry.Key, Faces > 0);
+        AddInfo(FString::Printf(TEXT("LittleRed skin=%s mesh=%s triangles=%d"), *Id, *Entry.Key, Faces));
+        if (Entry.Key == TEXT("Pedestal")) BaseTriangles = Faces;
+        else FigureTriangles += Faces;
+      }
+      for (int32 M = 0; M < Slots->Num(); ++M) {
+        const UMaterialInterface* Mat = Mesh->GetMaterial(M);
+        TestTrue(*Entry.Key, Mat && Mat->GetOutermost()->GetName() == (*Slots)[M]);
+      }
+    }
+    AddInfo(FString::Printf(TEXT("LittleRed skin=%s triangles=%d base=%d"), *Id, FigureTriangles, BaseTriangles));
+    TestTrue(TEXT("figure budget with both props"), FigureTriangles > 0 && FigureTriangles <= 750000);
+    TestTrue(TEXT("pedestal budget"), BaseTriangles > 0 && BaseTriangles <= 2500);
+  }
+  TestFalse(TEXT("unknown skin"), A->SetModularSkin(TEXT("no-such-variant")));
+  TestEqual(TEXT("intact after invalid request"), A->GetActiveModularSkin(), FString(TEXT("classic")));
+  UStaticMeshComponent* Arc = nullptr;
+  TArray<UStaticMeshComponent*> StaticMeshes;
+  A->GetComponents(StaticMeshes);
+  for (UStaticMeshComponent* Component : StaticMeshes) {
+    const UStaticMesh* Mesh = Component->GetStaticMesh();
+    if (Mesh && Mesh->GetOutermost()->GetName() == TEXT("/Game/Experiments/LittleRedModular/Meshes/SM_LittleRed_Slash")) {
+      if (Arc) { AddError(TEXT("Duplicate contact arc")); return false; }
+      Arc = Component;
+    }
+  }
+  if (!TestTrue(TEXT("contact graphic is inert at rest"), Arc && !Arc->IsVisible() && Arc->GetAttachParent() == Body &&
+                !Arc->GetGenerateOverlapEvents() && Arc->GetCollisionEnabled() == ECollisionEnabled::NoCollision)) return false;
+  const bool bShowArc = S08CueFx::FxEnabled() && !S08IconMotion::IsReducedMotion();
+  int32 ArcSamples = 0;
+  FString Source;
+  TestEqual(TEXT("contact at 7/24"), A->GetLungeContactMs(Source), 292);
+  TestEqual(TEXT("registered animation notify"), Source, FString(TEXT("notify")));
+  if (!TestTrue(TEXT("boot render mesh"), Boots && Boots->GetSkinnedAsset() && Boots->GetSkinWeightBuffer(0))) return false;
+
+  // CPU skin the actual follower, not the uncompressed FBX. Check both sides independently:
+  // a minimum over both soles would pass even with one boot floating above the slate.
+  const FSkeletalMeshRenderData* Render = Boots->GetSkinnedAsset()->GetResourceForRendering();
+  if (!TestTrue(TEXT("single boot LOD"), Render && Render->LODRenderData.Num() == 1)) return false;
+  const auto& Lod = Render->LODRenderData[0];
+  const auto& Ref = Lod.StaticVertexBuffers.PositionVertexBuffer;
+  TArray<FMatrix44f> Matrices;
+  TArray<FVector3f> Points;
+  // Both pieces share one mesh. Body-vs-garment overlap checks cannot catch
+  // a ribbon disappearing through the apron when the front leg bends.
+  if (!TestTrue(TEXT("apron render mesh"), Apron && Apron->GetSkinnedAsset() && Apron->GetSkinWeightBuffer(0))) return false;
+  const auto& ClothLod = Apron->GetSkinnedAsset()->GetResourceForRendering()->LODRenderData[0];
+  TArray<uint32> ClothIndices;
+  ClothLod.MultiSizeIndexContainer.GetIndexBuffer(ClothIndices);
+  TArray<uint32> Panel, Ribbon;
+  for (const auto& Section : ClothLod.RenderSections) {
+    if (Section.MaterialIndex != 0 && Section.MaterialIndex != 3) continue;
+    const uint32 End = Section.BaseIndex + 3 * Section.NumTriangles;
+    if (!TestTrue(TEXT("apron index range"), End <= static_cast<uint32>(ClothIndices.Num()))) return false;
+    for (uint32 I = Section.BaseIndex; I < End; I += 3) {
+      (Section.MaterialIndex == 0 ? Panel : Ribbon).Add(I);
+    }
+  }
+  if (!TestTrue(TEXT("apron panel and bow topology"), Panel.Num() > 500 && Ribbon.Num() > 500)) return false;
+  TArray<FBox3f> RibbonBoxes;
+  TArray<FVector3f> ClothPoints;
+  RibbonBoxes.SetNumUninitialized(Ribbon.Num());
+  auto TriBounds = [&](uint32 I) {
+    const FVector3f& V = ClothPoints[ClothIndices[I]];
+    FBox3f Box(V, V);
+    Box += ClothPoints[ClothIndices[I + 1]];
+    Box += ClothPoints[ClothIndices[I + 2]];
+    return Box;
+  };
+  auto Crosses = [&](uint32 EdgeTri, uint32 FaceTri) {
+    const FVector P(ClothPoints[ClothIndices[FaceTri]]);
+    const FVector Q(ClothPoints[ClothIndices[FaceTri + 1]]);
+    const FVector R(ClothPoints[ClothIndices[FaceTri + 2]]);
+    FVector Hit, Normal;
+    for (uint32 I = 0; I < 3; ++I) {
+      const FVector V(ClothPoints[ClothIndices[EdgeTri + I]]);
+      const FVector W(ClothPoints[ClothIndices[EdgeTri + (I + 1) % 3]]);
+      if (FMath::SegmentTriangleIntersection(V, W, P, Q, R, Hit, Normal)) return true;
+    }
+    return false;
+  };
+  int32 ClothSamples = 0;
+  auto ApronClear = [&]() {
+    Apron->GetCurrentRefToLocalMatrices(Matrices, 0);
+    USkinnedMeshComponent::ComputeSkinnedPositions(Apron, ClothPoints, Matrices, ClothLod, *Apron->GetSkinWeightBuffer(0));
+    if (ClothPoints.Num() != static_cast<int32>(ClothLod.GetNumVertices()) ||
+        ClothPoints.ContainsByPredicate([](const FVector3f& V) { return V.ContainsNaN(); })) return false;
+    FBox3f BowBounds(ForceInit);
+    for (int32 I = 0; I < Ribbon.Num(); ++I) {
+      RibbonBoxes[I] = TriBounds(Ribbon[I]);
+      BowBounds += RibbonBoxes[I];
+    }
+    for (uint32 P : Panel) {
+      const FBox3f Box = TriBounds(P);
+      if (!Box.Intersect(BowBounds)) continue;
+      for (int32 I = 0; I < Ribbon.Num(); ++I) {
+        if (Box.Intersect(RibbonBoxes[I]) && (Crosses(P, Ribbon[I]) || Crosses(Ribbon[I], P))) return false;
+      }
+    }
+    ++ClothSamples;
+    return true;
+  };
+  // A clean walk cycle in component space can still cut through the slate on the board.
+  // Exercise the live board transform, a turn, snapshot replay, skip and a PLACE transfer.
+  const auto* Slate = A->GetHeroPedestal();
+  const FVector From = Cell - FVector(100, 100, 0), Via = Cell - FVector(0, 100, 0);
+  FS08MovePlan Walk;
+  Walk.FighterId = Live.Id;
+  Walk.Points = {From, Via, Cell};
+  Walk.Steps = 2;
+  Walk.StepMs = 280.;
+  Walk.Kind = ES08MoveKind::Move;
+  Walk.StartRestYawDeg = FS08MoveAnim::RestYawDeg(From);
+  Walk.EndRestYawDeg = FS08MoveAnim::RestYawDeg(Cell);
+  const FS08MoveAnimParams MoveParams;
+  A->PlayMove(Walk, MoveParams, 1000);
+  if (!TestTrue(TEXT("board walk"), Slate && A->IsMoving() && A->GetHeroClip() == EClip::Walk)) return false;
+  float TravelLow = MAX_flt, TravelHigh = -MAX_flt;
+  int32 TravelSamples = 0;
+  for (int32 Ms = 0; Ms < 560; Ms += 5) {
+    A->TickMove(1000 + Ms);
+    if (Ms == 140) A->ApplyFighter(Live, Cell, false, true);
+    TestTrue(TEXT("logical click location stays at the destination"),
+             FVector2D(A->GetClickVolumeLocation()).Equals(FVector2D(Cell), .01));
+    if (!TestTrue(TEXT("walk remains active"), A->GetHeroClip() == EClip::Walk)) return false;
+    Body->SetPosition(Ms * .001f, false);
+    Body->TickAnimation(0.f, false);
+    Body->RefreshBoneTransforms();
+    Body->UpdateComponentToWorld();
+    Boots->UpdateComponentToWorld();
+    const FTransform BootToSlate = Boots->GetComponentTransform().GetRelativeTransform(Slate->GetComponentTransform());
+    Boots->GetCurrentRefToLocalMatrices(Matrices, 0);
+    USkinnedMeshComponent::ComputeSkinnedPositions(Boots, Points, Matrices, Lod, *Boots->GetSkinWeightBuffer(0));
+    float Low[] = {MAX_flt, MAX_flt};
+    for (int32 I = 0; I < Points.Num(); ++I) {
+      if (Points[I].Z > 35.f) continue;
+      const int32 Side = Ref.VertexPosition(I).Y > 0.f;
+      const double Z = BootToSlate.TransformPosition(FVector(Points[I])).Z;
+      Low[Side] = FMath::Min(Low[Side], static_cast<float>(Z));
+    }
+    TravelLow = FMath::Min3(TravelLow, Low[0], Low[1]);
+    TravelHigh = FMath::Max3(TravelHigh, Low[0], Low[1]);
+    ++TravelSamples;
+  }
+  AddInfo(FString::Printf(TEXT("LittleRed travel samples=%d min_mm=%.5f max_mm=%.5f"),
+                          TravelSamples, (TravelLow - 21.f) * 10, (TravelHigh - 21.f) * 10));
+  TestTrue(TEXT("both soles stay on the moving slate"), TravelLow >= 20.99f && TravelHigh <= 21.01f);
+  TestTrue(TEXT("skip lands on cell"), A->FinishMove() && A->GetActorLocation().Equals(Cell, .01));
+  TestTrue(TEXT("walk returns to idle"), !A->IsMoving() && A->GetHeroClip() == EClip::Idle);
+  FS08MovePlan Place = Walk;
+  Place.Points = {From, Cell};
+  Place.Kind = ES08MoveKind::Place;
+  Place.StepMs = 240.;
+  Place.Steps = 1;
+  A->PlayMove(Place, MoveParams, 2000);
+  for (const int32 Ms : {60, 180, 240}) {
+    A->TickMove(2000 + Ms);
+    TestTrue(TEXT("PLACE uses the correct cell"), A->GetActorLocation().Equals(Ms == 60 ? From : Cell, .01));
+    for (const auto& Entry : Components) {
+      const auto& Data = Entry.Value->GetCustomPrimitiveData().Data;
+      TestTrue(*Entry.Key, Data.IsValidIndex(DissolveStyleCpdIndex) &&
+               FMath::IsNearlyEqual(Data[DissolveCpdIndex], Ms == 240 ? 0.f : .5f, .002f) &&
+               Data[DissolveStyleCpdIndex] == static_cast<float>(EDissolveStyle::Fade));
+    }
+  }
+  TestTrue(TEXT("PLACE leaves no arc, tilt or pending transfer"), !A->IsMoving() &&
+           FMath::IsNearlyZero(A->GetFigureLeanDeg()) && !Arc->IsVisible());
+  int32 Samples = 0;
+  for (const auto Clip : {EClip::Idle, EClip::Walk, EClip::LungeAttack, EClip::HitReact,
+                          EClip::DefenseBlock, EClip::DeathSettle, EClip::Victory}) {
+    double At, Length, Root;
+    FBenchClipPoseSpec Pose;
+    Pose.Clip = Clip;
+    if (!TestTrue(ClipName(Clip), A->BenchHoldClipPose(Pose, At, Length, Root))) return false;
+    const int32 Steps = FMath::RoundToInt(Length * 96.);
+    float Worst = 0.f, Radius = 0.f;
+    double SocketDrift = 0.;
+    for (int32 J = 0; J <= Steps; ++J) {
+      Body->SetPosition(J / 96.f, false);
+      Body->TickAnimation(0.f, false);
+      Body->RefreshBoneTransforms();
+      Body->UpdateComponentToWorld();
+      const bool bArcWindow = bShowArc && Clip == EClip::LungeAttack && J > 16 && J < 40;
+      if (Arc->IsVisible() != bArcWindow) {
+        AddError(FString::Printf(TEXT("Unexpected contact graphic at %s quarter-frame %d"), ClipName(Clip), J));
+        return false;
+      }
+      if (bArcWindow) {
+        ++ArcSamples;
+        const FTransform Socket = Body->GetSocketTransform(TEXT("Socket_HandR_Axe"), RTS_Component);
+        const FVector Center = Socket.TransformPositionNoScale(FVector(0, 0, 21)) + FVector(-9, 4, 1);
+        TestTrue(TEXT("arc follows animated hand"), Arc->GetRelativeLocation().Equals(Center, .001));
+        TestEqual(TEXT("peak only at contact"), Arc->GetRelativeScale3D().Equals(FVector::OneVector, .0001), J == 28);
+      }
+      for (auto* Prop : Props) {
+        Prop->UpdateComponentToWorld();
+        SocketDrift = FMath::Max(SocketDrift, FVector::Dist(Prop->GetComponentLocation(),
+                                                             Body->GetSocketLocation(Prop->GetAttachSocketName())));
+      }
+      Boots->GetCurrentRefToLocalMatrices(Matrices, 0);
+      USkinnedMeshComponent::ComputeSkinnedPositions(Boots, Points, Matrices, Lod, *Boots->GetSkinWeightBuffer(0));
+      if (Points.Num() != static_cast<int32>(Ref.GetNumVertices()) || Points.IsEmpty()) {
+        AddError(TEXT("Incomplete boot skinning readback"));
+        return false;
+      }
+      float Low[] = {MAX_flt, MAX_flt};
+      for (int32 I = 0; I < Points.Num(); ++I) {
+        const FVector3f P = Points[I];
+        if (P.ContainsNaN()) { AddError(TEXT("Nonfinite boot position")); return false; }
+        const int32 Side = Ref.VertexPosition(I).Y > 0.f;
+        Low[Side] = FMath::Min(Low[Side], P.Z);
+        if (P.Z < 22.5f) Radius = FMath::Max(Radius, P.Size2D());
+      }
+      if (!ApronClear()) {
+        AddError(FString::Printf(TEXT("Invalid apron/bow at %s quarter-frame %d"), ClipName(Clip), J));
+        return false;
+      }
+      Worst = FMath::Max3(Worst, FMath::Abs(Low[0] - 21.f), FMath::Abs(Low[1] - 21.f));
+      ++Samples;
+    }
+    AddInfo(FString::Printf(TEXT("LittleRed %s samples=%d sole_mm=%.5f radius_cm=%.5f socket_uu=%.7f"),
+                            ClipName(Clip), Steps + 1, Worst * 10, Radius, SocketDrift));
+    TestTrue(ClipName(Clip), Worst < .05f && Radius > 10.f && Radius < 50.f && SocketDrift < .001);
+  }
+  TestEqual(TEXT("quarter-frames with endpoints"), Samples, 839);
+  TestEqual(TEXT("apron and bow clear at every sample"), ClothSamples, 839);
+  AddInfo(FString::Printf(TEXT("LittleRed apron samples=%d panel=%d ribbon=%d"), ClothSamples, Panel.Num(), Ribbon.Num()));
+  TestEqual(TEXT("visible arc quarter-frames"), ArcSamples, bShowArc ? 23 : 0);
+  AddInfo(FString::Printf(TEXT("LittleRed contact arc samples=%d"), ArcSamples));
+  FBenchClipPoseSpec Contact;
+  Contact.Clip = EClip::LungeAttack;
+  Contact.Value = 7;
+  double Time, Duration, Delta;
+  if (!A->BenchHoldClipPose(Contact, Time, Duration, Delta)) return false;
+  Body->TickAnimation(0.f, false);
+  Body->RefreshBoneTransforms();
+  TestEqual(TEXT("graphic at contact"), Arc->IsVisible(), bShowArc);
+  A->NotifyHeroAnimEvent(EEvent::Damaged, 3);
+  TestFalse(TEXT("interrupt removes arc immediately"), Arc->IsVisible());
+  // This isolated actor has no board manager. Apply the real one-key board profile
+  // explicitly and verify that the local multiplier leaves the slate and profile intact.
+  FS08HeroLightSpec Profile;
+  Profile.bSet = Profile.bEnabled = Profile.Key.bSet = true;
+  Profile.Key.Lux = 5.5f;
+  const float ExpectedCd = S08HeroLight::Place(Profile, Profile.Key, A->GetFigureHeightUU()).Candelas * 2.6f;
+  A->ApplyHeroLight(&Profile, 1, true);
+  const USpotLightComponent* LocalLight = A->GetHeroLight(0);
+  TestTrue(TEXT("local light only"), A->GetHeroLightCount() == 1 && LocalLight &&
+           FMath::IsNearlyEqual(LocalLight->Intensity, ExpectedCd, .01f) && Profile.Key.Lux == 5.5f &&
+           !Slate->LightingChannels.bChannel1);
+  // Both the native tint and the board flash/outline must reach the whole outfit.
+  A->PlayHitTint(.45f);
+  A->SetFxBenchChannels(.93f, .81f, .35f);
+  for (const auto& Entry : Components) {
+    if (Entry.Key == TEXT("Pedestal")) continue;
+    const UMeshComponent* Mesh = Cast<UMeshComponent>(Entry.Value);
+    if (!TestNotNull(*Entry.Key, Mesh)) return false;
+    const auto& Data = Mesh->GetCustomPrimitiveData().Data;
+    TestTrue(*Entry.Key, Data.IsValidIndex(S08FigureFx::CueRimWidthCpdIndex) &&
+             FMath::IsNearlyEqual(Data[HitTintCpdIndex], 1.f) &&
+             FMath::IsNearlyEqual(Data[S08FigureFx::CueFlashCpdIndex], .93f) &&
+             FMath::IsNearlyEqual(Data[S08FigureFx::CueRimCpdIndex], .81f) &&
+             FMath::IsNearlyEqual(Data[S08FigureFx::CueRimWidthCpdIndex], .35f));
+    const auto* Overlay = Mesh->GetOverlayMaterial();
+    TestTrue(*(Entry.Key + TEXT(" overlay")), Overlay && Overlay->GetPathName() == S08FigureFx::CueOverlayPath);
+    TestTrue(*(Entry.Key + TEXT(" lighting")), Mesh->LightingChannels.bChannel1);
+  }
+  A->SetFxBenchChannels(0.f, 0.f, 0.f);
+  for (const auto& Entry : Components) {
+    if (Entry.Key == TEXT("Pedestal")) continue;
+    const auto& Data = Entry.Value->GetCustomPrimitiveData().Data;
+    TestTrue(*Entry.Key, Data.IsValidIndex(S08FigureFx::CueRimCpdIndex) &&
+             Data[S08FigureFx::CueFlashCpdIndex] == 0.f && Data[S08FigureFx::CueRimCpdIndex] == 0.f);
+  }
+  A->NotifyHeroAnimEvent(EEvent::ClipFinished, 4);
+  FS08BoardFighter Dead = Live;
+  Dead.Health = 0;
+  Dead.X = Dead.Y = -1;
+  A->ApplyFighter(Dead, Cell, false, true);
+  A->NotifyHeroAnimEvent(EEvent::Victory, 5);
+  TestEqual(TEXT("defeat holds"), A->GetHeroClip(), EClip::DeathSettle);
+  FDeathPlan Death;
+  FString Style;
+  if (!TestTrue(TEXT("dissolve scheduled"), A->GetDeathPlan(Death, Style))) return false;
+  A->AdvanceDeathForTest(Death.DissolveStartSeconds() + .5f * Death.DissolveSeconds);
+  for (const auto& Entry : Components) {
+    if (Entry.Key == TEXT("Pedestal")) continue;
+    const auto& Data = Entry.Value->GetCustomPrimitiveData().Data;
+    TestTrue(*Entry.Key, Data.IsValidIndex(DissolveStyleCpdIndex) && FMath::IsNearlyEqual(Data[DissolveCpdIndex], .5f, .002f));
+  }
+  A->AdvanceDeathForTest(Death.GoneSeconds() + .01f);
+  TestTrue(TEXT("hidden on schedule"), A->IsHidden());
+  A->ApplyFighter(Live, Cell, false, true);
+  TestTrue(TEXT("reset after defeat"), !A->IsHidden() && A->GetHeroClip() == EClip::Idle);
+  A->Destroy();
   return true;
 }
 

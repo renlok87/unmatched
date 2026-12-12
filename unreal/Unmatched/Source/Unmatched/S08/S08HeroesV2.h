@@ -116,6 +116,8 @@ struct FModularPropSpec {
   FString Id;
   FString MeshPath;
   FString SocketName;
+  // Optional additive contact graphic, authored in the prop socket's local units.
+  FString ContactArcPath;
 };
 
 /** 1-click runtime skin preset for a modular hero (visibility toggles + per-slot MI overrides). */
@@ -141,6 +143,8 @@ struct FModularHeroSpec {
   // Board presentation only. Never widen the standard facing limit or add another light.
   float RestMaxOffDeg = 45.0f;
   float KeyLightScale = 1.0f;
+  // Planted walk cycles can author their own torso lean with both soles on the slate.
+  float MovementLeanScale = 1.0f;
   float FigureTopUU = 180.0f;
   float BoundsTopUU = 185.0f;
   int32 LungeContactFrame = 8;

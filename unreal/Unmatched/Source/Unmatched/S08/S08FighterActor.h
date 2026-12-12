@@ -444,6 +444,12 @@ private:
   UPROPERTY()
   TArray<TObjectPtr<UStaticMeshComponent>> ModularProps;
   TArray<FString> ModularPropIds;
+  // Purely cosmetic, excluded from click bounds, material presets and damage feedback.
+  UPROPERTY(Transient)
+  TObjectPtr<UStaticMeshComponent> ModularContactArc;
+  TWeakObjectPtr<UStaticMeshComponent> ModularArcAnchor;
+  FDelegateHandle ModularArcPoseHandle;
+  void RefreshModularContactArc();
   bool bModularVisual = false;
   FString ActiveModularSkinId;
   FString CachedModularKey;

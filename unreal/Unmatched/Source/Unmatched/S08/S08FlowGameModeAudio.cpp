@@ -717,6 +717,7 @@ void AS08FlowGameMode::AudioOnApplied(const FS08Snapshot& Snapshot, const TArray
                  After.Effects.ContainsByPredicate([B](const FString& Effect) {
                    return Effect.StartsWith(TEXT("BASKET ")) && !B->Effects.Contains(Effect);
                  })) {
+        PlayCueBank(TEXT("CUE-014"), After.Id, Snapshot.SequenceNumber, TEXT("FX-LITTLERED-BASKET"));
         OfferVoLine(TEXT("ABILITY"), TEXT("LITTLERED"));
       } else if (After.HeroSlug == TEXT("alice")) {
         // AUD-P1-18: Alice size lives in metadata.heroStances[playerId] ('big'/'small'); keep effects fallback.

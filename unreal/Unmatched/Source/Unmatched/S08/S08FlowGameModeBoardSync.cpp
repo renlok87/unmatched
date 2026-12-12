@@ -1,6 +1,7 @@
 // Applied snapshot handling, authoritative board sync, camera setup/tick, cues, and death staging.
 #include "S08FlowGameMode.h"
 #include "S08BoardActor.h"
+#include "S08AudioBank.h"
 #include "S08FighterActor.h"
 #include "S08HeroesV2.h"
 #include "S08IconMotion.h"
@@ -262,6 +263,16 @@ void AS08FlowGameMode::SyncBoardFromApplied() {
       TArray<FString> P1, P2;
       for (const FS08BoardFighter& F : MatchState.Fighters) {
         (BoardActor->TeamOfFighter(F) == ES08TeamSlot::P1 ? P1 : P2).Add(F.Id);
+        // Resolve the short one-shots while building this match. No synchronous
+        // package load on the first step or the frame of a combat notify.
+        if (F.bIsHero && F.HeroSlug == TEXT("little-red") && AudioDirector && GetWorld()->AllowAudioPlayback()) {
+          for (const TCHAR* Bank : {TEXT("BRD-STEP-LITTLERED"), TEXT("CMB-LUNGE-LITTLERED"), TEXT("CMB-HIT-LITTLERED"),
+                                    TEXT("CMB-BLOCK-LITTLERED"), TEXT("DTH-LITTLERED"), TEXT("FX-LITTLERED-BASKET")}) {
+            if (const auto* Paths = S08AudioBank::Find(Bank)) {
+              for (const auto& Path : *Paths) AudioDirector->LoadAudio(Path);  // cached until leaving the match
+            }
+          }
+        }
       }
       const FString Mapping = FString::Printf(
           TEXT("ARTPREVIEW team mapping mode=%s source=%s viewerTeam=%s p1=%s p2=%s"), S08TeamColorModeName(Mode),

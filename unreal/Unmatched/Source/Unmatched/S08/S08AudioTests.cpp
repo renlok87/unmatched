@@ -776,4 +776,78 @@ bool FS08AudioLimiterTest::RunTest(const FString& Parameters) {
   return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08LittleRedAudioTest, "Unmatched.S08.Audio.LittleRed",
+                                 EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FS08LittleRedAudioTest::RunTest(const FString&) {
+  using S08AudioBank::EFighterSound;
+  using S08AudioBank::FighterBank;
+  const FString Key = S08AudioBank::CharacterKey(TEXT("Little Red"));
+  TestEqual(TEXT("hero key"), Key, FString(TEXT("LITTLERED")));
+  TestEqual(TEXT("hit family"), S08AudioBank::HitType(Key), FString(TEXT("BLADE")));
+  TestEqual(TEXT("other fighters keep generic steps"), FighterBank(EFighterSound::Step, TEXT("MEDUSA")), FString(TEXT("BRD-STEP")));
+  TestEqual(TEXT("unknown fighter"), FighterBank(EFighterSound::Step, FString()), FString(TEXT("BRD-STEP")));
+
+  struct FSample {
+    FString Bank;
+    const TCHAR* Expected;
+    int32 Count;
+    float Seconds;
+    const TCHAR* Cue;
+    ES08SoundPoint Point;
+  };
+  const FSample Samples[] = {
+      {FighterBank(EFighterSound::Step, Key), TEXT("BRD-STEP-LITTLERED"), 5, .223f, TEXT("CUE-007"), ES08SoundPoint::Step},
+      {FighterBank(EFighterSound::Lunge, Key), TEXT("CMB-LUNGE-LITTLERED"), 3, .337f, nullptr, ES08SoundPoint::Cue},
+      {FighterBank(EFighterSound::Hit, Key), TEXT("CMB-HIT-LITTLERED"), 3, .553f, TEXT("CUE-011"), ES08SoundPoint::Hit},
+      {FighterBank(EFighterSound::Block, Key), TEXT("CMB-BLOCK-LITTLERED"), 2, .482f, TEXT("CUE-011"), ES08SoundPoint::Hit},
+      {FighterBank(EFighterSound::Death, Key), TEXT("DTH-LITTLERED"), 2, 1.286f, TEXT("CUE-013"), ES08SoundPoint::Cue},
+      {TEXT("FX-LITTLERED-BASKET"), TEXT("FX-LITTLERED-BASKET"), 3, .459f, TEXT("CUE-014"), ES08SoundPoint::Cue},
+  };
+  TSet<FString> All;
+  for (const auto& Sample : Samples) {
+    if (!TestEqual(Sample.Expected, Sample.Bank, FString(Sample.Expected))) return false;
+    const auto* Paths = S08AudioBank::Find(Sample.Bank);
+    if (!TestTrue(Sample.Expected, Paths && Paths->Num() == Sample.Count)) return false;
+    FS08CueSound Player;
+    TArray<FString> Trace;
+    FS08AudioSettings Settings;
+    Player.SetAudio(Settings, 0, true, Trace);
+    Player.AssetResolver = [](const FString& Path) {
+      const auto* Wave = LoadObject<USoundWave>(nullptr, *Path);
+      return Wave ? Wave->GetName() : FString();
+    };
+    FString Last;
+    for (int32 Pass = 0; Pass < 2; ++Pass) {
+      TSet<FString> Batch;
+      for (int32 I = 0; I < Sample.Count; ++I) {
+        const FString Path = Player.PickVariant(Sample.Bank);
+        TestTrue(*Path, Paths->Contains(Path) && Path != Last);
+        Batch.Add(Path);
+        Last = Path;
+        if (Pass) continue;
+        All.Add(Path);
+        const auto* Wave = LoadObject<USoundWave>(nullptr, *Path);
+        if (!TestNotNull(*Path, Wave)) return false;
+        TestTrue(*Path, !Wave->bLooping && Wave->NumChannels == 1 &&
+                        FMath::IsNearlyEqual(Wave->Duration, Sample.Seconds, .003f));
+      }
+      TestEqual(Sample.Expected, Batch.Num(), Sample.Count);
+    }
+    if (!Sample.Cue) continue;  // Lunge is a plain SFX at the beginning of the swing.
+    FS08SoundRequest Req;
+    Req.CueId = Sample.Cue;
+    Req.Subject = TEXT("f-1-hero");
+    Req.Point = Sample.Point;
+    Req.BankId = Sample.Bank;
+    Req.EventMs = Req.DueMs = 292;
+    const auto Decision = Player.Play(Req, 292, Trace);
+    TestTrue(Sample.Expected, Decision.Result == ES08SoundResult::Played && Paths->Contains(Decision.SoundPath));
+    Settings.SfxPercent = 0;
+    Player.SetAudio(Settings, 300, false, Trace);
+    TestEqual(TEXT("SFX off"), Player.Play(Req, 310, Trace).Result, ES08SoundResult::Silent);
+  }
+  TestEqual(TEXT("independent local Foley variants"), All.Num(), 18);
+  return true;
+}
+
 #endif  // WITH_AUTOMATION_TESTS

@@ -269,6 +269,9 @@ public:
 #endif
 
 private:
+#if WITH_AUTOMATION_TESTS && !UE_BUILD_SHIPPING
+  friend class FS08LittleRedMixTest;
+#endif
   void BuildUi();
   void RefreshUi();
   void RunAutoDrive();

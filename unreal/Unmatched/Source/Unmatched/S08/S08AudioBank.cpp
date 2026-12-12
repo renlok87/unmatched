@@ -15,6 +15,7 @@ const FBankRow GBankRows[] = {
 #include "S08StageMagicAudioBankData.inl"
 #include "S08DioramaAudioBankData.inl"
 #include "S08WeatherAudioBankData.inl"
+#include "S08LittleRedAudioBankData.inl"
 };
 #undef S08_AUDIO_BANK
 
@@ -113,6 +114,7 @@ FString S08AudioBank::FighterBank(EFighterSound Cue, const FString& Key) {
     case EFighterSound::Hit: Prefix = TEXT("CMB-HIT-"); break;
     case EFighterSound::Block: Prefix = TEXT("CMB-BLOCK-"); break;
     case EFighterSound::Death: Prefix = TEXT("DTH-"); break;
+    case EFighterSound::Step: Prefix = TEXT("BRD-STEP-"); break;
     default: return FString();
   }
   // Prefer the fighter's own bag for this event only. A custom block must
@@ -120,6 +122,7 @@ FString S08AudioBank::FighterBank(EFighterSound Cue, const FString& Key) {
   const FString Custom = Prefix + Key;
   if (!Key.IsEmpty() && Find(Custom)) return Custom;
   if (Cue == EFighterSound::Death) return TEXT("DTH-TEMPLATE");
+  if (Cue == EFighterSound::Step) return TEXT("BRD-STEP");
   if (Cue == EFighterSound::Block) return TEXT("CMB-BLOCK-SHIELD");
   return Prefix + HitType(Key);
 }

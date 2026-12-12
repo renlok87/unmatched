@@ -1,0 +1,116 @@
+{
+  "status": "PASS",
+  "scope": "Bounding circles for all visible modules including props, sampled at 96 Hz. One moving piece against an equal idle disc, plus a matched Little Red lunge and reaction at distinct cell centres with arbitrary orientation and phase. No VFX, opposing lunges, simultaneous travel, or assumptions about other characters.",
+  "master_sha256": "0660b43cd0bfd51fcacd50c996585be711f9ffa1564001a7d54ea14464cf97df",
+  "scale": 0.43756945,
+  "pedestal_radius_uu": 24.2851,
+  "clip_envelopes": {
+    "Idle": {
+      "max_radius_uu": 29.4898,
+      "outermost": "Axe"
+    },
+    "WalkCycle": {
+      "max_radius_uu": 33.8568,
+      "outermost": "Axe"
+    },
+    "LungeAttack": {
+      "max_radius_uu": 53.6116,
+      "outermost": "Axe"
+    },
+    "HitReact": {
+      "max_radius_uu": 34.0379,
+      "outermost": "Axe"
+    },
+    "DefenseBlock": {
+      "max_radius_uu": 30.4927,
+      "outermost": "Axe"
+    },
+    "DeathSettle": {
+      "max_radius_uu": 39.8977,
+      "outermost": "Axe"
+    },
+    "Victory": {
+      "max_radius_uu": 29.3963,
+      "outermost": "Axe"
+    }
+  },
+  "contact_pair_reach_uu": {
+    "HitReact": 86.94566,
+    "DefenseBlock": 83.06012,
+    "DeathSettle": 88.17356
+  },
+  "layouts": {
+    "Marmoreal": {
+      "cells": 31,
+      "cell_pairs": 465,
+      "edges": 42,
+      "edge_to_cell_cases": 1218,
+      "min_pitch_uu": 97.2168,
+      "closest_pair": [
+        "M23",
+        "M24"
+      ],
+      "nearest_other_center_from_path_uu": 74.0133,
+      "tightest_pass": {
+        "edge": [
+          "M25",
+          "M26"
+        ],
+        "other": "M22"
+      },
+      "fixture_nearest": {
+        "fighter": "f-1-sk0",
+        "distance_uu": 117.2706
+      },
+      "layout_sha256": "806ecbf959e9fc0eb62f488498b5d49b8685d08dd18a56c7e08a258272066875",
+      "lower_bounds_uu": {
+        "idle_vs_equal_idle": 38.2372,
+        "each_clip_vs_equal_pedestal": 19.3201,
+        "each_clip_vs_equal_idle": 14.1154,
+        "moving_figure_vs_equal_idle": 10.6667,
+        "moving_pedestal_vs_equal_pedestal": 25.4431,
+        "moving_figure_vs_equal_pedestal": 15.8714,
+        "max_clip_vs_fixture_neighbor_with_equal_idle_radius": 34.1692,
+        "lunge_vs_equal_HitReact": 10.2711,
+        "lunge_vs_equal_DefenseBlock": 14.1567,
+        "lunge_vs_equal_DeathSettle": 9.0432
+      }
+    },
+    "Sarpedon": {
+      "cells": 38,
+      "cell_pairs": 703,
+      "edges": 61,
+      "edge_to_cell_cases": 2196,
+      "min_pitch_uu": 93.3336,
+      "closest_pair": [
+        "S09",
+        "S10"
+      ],
+      "nearest_other_center_from_path_uu": 75.1659,
+      "tightest_pass": {
+        "edge": [
+          "S05",
+          "S12"
+        ],
+        "other": "S13"
+      },
+      "fixture_nearest": {
+        "fighter": "f-1-sk0",
+        "distance_uu": 97.3994
+      },
+      "layout_sha256": "b4b0bd363632ea089a164f132062336a698f96221a84e2d6e1a30709019e31ab",
+      "lower_bounds_uu": {
+        "idle_vs_equal_idle": 34.354,
+        "each_clip_vs_equal_pedestal": 15.4369,
+        "each_clip_vs_equal_idle": 10.2322,
+        "moving_figure_vs_equal_idle": 11.8193,
+        "moving_pedestal_vs_equal_pedestal": 26.5957,
+        "moving_figure_vs_equal_pedestal": 17.024,
+        "max_clip_vs_fixture_neighbor_with_equal_idle_radius": 14.298,
+        "lunge_vs_equal_HitReact": 6.3879,
+        "lunge_vs_equal_DefenseBlock": 10.2735,
+        "lunge_vs_equal_DeathSettle": 5.16
+      }
+    }
+  }
+}

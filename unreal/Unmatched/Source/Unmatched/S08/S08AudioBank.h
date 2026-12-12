@@ -43,7 +43,7 @@ UNMATCHED_API TArray<FString> LivingSisterVoices(const TArray<FS08BoardFighter>&
  *  unknown character. */
 UNMATCHED_API FString HitType(const FString& CharacterKey);
 /** Local Foley overrides one cue only. The actor key for Block is the defender's. */
-enum class EFighterSound : uint8 { Lunge, Hit, Block, Death };
+enum class EFighterSound : uint8 { Lunge, Hit, Block, Death, Step };
 UNMATCHED_API FString FighterBank(EFighterSound Cue, const FString& CharacterKey);
 }  // namespace S08AudioBank
 

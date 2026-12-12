@@ -1,0 +1,1125 @@
+{
+  "scope": "Whole local board, animated idle. Two real maps. No server, audio off. No per-character cost inferred.",
+  "rendering": "Win64 Development, High, 1920x1080, no FPS cap",
+  "status": "PASS",
+  "runs": {
+    "Marmoreal": {
+      "concurrency": {
+        "before": {
+          "other_ue": 0,
+          "blender": 2,
+          "bake_slots": 0,
+          "cpu_percent": 41.0,
+          "desktop_gpu_percent": 31,
+          "render_engine_percent_sum": 0
+        },
+        "observed": {
+          "samples": 28,
+          "samples_with_other_ue": 0,
+          "samples_with_bake": 0,
+          "max_blender_processes": 2
+        }
+      },
+      "board": "Marmoreal",
+      "mesh": "SK_LittleRed_Body",
+      "figure_count": 6,
+      "modular_count": 2,
+      "run_sha256": "e772adc1f43dd4007bf1d7954f4e127649778d7dfc5780b491781bc3c553e86d",
+      "exe_sha256": "503945b80fe12f719cf0b7040f65f88cc07314be7142d79c1383a75ea381ab23",
+      "views": {
+        "K1": {
+          "frameMs": {
+            "avg": 6.85,
+            "p50": 6.74,
+            "p95": 8.18,
+            "p99": 8.93,
+            "max": 43.59,
+            "hitches50": 0.0
+          },
+          "gpuMs": {
+            "avg": 2.54,
+            "p50": 2.5,
+            "p95": 2.74
+          },
+          "gameMs": {
+            "avg": 2.12,
+            "p95": 2.64
+          },
+          "renderMs": {
+            "avg": 6.85,
+            "p95": 8.18
+          },
+          "frames": 1168.0,
+          "fps": 145.89,
+          "hitches50": 0.0,
+          "window": 8.0
+        },
+        "K2x5": {
+          "frameMs": {
+            "avg": 7.05,
+            "p50": 6.98,
+            "p95": 8.46,
+            "p99": 9.27,
+            "max": 11.65,
+            "hitches50": 0.0
+          },
+          "gpuMs": {
+            "avg": 2.69,
+            "p50": 2.67,
+            "p95": 2.95
+          },
+          "gameMs": {
+            "avg": 2.24,
+            "p95": 2.83
+          },
+          "renderMs": {
+            "avg": 7.05,
+            "p95": 8.44
+          },
+          "frames": 1135.0,
+          "fps": 141.82,
+          "hitches50": 0.0,
+          "window": 8.0
+        }
+      },
+      "reference": {
+        "bench-K1-1920x1080.png": {
+          "reference": true,
+          "reasons": []
+        },
+        "bench-K2x5-1920x1080.png": {
+          "reference": true,
+          "reasons": []
+        }
+      },
+      "images": {
+        "K1": "bb0bbff8ace65a06293ffa9ceb7051588a431f474479d9dcb0d302938d044dec",
+        "K2x5": "c22f162509bf8676ec0b1690daece22bc1b37fc80c203a7852b564317a5c39d3"
+      },
+      "profile_gpu": [
+        {
+          "Compute pipeline 0": {
+            "<root>": 0.95,
+            "Scene": 0.941,
+            "LumenSceneLighting": 0.192,
+            "Lights": 0.009,
+            "DiffuseIndirectAndAO": 0.566,
+            "LumenScreenProbeGather": 0.521,
+            "PostProcessing": 0.157
+          },
+          "Graphics pipeline 0": {
+            "<root>": 2.638,
+            "Scene": 2.256,
+            "HZB": 0.016,
+            "LumenScreenProbeGather": 0.006,
+            "BasePass": 0.163,
+            "ShadowDepths": 0.14,
+            "RenderDeferredLighting": 0.369,
+            "DiffuseIndirectAndAO": 0.122,
+            "LumenReflections": 0.121,
+            "Lights": 0.197,
+            "DistanceFieldShadows": 0.074,
+            "TemporalSuperResolution": 0.012,
+            "Translucency": 0.378,
+            "PostProcessing": 0.461
+          }
+        },
+        {
+          "Compute pipeline 0": {
+            "<root>": 1.063,
+            "Scene": 1.056,
+            "LumenSceneLighting": 0.174,
+            "Lights": 0.008,
+            "DiffuseIndirectAndAO": 0.689,
+            "LumenScreenProbeGather": 0.646,
+            "PostProcessing": 0.161
+          },
+          "Graphics pipeline 0": {
+            "<root>": 2.564,
+            "Scene": 2.103,
+            "HZB": 0.013,
+            "LumenScreenProbeGather": 0.006,
+            "BasePass": 0.157,
+            "ShadowDepths": 0.175,
+            "RenderDeferredLighting": 0.375,
+            "DiffuseIndirectAndAO": 0.134,
+            "LumenReflections": 0.133,
+            "Lights": 0.187,
+            "DistanceFieldShadows": 0.056,
+            "TemporalSuperResolution": 0.009,
+            "Translucency": 0.16,
+            "PostProcessing": 0.45
+          }
+        }
+      ],
+      "csv": [
+        {
+          "sha256": "8b75a7ec935eb6339936a5cf9ef67adef1c54c315f463c156d254b410a36c30b",
+          "frames": 1168,
+          "rhi": {
+            "RHI/DrawCalls": {
+              "mean": 654.0,
+              "p50": 654.0,
+              "max": 654.0
+            },
+            "RHI/PrimitivesDrawn": {
+              "mean": 2438356.0,
+              "p50": 2438356.0,
+              "max": 2438356.0
+            }
+          }
+        },
+        {
+          "sha256": "8c19832db4b60a90e6a045b0189c4c7e511faa3b5f61d24582bfe382720690f4",
+          "frames": 1135,
+          "rhi": {
+            "RHI/DrawCalls": {
+              "mean": 712.33,
+              "p50": 712.0,
+              "max": 720.0
+            },
+            "RHI/PrimitivesDrawn": {
+              "mean": 2032502.83,
+              "p50": 2032706.0,
+              "max": 2035683.0
+            }
+          }
+        }
+      ],
+      "pass_id": "Marmoreal-retry-001"
+    },
+    "Sarpedon": {
+      "concurrency": {
+        "before": {
+          "other_ue": 0,
+          "blender": 1,
+          "bake_slots": 0,
+          "cpu_percent": 25.2,
+          "desktop_gpu_percent": 35,
+          "render_engine_percent_sum": 0
+        },
+        "observed": {
+          "samples": 28,
+          "samples_with_other_ue": 0,
+          "samples_with_bake": 0,
+          "max_blender_processes": 2
+        }
+      },
+      "board": "Sarpedon",
+      "mesh": "SK_LittleRed_Body",
+      "figure_count": 6,
+      "modular_count": 2,
+      "run_sha256": "7ada18bb214560074a23a02e0cd655dfa8b71bb2f06cd6b0a26ec4f7c6976aa9",
+      "exe_sha256": "503945b80fe12f719cf0b7040f65f88cc07314be7142d79c1383a75ea381ab23",
+      "views": {
+        "K1": {
+          "frameMs": {
+            "avg": 7.93,
+            "p50": 7.83,
+            "p95": 9.62,
+            "p99": 10.28,
+            "max": 13.07,
+            "hitches50": 0.0
+          },
+          "gpuMs": {
+            "avg": 3.22,
+            "p50": 3.22,
+            "p95": 3.51
+          },
+          "gameMs": {
+            "avg": 2.4,
+            "p95": 3.21
+          },
+          "renderMs": {
+            "avg": 7.92,
+            "p95": 9.58
+          },
+          "frames": 1010.0,
+          "fps": 126.18,
+          "hitches50": 0.0,
+          "window": 8.0
+        },
+        "K2x5": {
+          "frameMs": {
+            "avg": 7.02,
+            "p50": 6.99,
+            "p95": 8.36,
+            "p99": 8.89,
+            "max": 12.38,
+            "hitches50": 0.0
+          },
+          "gpuMs": {
+            "avg": 2.88,
+            "p50": 2.89,
+            "p95": 3.19
+          },
+          "gameMs": {
+            "avg": 2.13,
+            "p95": 2.72
+          },
+          "renderMs": {
+            "avg": 7.02,
+            "p95": 8.35
+          },
+          "frames": 1140.0,
+          "fps": 142.41,
+          "hitches50": 0.0,
+          "window": 8.0
+        }
+      },
+      "reference": {
+        "bench-K1-1920x1080.png": {
+          "reference": true,
+          "reasons": []
+        },
+        "bench-K2x5-1920x1080.png": {
+          "reference": true,
+          "reasons": []
+        }
+      },
+      "images": {
+        "K1": "5e9b6fe370168c7d4a1297bdbb28d8bcf8327d8c2ff73309e15d730dabb969d5",
+        "K2x5": "f486e8e75596dedca37f5182793e8837e9daff36287634d031c743a4f3cedda2"
+      },
+      "profile_gpu": [
+        {
+          "Compute pipeline 0": {
+            "<root>": 1.495,
+            "Scene": 1.485,
+            "LumenSceneLighting": 0.283,
+            "Lights": 0.012,
+            "DiffuseIndirectAndAO": 0.913,
+            "LumenScreenProbeGather": 0.87,
+            "PostProcessing": 0.261
+          },
+          "Graphics pipeline 0": {
+            "<root>": 3.108,
+            "Scene": 2.635,
+            "HZB": 0.032,
+            "LumenScreenProbeGather": 0.019,
+            "BasePass": 0.251,
+            "ShadowDepths": 0.178,
+            "RenderDeferredLighting": 0.546,
+            "DiffuseIndirectAndAO": 0.259,
+            "LumenReflections": 0.259,
+            "Lights": 0.237,
+            "DistanceFieldShadows": 0.068,
+            "TemporalSuperResolution": 0.013,
+            "Translucency": 0.173,
+            "PostProcessing": 0.46
+          }
+        },
+        {
+          "Compute pipeline 0": {
+            "<root>": 1.178,
+            "Scene": 1.171,
+            "LumenSceneLighting": 0.299,
+            "Lights": 0.011,
+            "DiffuseIndirectAndAO": 0.696,
+            "LumenScreenProbeGather": 0.658,
+            "PostProcessing": 0.146
+          },
+          "Graphics pipeline 0": {
+            "<root>": 2.773,
+            "Scene": 2.35,
+            "HZB": 0.015,
+            "LumenScreenProbeGather": 0.005,
+            "BasePass": 0.171,
+            "ShadowDepths": 0.202,
+            "RenderDeferredLighting": 0.382,
+            "DiffuseIndirectAndAO": 0.146,
+            "LumenReflections": 0.145,
+            "Lights": 0.184,
+            "DistanceFieldShadows": 0.067,
+            "TemporalSuperResolution": 0.021,
+            "Translucency": 0.365,
+            "PostProcessing": 0.455
+          }
+        }
+      ],
+      "csv": [
+        {
+          "sha256": "2151d578c3a9e4f64121a28b8b28644b2cf708bb8a842446c6a14fb9c603094b",
+          "frames": 1010,
+          "rhi": {
+            "RHI/DrawCalls": {
+              "mean": 977.66,
+              "p50": 978.0,
+              "max": 999.0
+            },
+            "RHI/PrimitivesDrawn": {
+              "mean": 3906028.13,
+              "p50": 3910331.0,
+              "max": 4120632.0
+            }
+          }
+        },
+        {
+          "sha256": "62de247b299f2168e575aac94ade6927665de08e697f6d497dbe033d34025642",
+          "frames": 1140,
+          "rhi": {
+            "RHI/DrawCalls": {
+              "mean": 720.76,
+              "p50": 724.0,
+              "max": 760.0
+            },
+            "RHI/PrimitivesDrawn": {
+              "mean": 2289421.76,
+              "p50": 2251753.0,
+              "max": 2676612.0
+            }
+          }
+        }
+      ],
+      "pass_id": "Sarpedon-retry-003"
+    }
+  },
+  "other_passes": [
+    {
+      "concurrency": {
+        "before": {
+          "other_ue": 0,
+          "blender": 2,
+          "bake_slots": 0,
+          "cpu_percent": 44.7,
+          "desktop_gpu_percent": 30,
+          "render_engine_percent_sum": 0
+        },
+        "observed": {
+          "samples": 29,
+          "samples_with_other_ue": 0,
+          "samples_with_bake": 10,
+          "max_blender_processes": 3
+        }
+      },
+      "board": "Marmoreal",
+      "mesh": "SK_LittleRed_Body",
+      "figure_count": 6,
+      "modular_count": 2,
+      "run_sha256": "2575c74792184df64214809738b490fda46cdcaa4cdc4255973986f418a2c203",
+      "exe_sha256": "503945b80fe12f719cf0b7040f65f88cc07314be7142d79c1383a75ea381ab23",
+      "views": {
+        "K1": {
+          "frameMs": {
+            "avg": 7.66,
+            "p50": 7.26,
+            "p95": 8.94,
+            "p99": 12.03,
+            "max": 219.86,
+            "hitches50": 2.0
+          },
+          "gpuMs": {
+            "avg": 2.5,
+            "p50": 2.46,
+            "p95": 2.73
+          },
+          "gameMs": {
+            "avg": 2.68,
+            "p95": 3.65
+          },
+          "renderMs": {
+            "avg": 7.38,
+            "p95": 8.83
+          },
+          "frames": 1045.0,
+          "fps": 130.58,
+          "hitches50": 2.0,
+          "window": 8.0
+        },
+        "K2x5": {
+          "frameMs": {
+            "avg": 7.45,
+            "p50": 7.46,
+            "p95": 8.95,
+            "p99": 9.65,
+            "max": 15.48,
+            "hitches50": 0.0
+          },
+          "gpuMs": {
+            "avg": 2.67,
+            "p50": 2.62,
+            "p95": 2.93
+          },
+          "gameMs": {
+            "avg": 2.51,
+            "p95": 3.33
+          },
+          "renderMs": {
+            "avg": 7.45,
+            "p95": 8.96
+          },
+          "frames": 1074.0,
+          "fps": 134.18,
+          "hitches50": 0.0,
+          "window": 8.0
+        }
+      },
+      "reference": {
+        "bench-K1-1920x1080.png": {
+          "reference": true,
+          "reasons": []
+        },
+        "bench-K2x5-1920x1080.png": {
+          "reference": true,
+          "reasons": []
+        }
+      },
+      "images": {
+        "K1": "b48883df2c6fa963d6737ba6a78654cc190e092b15de732b96e8b921529f3c58",
+        "K2x5": "79b2747eac64872e0debb8465e7fd2651dd6da3954df402551496170ce27d094"
+      },
+      "profile_gpu": [
+        {
+          "Compute pipeline 0": {
+            "<root>": 0.972,
+            "Scene": 0.964,
+            "LumenSceneLighting": 0.186,
+            "Lights": 0.009,
+            "DiffuseIndirectAndAO": 0.596,
+            "LumenScreenProbeGather": 0.552,
+            "PostProcessing": 0.154
+          },
+          "Graphics pipeline 0": {
+            "<root>": 2.71,
+            "Scene": 2.335,
+            "HZB": 0.016,
+            "LumenScreenProbeGather": 0.005,
+            "BasePass": 0.164,
+            "ShadowDepths": 0.135,
+            "RenderDeferredLighting": 0.35,
+            "DiffuseIndirectAndAO": 0.125,
+            "LumenReflections": 0.125,
+            "Lights": 0.172,
+            "DistanceFieldShadows": 0.053,
+            "TemporalSuperResolution": 0.013,
+            "Translucency": 0.168,
+            "PostProcessing": 0.458
+          }
+        },
+        {
+          "Compute pipeline 0": {
+            "<root>": 1.296,
+            "Scene": 1.288,
+            "LumenSceneLighting": 0.192,
+            "Lights": 0.01,
+            "DiffuseIndirectAndAO": 0.918,
+            "LumenScreenProbeGather": 0.854,
+            "PostProcessing": 0.148
+          },
+          "Graphics pipeline 0": {
+            "<root>": 2.478,
+            "Scene": 2.09,
+            "HZB": 0.013,
+            "LumenScreenProbeGather": 0.007,
+            "BasePass": 0.17,
+            "ShadowDepths": 0.187,
+            "RenderDeferredLighting": 0.369,
+            "DiffuseIndirectAndAO": 0.137,
+            "LumenReflections": 0.137,
+            "Lights": 0.181,
+            "DistanceFieldShadows": 0.058,
+            "TemporalSuperResolution": 0.016,
+            "Translucency": 0.126,
+            "PostProcessing": 0.458
+          }
+        }
+      ],
+      "csv": [
+        {
+          "sha256": "cc25f8bc03cee2068412ddfc7882f367f48682df39e1e0fd31d482e33eef6406",
+          "frames": 1045,
+          "rhi": {
+            "RHI/DrawCalls": {
+              "mean": 653.37,
+              "p50": 654.0,
+              "max": 654.0
+            },
+            "RHI/PrimitivesDrawn": {
+              "mean": 2436022.64,
+              "p50": 2438356.0,
+              "max": 2438356.0
+            }
+          }
+        },
+        {
+          "sha256": "4eb0cc4256feef41df6771e65dd60194859f6c6cb7acc6a56313f54db5eaf2ff",
+          "frames": 1074,
+          "rhi": {
+            "RHI/DrawCalls": {
+              "mean": 712.43,
+              "p50": 712.0,
+              "max": 721.0
+            },
+            "RHI/PrimitivesDrawn": {
+              "mean": 2032557.1,
+              "p50": 2032565.0,
+              "max": 2036312.0
+            }
+          }
+        }
+      ],
+      "pass_id": "Marmoreal"
+    },
+    {
+      "concurrency": {
+        "before": {
+          "other_ue": 0,
+          "blender": 2,
+          "bake_slots": 0,
+          "cpu_percent": 30.2,
+          "desktop_gpu_percent": 38,
+          "render_engine_percent_sum": 0
+        },
+        "observed": {
+          "samples": 28,
+          "samples_with_other_ue": 0,
+          "samples_with_bake": 7,
+          "max_blender_processes": 2
+        }
+      },
+      "board": "Sarpedon",
+      "mesh": "SK_LittleRed_Body",
+      "figure_count": 6,
+      "modular_count": 2,
+      "run_sha256": "58ce92cf918be46a3ad4bc71c7f82750136cfdd2380c7b58e1968be9cbb4ce78",
+      "exe_sha256": "503945b80fe12f719cf0b7040f65f88cc07314be7142d79c1383a75ea381ab23",
+      "views": {
+        "K1": {
+          "frameMs": {
+            "avg": 7.78,
+            "p50": 7.68,
+            "p95": 9.26,
+            "p99": 10.94,
+            "max": 15.59,
+            "hitches50": 0.0
+          },
+          "gpuMs": {
+            "avg": 3.24,
+            "p50": 3.24,
+            "p95": 3.51
+          },
+          "gameMs": {
+            "avg": 2.26,
+            "p95": 2.76
+          },
+          "renderMs": {
+            "avg": 7.78,
+            "p95": 9.25
+          },
+          "frames": 1028.0,
+          "fps": 128.45,
+          "hitches50": 0.0,
+          "window": 8.0
+        },
+        "K2x5": {
+          "frameMs": {
+            "avg": 7.49,
+            "p50": 7.23,
+            "p95": 10.13,
+            "p99": 12.77,
+            "max": 40.25,
+            "hitches50": 0.0
+          },
+          "gpuMs": {
+            "avg": 2.91,
+            "p50": 2.89,
+            "p95": 3.3
+          },
+          "gameMs": {
+            "avg": 2.21,
+            "p95": 2.81
+          },
+          "renderMs": {
+            "avg": 7.49,
+            "p95": 10.05
+          },
+          "frames": 1069.0,
+          "fps": 133.56,
+          "hitches50": 0.0,
+          "window": 8.0
+        }
+      },
+      "reference": {
+        "bench-K1-1920x1080.png": {
+          "reference": true,
+          "reasons": []
+        },
+        "bench-K2x5-1920x1080.png": {
+          "reference": true,
+          "reasons": []
+        }
+      },
+      "images": {
+        "K1": "df8a54dfa0fa68ef7577e96f7fb939af279ae4f26d54606dd54f62ff43dedf34",
+        "K2x5": "4e6bca18609fe60e1c95f8d944e8d4ff00ed4c207383c660637d5e704dd5c241"
+      },
+      "profile_gpu": [
+        {
+          "Compute pipeline 0": {
+            "<root>": 1.315,
+            "Scene": 1.302,
+            "LumenSceneLighting": 0.284,
+            "Lights": 0.01,
+            "DiffuseIndirectAndAO": 0.809,
+            "LumenScreenProbeGather": 0.771,
+            "PostProcessing": 0.179
+          },
+          "Graphics pipeline 0": {
+            "<root>": 3.078,
+            "Scene": 2.665,
+            "HZB": 0.028,
+            "LumenScreenProbeGather": 0.018,
+            "BasePass": 0.249,
+            "ShadowDepths": 0.168,
+            "RenderDeferredLighting": 0.449,
+            "DiffuseIndirectAndAO": 0.167,
+            "LumenReflections": 0.166,
+            "Lights": 0.226,
+            "DistanceFieldShadows": 0.072,
+            "TemporalSuperResolution": 0.015,
+            "Translucency": 0.182,
+            "PostProcessing": 0.456
+          }
+        },
+        {
+          "Compute pipeline 0": {
+            "<root>": 1.402,
+            "Scene": 1.392,
+            "LumenSceneLighting": 0.321,
+            "Lights": 0.013,
+            "DiffuseIndirectAndAO": 0.875,
+            "LumenScreenProbeGather": 0.832,
+            "PostProcessing": 0.169
+          },
+          "Graphics pipeline 0": {
+            "<root>": 2.57,
+            "Scene": 2.165,
+            "HZB": 0.015,
+            "LumenScreenProbeGather": 0.008,
+            "BasePass": 0.175,
+            "ShadowDepths": 0.192,
+            "RenderDeferredLighting": 0.369,
+            "DiffuseIndirectAndAO": 0.138,
+            "LumenReflections": 0.138,
+            "Lights": 0.189,
+            "DistanceFieldShadows": 0.071,
+            "TemporalSuperResolution": 0.01,
+            "Translucency": 0.155,
+            "PostProcessing": 0.461
+          }
+        }
+      ],
+      "csv": [
+        {
+          "sha256": "7e0fc7b3cd8081608edc0f942f1b5958cc914b4d859f950f2f79a6a60ceadc96",
+          "frames": 1028,
+          "rhi": {
+            "RHI/DrawCalls": {
+              "mean": 977.69,
+              "p50": 978.0,
+              "max": 999.0
+            },
+            "RHI/PrimitivesDrawn": {
+              "mean": 3906196.17,
+              "p50": 3909509.0,
+              "max": 4120632.0
+            }
+          }
+        },
+        {
+          "sha256": "5233a88e5912c9a96b385a0f59c0e2d81a15fe0c56f0bc73b1abd3aed11e0177",
+          "frames": 1069,
+          "rhi": {
+            "RHI/DrawCalls": {
+              "mean": 719.87,
+              "p50": 717.0,
+              "max": 765.0
+            },
+            "RHI/PrimitivesDrawn": {
+              "mean": 2285529.17,
+              "p50": 2248883.0,
+              "max": 2668941.0
+            }
+          }
+        }
+      ],
+      "pass_id": "Sarpedon"
+    },
+    {
+      "concurrency": {
+        "before": {
+          "other_ue": 0,
+          "blender": 2,
+          "bake_slots": 0,
+          "cpu_percent": 32.3,
+          "desktop_gpu_percent": 38,
+          "render_engine_percent_sum": 0
+        },
+        "observed": {
+          "samples": 28,
+          "samples_with_other_ue": 10,
+          "samples_with_bake": 0,
+          "max_blender_processes": 2
+        }
+      },
+      "board": "Sarpedon",
+      "mesh": "SK_LittleRed_Body",
+      "figure_count": 6,
+      "modular_count": 2,
+      "run_sha256": "f512c747bac9b8d8918f828c9c7afe10a5323e4e622d1d58efe7e3e38b1a4ceb",
+      "exe_sha256": "503945b80fe12f719cf0b7040f65f88cc07314be7142d79c1383a75ea381ab23",
+      "views": {
+        "K1": {
+          "frameMs": {
+            "avg": 8.19,
+            "p50": 8.13,
+            "p95": 9.89,
+            "p99": 11.15,
+            "max": 12.68,
+            "hitches50": 0.0
+          },
+          "gpuMs": {
+            "avg": 3.22,
+            "p50": 3.22,
+            "p95": 3.52
+          },
+          "gameMs": {
+            "avg": 2.71,
+            "p95": 3.82
+          },
+          "renderMs": {
+            "avg": 8.19,
+            "p95": 9.85
+          },
+          "frames": 977.0,
+          "fps": 122.1,
+          "hitches50": 0.0,
+          "window": 8.0
+        },
+        "K2x5": {
+          "frameMs": {
+            "avg": 7.31,
+            "p50": 7.26,
+            "p95": 8.81,
+            "p99": 10.38,
+            "max": 13.19,
+            "hitches50": 0.0
+          },
+          "gpuMs": {
+            "avg": 2.83,
+            "p50": 2.8,
+            "p95": 3.14
+          },
+          "gameMs": {
+            "avg": 2.53,
+            "p95": 3.36
+          },
+          "renderMs": {
+            "avg": 7.31,
+            "p95": 8.78
+          },
+          "frames": 1094.0,
+          "fps": 136.71,
+          "hitches50": 0.0,
+          "window": 8.0
+        }
+      },
+      "reference": {
+        "bench-K1-1920x1080.png": {
+          "reference": true,
+          "reasons": []
+        },
+        "bench-K2x5-1920x1080.png": {
+          "reference": true,
+          "reasons": []
+        }
+      },
+      "images": {
+        "K1": "9c2c83a8c8bc63780e774b4a2f934c54bbbed290cf90cef9c10622509da6733c",
+        "K2x5": "b93b8e215373cad94fa99d514f8e1b52bbc37a27040a3f60eb28622ec84a78a4"
+      },
+      "profile_gpu": [
+        {
+          "Compute pipeline 0": {
+            "<root>": 1.305,
+            "Scene": 1.297,
+            "LumenSceneLighting": 0.279,
+            "Lights": 0.011,
+            "DiffuseIndirectAndAO": 0.817,
+            "LumenScreenProbeGather": 0.774,
+            "PostProcessing": 0.175
+          },
+          "Graphics pipeline 0": {
+            "<root>": 3.115,
+            "Scene": 2.644,
+            "HZB": 0.027,
+            "LumenScreenProbeGather": 0.015,
+            "BasePass": 0.252,
+            "ShadowDepths": 0.165,
+            "RenderDeferredLighting": 0.423,
+            "DiffuseIndirectAndAO": 0.168,
+            "LumenReflections": 0.167,
+            "Lights": 0.213,
+            "DistanceFieldShadows": 0.072,
+            "TemporalSuperResolution": 0.013,
+            "Translucency": 0.193,
+            "PostProcessing": 0.669
+          }
+        },
+        {
+          "Compute pipeline 0": {
+            "<root>": 1.406,
+            "Scene": 1.396,
+            "LumenSceneLighting": 0.323,
+            "Lights": 0.011,
+            "DiffuseIndirectAndAO": 0.884,
+            "LumenScreenProbeGather": 0.843,
+            "PostProcessing": 0.162
+          },
+          "Graphics pipeline 0": {
+            "<root>": 2.744,
+            "Scene": 2.342,
+            "HZB": 0.015,
+            "LumenScreenProbeGather": 0.006,
+            "BasePass": 0.169,
+            "ShadowDepths": 0.185,
+            "RenderDeferredLighting": 0.382,
+            "DiffuseIndirectAndAO": 0.14,
+            "LumenReflections": 0.139,
+            "Lights": 0.202,
+            "DistanceFieldShadows": 0.073,
+            "TemporalSuperResolution": 0.01,
+            "Translucency": 0.141,
+            "PostProcessing": 0.457
+          }
+        }
+      ],
+      "csv": [
+        {
+          "sha256": "dd50e0885e59e304cefb92e063e5832e55eebdc6da31e5ec759ac3b3bdba66dc",
+          "frames": 977,
+          "rhi": {
+            "RHI/DrawCalls": {
+              "mean": 977.74,
+              "p50": 978.0,
+              "max": 999.0
+            },
+            "RHI/PrimitivesDrawn": {
+              "mean": 3906344.71,
+              "p50": 3909210.0,
+              "max": 4120632.0
+            }
+          }
+        },
+        {
+          "sha256": "179774cd714b2eec109cec1758dcd8d1fb75ee070890ba32a79588fa41ad2ea8",
+          "frames": 1094,
+          "rhi": {
+            "RHI/DrawCalls": {
+              "mean": 720.87,
+              "p50": 723.0,
+              "max": 767.0
+            },
+            "RHI/PrimitivesDrawn": {
+              "mean": 2289394.81,
+              "p50": 2251805.0,
+              "max": 2742455.0
+            }
+          }
+        }
+      ],
+      "pass_id": "Sarpedon-retry-001"
+    },
+    {
+      "concurrency": {
+        "before": {
+          "other_ue": 0,
+          "blender": 1,
+          "bake_slots": 0,
+          "cpu_percent": 50.7,
+          "desktop_gpu_percent": 37,
+          "render_engine_percent_sum": 0
+        },
+        "observed": {
+          "samples": 28,
+          "samples_with_other_ue": 22,
+          "samples_with_bake": 0,
+          "max_blender_processes": 2
+        }
+      },
+      "board": "Sarpedon",
+      "mesh": "SK_LittleRed_Body",
+      "figure_count": 6,
+      "modular_count": 2,
+      "run_sha256": "ce3e1f9b7d5e4202448a6ffbec0b63191bb30bb48141843b47be61171931ddde",
+      "exe_sha256": "503945b80fe12f719cf0b7040f65f88cc07314be7142d79c1383a75ea381ab23",
+      "views": {
+        "K1": {
+          "frameMs": {
+            "avg": 8.12,
+            "p50": 8.02,
+            "p95": 9.8,
+            "p99": 11.13,
+            "max": 31.43,
+            "hitches50": 0.0
+          },
+          "gpuMs": {
+            "avg": 3.19,
+            "p50": 3.2,
+            "p95": 3.45
+          },
+          "gameMs": {
+            "avg": 2.56,
+            "p95": 3.32
+          },
+          "renderMs": {
+            "avg": 8.11,
+            "p95": 9.76
+          },
+          "frames": 986.0,
+          "fps": 123.19,
+          "hitches50": 0.0,
+          "window": 8.0
+        },
+        "K2x5": {
+          "frameMs": {
+            "avg": 7.94,
+            "p50": 7.75,
+            "p95": 10.23,
+            "p99": 12.52,
+            "max": 19.87,
+            "hitches50": 0.0
+          },
+          "gpuMs": {
+            "avg": 2.83,
+            "p50": 2.79,
+            "p95": 3.09
+          },
+          "gameMs": {
+            "avg": 2.62,
+            "p95": 3.59
+          },
+          "renderMs": {
+            "avg": 7.94,
+            "p95": 10.19
+          },
+          "frames": 1008.0,
+          "fps": 125.88,
+          "hitches50": 0.0,
+          "window": 8.0
+        }
+      },
+      "reference": {
+        "bench-K1-1920x1080.png": {
+          "reference": true,
+          "reasons": []
+        },
+        "bench-K2x5-1920x1080.png": {
+          "reference": true,
+          "reasons": []
+        }
+      },
+      "images": {
+        "K1": "0c8c372365ddffdc3c6ad8776d6cd35926b326a5626dde0f4219f7c43f3915dc",
+        "K2x5": "8e4480f30a4208d6dbe1116e741821ff0ba0cec8286a8a926c08452fb7e4e331"
+      },
+      "profile_gpu": [
+        {
+          "Compute pipeline 0": {
+            "<root>": 1.334,
+            "Scene": 1.324,
+            "LumenSceneLighting": 0.298,
+            "Lights": 0.009,
+            "DiffuseIndirectAndAO": 0.822,
+            "LumenScreenProbeGather": 0.779,
+            "PostProcessing": 0.176
+          },
+          "Graphics pipeline 0": {
+            "<root>": 3.103,
+            "Scene": 2.682,
+            "HZB": 0.032,
+            "LumenScreenProbeGather": 0.017,
+            "BasePass": 0.242,
+            "ShadowDepths": 0.159,
+            "RenderDeferredLighting": 0.466,
+            "DiffuseIndirectAndAO": 0.18,
+            "LumenReflections": 0.18,
+            "Lights": 0.229,
+            "DistanceFieldShadows": 0.076,
+            "TemporalSuperResolution": 0.013,
+            "Translucency": 0.188,
+            "PostProcessing": 0.457
+          }
+        },
+        {
+          "Compute pipeline 0": {
+            "<root>": 1.344,
+            "Scene": 1.339,
+            "LumenSceneLighting": 0.274,
+            "Lights": 0.013,
+            "DiffuseIndirectAndAO": 0.861,
+            "LumenScreenProbeGather": 0.818,
+            "PostProcessing": 0.167
+          },
+          "Graphics pipeline 0": {
+            "<root>": 2.472,
+            "Scene": 2.068,
+            "HZB": 0.015,
+            "LumenScreenProbeGather": 0.003,
+            "BasePass": 0.157,
+            "ShadowDepths": 0.185,
+            "RenderDeferredLighting": 0.376,
+            "DiffuseIndirectAndAO": 0.142,
+            "LumenReflections": 0.142,
+            "Lights": 0.191,
+            "DistanceFieldShadows": 0.067,
+            "TemporalSuperResolution": 0.011,
+            "Translucency": 0.125,
+            "PostProcessing": 0.454
+          }
+        }
+      ],
+      "csv": [
+        {
+          "sha256": "918608609727ef1cdf10f7dc22082ae12c0e2d915401fbfa4e8bed9b1d7a7d82",
+          "frames": 986,
+          "rhi": {
+            "RHI/DrawCalls": {
+              "mean": 977.7,
+              "p50": 978.0,
+              "max": 999.0
+            },
+            "RHI/PrimitivesDrawn": {
+              "mean": 3906164.47,
+              "p50": 3909210.0,
+              "max": 4120632.0
+            }
+          }
+        },
+        {
+          "sha256": "fef7722161c96521acbf77c49cc442d5e5f2ebcf572355704999ddde0850d8f3",
+          "frames": 1008,
+          "rhi": {
+            "RHI/DrawCalls": {
+              "mean": 721.73,
+              "p50": 723.0,
+              "max": 760.0
+            },
+            "RHI/PrimitivesDrawn": {
+              "mean": 2293687.84,
+              "p50": 2250111.0,
+              "max": 2725457.0
+            }
+          }
+        }
+      ],
+      "pass_id": "Sarpedon-retry-002"
+    }
+  ],
+  "selection": "First pass without another UE process or occupied bake slot, otherwise the first recorded pass. All passes retained.",
+  "build": {
+    "stamp_sha256": "5e222fada3363ee27d21a5b3c9528e046ea4f72f2ead5eeccc2a8ecd700a93ca",
+    "container_sha256": "4e950bd1e992d1a1b0e17c7756be57acff6be4f502b69988550a8f6ccfa35ea3",
+    "exe_sha256": "503945b80fe12f719cf0b7040f65f88cc07314be7142d79c1383a75ea381ab23"
+  }
+}

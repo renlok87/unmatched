@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.0.0",
+  "hero_slug": "little-red",
+  "hero_key": "LittleRed",
+  "ownerHeroSlug": "little-red",
+  "asset_id": "ASSET-LITTLE-RED-001",
+  "fighter_name": "Little Red",
+  "role": "hero",
+  "WEAPON_HAND": "right",
+  "hitType": "BLADE",
+  "budgetUU": 84.513,
+  "budgetMinUU": 79.903,
+  "budgetMaxUU": 86.05,
+  "zero_tripo_body": true,
+  "zero_cross_hero_reuse": true,
+  "concept_paths": [
+    "art/imagegen/concept-little-red-codex/design/little-red-front.png",
+    "art/imagegen/concept-little-red-tabletop-metal-r2-codex/sheet-little-red.png",
+    "art/imagegen/concept-little-red-tabletop-metal-r2-codex/little-red-front.png",
+    "art/imagegen/concept-little-red-tabletop-metal-r2-codex/little-red-side.png",
+    "art/imagegen/concept-little-red-tabletop-metal-r2-codex/little-red-back.png"
+  ],
+  "anatomy": {
+    "provider": "metahuman_ue5",
+    "gender": "female",
+    "age": 24,
+    "target_height_m": 1.66,
+    "reference_weight_kg": 60,
+    "body_fat_pct": 21,
+    "pedestal_height_m": 0.21,
+    "pedestal_radius_m": 0.555,
+    "deck_radius_m": 0.5,
+    "metahuman_constraints": {
+      "height": 166,
+      "masculine/feminine": 1.8,
+      "muscularity": 0.65,
+      "fat": -0.25,
+      "across_shoulder": 38.5,
+      "chest": 88,
+      "waist": 68,
+      "hip": 95,
+      "neck": 32.5,
+      "neck_base": 36,
+      "bicep": 27.5,
+      "forearm": 23.5,
+      "wrist": 15.5,
+      "hand_circumference": 18.5,
+      "thigh": 54,
+      "knee": 35,
+      "calf": 35.5
+    }
+  },
+  "hair_library": {
+    "provider": "blender_5_2_procedural_hair_nodes",
+    "asset_blend": "C:/Program Files/Blender Foundation/Blender 5.2/5.2/datafiles/assets/nodes/procedural_hair_node_assets.blend",
+    "style": "chestnut waves with right shoulder braid",
+    "atlas_res": 2048,
+    "includes_3d_brows": true,
+    "includes_metahuman_eyelashes": true
+  },
+  "animation_library": {
+    "provider": "fab_motifect_combat_and_free_anim_pack",
+    "fps": 24,
+    "lunge_contact_frame": 7,
+    "idle_frames": 56,
+    "clips": {
+      "Idle": {
+        "frames": 56,
+        "source": "A_Combat_idle.fbx",
+        "loop": true
+      },
+      "WalkCycle": {
+        "frames": 24,
+        "source": "dodge_left.fbx",
+        "loop": true
+      },
+      "LungeAttack": {
+        "frames": 16,
+        "source": "hook_right.fbx",
+        "contact_frame": 7,
+        "loop": false
+      },
+      "HitReact": {
+        "frames": 20,
+        "source": "hit_react_chest.fbx",
+        "loop": false
+      },
+      "DefenseBlock": {
+        "frames": 24,
+        "source": "block_high.fbx",
+        "loop": false
+      },
+      "DeathSettle": {
+        "frames": 32,
+        "source": "knocked_to_knees.fbx",
+        "loop": false
+      },
+      "Victory": {
+        "frames": 36,
+        "source": "uppercut_right.fbx",
+        "loop": false
+      }
+    }
+  },
+  "modules": [
+    {
+      "id": "Body",
+      "mesh": "SK_LittleRed_Body",
+      "source": "MetaHuman Body_LOD0 + Head_LOD1, eyes, lashes"
+    },
+    {
+      "id": "HairUnderHood",
+      "mesh": "SK_LittleRed_HairUnderHood",
+      "source": "Essentials hair cards, temples and right braid"
+    },
+    {
+      "id": "HairBare",
+      "mesh": "SK_LittleRed_HairBare",
+      "source": "Essentials hair cards, full waves and right braid"
+    },
+    {
+      "id": "Blouse",
+      "mesh": "SK_LittleRed_Blouse",
+      "source": "gathered linen, rolled sleeves"
+    },
+    {
+      "id": "Bodice",
+      "mesh": "SK_LittleRed_Bodice",
+      "source": "fitted leather, lacing, belt"
+    },
+    {
+      "id": "Skirt",
+      "mesh": "SK_LittleRed_Skirt",
+      "source": "tiered skirt and gathered petticoat"
+    },
+    {
+      "id": "Apron",
+      "mesh": "SK_LittleRed_Apron",
+      "source": "embroidered linen"
+    },
+    {
+      "id": "Boots",
+      "mesh": "SK_LittleRed_Boots",
+      "source": "leather boots, straps, eyelets and laces"
+    },
+    {
+      "id": "Cape",
+      "mesh": "SK_LittleRed_Cape",
+      "source": "Blender cloth drape, mantle and brooch"
+    },
+    {
+      "id": "Hood",
+      "mesh": "SK_LittleRed_Hood",
+      "source": "lined hood and centre seam"
+    },
+    {
+      "id": "WolfTrim",
+      "mesh": "SK_LittleRed_WolfTrim",
+      "source": "detachable dark wolf pelt, tapered guard hairs, hood binding and couched wolf embroidery"
+    },
+    {
+      "id": "Axe",
+      "mesh": "SM_LittleRed_Axe",
+      "source": "authored prop, hand_r"
+    },
+    {
+      "id": "Basket",
+      "mesh": "SM_LittleRed_Basket",
+      "source": "handwoven wicker and checked linen, hand_l"
+    },
+    {
+      "id": "Pedestal",
+      "mesh": "SM_LittleRed_Pedestal",
+      "source": "two tiers of slate"
+    }
+  ],
+  "sockets": {
+    "Axe": {
+      "socket": "Socket_HandR_Axe",
+      "bone": "hand_r"
+    },
+    "Basket": {
+      "socket": "Socket_HandL_Basket",
+      "bone": "hand_l"
+    }
+  },
+  "skins": [
+    {
+      "id": "classic",
+      "displayName": "Red Riding Hood",
+      "labelEn": "Red Riding Hood",
+      "labelRu": "Красная Шапочка",
+      "hiddenParts": [
+        "HairBare",
+        "WolfTrim"
+      ],
+      "hiddenProps": []
+    },
+    {
+      "id": "wolf_hunter",
+      "displayName": "Deepwood Wolf-Slayer",
+      "labelEn": "Wolf Hunter",
+      "labelRu": "Охотница",
+      "hiddenParts": [
+        "HairBare"
+      ],
+      "hiddenProps": []
+    },
+    {
+      "id": "village_hoodless",
+      "displayName": "Hoodless / Capeless",
+      "labelEn": "Village",
+      "labelRu": "Без плаща",
+      "hiddenParts": [
+        "HairUnderHood",
+        "Cape",
+        "Hood",
+        "WolfTrim"
+      ],
+      "hiddenProps": []
+    }
+  ]
+}

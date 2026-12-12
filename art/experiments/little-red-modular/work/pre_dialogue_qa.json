@@ -1,0 +1,442 @@
+{
+  "source": "9f2cd17ed + Little Red revision 10, prior to the Huntsman dialogue changes",
+  "scope": "Baseline submix and full-board timing, preserve all passes. See board_qa.json for the current build.",
+  "build": {
+    "stamp_sha256": "1eda2437e98849a64a7e22bd9a5890920f8cf7191a902301e7acabca9dcda043",
+    "container_sha256": "54d654eb3198a6806b3b1c0093442a602424119658fb79629b762217c933ee4f",
+    "exe_sha256": "e526e2ab12e1ca3903c923889ca73e8c34721430602d3233eb8efe8fec952882"
+  },
+  "source_packages_sha256": "c1df1c9c822e55ca887e84c5f66382652ff0dd70eaa14d7b645f7e4cabd1ab7f",
+  "pictures": 25,
+  "automation_tests": 74,
+  "audio": {
+    "routed_hero_sounds": 18,
+    "duplicate_basket_events": 0,
+    "recording_sha256": "4a1c64afb33ea0b3ead0fad49e054cbfff3a9dd8ea98a23dc7d251a837a5201e",
+    "min_normalized_correlation": 0.99563,
+    "peak_dbfs_any_channel": -8.2596
+  },
+  "runs": [
+    {
+      "board": "Marmoreal",
+      "pass_id": "Marmoreal",
+      "run_sha256": "a3bd303fc04886a51d2a365fcfbbd0216941967d2bee955adb20a2f82e93fed5",
+      "views": {
+        "K1": {
+          "frameMs": {
+            "avg": 7.99,
+            "p50": 7.93,
+            "p95": 9.42,
+            "p99": 10.66,
+            "max": 37.27,
+            "hitches50": 0.0
+          },
+          "gpuMs": {
+            "avg": 2.51,
+            "p50": 2.48,
+            "p95": 2.77
+          },
+          "gameMs": {
+            "avg": 2.8,
+            "p95": 3.61
+          },
+          "renderMs": {
+            "avg": 7.99,
+            "p95": 9.37
+          },
+          "frames": 1002.0,
+          "fps": 125.17,
+          "hitches50": 0.0,
+          "window": 8.0
+        },
+        "K2x5": {
+          "frameMs": {
+            "avg": 8.69,
+            "p50": 8.78,
+            "p95": 9.84,
+            "p99": 10.66,
+            "max": 14.79,
+            "hitches50": 0.0
+          },
+          "gpuMs": {
+            "avg": 2.67,
+            "p50": 2.63,
+            "p95": 2.94
+          },
+          "gameMs": {
+            "avg": 2.79,
+            "p95": 3.6
+          },
+          "renderMs": {
+            "avg": 8.69,
+            "p95": 9.82
+          },
+          "frames": 921.0,
+          "fps": 115.02,
+          "hitches50": 0.0,
+          "window": 8.0
+        }
+      },
+      "concurrency": {
+        "before": {
+          "other_ue": 0,
+          "blender": 2,
+          "bake_slots": 0,
+          "cpu_percent": 53.3,
+          "desktop_gpu_percent": 29,
+          "render_engine_percent_sum": 0
+        },
+        "observed": {
+          "samples": 29,
+          "samples_with_other_ue": 0,
+          "samples_with_bake": 0,
+          "max_blender_processes": 2
+        }
+      },
+      "reference": {
+        "bench-K1-1920x1080.png": {
+          "reference": true,
+          "reasons": []
+        },
+        "bench-K2x5-1920x1080.png": {
+          "reference": true,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "board": "Sarpedon",
+      "pass_id": "Sarpedon",
+      "run_sha256": "b4b52d7d88cc65fcea9bbc9fdbcca58886e2acf5b6ead17437af2c5b23187374",
+      "views": {
+        "K1": {
+          "frameMs": {
+            "avg": 8.86,
+            "p50": 8.82,
+            "p95": 10.31,
+            "p99": 12.28,
+            "max": 48.84,
+            "hitches50": 0.0
+          },
+          "gpuMs": {
+            "avg": 3.2,
+            "p50": 3.21,
+            "p95": 3.49
+          },
+          "gameMs": {
+            "avg": 2.71,
+            "p95": 3.56
+          },
+          "renderMs": {
+            "avg": 8.85,
+            "p95": 10.3
+          },
+          "frames": 904.0,
+          "fps": 112.93,
+          "hitches50": 0.0,
+          "window": 8.0
+        },
+        "K2x5": {
+          "frameMs": {
+            "avg": 8.33,
+            "p50": 7.76,
+            "p95": 12.59,
+            "p99": 15.26,
+            "max": 39.59,
+            "hitches50": 0.0
+          },
+          "gpuMs": {
+            "avg": 2.85,
+            "p50": 2.8,
+            "p95": 3.18
+          },
+          "gameMs": {
+            "avg": 2.54,
+            "p95": 3.42
+          },
+          "renderMs": {
+            "avg": 8.33,
+            "p95": 12.56
+          },
+          "frames": 961.0,
+          "fps": 120.0,
+          "hitches50": 0.0,
+          "window": 8.0
+        }
+      },
+      "concurrency": {
+        "before": {
+          "other_ue": 0,
+          "blender": 1,
+          "bake_slots": 0,
+          "cpu_percent": 29.0,
+          "desktop_gpu_percent": 44,
+          "render_engine_percent_sum": 0
+        },
+        "observed": {
+          "samples": 29,
+          "samples_with_other_ue": 28,
+          "samples_with_bake": 0,
+          "max_blender_processes": 1
+        }
+      },
+      "reference": {
+        "bench-K1-1920x1080.png": {
+          "reference": true,
+          "reasons": []
+        },
+        "bench-K2x5-1920x1080.png": {
+          "reference": true,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "board": "Sarpedon",
+      "pass_id": "Sarpedon-retry-001",
+      "run_sha256": "dd70107064614eed2f175bd0b9afa9b01987600dc4dfdb37c41754463ef7fe51",
+      "views": {
+        "K1": {
+          "frameMs": {
+            "avg": 7.93,
+            "p50": 7.88,
+            "p95": 9.35,
+            "p99": 10.11,
+            "max": 14.26,
+            "hitches50": 0.0
+          },
+          "gpuMs": {
+            "avg": 3.23,
+            "p50": 3.23,
+            "p95": 3.49
+          },
+          "gameMs": {
+            "avg": 2.31,
+            "p95": 2.79
+          },
+          "renderMs": {
+            "avg": 7.92,
+            "p95": 9.33
+          },
+          "frames": 1010.0,
+          "fps": 126.17,
+          "hitches50": 0.0,
+          "window": 8.0
+        },
+        "K2x5": {
+          "frameMs": {
+            "avg": 8.18,
+            "p50": 8.07,
+            "p95": 9.95,
+            "p99": 10.99,
+            "max": 14.97,
+            "hitches50": 0.0
+          },
+          "gpuMs": {
+            "avg": 2.85,
+            "p50": 2.81,
+            "p95": 3.13
+          },
+          "gameMs": {
+            "avg": 2.68,
+            "p95": 3.39
+          },
+          "renderMs": {
+            "avg": 8.18,
+            "p95": 9.95
+          },
+          "frames": 978.0,
+          "fps": 122.2,
+          "hitches50": 0.0,
+          "window": 8.0
+        }
+      },
+      "concurrency": {
+        "before": {
+          "other_ue": 0,
+          "blender": 2,
+          "bake_slots": 0,
+          "cpu_percent": 59.1,
+          "desktop_gpu_percent": 33,
+          "render_engine_percent_sum": 0
+        },
+        "observed": {
+          "samples": 29,
+          "samples_with_other_ue": 9,
+          "samples_with_bake": 0,
+          "max_blender_processes": 2
+        }
+      },
+      "reference": {
+        "bench-K1-1920x1080.png": {
+          "reference": true,
+          "reasons": []
+        },
+        "bench-K2x5-1920x1080.png": {
+          "reference": true,
+          "reasons": []
+        }
+      }
+    }
+  ],
+  "frame_comparison": {
+    "build": {
+      "stamp_sha256": "5e222fada3363ee27d21a5b3c9528e046ea4f72f2ead5eeccc2a8ecd700a93ca",
+      "container_sha256": "4e950bd1e992d1a1b0e17c7756be57acff6be4f502b69988550a8f6ccfa35ea3",
+      "exe_sha256": "503945b80fe12f719cf0b7040f65f88cc07314be7142d79c1383a75ea381ab23"
+    },
+    "definition": "Same fixture, view and pose. Whole RGB image before and after the shared VO changes, 1920x1080, 8-bit. A pixel is counted if any absolute channel change exceeds 45.",
+    "frames": {
+      "classic/bench-K1-DeathSettle-f25-1920x1080.png": {
+        "before": "f8b33f57354921dc1d35415efcede12b03e0059cfdc14a560190bbcda703dad9",
+        "after": "806a29b09cfa2659a34a4dd6e7d983833a5129b893a18e877b6de9c69a2c1697",
+        "mean_absolute_rgb": 0.524393,
+        "pixels_above_45": 0
+      },
+      "classic/bench-K1-DefenseBlock-f09-1920x1080.png": {
+        "before": "01923e6d71a5b3d5ac6727d663b5cd2db92ba73d593b81f9d43d091a4ce1c1a9",
+        "after": "478afb93c6b27dde317046df2b2aef7c43bc44044d653f3e692715a88b59c547",
+        "mean_absolute_rgb": 0.486825,
+        "pixels_above_45": 0
+      },
+      "classic/bench-K1-HitReact-f06-1920x1080.png": {
+        "before": "d26d457515ce1196f6fd7ea227f844061dce95c0f2fa808ff1045e910d22221f",
+        "after": "7336d686306e91dc0e36c8561228c77c32f92750efaa057907f685bdb24fe7be",
+        "mean_absolute_rgb": 0.457529,
+        "pixels_above_45": 0
+      },
+      "classic/bench-K1-Idle-f15-1920x1080.png": {
+        "before": "1f57736cfb5ea55400e58c429ed009cd458c2c6352b4fd88b0388b676a5ecd35",
+        "after": "921396b2d051d28b37fec6d23dc3e78f5c36a990946cc369dc83211e24737d73",
+        "mean_absolute_rgb": 0.448937,
+        "pixels_above_45": 0
+      },
+      "classic/bench-K1-LungeAttack-f07-1920x1080.png": {
+        "before": "722a9e53d180ce8a087c3c2b08d82eb916d3185b789003f05ec0bf3a61b94f66",
+        "after": "f27b0b591fad10ae04b77f603a9b09cef6585703e90c8268a1d9642976ba9e9e",
+        "mean_absolute_rgb": 0.451529,
+        "pixels_above_45": 0
+      },
+      "classic/bench-K1-Victory-f29-1920x1080.png": {
+        "before": "ddd5ea653ff1cc1a481e2f3faccb84bb4b28a6bd2b4c64ce763766c1a5285d08",
+        "after": "247e52c691ba7ced1fa356e6f61e1c0e6270f61e56ac78c05ec74b8fa4d7191e",
+        "mean_absolute_rgb": 0.458989,
+        "pixels_above_45": 0
+      },
+      "classic/bench-K1-Walk-f06-1920x1080.png": {
+        "before": "4fb825c8cbb0df836c9f74309aa02e78e74c7049aee932c341a1e66de644a85a",
+        "after": "2b52938d7e9bba2c4c82695edb02845cddc6fe5c279e33a153b4b5efd4e0ed74",
+        "mean_absolute_rgb": 0.52364,
+        "pixels_above_45": 0
+      },
+      "classic/bench-K2x5-DeathSettle-f25-1920x1080.png": {
+        "before": "f7ce402ab082b1fee7e574530ee17b25612ccb4b90fbc7c0da977e71f829366e",
+        "after": "b93d790207033115681bb0ff6a8aa021e879d5fa5dca2aced3bf70efe4c8bd95",
+        "mean_absolute_rgb": 0.485252,
+        "pixels_above_45": 3
+      },
+      "classic/bench-K2x5-DefenseBlock-f09-1920x1080.png": {
+        "before": "3af5ac925ef00673bdf3ab73dffdf006af15a80ce3d4f2f422cb09cf60540f1c",
+        "after": "74bf89d0fefd876422ec6dafda5a84f66775ce4fa11c95e8b8e05daae2013fdf",
+        "mean_absolute_rgb": 0.468145,
+        "pixels_above_45": 2
+      },
+      "classic/bench-K2x5-HitReact-f06-1920x1080.png": {
+        "before": "c1114bd5dac2e259b06b3c319b0d89360be8ffd7e8e0088f1ffb1c7ebddedc33",
+        "after": "555e33e5de28d5ff44f44ba5e75352270dbee0b90caaf8e13bc5e967b39bc268",
+        "mean_absolute_rgb": 0.479864,
+        "pixels_above_45": 6
+      },
+      "classic/bench-K2x5-Idle-f15-1920x1080.png": {
+        "before": "fff52eecf16aab87ed35cfb515a39aab6ec1428a432edb03842942be5e9cb956",
+        "after": "cf0900ed08257e31ef2886f64e10294da9386e2dff3bbe67b0b744022e7412e2",
+        "mean_absolute_rgb": 0.449747,
+        "pixels_above_45": 5
+      },
+      "classic/bench-K2x5-LungeAttack-f07-1920x1080.png": {
+        "before": "b3093a92abe7d992ee77481a63c27ebed64974bd2317e44c3dd06a44489b2ad8",
+        "after": "e77d6cc397908e6bc59b7ae39bc6ac7055bfe6b8c90494f0acc6ef813da6f8ec",
+        "mean_absolute_rgb": 0.513546,
+        "pixels_above_45": 28
+      },
+      "classic/bench-K2x5-Victory-f29-1920x1080.png": {
+        "before": "ca26697c0d6ed198171418b6ea2fc2ad6068213900018fea6dfb9c782e36c651",
+        "after": "a7e0e65ee7f76527f25d0a1205d2dd4d692cee44fe80130e3f9d61130f15a67c",
+        "mean_absolute_rgb": 0.511757,
+        "pixels_above_45": 7
+      },
+      "classic/bench-K2x5-Walk-f06-1920x1080.png": {
+        "before": "fdd88b4cf3bfcb89b66ca883fff02495397d25bf06c02c78bfeb758bfe65ab7a",
+        "after": "bf5f1c561f3da434a411c24eb61847db26c35a0d93cf6a28dd654044a382dc4a",
+        "mean_absolute_rgb": 0.508687,
+        "pixels_above_45": 5
+      },
+      "wolf/bench-K2x5-DefenseBlock-f09-1920x1080.png": {
+        "before": "2b6d4381b3b63d180fc5f7f3a61d0227bfd4e8a1c4c0db3bbb7cdda6a1b2cbb4",
+        "after": "99bc2cb19279cc55adcb291bb142975b288f5e81dad255948b5163e9f329a375",
+        "mean_absolute_rgb": 0.45229,
+        "pixels_above_45": 19
+      },
+      "wolf/bench-K2x5-HitReact-f07-1920x1080.png": {
+        "before": "a0fa7539b55fadb4870221ba993acbc93e50c21e7cc233ab925a40821b93bd57",
+        "after": "2a6157b430790e3f65ae14ce34b8485a138a13229b6d1aed0cc65b4a3456eee5",
+        "mean_absolute_rgb": 0.444439,
+        "pixels_above_45": 10
+      },
+      "wolf/bench-K2x5-Idle-f15-1920x1080.png": {
+        "before": "bf802e05d73a031c34bce5d84a85fe79d69df5e6c24d033e928d786f9205508b",
+        "after": "fbaf857d1a6d1f0974cfb77b8b7d2b544769612e4bb5dc02a78120d3fbeeb2dd",
+        "mean_absolute_rgb": 0.449078,
+        "pixels_above_45": 4
+      },
+      "village/bench-K2x5-DeathSettle-f25-1920x1080.png": {
+        "before": "d68f2912288c1c44ae50eb8ea481116584c5a51382668e46a0598b1ab813758e",
+        "after": "2c2509bf90507e6a987d838ad493daf4c42b9d76010819fedcc0e6bd0a28bf26",
+        "mean_absolute_rgb": 0.419663,
+        "pixels_above_45": 5
+      },
+      "village/bench-K2x5-Idle-f15-1920x1080.png": {
+        "before": "3337f6b451c8fc0f14f4808ef87bd91d05ae8e2f19fc79512fbfd64f43e78b69",
+        "after": "6ed7c5c8c1d1a1f53bc6da8fc07fd99aa0dae59f3c24d419d083ddec20d20674",
+        "mean_absolute_rgb": 0.414885,
+        "pixels_above_45": 2
+      },
+      "village/bench-K2x5-LungeAttack-f07-1920x1080.png": {
+        "before": "cce986d16195d30c754de861dd6d4a2ac7424d3814646357ec80cbb9dcca228c",
+        "after": "3499956bf2c7614c095a8fc1726053761805a7f537aa2959eb5ee68536c4b762",
+        "mean_absolute_rgb": 0.398072,
+        "pixels_above_45": 31
+      },
+      "ash/bench-K2x5-Idle-f15-1920x1080.png": {
+        "before": "2a27721ea77a360ec8518aa6c8cd8f385309b3ce3608431c867d3e73dc87aa24",
+        "after": "1391813ef8503b7a774f68b2952d220f67d228b08a8ab7f7104a57cc030ba17d",
+        "mean_absolute_rgb": 0.432084,
+        "pixels_above_45": 82
+      },
+      "hover/bench-K2x5-Idle-f15-1920x1080.png": {
+        "before": "82e1f07c356b872f4be4470ac244f82b957ea5c88c69509a1e1c3f469f4a04ff",
+        "after": "fc1e4b3401a7851dfd96bf0e532b3d9d9a0820000af74fa6d7acbe9d6ae04b27",
+        "mean_absolute_rgb": 0.443432,
+        "pixels_above_45": 116
+      },
+      "reducedarc/bench-K2x5-LungeAttack-f07-1920x1080.png": {
+        "before": "d6004a91f5bdc0239de7a7170a4c6aa1be587beeefa40f67494c167960107dcd",
+        "after": "65c29809c6b9fd712663a8c552f091c9a91259b259b14c97cfe53e9d871d81c6",
+        "mean_absolute_rgb": 0.369207,
+        "pixels_above_45": 8
+      },
+      "hit/bench-K2x5-HitReact-f06-1920x1080.png": {
+        "before": "9335153b0ccc876ded6c680a0b754a0b2d8cb594c8bad5ffd84cec9beaa4e175",
+        "after": "0683a137f5afe2138f1246045d05598ea6f2b283133ff1f7cdcc633f727206f9",
+        "mean_absolute_rgb": 0.42907,
+        "pixels_above_45": 9
+      },
+      "travel/bench-K2x5-Walk-f10-1920x1080.png": {
+        "before": "bded0795dcc19e0889873ae3297ddf1b8fdfeb1cc66fed5856b47c1aeee38e4a",
+        "after": "92e983ecfa7c2e506380fccb9de29edecb98328cd443195bb6935c93daee11a1",
+        "mean_absolute_rgb": 0.434869,
+        "pixels_above_45": 0
+      }
+    }
+  }
+}

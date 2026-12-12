@@ -228,6 +228,7 @@ bool ParseModular(const FJsonObject& ModJson, FModularHeroSpec& Mod, FString& Er
   };
   if (!OptionalNumber(TEXT("forwardYawDeg"), -180.0, 180.0, Mod.ForwardYawDeg) ||
       !OptionalNumber(TEXT("restMaxOffDeg"), 0.0, 45.0, Mod.RestMaxOffDeg) ||
+      !OptionalNumber(TEXT("movementLeanScale"), 0.0, 1.0, Mod.MovementLeanScale) ||
       !OptionalNumber(TEXT("keyLightScale"), 1.0, 4.0, Mod.KeyLightScale)) {
     return false;
   }
@@ -286,6 +287,15 @@ bool ParseModular(const FJsonObject& ModJson, FModularHeroSpec& Mod, FString& Er
         if (Error.IsEmpty()) Error = TEXT("modular.props entries need id, meshPath, socketName");
         return false;
       }
+      if (Obj.HasField(TEXT("contactArcPath"))) {
+        if (!Obj.HasTypedField<EJson::String>(TEXT("contactArcPath")) ||
+            !Obj.TryGetStringField(TEXT("contactArcPath"), Prop.ContactArcPath) ||
+            !CheckObjPath(Prop.ContactArcPath, TEXT("props.contactArcPath")) ||
+            Mod.Props.ContainsByPredicate([](const FModularPropSpec& P) { return !P.ContactArcPath.IsEmpty(); })) {
+          if (Error.IsEmpty()) Error = TEXT("modular.props supports one contactArcPath");
+          return false;
+        }
+      }
       Mod.Props.Add(MoveTemp(Prop));
     }
   }
@@ -304,6 +314,11 @@ bool ParseModular(const FJsonObject& ModJson, FModularHeroSpec& Mod, FString& Er
       return false;
     }
     Mod.ClipPaths.Add(C, MoveTemp(Path));
+  }
+  if (!Mod.ClipPaths.Contains(EClip::LungeAttack) &&
+      Mod.Props.ContainsByPredicate([](const FModularPropSpec& P) { return !P.ContactArcPath.IsEmpty(); })) {
+    Error = TEXT("modular.props.contactArcPath requires LungeAttack");
+    return false;
   }
   if (!Mod.ClipPaths.Contains(EClip::Idle)) {
     Error = TEXT("modular.clips must include Idle");

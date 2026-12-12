@@ -81,6 +81,8 @@ void AS08FlowGameMode::TickStepSounds() {
     // AU-S5: a placement (Bewilderment, Winged Frenzy) dissolves and appears - the place sound, not a footstep
     if (AudioDirector->AudioPlaceSteps.Remove(FString::Printf(TEXT("%s|%d"), *Step.FighterId, Step.Seq)) > 0) {
       Request.BankId = TEXT("BRD-PLACE");
+    } else {
+      Request.BankId = S08AudioBank::FighterBank(S08AudioBank::EFighterSound::Step, AudioKeyOf(Step.FighterId));
     }
     PlayCueSound(Request);
   }

@@ -66,7 +66,8 @@ void US08AudioDirectorComponent::ApplyManagedAudioGain(UAudioComponent* Comp, fl
 }
 
 bool US08AudioDirectorComponent::IsPerMatchAudioAssetPath(const FString& SoftPath) {
-  return SoftPath.Contains(TEXT("/Audio/VO/"), ESearchCase::IgnoreCase) ||
+  return SoftPath.StartsWith(TEXT("/Game/Experiments/LittleRedModular/Audio/"), ESearchCase::IgnoreCase) ||
+         SoftPath.Contains(TEXT("/Audio/VO/"), ESearchCase::IgnoreCase) ||
          SoftPath.Contains(TEXT("/Audio/Music/MUS_MAP_"), ESearchCase::IgnoreCase) ||
          SoftPath.Contains(TEXT("/Audio/Ambience/"), ESearchCase::IgnoreCase) ||
          SoftPath.Contains(TEXT("/Audio/Amb/"), ESearchCase::IgnoreCase) ||
