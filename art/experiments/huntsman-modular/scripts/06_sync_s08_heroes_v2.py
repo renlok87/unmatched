@@ -52,8 +52,8 @@ def check_clearance():
     return check["master_sha256"]
 
 
-def delivery_checksums():
-    """Compact seals for the three local folders omitted from source control."""
+def delivery_checksums(*, game_only=False):
+    """Seal the UE delivery and, on the authoring machine, the two local source folders."""
     folders = {
         "ue": (GAME / "Content/Experiments/HuntsmanModular", {".uasset", ".umap"}),
         "fbx": (BASE / "export/fbx", {".fbx"}),
@@ -61,6 +61,8 @@ def delivery_checksums():
     }
     seals = {}
     for name, (root, extensions) in folders.items():
+        if game_only and name != "ue":
+            continue
         manifest = {}
         for path in root.rglob("*"):
             if path.suffix.lower() in extensions and path.is_file():
@@ -146,6 +148,8 @@ def runtime(doc):
         dict(
             id=key,
             displayName=v["label"],
+            labelEn=v["labelEn"],
+            labelRu=v["labelRu"],
             hiddenParts=v["hiddenParts"],
             hiddenProps=[],
             materials=doc["materials"][key],
@@ -157,6 +161,9 @@ def runtime(doc):
         bodyMeshPath=meshes["Body"],
         pedestalMeshPath=meshes["Pedestal"],
         defaultSkin="classic",
+        forwardYawDeg=doc["forward_yaw"],
+        restMaxOffDeg=15,
+        keyLightScale=3.0,
         figureTopUU=doc["figureTopUU"],
         boundsTopUU=doc["figureTopUU"],
         lungeContactFrame=7,

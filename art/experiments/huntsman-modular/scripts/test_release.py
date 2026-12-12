@@ -205,6 +205,67 @@ class HuntsmanRelease(unittest.TestCase):
                     read("work/motion_preview.json")["showcase_sha256"],
                 )
 
+    def test_runtime_content_and_cook(self):
+        self.assertEqual(sync.delivery_checksums(game_only=True), {"ue": live["delivery"]["ue"]})
+        config = (sync.GAME / "Config/DefaultGame.ini").read_text("utf-8-sig").splitlines()
+        dirs = {sync.ROOT + "/" + name for name in ("Animations", "Materials", "Meshes", "Textures")}
+        for directory in dirs | {"/Game/Audio"}:
+            self.assertEqual(config.count(f'+DirectoriesToAlwaysCook=(Path="{directory}")'), 1)
+        pack = sync.runtime(doc)
+        self.assertEqual(len(pack["parts"]), 12)
+        self.assertAlmostEqual(pack["forwardYawDeg"], 90.0794, places=3)
+        self.assertLessEqual(pack["restMaxOffDeg"], 45)
+        self.assertLessEqual(pack["keyLightScale"], 4)
+        self.assertEqual({s["labelRu"] for s in pack["skins"]}, {"Лес", "Зима", "Привал"})
+        self.assertEqual(
+            set(pack["clips"]),
+            {"Idle", "Walk", "LungeAttack", "HitReact", "DefenseBlock", "DeathSettle", "Victory"},
+        )
+        for path in set(sync.paths_in(pack)):
+            self.assertTrue(any(path.startswith(d + "/") for d in dirs), path)
+            asset = sync.GAME / "Content" / (path.removeprefix("/Game/") + ".uasset")
+            self.assertTrue(asset.is_file(), asset)
+
+    def test_huntsman_audio(self):
+        expected = {"CMB-LUNGE-HUNTSMAN": 3, "CMB-HIT-HUNTSMAN": 3, "CMB-BLOCK-HUNTSMAN": 2, "DTH-HUNTSMAN": 2}
+        banks = read("work/soundwaves.json")["banks"]
+        self.assertEqual({b["id"]: len(b["variants"]) for b in banks}, expected)
+        code = (sync.GAME / "Source/Unmatched/S08/S08AudioBankData.inl").read_text("utf-8-sig").splitlines()
+        registry = (sync.REPO / "docs/game-design/audio/03-sound-registry.csv").read_text("utf-8-sig").splitlines()
+        hashes = set()
+        for bank in banks:
+            key = bank["id"]
+            rows = [x for x in code if f'TEXT("{key}")' in x]
+            self.assertEqual(len(rows), 1, key)
+            self.assertEqual(sum(x.startswith(key + ",") for x in registry), 1, key)
+            for v in bank["variants"]:
+                pkg = v["package"]
+                self.assertIn(pkg + "." + pkg.rsplit("/", 1)[1], rows[0])
+                file = sync.GAME / "Content" / (pkg.removeprefix("/Game/") + ".uasset")
+                self.assertEqual(hashlib.sha256(file.read_bytes()).hexdigest(), v["package_sha256"])
+                self.assertLessEqual(v["max_delta_lsb"], 1)
+                self.assertAlmostEqual(v["samples"] / 48000, v["ue_seconds"], places=5)
+                self.assertLessEqual(v["true_peak_4x_db"], -1.0)
+                self.assertLessEqual(abs(v["m_max"] - bank["target_m_max"]), 1.0)
+                hashes.add(v["ue_pcm_sha256"])
+        self.assertEqual(len(hashes), 10)
+
+    def test_bench_fixtures(self):
+        for name in ("Marmoreal", "Sarpedon"):
+            path = sync.GAME / "Config/Bench" / f"S08Bench{name}-Huntsman.json"
+            fixture = json.loads(path.read_text("utf-8-sig"))
+            state = json.loads(fixture["raw"]["data"]["gameState"]["state"])
+            fighters = {f["id"]: f for f in state["fighters"]}
+            self.assertEqual(len(fighters), 6)
+            fighter = fighters["f-1-sk0"]
+            owner = fighters["f-1-hero"]
+            self.assertEqual(
+                (fighter["name"], fighter["heroSlug"], fighter["type"]), ("Huntsman", "little-red", "MINION")
+            )
+            self.assertIn(fighter["id"], owner["sidekickIds"])
+            self.assertEqual(owner["ownerId"], fighter["ownerId"])
+            self.assertEqual(owner["name"], "Little Red")
+
     def test_registry_preserves_other_fighters_and_line_endings(self):
         text = sync.REGISTRY.read_bytes().decode("utf-8-sig")
         self.assertEqual(sync.registered(text, doc), text)

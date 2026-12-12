@@ -42,6 +42,9 @@ UNMATCHED_API TArray<FString> LivingSisterVoices(const TArray<FS08BoardFighter>&
 /** The hit / lunge type of a character (02 §4.5, the hit_type slot of §8.1): BLADE, CLAW, ARROW, MAGIC; BLUNT for an
  *  unknown character. */
 UNMATCHED_API FString HitType(const FString& CharacterKey);
+/** Local Foley overrides one cue only. The actor key for Block is the defender's. */
+enum class EFighterSound : uint8 { Lunge, Hit, Block, Death };
+UNMATCHED_API FString FighterBank(EFighterSound Cue, const FString& CharacterKey);
 }  // namespace S08AudioBank
 
 class UNMATCHED_API FS08SoundBag {

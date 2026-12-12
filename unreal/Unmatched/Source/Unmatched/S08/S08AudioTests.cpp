@@ -19,6 +19,7 @@
 #include "../S09/S09OpponentView.h"
 #include "S08Ambience.h"
 #include "S08AudioCues.h"
+#include "S08CueSound.h"
 #include "S08FlowController.h"
 #include "S08MixLimiter.h"
 #include "S08AudioBank.h"
@@ -27,6 +28,81 @@
 #include "S08UserSettings.h"
 #include "S08VoDirector.h"
 #include "Sound/SoundWave.h"
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08HuntsmanAudioTest, "Unmatched.S08.Audio.Huntsman",
+                                 EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FS08HuntsmanAudioTest::RunTest(const FString&) {
+  using S08AudioBank::EFighterSound;
+  using S08AudioBank::FighterBank;
+  const FString Key = S08AudioBank::CharacterKey(TEXT("Huntsman"));
+  TestEqual(TEXT("sidekick key"), Key, FString(TEXT("HUNTSMAN")));
+  TestEqual(TEXT("physical hit type unchanged"), S08AudioBank::HitType(Key), FString(TEXT("BLADE")));
+  TestEqual(TEXT("generic blade"), FighterBank(EFighterSound::Hit, TEXT("ARTHUR")), FString(TEXT("CMB-HIT-BLADE")));
+  TestEqual(TEXT("generic block"), FighterBank(EFighterSound::Block, TEXT("MEDUSA")), FString(TEXT("CMB-BLOCK-SHIELD")));
+  TestEqual(TEXT("unlisted death"), FighterBank(EFighterSound::Death, FString()), FString(TEXT("DTH-TEMPLATE")));
+  TestEqual(TEXT("existing death"), FighterBank(EFighterSound::Death, TEXT("MERLIN")), FString(TEXT("DTH-MERLIN")));
+  TestTrue(TEXT("owner reaction remains available"), S08AudioBank::Find(TEXT("VO-LITTLERED-ALLY-DOWN")) != nullptr);
+
+  struct FCase {
+    EFighterSound Sound;
+    const TCHAR* Id;
+    int32 Count;
+    float MinSeconds;
+    float MaxSeconds;
+  };
+  const FCase Cases[] = {
+      {EFighterSound::Lunge, TEXT("CMB-LUNGE-HUNTSMAN"), 3, .2f, .5f},
+      {EFighterSound::Hit, TEXT("CMB-HIT-HUNTSMAN"), 3, .25f, 1.f},
+      {EFighterSound::Block, TEXT("CMB-BLOCK-HUNTSMAN"), 2, .25f, .5f},
+      {EFighterSound::Death, TEXT("DTH-HUNTSMAN"), 2, .6f, 1.3f},
+  };
+  FS08CueSound Player;
+  TArray<FString> Lines;
+  FS08AudioSettings Audio;
+  Player.SetAudio(Audio, 0, true, Lines);
+  Player.AssetResolver = [](const FString& Path) {
+    const auto* Wave = LoadObject<USoundWave>(nullptr, *Path);
+    return Wave ? Wave->GetName() : FString();
+  };
+  for (const FCase& C : Cases) {
+    const FString Id = FighterBank(C.Sound, Key);
+    TestEqual(C.Id, Id, FString(C.Id));
+    const TArray<FString>* Paths = S08AudioBank::Find(Id);
+    if (!TestNotNull(C.Id, Paths)) continue;
+    TestEqual(C.Id, Paths->Num(), C.Count);
+    TSet<FString> Picked;
+    FString Previous;
+    for (int32 I = 0; I < C.Count * 2; ++I) {
+      const FString Path = Player.PickVariant(Id);
+      TestTrue(C.Id, Paths->Contains(Path) && Path != Previous);
+      Previous = Path;
+      Picked.Add(Path);
+      if (I < C.Count) {
+        const USoundWave* Wave = LoadObject<USoundWave>(nullptr, *Path);
+        if (!TestNotNull(*Path, Wave)) continue;
+        TestTrue(*Path, !Wave->bLooping && Wave->NumChannels == 1 && Wave->Duration >= C.MinSeconds &&
+                        Wave->Duration <= C.MaxSeconds);
+      }
+    }
+    TestEqual(C.Id, Picked.Num(), C.Count);
+    if (C.Sound == EFighterSound::Lunge) continue;
+    FS08SoundRequest Req;
+    const bool bDeath = C.Sound == EFighterSound::Death;
+    Req.Point = bDeath ? ES08SoundPoint::Cue : ES08SoundPoint::Hit;
+    Req.CueId = bDeath ? TEXT("CUE-013") : TEXT("CUE-011");
+    Req.Subject = TEXT("f-1-sk0");
+    Req.BankId = Id;
+    Req.EventMs = Req.DueMs = 292;
+    const auto Play = Player.Play(Req, 292, Lines);
+    TestTrue(C.Id, Play.Result == ES08SoundResult::Played && Paths->Contains(Play.SoundPath));
+    Audio.SfxPercent = 0;
+    Player.SetAudio(Audio, 300, false, Lines);
+    TestEqual(TEXT("respects SFX mute"), Player.Play(Req, 310, Lines).Result, ES08SoundResult::Silent);
+    Audio.SfxPercent = 80;
+    Player.SetAudio(Audio, 320, false, Lines);
+  }
+  return true;
+}
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08AudioBankTest, "Unmatched.S08.Audio.Bank",
                                  EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)

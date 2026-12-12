@@ -1,0 +1,175 @@
+{
+  "source": "Original procedural Foley, scripts/foley.py and tools/audio/sfx_build.py. No external samples.",
+  "format": "PCM16 mono 48000 Hz",
+  "check": "Every sample re-exported by UE matches roundEven(float32(pcm16 / 32768) * 32767) before cooking.",
+  "banks": [
+    {
+      "id": "CMB-LUNGE-HUNTSMAN",
+      "group": "combat",
+      "target_m_max": -16.0,
+      "variants": [
+        {
+          "file": "CMB-LUNGE-HUNTSMAN_01.wav",
+          "seconds": 0.35,
+          "m_max": -16.0,
+          "sha256": "69e1e840db8612a4d181fcb0a1a35d43dfda453893d5d5e20aad28e82cb0b812",
+          "true_peak_4x_db": -3.01,
+          "package": "/Game/Audio/Combat/SW_CMB_LUNGE_HUNTSMAN_01",
+          "package_sha256": "58f29377d7c9d740e50f215d577cceef30888f718237ca646907fb518536b941",
+          "pcm_sha256": "5c8fcfab6faf68553102acbef0b040ea252e13a51ab005942fda0f9dfc44e87c",
+          "ue_pcm_sha256": "7588aa80bc8f1b814f7e1fed0b606091488919363e673cdef172ea7bfa4762c7",
+          "max_delta_lsb": 1,
+          "samples": 16795,
+          "ue_seconds": 0.3498958
+        },
+        {
+          "file": "CMB-LUNGE-HUNTSMAN_02.wav",
+          "seconds": 0.35,
+          "m_max": -16.0,
+          "sha256": "342300b5990006b55073eeb4d5a01c8a28c2bd58c512b78c109236bc3410140c",
+          "true_peak_4x_db": -3.9,
+          "package": "/Game/Audio/Combat/SW_CMB_LUNGE_HUNTSMAN_02",
+          "package_sha256": "689b6e9d3da3084930f42c6da7814c69477561ae6fd5a3540f6de83d9a5a41d0",
+          "pcm_sha256": "603f64c999a6f10ebe697ece791be40483f740bcb67eca0907bef2850d38dfde",
+          "ue_pcm_sha256": "9148f069c516a6a4460373fe2c300c9855b6df324b663053f4b0f4a454ed60a8",
+          "max_delta_lsb": 1,
+          "samples": 16801,
+          "ue_seconds": 0.3500208
+        },
+        {
+          "file": "CMB-LUNGE-HUNTSMAN_03.wav",
+          "seconds": 0.35,
+          "m_max": -16.0,
+          "sha256": "d04cf7d3c332dfc30429631bf35112f89821b507f3e08d05247582a14a91d8ae",
+          "true_peak_4x_db": -5.22,
+          "package": "/Game/Audio/Combat/SW_CMB_LUNGE_HUNTSMAN_03",
+          "package_sha256": "da7bf7d287162d7403ee82673fd8c41cf7dfa25dc996a20f9a3ccebd48f7b848",
+          "pcm_sha256": "87cb092bab12de71f9bb25379f7ad3c1f39bb10f839957f145cf40e566b13a8b",
+          "ue_pcm_sha256": "f8072c09f0ef3dc7313f6c04785ae2a0fa23d7345fc92d7704eb9a280cf542fa",
+          "max_delta_lsb": 1,
+          "samples": 16806,
+          "ue_seconds": 0.350125
+        }
+      ]
+    },
+    {
+      "id": "CMB-HIT-HUNTSMAN",
+      "group": "combat_hit",
+      "target_m_max": -12.0,
+      "variants": [
+        {
+          "file": "CMB-HIT-HUNTSMAN_01.wav",
+          "seconds": 0.501,
+          "m_max": -12.8,
+          "sha256": "bef7b3ce36bbb0c3ee8f7649cb5bf0977c416898970a768cf7f9d6f07453b517",
+          "true_peak_4x_db": -1.5,
+          "package": "/Game/Audio/Combat/SW_CMB_HIT_HUNTSMAN_01",
+          "package_sha256": "3b7cdc695db0d3d336f7b7868cc2397ad44279543904c384bd9259fc55a32445",
+          "pcm_sha256": "61cb31faf0373a5610962863984b6171c310f6bef12fa5186ace883d5ce60e08",
+          "ue_pcm_sha256": "f85c8136447bb50b5449ef95c4affbb631cf7657838a8113d10a91f242cfa7bc",
+          "max_delta_lsb": 1,
+          "samples": 24045,
+          "ue_seconds": 0.5009375
+        },
+        {
+          "file": "CMB-HIT-HUNTSMAN_02.wav",
+          "seconds": 0.501,
+          "m_max": -12.6,
+          "sha256": "b6a642cf303ac80316b27d9d033b12a28d4556ddb8e7dbc3977f12a573d1973b",
+          "true_peak_4x_db": -1.5,
+          "package": "/Game/Audio/Combat/SW_CMB_HIT_HUNTSMAN_02",
+          "package_sha256": "6cf9e0b733f66c13ab1b3f402494a2ad1cb72593a7a66d6858d67ba4660a99c8",
+          "pcm_sha256": "bc9ccb6f615dcdbbee418eacb55f5f7ec5cfac68a2f2539acf5a0f0667a17101",
+          "ue_pcm_sha256": "056baefc7cc8063bb946cdc1b06edbb4c6d0e79baa8c70fc02cadec7eb509643",
+          "max_delta_lsb": 1,
+          "samples": 24031,
+          "ue_seconds": 0.5006458
+        },
+        {
+          "file": "CMB-HIT-HUNTSMAN_03.wav",
+          "seconds": 0.501,
+          "m_max": -12.5,
+          "sha256": "8b7bf948e693cd6df006624a557d7447096e5c879dedfbb8fa3a7dcc3335caf8",
+          "true_peak_4x_db": -1.5,
+          "package": "/Game/Audio/Combat/SW_CMB_HIT_HUNTSMAN_03",
+          "package_sha256": "184776b1f3bbe882583a5086e93b4944c3f22a45bc0c2700703ed712fbb3efae",
+          "pcm_sha256": "d39fce58ba22a09abe2c38102c181ed653fccb59e577e8f8ffb66dc3b7a0749f",
+          "ue_pcm_sha256": "6ea2e5ab8e53de6f080e2d2c4fd0053268d1d0866fc4c55caee7b86bbc3957dd",
+          "max_delta_lsb": 1,
+          "samples": 24045,
+          "ue_seconds": 0.5009375
+        }
+      ]
+    },
+    {
+      "id": "CMB-BLOCK-HUNTSMAN",
+      "group": "combat",
+      "target_m_max": -16.0,
+      "variants": [
+        {
+          "file": "CMB-BLOCK-HUNTSMAN_01.wav",
+          "seconds": 0.45,
+          "m_max": -16.0,
+          "sha256": "f1032b6fbe4fbaffc3229fb1263002803b769f1e868305f12591efd520edff61",
+          "true_peak_4x_db": -3.52,
+          "package": "/Game/Audio/Combat/SW_CMB_BLOCK_HUNTSMAN_01",
+          "package_sha256": "a86dd41d04020dab217a7a07ec01213ad457d29b773123727f5d25db52db3a2f",
+          "pcm_sha256": "8d2b358cb8d1cc66750501f6446addd5f4007476e5ef6f86a33057ce49cceece",
+          "ue_pcm_sha256": "5af1ca5168ccef622b4a321780dfee86c37e12a0cf7c3e58c9918d4e5c9372f5",
+          "max_delta_lsb": 1,
+          "samples": 21587,
+          "ue_seconds": 0.4497292
+        },
+        {
+          "file": "CMB-BLOCK-HUNTSMAN_02.wav",
+          "seconds": 0.458,
+          "m_max": -16.0,
+          "sha256": "2f2aa0c7a667450de2a10f4665194da1964643a64afa39b800e327ab8b0deb0a",
+          "true_peak_4x_db": -3.62,
+          "package": "/Game/Audio/Combat/SW_CMB_BLOCK_HUNTSMAN_02",
+          "package_sha256": "c3fe77787d38e739d3fee903c07f03370d25f20133938809b9c4a097e33290fb",
+          "pcm_sha256": "3f37b2094cd751ea90dd58dd9afa63159a41f45a407819154fc879440811630b",
+          "ue_pcm_sha256": "0d7ab8788c17613b3d93117075e64cf24e12cd760771efca3d2ad26d2a83e66b",
+          "max_delta_lsb": 1,
+          "samples": 21976,
+          "ue_seconds": 0.4578333
+        }
+      ]
+    },
+    {
+      "id": "DTH-HUNTSMAN",
+      "group": "death",
+      "target_m_max": -12.0,
+      "variants": [
+        {
+          "file": "DTH-HUNTSMAN_01.wav",
+          "seconds": 1.264,
+          "m_max": -12.6,
+          "sha256": "e0c3c97e4cfa345fbb28dc927f7c9dfc65914db885b66478a217131cdfae10da",
+          "true_peak_4x_db": -1.5,
+          "package": "/Game/Audio/Death/SW_DTH_HUNTSMAN_01",
+          "package_sha256": "aee122a4fe3aac421ec6cb23a8779e69fe9628ddd142bb1f5a4d5dd7d9bda308",
+          "pcm_sha256": "f6c698d832d8d402241dccb73ce90ecc538376e818969200dc441ab9de6f9447",
+          "ue_pcm_sha256": "cdc53805d8cf8f60e2544490e027c231cd064699b2677f8ad102405870ca1519",
+          "max_delta_lsb": 1,
+          "samples": 60652,
+          "ue_seconds": 1.2635833
+        },
+        {
+          "file": "DTH-HUNTSMAN_02.wav",
+          "seconds": 1.261,
+          "m_max": -12.5,
+          "sha256": "1135418bcd5c3a585ef69cc18eb14bab1c453e624715401fbdf86efd5f151c3b",
+          "true_peak_4x_db": -1.5,
+          "package": "/Game/Audio/Death/SW_DTH_HUNTSMAN_02",
+          "package_sha256": "245a8e7c7ddbfbc53bc57645e16d9d693f4fc475f6cca522eb0fd708294f3a3b",
+          "pcm_sha256": "202d13f4ac0c6710f97ab2f5d81af6ce0d245608de1a0fded0bc210c94e7f164",
+          "ue_pcm_sha256": "e3d7783492d4f067bfbadd5626609f558c891920f39ec33b0716edc34f786182",
+          "max_delta_lsb": 1,
+          "samples": 60546,
+          "ue_seconds": 1.261375
+        }
+      ]
+    }
+  ]
+}

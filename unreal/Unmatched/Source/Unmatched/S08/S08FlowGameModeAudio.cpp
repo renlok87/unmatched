@@ -800,8 +800,8 @@ void AS08FlowGameMode::AudioOnCombatEvent(const FS09CombatStageEvent& Event) {
     }
     case ES09CombatEvent::Lunge: {
       if (Stage.LungePlayRate() <= 0.0f) break;  // speed "none": no lunge, no whoosh (02 §5.6)
-      const FString Type = S08AudioBank::HitType(AudioKeyOf(In.AttackerId));
-      PlayBankSfx(FString::Printf(TEXT("CMB-LUNGE-%s"), *Type), TEXT("SFX"), TEXT("lunge"));
+      PlayBankSfx(S08AudioBank::FighterBank(S08AudioBank::EFighterSound::Lunge, AudioKeyOf(In.AttackerId)),
+                  TEXT("SFX"), TEXT("lunge"));
       break;
     }
     case ES09CombatEvent::Block: {
@@ -814,7 +814,8 @@ void AS08FlowGameMode::AudioOnCombatEvent(const FS09CombatStageEvent& Event) {
       Hit.Seq = In.Seq;
       Hit.EventMs = NowMs();
       Hit.DueMs = Event.AtMs;
-      Hit.BankId = bIllusion ? TEXT("CMB-BLOCK-ILLUSION") : TEXT("CMB-BLOCK-SHIELD");
+      Hit.BankId = bIllusion ? FString(TEXT("CMB-BLOCK-ILLUSION"))
+                             : S08AudioBank::FighterBank(S08AudioBank::EFighterSound::Block, AudioKeyOf(In.TargetId));
       PlayCueSound(Hit);
       break;
     }
@@ -844,8 +845,8 @@ void AS08FlowGameMode::AudioOnHit(const FString& FighterId, int32 Seq, int64 Due
   if (!bStaged && Target) {
     if (const int32* Last = A.AudioLastHp.Find(FighterId)) Damage = FMath::Max(0, *Last - Target->Health);
   }
-  FString Bank = bStaged ? FString::Printf(TEXT("CMB-HIT-%s"), *S08AudioBank::HitType(AudioKeyOf(In.AttackerId)))
-                         : TEXT("CMB-HIT-MAGIC");
+  FString Bank = bStaged ? S08AudioBank::FighterBank(S08AudioBank::EFighterSound::Hit, AudioKeyOf(In.AttackerId))
+                         : FString(TEXT("CMB-HIT-MAGIC"));
   if (bStaged && In.Reveal.bAttackKnown && In.Reveal.Attack.Name.Equals(TEXT("Gaze of Stone"), ESearchCase::IgnoreCase) &&
       Damage >= 8) {
     Bank = TEXT("FX-PETRIFY");
@@ -904,8 +905,7 @@ void AS08FlowGameMode::AudioOnDeath(const FString& FighterId, bool bHero, int32 
   int32 Harpy = 1;
   const FString Key = AudioKeyOf(FighterId, &Harpy);
   const FS08BoardFighter* F = MatchState.FindFighter(FighterId);
-  const FString Bank = Key.IsEmpty() ? FString(TEXT("DTH-TEMPLATE")) : FString::Printf(TEXT("DTH-%s"), *Key);
-  PlayCueBank(TEXT("CUE-013"), FighterId, Seq, S08AudioBank::Find(Bank) ? Bank : FString(TEXT("DTH-TEMPLATE")));
+  PlayCueBank(TEXT("CUE-013"), FighterId, Seq, S08AudioBank::FighterBank(S08AudioBank::EFighterSound::Death, Key));
   DelaySound(FMath::Max(0, DissolveAtMs), TEXT("DTH-DISSOLVE"), TEXT("SFX"), TEXT("dissolve"));
   OfferVoLine(TEXT("DEATH"), Key, false, Harpy);
   TArray<FString> Lines;

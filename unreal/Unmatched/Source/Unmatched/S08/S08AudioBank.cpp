@@ -106,6 +106,24 @@ FString S08AudioBank::HitType(const FString& Key) {
   return TEXT("BLUNT");
 }
 
+FString S08AudioBank::FighterBank(EFighterSound Cue, const FString& Key) {
+  const TCHAR* Prefix = nullptr;
+  switch (Cue) {
+    case EFighterSound::Lunge: Prefix = TEXT("CMB-LUNGE-"); break;
+    case EFighterSound::Hit: Prefix = TEXT("CMB-HIT-"); break;
+    case EFighterSound::Block: Prefix = TEXT("CMB-BLOCK-"); break;
+    case EFighterSound::Death: Prefix = TEXT("DTH-"); break;
+    default: return FString();
+  }
+  // Prefer the fighter's own bag for this event only. A custom block must
+  // not change the physical hit type or the attack sounds of the opponent.
+  const FString Custom = Prefix + Key;
+  if (!Key.IsEmpty() && Find(Custom)) return Custom;
+  if (Cue == EFighterSound::Death) return TEXT("DTH-TEMPLATE");
+  if (Cue == EFighterSound::Block) return TEXT("CMB-BLOCK-SHIELD");
+  return Prefix + HitType(Key);
+}
+
 FString FS08SoundBag::Pick(const FString& Key, const TArray<FString>& Variants, FRandomStream& Rng) {
   const int32 N = Variants.Num();
   if (N == 0) return FString();
