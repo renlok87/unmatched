@@ -67,6 +67,24 @@ def masters():
     for key in ("sha256", "pcm_sha256", "package", "name", "chosen", "source_sha256", "id"):
         assert len({t[key] for t in items}) == 66, key
     requests = credits["requests"]
+    original = json.loads(
+        (REPO / "art/audio-candidates/little-red-elevenlabs-2026-12-12/manifest.json").read_bytes()
+    )
+    assert original["schema"] == "unmatched.audio-source-manifest/1" and original["card"] == info["asset"]
+    assert original["terms_url"] == credits["terms"] and len(original["files"]) == len(requests)
+    masters_by_source = {item["chosen"]: item for item in items}
+    for record, r in zip(original["files"], requests, strict=True):
+        assert record["file"] == r["source"] + ".wav" and record["sha256"] == r["wav_sha256"]
+        assert record["credits"] == r["credits"] and record["selected"] == r["selected"]
+        assert record["model_id"] == r["payload"]["model_id"] and record["voice_id"] == r["voice_id"]
+        assert record["prompt"] == r["payload"]["text"]
+        assert record["settings"] == {
+            k: v for k, v in r["payload"].items() if k not in ("model_id", "text")
+        }
+        assert record["channels"] == r["channels"] and record["sample_rate"] == 48000
+        assert record["duration_s"] > 0 and -70 < record["integrated_lufs"] < 0
+        source = masters_by_source.get(r["source"], {})
+        assert record["master"] == source.get("file") and record["game_package"] == source.get("package")
     selected = {r["source"]: r for r in requests if r["selected"]}
     assert len(requests) == 81 and len({r["pcm_sha256"] for r in requests}) == 81
     assert set(selected) == {t["chosen"] for t in items} and len(selected) == sum(
@@ -205,6 +223,8 @@ def client():
     streams = board["cooked"]["soundwaves"]
     assert set(streams) == set(packages)
     assert len({v["BulkData"]["sha"] for v in streams.values()}) == 108
+    assert len({v["BulkData"]["package_id"] for v in streams.values()}) == 108
+    assert all(v["BulkData"]["package_id"] == v["ExportBundleData"]["package_id"] for v in streams.values())
     assert all(
         set(x) == {"ExportBundleData", "BulkData"} and min(c["bytes"] for c in x.values()) > 0
         for x in streams.values()
@@ -213,7 +233,16 @@ def client():
     assert recordings["build"] == board["build"] == load("runtime_audio_qa")["build"]
     assert recordings["status"] == "PASS" and set(recordings["locales"]) == {"ru", "en"}
     assert recordings["channels"] == 2 and recordings["rate"] == 48000
+    with (REPO / "docs/game-design/audio/03-sound-registry.csv").open(
+        encoding="utf-8-sig", newline=""
+    ) as stream:
+        priorities = {
+            r["id"]: int(r["priority"])
+            for r in csv.DictReader(stream)
+            if r["id"].startswith("VO-LITTLERED-")
+        }
     for lang, details in recordings["locales"].items():
+        assert details["board"] == {"ru": "Marmoreal", "en": "Sarpedon"}[lang]
         assert details["lang"] == lang and details["events"] == 75 and details["captioned"] == 67
         assert details["peak_dbfs"] < 0 and set(details["takes"]) == set(lines)
         last = 0
@@ -221,12 +250,32 @@ def client():
             r = lines[key]
             assert item["subtitle"] == bool(r[lang]) and item["sample"] >= last
             assert item["gap_samples"] == item["sample"] - last
+            assert item["priority"] == priorities["VO-LITTLERED-" + r["event"]]
+            if r[lang]:
+                assert item["caption_until_ms"] - item["dispatch_ms"] >= item["samples"] / 48
+            else:
+                assert item["caption_until_ms"] is None
             assert item["samples"] == proof["voice_reference"][r["name"]]["samples"]
             assert 0.90 <= item["correlation"] <= 1.000001 and 0 <= item["secondary_peak"] < 0.90
             assert len(item["channel_correlation"]) == 2 and min(item["channel_correlation"]) >= 0.90
             a, b = item["gains"]
             assert 0.10 <= min(a, b) <= max(a, b) <= 1.25 and max(a, b) <= min(a, b) * 10**0.1
             last = item["sample"] + item["samples"]
+    continuity = load("audio_continuity")
+    assert continuity["build"] == board["build"] and continuity["status"] == "PASS"
+    assert (continuity["block_samples"], continuity["hop_samples"], continuity["rate"]) == (240, 120, 48000)
+    assert (continuity["reference_above_dbfs"], continuity["minimum_gain_relative_db"]) == (-45, -18)
+    for kind in ("ru", "en", "sfx"):
+        run = continuity["runs"][kind]
+        source = load("runtime_audio_qa") if kind == "sfx" else recordings["locales"][kind]
+        assert run["recording_sha256"] == source["recording_sha256"]
+        keys = {Path(m["file"]).stem for m in source["matches"]} if kind == "sfx" else set(lines)
+        assert set(run["takes"]) == keys and run["negative_controls"] == 2 * len(keys)
+        assert run["active_windows"] == sum(t["active"] for t in run["takes"].values())
+        assert all(
+            t["active"] > 0 and len(t["min_relative_db"]) == 2 and min(t["min_relative_db"]) >= -18
+            for t in run["takes"].values()
+        )
     reel = load("reel_qa")
     assert len(reel["stems"]) == 2 and set(reel["stems"]) == {"SFX", "VO"}
     for chapter, start, stop in reel["chapters"]:

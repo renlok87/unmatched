@@ -2,17 +2,24 @@
   "status": "PASS",
   "method": "Negative controls on disposable copies only. No injected case is a defect in live evidence.",
   "build": {
-    "stamp_sha256": "5e222fada3363ee27d21a5b3c9528e046ea4f72f2ead5eeccc2a8ecd700a93ca",
-    "container_sha256": "4e950bd1e992d1a1b0e17c7756be57acff6be4f502b69988550a8f6ccfa35ea3",
-    "exe_sha256": "503945b80fe12f719cf0b7040f65f88cc07314be7142d79c1383a75ea381ab23"
+    "stamp_sha256": "0cf3df84b0cb10adf29b267457b6a5023dfc234a67b8db5fac6c26f17adc371d",
+    "container_sha256": "cce5e765134ae75e380e370ac0419940a12d404bf58d7e65ebc6dfdec2232e14",
+    "exe_sha256": "3c7b939b11c947b5ebf26106770ef47ac8e8418b274fb5313f51bf0bfee833e0"
   },
-  "source_audio": "074b00cb35c805e97fd7a305f91f412eead3552138fe14a40859ecd63a24871f",
-  "source_focus": "00b66f7e6fc37d1e1e94d27caa4a7c1418d7cddd1336d73eb9daa97f09a4bbbc",
+  "source_audio": "381ae14b5447f8f7fdbc91df6757ef72c85c3102ded268cc2fea7df586306355",
+  "source_voice": {
+    "ru": "a2a4f7faa743444b1a6e50285e244729a2e3743bd5a0dd0652864197ee0145c2",
+    "en": "d4cf94618470226a3a9e87aa3cbf6efe35b709902d7828779368666f241ddee4"
+  },
+  "source_focus": "630083232c89fa6658c955b91ad467fd83220083501317907ba4b0f9dd9b9c96",
   "source_dialogue": {
-    "ru": "852a3532b18403bd1eec512ba7f748095767ccfcc66d0c5472adda2a9ff57816",
-    "en": "edec8f7139699b8ff7d0c76037491715416460dcd2d89a9daca148fe96118c98"
+    "ru": "06dfe51daa7e6d7482ac564ff67a381354d83b1b2a4341e18832d765342b325c",
+    "en": "160d8e4c3b4240fa57a89456ebd9a7cc34e8896da1ef0463845ff1f7179f50e9"
   },
   "rejected": {
+    "missing_bulk": "Missing audio export or stream",
+    "swapped_package": "Unpaired audio package ids",
+    "same_bulk": "Duplicate cooked voice or Foley audio",
     "repeated_basket": "Missing or repeated events",
     "missed_basket": "Missing or repeated events",
     "late_contact": "Late or early dispatch",
@@ -34,6 +41,26 @@
     "weak_voice_left_en": "Wrong dialogue channel level",
     "duplicated_voice_en": "Duplicate take",
     "overlapping_voice_en": "Overlapping or missing line",
+    "red_wrong_route_ru": "Unexpected VO dispatch",
+    "red_missing_caption_dispatch_ru": "Unexpected subtitle dispatch",
+    "red_caption_lost_ru": "Caption mismatch",
+    "red_stale_caption_ru": "Caption mismatch",
+    "red_missing_event_ru": "Missing line",
+    "red_wrong_language_ru": "incorrect language",
+    "red_silent_ru": "Missing, overlapping or incorrect",
+    "red_weak_left_ru": "Weak or unbalanced voice",
+    "red_swapped_ru": "Missing, overlapping or incorrect",
+    "red_clipped_ru": "Clipped or empty voice",
+    "red_wrong_route_en": "Unexpected VO dispatch",
+    "red_missing_caption_dispatch_en": "Unexpected subtitle dispatch",
+    "red_caption_lost_en": "Caption mismatch",
+    "red_stale_caption_en": "Caption mismatch",
+    "red_missing_event_en": "Missing line",
+    "red_wrong_language_en": "incorrect language",
+    "red_silent_en": "Missing, overlapping or incorrect",
+    "red_weak_left_en": "Weak or unbalanced voice",
+    "red_swapped_en": "Missing, overlapping or incorrect",
+    "red_clipped_en": "Clipped or empty voice",
     "sole_below_slate": "Invalid moving support",
     "missing_contact_graphic": "Missing measurements",
     "lost_cloth_samples": "Incomplete cloth readback",

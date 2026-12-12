@@ -1,52 +1,52 @@
 {
   "build": {
-    "stamp_sha256": "5e222fada3363ee27d21a5b3c9528e046ea4f72f2ead5eeccc2a8ecd700a93ca",
-    "container_sha256": "4e950bd1e992d1a1b0e17c7756be57acff6be4f502b69988550a8f6ccfa35ea3",
-    "exe_sha256": "503945b80fe12f719cf0b7040f65f88cc07314be7142d79c1383a75ea381ab23"
+    "stamp_sha256": "0cf3df84b0cb10adf29b267457b6a5023dfc234a67b8db5fac6c26f17adc371d",
+    "container_sha256": "cce5e765134ae75e380e370ac0419940a12d404bf58d7e65ebc6dfdec2232e14",
+    "exe_sha256": "3c7b939b11c947b5ebf26106770ef47ac8e8418b274fb5313f51bf0bfee833e0"
   },
   "status": "PASS",
   "test": "Unmatched.S08.Audio.LittleRedMix.Playback",
-  "method": "Isolated game. Board steps, individual combat stage events, death and public basket changes through the game mode. Main submix before speaker mute.",
-  "routed_hero_sounds": 18,
+  "method": "Isolated game. Board steps, individual combat stage events, death, basket changes, cloth reaction, delayed result, card accents and scheme through the game mode. Card accents are isolated from the slam. Main submix before speaker mute.",
+  "routed_hero_sounds": 33,
   "additional_dissolve_events": 2,
   "dissolve_routes": [
     "SW_DTH_DISSOLVE_01",
     "SW_DTH_DISSOLVE_02"
   ],
   "secondary_peak_exclusion_ms": 100,
-  "max_secondary_correlation": 0.646723,
+  "max_secondary_correlation": 0.521635,
   "duplicate_basket_events": 0,
   "board_row": "f-1-hero",
   "runtime": "packaged Windows Development",
-  "report_sha256": "3f6ff7c2e158cc82d6ddba87dee4ca37872d719ac73dd0923e34bec9ee1ad29a",
-  "trace_sha256": "e8fc3bc3484239fe28e6541ab1556d0d8cf64dd4d8fe75437fe5e64244779c0b",
+  "report_sha256": "2ac9501f40ab1209739c86c7cab2219527239dfb3ffbab859dcd3405019e81f8",
+  "trace_sha256": "e8c1bf837e7ae334aed5067977100e2315300602e2459454c6448f42fca13b6d",
   "game_dispatch_tolerance_ms": 50,
   "wave_clock_note": "The recording starts on the audio thread. Offsets to automation wall time are not hardware latency measurements.",
-  "recording_sha256": "074b00cb35c805e97fd7a305f91f412eead3552138fe14a40859ecd63a24871f",
-  "banks_sha256": "2cd10d6c66731cc6235cd735fadb68ae50c144fba0e3be20ffed3d93fc133933",
+  "recording_sha256": "381ae14b5447f8f7fdbc91df6757ef72c85c3102ded268cc2fea7df586306355",
+  "banks_sha256": "68faffbb2166bb068c59037e4c41b0868afdcff08c14599ed29dea5ce0645c75",
   "sample_rate": 48000,
   "channels": 2,
-  "duration_seconds": 15.061333,
-  "mono_downmix_lufs_i": -22.9,
-  "mono_downmix_dbtp": -8.2,
-  "peak_dbfs_any_channel": -8.2596,
-  "min_normalized_correlation": 0.99563,
+  "duration_seconds": 31.594667,
+  "mono_downmix_lufs_i": -24.5,
+  "mono_downmix_dbtp": -8.4,
+  "peak_dbfs_any_channel": -8.5017,
+  "min_normalized_correlation": 0.984313,
   "offset_range_seconds": [
-    0.03797,
-    0.14887
+    -0.0611,
+    0.16363
   ],
   "matches": [
     {
       "bank": "BRD-STEP-LITTLERED",
       "file": "BRD-STEP-LITTLERED_02.wav",
-      "seconds": 0.595667,
-      "correlation": 0.999039,
-      "second_peak": 0.492652,
+      "seconds": 0.617,
+      "correlation": 0.998953,
+      "second_peak": 0.521635,
       "channel_gains": [
-        0.503415,
-        0.503415
+        0.50504,
+        0.50504
       ],
-      "command_seconds": 0.4641,
+      "command_seconds": 0.4623,
       "subject": "f-1-hero",
       "trigger": "CUE-007",
       "gain": 0.8,
@@ -55,14 +55,14 @@
     {
       "bank": "BRD-STEP-LITTLERED",
       "file": "BRD-STEP-LITTLERED_04.wav",
-      "seconds": 0.979667,
-      "correlation": 0.999036,
-      "second_peak": 0.513785,
+      "seconds": 0.879667,
+      "correlation": 0.999182,
+      "second_peak": 0.460156,
       "channel_gains": [
-        0.505804,
-        0.505804
+        0.505914,
+        0.505914
       ],
-      "command_seconds": 0.8308,
+      "command_seconds": 0.8294,
       "subject": "f-1-hero",
       "trigger": "CUE-007",
       "gain": 0.8,
@@ -71,14 +71,14 @@
     {
       "bank": "BRD-STEP-LITTLERED",
       "file": "BRD-STEP-LITTLERED_01.wav",
-      "seconds": 1.342333,
-      "correlation": 0.998699,
-      "second_peak": 0.582087,
+      "seconds": 1.242333,
+      "correlation": 0.998951,
+      "second_peak": 0.352467,
       "channel_gains": [
-        0.506716,
-        0.506716
+        0.50653,
+        0.50653
       ],
-      "command_seconds": 1.1976,
+      "command_seconds": 1.1975,
       "subject": "f-1-hero",
       "trigger": "CUE-007",
       "gain": 0.8,
@@ -87,12 +87,12 @@
     {
       "bank": "BRD-STEP-LITTLERED",
       "file": "BRD-STEP-LITTLERED_03.wav",
-      "seconds": 1.705,
-      "correlation": 0.998943,
-      "second_peak": 0.646723,
+      "seconds": 1.626333,
+      "correlation": 0.998411,
+      "second_peak": 0.45451,
       "channel_gains": [
-        0.502229,
-        0.502229
+        0.503915,
+        0.503915
       ],
       "command_seconds": 1.5642,
       "subject": "f-1-hero",
@@ -103,14 +103,14 @@
     {
       "bank": "BRD-STEP-LITTLERED",
       "file": "BRD-STEP-LITTLERED_05.wav",
-      "seconds": 2.067667,
-      "correlation": 0.999126,
-      "second_peak": 0.643098,
+      "seconds": 2.089,
+      "correlation": 0.999427,
+      "second_peak": 0.360967,
       "channel_gains": [
-        0.502607,
-        0.502607
+        0.505268,
+        0.505268
       ],
-      "command_seconds": 1.9306,
+      "command_seconds": 1.9328,
       "subject": "f-1-hero",
       "trigger": "CUE-007",
       "gain": 0.8,
@@ -119,14 +119,14 @@
     {
       "bank": "CMB-LUNGE-LITTLERED",
       "file": "CMB-LUNGE-LITTLERED_01.wav",
-      "seconds": 2.430333,
-      "correlation": 0.999192,
-      "second_peak": 0.294832,
+      "seconds": 2.451667,
+      "correlation": 0.997967,
+      "second_peak": 0.150934,
       "channel_gains": [
-        0.502396,
-        0.502396
+        0.501753,
+        0.501753
       ],
-      "command_seconds": 2.2976,
+      "command_seconds": 2.3001,
       "subject": "f-1-hero",
       "trigger": "lunge",
       "gain": 0.8,
@@ -136,13 +136,13 @@
       "bank": "CMB-LUNGE-LITTLERED",
       "file": "CMB-LUNGE-LITTLERED_03.wav",
       "seconds": 2.942333,
-      "correlation": 0.999149,
-      "second_peak": 0.212362,
+      "correlation": 0.999213,
+      "second_peak": 0.17781,
       "channel_gains": [
-        0.501877,
-        0.501877
+        0.503632,
+        0.503632
       ],
-      "command_seconds": 2.7977,
+      "command_seconds": 2.8004,
       "subject": "f-1-hero",
       "trigger": "lunge",
       "gain": 0.8,
@@ -151,14 +151,14 @@
     {
       "bank": "CMB-LUNGE-LITTLERED",
       "file": "CMB-LUNGE-LITTLERED_02.wav",
-      "seconds": 3.433,
-      "correlation": 0.99914,
-      "second_peak": 0.184251,
+      "seconds": 3.354333,
+      "correlation": 0.999352,
+      "second_peak": 0.227345,
       "channel_gains": [
-        0.502891,
-        0.502891
+        0.504186,
+        0.504186
       ],
-      "command_seconds": 3.2976,
+      "command_seconds": 3.3007,
       "subject": "f-1-hero",
       "trigger": "lunge",
       "gain": 0.8,
@@ -167,14 +167,14 @@
     {
       "bank": "CMB-HIT-LITTLERED",
       "file": "CMB-HIT-LITTLERED_03.wav",
-      "seconds": 3.923667,
-      "correlation": 0.998752,
-      "second_peak": 0.218394,
+      "seconds": 3.966333,
+      "correlation": 0.99888,
+      "second_peak": 0.172414,
       "channel_gains": [
-        0.503657,
-        0.503657
+        0.504201,
+        0.504201
       ],
-      "command_seconds": 3.7978,
+      "command_seconds": 3.8027,
       "subject": "f-0-hero",
       "trigger": "CUE-011",
       "gain": 0.8,
@@ -183,14 +183,14 @@
     {
       "bank": "CMB-HIT-LITTLERED",
       "file": "CMB-HIT-LITTLERED_01.wav",
-      "seconds": 4.670333,
-      "correlation": 0.998458,
-      "second_peak": 0.290934,
+      "seconds": 4.570333,
+      "correlation": 0.999498,
+      "second_peak": 0.256645,
       "channel_gains": [
-        0.504272,
-        0.504272
+        0.503221,
+        0.503221
       ],
-      "command_seconds": 4.5307,
+      "command_seconds": 4.5042,
       "subject": "f-0-hero",
       "trigger": "CUE-011",
       "gain": 0.8,
@@ -199,14 +199,14 @@
     {
       "bank": "CMB-HIT-LITTLERED",
       "file": "CMB-HIT-LITTLERED_02.wav",
-      "seconds": 5.374333,
-      "correlation": 0.998567,
-      "second_peak": 0.192035,
+      "seconds": 5.353,
+      "correlation": 0.999763,
+      "second_peak": 0.398668,
       "channel_gains": [
-        0.503948,
-        0.503948
+        0.501822,
+        0.501822
       ],
-      "command_seconds": 5.2315,
+      "command_seconds": 5.2065,
       "subject": "f-0-hero",
       "trigger": "CUE-011",
       "gain": 0.8,
@@ -215,14 +215,14 @@
     {
       "bank": "CMB-BLOCK-LITTLERED",
       "file": "CMB-BLOCK-LITTLERED_01.wav",
-      "seconds": 6.078333,
-      "correlation": 0.99563,
-      "second_peak": 0.240986,
+      "seconds": 6.057,
+      "correlation": 0.988548,
+      "second_peak": 0.308074,
       "channel_gains": [
-        0.501181,
-        0.501181
+        0.49878,
+        0.49878
       ],
-      "command_seconds": 5.9323,
+      "command_seconds": 5.9082,
       "subject": "f-1-hero",
       "trigger": "CUE-011",
       "gain": 0.8,
@@ -231,14 +231,14 @@
     {
       "bank": "CMB-BLOCK-LITTLERED",
       "file": "CMB-BLOCK-LITTLERED_02.wav",
-      "seconds": 6.639667,
-      "correlation": 0.996538,
-      "second_peak": 0.514067,
+      "seconds": 6.739667,
+      "correlation": 0.995104,
+      "second_peak": 0.334532,
       "channel_gains": [
-        0.502689,
-        0.502689
+        0.503704,
+        0.503704
       ],
-      "command_seconds": 6.5981,
+      "command_seconds": 6.5763,
       "subject": "f-1-hero",
       "trigger": "CUE-011",
       "gain": 0.8,
@@ -247,14 +247,14 @@
     {
       "bank": "DTH-LITTLERED",
       "file": "DTH-LITTLERED_01.wav",
-      "seconds": 7.401,
-      "correlation": 0.998842,
-      "second_peak": 0.112864,
+      "seconds": 7.358333,
+      "correlation": 0.999286,
+      "second_peak": 0.162499,
       "channel_gains": [
-        0.503231,
-        0.503231
+        0.503387,
+        0.503387
       ],
-      "command_seconds": 7.2651,
+      "command_seconds": 7.2472,
       "subject": "f-1-hero",
       "trigger": "CUE-013",
       "gain": 0.8,
@@ -263,14 +263,14 @@
     {
       "bank": "DTH-LITTLERED",
       "file": "DTH-LITTLERED_02.wav",
-      "seconds": 9.903667,
-      "correlation": 0.998958,
-      "second_peak": 0.10929,
+      "seconds": 9.861,
+      "correlation": 0.999352,
+      "second_peak": 0.121067,
       "channel_gains": [
-        0.503601,
-        0.503601
+        0.503395,
+        0.503395
       ],
-      "command_seconds": 9.8657,
+      "command_seconds": 9.8538,
       "subject": "f-1-hero",
       "trigger": "CUE-013",
       "gain": 0.8,
@@ -279,14 +279,14 @@
     {
       "bank": "FX-LITTLERED-BASKET",
       "file": "FX-LITTLERED-BASKET_01.wav",
-      "seconds": 12.606333,
-      "correlation": 0.9985,
-      "second_peak": 0.158447,
+      "seconds": 12.399667,
+      "correlation": 0.99733,
+      "second_peak": 0.13228,
       "channel_gains": [
-        0.503267,
-        0.503267
+        0.504027,
+        0.504027
       ],
-      "command_seconds": 12.4665,
+      "command_seconds": 12.4497,
       "subject": "f-1-hero",
       "trigger": "CUE-014",
       "gain": 0.8,
@@ -295,14 +295,14 @@
     {
       "bank": "FX-LITTLERED-BASKET",
       "file": "FX-LITTLERED-BASKET_02.wav",
-      "seconds": 13.481,
-      "correlation": 0.998576,
-      "second_peak": 0.232922,
+      "seconds": 13.395667,
+      "correlation": 0.99708,
+      "second_peak": 0.292157,
       "channel_gains": [
-        0.502297,
-        0.502297
+        0.502872,
+        0.502872
       ],
-      "command_seconds": 13.3397,
+      "command_seconds": 13.3512,
       "subject": "f-1-hero",
       "trigger": "CUE-014",
       "gain": 0.8,
@@ -311,16 +311,256 @@
     {
       "bank": "FX-LITTLERED-BASKET",
       "file": "FX-LITTLERED-BASKET_03.wav",
-      "seconds": 14.362333,
-      "correlation": 0.998695,
-      "second_peak": 0.153799,
+      "seconds": 14.213,
+      "correlation": 0.998723,
+      "second_peak": 0.440312,
       "channel_gains": [
-        0.502412,
-        0.502412
+        0.503582,
+        0.503582
       ],
-      "command_seconds": 14.2185,
+      "command_seconds": 14.2537,
       "subject": "f-1-hero",
       "trigger": "CUE-014",
+      "gain": 0.8,
+      "dispatch_delta_ms": 0
+    },
+    {
+      "bank": "FX-LITTLERED-IDLE",
+      "file": "FX-LITTLERED-IDLE_01.wav",
+      "seconds": 15.166333,
+      "correlation": 0.992836,
+      "second_peak": 0.066459,
+      "channel_gains": [
+        0.497464,
+        0.497464
+      ],
+      "command_seconds": 15.1249,
+      "subject": "f-1-hero",
+      "trigger": "idle",
+      "gain": 0.8,
+      "dispatch_delta_ms": 0
+    },
+    {
+      "bank": "FX-LITTLERED-IDLE",
+      "file": "FX-LITTLERED-IDLE_02.wav",
+      "seconds": 16.446333,
+      "correlation": 0.995448,
+      "second_peak": 0.09392,
+      "channel_gains": [
+        0.501123,
+        0.501123
+      ],
+      "command_seconds": 16.3955,
+      "subject": "f-1-hero",
+      "trigger": "idle",
+      "gain": 0.8,
+      "dispatch_delta_ms": 0
+    },
+    {
+      "bank": "CMB-REACT-LITTLERED",
+      "file": "CMB-REACT-LITTLERED_02.wav",
+      "seconds": 17.705,
+      "correlation": 0.997491,
+      "second_peak": 0.121087,
+      "channel_gains": [
+        0.503537,
+        0.503537
+      ],
+      "command_seconds": 17.6653,
+      "subject": "f-1-hero",
+      "trigger": "reaction",
+      "gain": 0.8,
+      "dispatch_delta_ms": 0
+    },
+    {
+      "bank": "CMB-REACT-LITTLERED",
+      "file": "CMB-REACT-LITTLERED_01.wav",
+      "seconds": 18.394333,
+      "correlation": 0.992618,
+      "second_peak": 0.112368,
+      "channel_gains": [
+        0.502819,
+        0.502819
+      ],
+      "command_seconds": 18.4343,
+      "subject": "f-1-hero",
+      "trigger": "reaction",
+      "gain": 0.8,
+      "dispatch_delta_ms": 0
+    },
+    {
+      "bank": "CMB-REACT-LITTLERED",
+      "file": "CMB-REACT-LITTLERED_03.wav",
+      "seconds": 19.141,
+      "correlation": 0.997175,
+      "second_peak": 0.059306,
+      "channel_gains": [
+        0.503253,
+        0.503253
+      ],
+      "command_seconds": 19.2021,
+      "subject": "f-1-hero",
+      "trigger": "reaction",
+      "gain": 0.8,
+      "dispatch_delta_ms": 0
+    },
+    {
+      "bank": "FX-LITTLERED-VICTORY",
+      "file": "FX-LITTLERED-VICTORY_01.wav",
+      "seconds": 19.909,
+      "correlation": 0.998352,
+      "second_peak": 0.353482,
+      "channel_gains": [
+        0.502753,
+        0.502753
+      ],
+      "command_seconds": 19.97,
+      "subject": "f-1-hero",
+      "trigger": "result",
+      "gain": 0.8,
+      "dispatch_delta_ms": 0
+    },
+    {
+      "bank": "FX-LITTLERED-VICTORY",
+      "file": "FX-LITTLERED-VICTORY_02.wav",
+      "seconds": 21.587667,
+      "correlation": 0.993865,
+      "second_peak": 0.121536,
+      "channel_gains": [
+        0.50351,
+        0.50351
+      ],
+      "command_seconds": 21.542,
+      "subject": "f-1-hero",
+      "trigger": "result",
+      "gain": 0.8,
+      "dispatch_delta_ms": 0
+    },
+    {
+      "bank": "FX-LITTLERED-DEFEAT",
+      "file": "FX-LITTLERED-DEFEAT_02.wav",
+      "seconds": 23.145,
+      "correlation": 0.999193,
+      "second_peak": 0.155387,
+      "channel_gains": [
+        0.50355,
+        0.50355
+      ],
+      "command_seconds": 23.1125,
+      "subject": "f-1-hero",
+      "trigger": "result",
+      "gain": 0.8,
+      "dispatch_delta_ms": 0
+    },
+    {
+      "bank": "FX-LITTLERED-DEFEAT",
+      "file": "FX-LITTLERED-DEFEAT_01.wav",
+      "seconds": 24.495667,
+      "correlation": 0.994981,
+      "second_peak": 0.068273,
+      "channel_gains": [
+        0.50016,
+        0.50016
+      ],
+      "command_seconds": 24.5503,
+      "subject": "f-1-hero",
+      "trigger": "result",
+      "gain": 0.8,
+      "dispatch_delta_ms": 0
+    },
+    {
+      "bank": "FX-LITTLERED-CARD-BASKET",
+      "file": "FX-LITTLERED-CARD-BASKET_02.wav",
+      "seconds": 25.925,
+      "correlation": 0.995545,
+      "second_peak": 0.147951,
+      "channel_gains": [
+        0.504998,
+        0.504998
+      ],
+      "command_seconds": 25.9848,
+      "subject": "f-1-hero",
+      "trigger": "card",
+      "gain": 0.8,
+      "dispatch_delta_ms": 0
+    },
+    {
+      "bank": "FX-LITTLERED-CARD-BASKET",
+      "file": "FX-LITTLERED-CARD-BASKET_01.wav",
+      "seconds": 26.963667,
+      "correlation": 0.998799,
+      "second_peak": 0.186315,
+      "channel_gains": [
+        0.502413,
+        0.502413
+      ],
+      "command_seconds": 26.9212,
+      "subject": "f-1-hero",
+      "trigger": "card",
+      "gain": 0.8,
+      "dispatch_delta_ms": 0
+    },
+    {
+      "bank": "FX-LITTLERED-CARD-EYES",
+      "file": "FX-LITTLERED-CARD-EYES_02.wav",
+      "seconds": 27.802333,
+      "correlation": 0.984313,
+      "second_peak": 0.093088,
+      "channel_gains": [
+        0.498598,
+        0.498598
+      ],
+      "command_seconds": 27.8572,
+      "subject": "f-1-hero",
+      "trigger": "card",
+      "gain": 0.8,
+      "dispatch_delta_ms": 0
+    },
+    {
+      "bank": "FX-LITTLERED-CARD-EYES",
+      "file": "FX-LITTLERED-CARD-EYES_01.wav",
+      "seconds": 28.947667,
+      "correlation": 0.995239,
+      "second_peak": 0.171059,
+      "channel_gains": [
+        0.504708,
+        0.504708
+      ],
+      "command_seconds": 28.8922,
+      "subject": "f-1-hero",
+      "trigger": "card",
+      "gain": 0.8,
+      "dispatch_delta_ms": 0
+    },
+    {
+      "bank": "FX-LITTLERED-SCHEME",
+      "file": "FX-LITTLERED-SCHEME_02.wav",
+      "seconds": 29.871667,
+      "correlation": 0.996634,
+      "second_peak": 0.416451,
+      "channel_gains": [
+        0.501922,
+        0.501922
+      ],
+      "command_seconds": 29.926,
+      "subject": "cmukie57j0001wiaofr67k2vd",
+      "trigger": "CUE-006",
+      "gain": 0.8,
+      "dispatch_delta_ms": 0
+    },
+    {
+      "bank": "FX-LITTLERED-SCHEME",
+      "file": "FX-LITTLERED-SCHEME_01.wav",
+      "seconds": 30.767667,
+      "correlation": 0.996464,
+      "second_peak": 0.13332,
+      "channel_gains": [
+        0.501334,
+        0.501334
+      ],
+      "command_seconds": 30.8266,
+      "subject": "cmukie57j0001wiaofr67k2vd",
+      "trigger": "CUE-006",
       "gain": 0.8,
       "dispatch_delta_ms": 0
     }

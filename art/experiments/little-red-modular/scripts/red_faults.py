@@ -55,6 +55,30 @@ def run(inputs, target):
     for name, h in client["evidence"].items():
         confirm(ROOT / "review" / name, h)
 
+    listing = inputs.classic / "container.csv"
+    confirm(listing, client["cooked"]["listing_sha256"])
+    csv_text = listing.read_text(encoding="utf-8-sig")
+    # Check real paired IoStore records. Swap only filenames to leave the
+    # inventory counts intact, then swap content digests independently.
+    one, two = [s for s in csv_text.splitlines() if "/VO/LittleRed/" in s and ".ubulk," in s][:2]
+
+    def field(line, index):
+        return line.split(",")[index].strip()
+
+    n1, n2 = field(one, 4), field(two, 4)
+    swapped = csv_text.replace(one, one.replace(n1, n2)).replace(two, two.replace(n2, n1))
+    duplicated = csv_text.replace(one, one.replace(field(one, 10), field(two, 10)))
+    bad_list = target / "audio.csv"
+    for label, bad, expected in (
+        ("missing_bulk", csv_text.replace(one, ""), "Missing audio export or stream"),
+        ("swapped_package", swapped, "Unpaired audio package ids"),
+        ("same_bulk", duplicated, "Duplicate cooked voice or Foley audio"),
+    ):
+        if bad == csv_text:
+            raise ValueError(label)
+        bad_list.write_text(bad, encoding="utf-8")
+        reject(label, expected, board.inventory, bad_list)
+
     # Distinct target folders prevent even an unexpected pass from publishing a faulty sample.
     mix = target / "Mix"
     for file in ("mixreport/index.json", "staged.json", "client.log", "bench.trace.log", "board-mix.wav"):
@@ -198,7 +222,16 @@ def run(inputs, target):
         raw = trace.read_text(encoding="utf-8-sig")
         entry = next(t for t in raw.splitlines() if "LITTLERED-VO take=" in t and "subtitle=1" in t)
         silent = next(t for t in raw.splitlines() if "LITTLERED-VO take=" in t and "subtitle=0" in t)
+        route = next(t for t in raw.splitlines() if " VO event=" in t and "speaker=LITTLERED " in t)
+        caption = next(t for t in raw.splitlines() if " VO subtitle line=LITTLERED-" in t)
         for label, old, new, expected in (
+            (
+                "red_wrong_route",
+                route,
+                route.replace("result=played", "result=skipped"),
+                "Unexpected VO dispatch",
+            ),
+            ("red_missing_caption_dispatch", caption, "", "Unexpected subtitle dispatch"),
             ("red_caption_lost", entry, entry.replace("subtitle=1", "subtitle=0"), "Caption mismatch"),
             ("red_stale_caption", silent, silent.replace("subtitle=0", "subtitle=1"), "Caption mismatch"),
             ("red_missing_event", entry, "", "Missing line"),

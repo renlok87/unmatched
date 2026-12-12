@@ -252,7 +252,13 @@ def inventory(path):
     wave_paths = set(prior["voice"]) | {x["package"] for x in master["takes"] if x["kind"] == "SFX"}
     if len(wave_paths) != 108:
         raise ValueError("Expected 75 voice recordings and 33 effects")
-    wave_names = {audio_prefix + s.removeprefix("/Game/") + ".uasset": s for s in wave_paths}
+    # UE 5.9 lists the export as .uasset and the external payload as .ubulk.
+    # Require the same PackageId for both so swapped labels cannot fake a pair.
+    wave_names = {
+        audio_prefix + s.removeprefix("/Game/") + ext: (s, kind)
+        for s in wave_paths
+        for ext, kind in ((".uasset", "ExportBundleData"), (".ubulk", "BulkData"))
+    }
     wave_chunks = {s: {} for s in sorted(wave_paths)}
     entries, packed = [], {}
     with path.open(encoding="utf-8-sig", newline="") as stream:
@@ -260,12 +266,27 @@ def inventory(path):
             name = row["Filename"]
             if name.startswith(key):
                 entries.append(row)
-            if name in wave_names and row["ChunkType"] in ("ExportBundleData", "BulkData"):
-                key_type = row["ChunkType"]
-                item = wave_chunks[wave_names[name]]
-                if key_type in item or not row["Hash"] or int(row["CompressedSize"]) <= 0:
+            if name in wave_names:
+                package, key_type = wave_names[name]
+                item = wave_chunks[package]
+                if (
+                    row["ChunkType"] != key_type
+                    or key_type in item
+                    or not re.fullmatch(r"0x[0-9A-Fa-f]{40}", row["Hash"])
+                    or int(row["Size"]) <= 0
+                    or int(row["CompressedSize"]) <= 0
+                    or not re.fullmatch(r"0x[0-9A-Fa-f]{1,16}", row["PackageId"])
+                    or int(row["PackageId"], 16) == 0
+                    or not re.fullmatch(r"[0-9A-Fa-f]{24}", row["ChunkId"])
+                    or int.from_bytes(bytes.fromhex(row["ChunkId"][:16]), "little")
+                    != int(row["PackageId"], 16)
+                ):
                     raise ValueError(("Invalid audio chunk", name, key_type))
-                item[key_type] = {"sha": row["Hash"], "bytes": int(row["CompressedSize"])}
+                item[key_type] = {
+                    "sha": row["Hash"],
+                    "bytes": int(row["CompressedSize"]),
+                    "package_id": row["PackageId"],
+                }
             if name in expected and row["ChunkType"] == "ExportBundleData":
                 if expected[name] in packed or int(row["Size"]) <= 0 or not row["Hash"]:
                     raise ValueError(("Invalid existing sound", name))
@@ -274,6 +295,10 @@ def inventory(path):
         raise ValueError(
             ("Missing audio export or stream", [s for s, v in wave_chunks.items() if len(v) != 2])
         )
+    if any(
+        x["BulkData"]["package_id"] != x["ExportBundleData"]["package_id"] for x in wave_chunks.values()
+    ) or len({x["BulkData"]["package_id"] for x in wave_chunks.values()}) != len(wave_paths):
+        raise ValueError("Unpaired audio package ids")
     if len({x["BulkData"]["sha"] for x in wave_chunks.values()}) != len(wave_paths):
         raise ValueError("Duplicate cooked voice or Foley audio")
     if set(packed) != set(expected.values()):

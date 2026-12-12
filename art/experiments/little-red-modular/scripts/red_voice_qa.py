@@ -96,6 +96,22 @@ def inspect(folder, lang, proof, build, rows, refs):
         or {m[3] for m in matches} != {lang}
     ):
         raise ValueError(("Missing line, repeated line or incorrect language", lang, len(matches)))
+    board = "Marmoreal" if lang == "ru" else "Sarpedon"
+    if not re.search(r"ARTPREVIEW board active profile=[^\n]+ map=" + board + r"\b", raw):
+        raise ValueError(("Unexpected board", lang))
+    # Compare the game director and actual caption dispatch against the test
+    # loop independently. A test's own take marker cannot prove selection.
+    runtime = raw.split("AUDIO-REC start", 1)[1].split("AUDIO-REC stop", 1)[0]
+    events = re.findall(
+        r" VO event=(\S+) speaker=LITTLERED t=(\d+) result=played line=(\S+) prio=(\d+)", runtime
+    )
+    if [(e, k) for e, _, k, _ in events] != [(rows[m[0]]["event"], m[0]) for m in matches]:
+        raise ValueError(("Unexpected VO dispatch", lang))
+    captions = re.findall(r" VO subtitle line=(LITTLERED-[^ ]+) until=(\d+)", runtime)
+    if [k for k, _ in captions] != [m[0] for m in matches if rows[m[0]][lang]]:
+        raise ValueError(("Unexpected subtitle dispatch", lang))
+    dispatched = {key: (int(ms), int(prio)) for _, ms, key, prio in events}
+    until = {k: int(ms) for k, ms in captions}
     capture = folder / "little-red.wav"
     rate, pcm = wavfile.read(capture)
     if rate != 48000 or pcm.ndim != 2 or pcm.dtype != np.int16 or pcm.shape[1] != 2:
@@ -123,9 +139,20 @@ def inspect(folder, lang, proof, build, rows, refs):
             raise ValueError(("Reference mismatch", key))
         signal = validate_signal(pcm, rate, sample, float(issued), last, key)
         last = signal["sample"] + signal["samples"]
-        records[key] = dict(issued_s=float(issued), subtitle=bool(int(caption)), **signal)
+        timestamp, priority = dispatched[key]
+        if key in until and until[key] - timestamp < 1000 * float(seconds):
+            raise ValueError(("Premature subtitle", key))
+        records[key] = dict(
+            issued_s=float(issued),
+            subtitle=bool(int(caption)),
+            priority=priority,
+            dispatch_ms=timestamp,
+            caption_until_ms=until.get(key),
+            **signal,
+        )
     return dict(
         lang=lang,
+        board=board,
         report_sha256=sha(report),
         trace_sha256=sha(trace),
         recording_sha256=sha(capture),

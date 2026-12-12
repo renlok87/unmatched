@@ -1385,7 +1385,7 @@ Make a dry voice-over pickup reel. Match the actor from the previous full reel i
 | BEOWULF-HURT-BIG-02 | — | — | [effort] |
 | BEOWULF-DEATH-01 | — | — | [death effort] |
 
-## 35. Little Red — 75 записей (ElevenLabs `eleven_v4`)
+## 35. Little Red — 75 записей Ivy (ElevenLabs, 73 `eleven_v4` и 2 `eleven_multilingual_v2`)
 
 | ID | EN (текст озвучки) | RU (субтитр) | Направление |
 |---|---|---|---|

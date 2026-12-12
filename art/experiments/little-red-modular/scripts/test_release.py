@@ -317,6 +317,8 @@ def validate_package():
     for lang, sample in report("voice_qa")["locales"].items():
         assert controls["source_voice"][lang] == sample["recording_sha256"]
         for problem in (
+            "wrong_route",
+            "missing_caption_dispatch",
             "caption_lost",
             "stale_caption",
             "missing_event",
@@ -329,7 +331,7 @@ def validate_package():
             assert f"red_{problem}_{lang}" in controls["rejected"]
     assert controls["source_focus"] == tests["runs"]["focus"]["report_sha256"]
     assert (
-        len(controls["rejected"]) >= 46
+        len(controls["rejected"]) >= 53
         and {
             "missing_channel",
             "hard_clip",
@@ -343,6 +345,9 @@ def validate_package():
             "wrong_trigger",
             "missing_dissolve",
             "missing_contact_graphic",
+            "missing_bulk",
+            "swapped_package",
+            "same_bulk",
             "sole_below_slate",
             "restored_board_tilt",
             "lost_cloth_samples",
@@ -357,6 +362,27 @@ def validate_package():
     reel = report("reel_qa")
     assert reel["status"] == "PASS" and reel["frame_count"] == 256 and reel["contact_frame"] == 111
     assert sha(ROOT / "review/little_red_elevenlabs.mp4") == reel["mp4_sha256"]
+    import wave
+    from array import array
+    import sys
+
+    channels = {}
+    assert set(reel["stems"]) == {"SFX", "VO"}
+    for bus, h in {**reel["stems"], "Mix": reel["sha256"]}.items():
+        stem = ROOT / "review/stems" / (bus + ".wav")
+        assert sha(stem) == h
+        with wave.open(str(stem), "rb") as w:
+            assert (w.getnchannels(), w.getsampwidth(), w.getframerate(), w.getnframes()) == (
+                1,
+                2,
+                48000,
+                512000,
+            )
+            x = array("h", w.readframes(w.getnframes()))
+            if sys.byteorder == "big":
+                x.byteswap()
+            channels[bus] = x
+    assert max(abs(a + b - c) for a, b, c in zip(channels["SFX"], channels["VO"], channels["Mix"])) <= 1
     assert sha(ROOT / "review/little_red_live_foley.wav") == live["recording_sha256"]
     assert len(reel["chapter_audio"]) == 7 and reel["source_sha256"] == sweep["master_sha256"]
     assert set(reel["chapter_video"]) == set(profile["triangles_by_skin"])
