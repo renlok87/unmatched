@@ -61,123 +61,412 @@
     "shader_errors": 0,
     "log_sha256": "d9327fc192dc703a14d2085c8bf9c9324a7d6a1a7dfc5331a3f850b1353dcb25"
   },
-  "packages_dependency_checked": 213,
+  "packages_dependency_checked": 228,
   "audio": {
-    "wave_count": 18,
-    "bank_count": 6,
+    "wave_count": 33,
+    "new_voice_count": 33,
+    "bank_count": 13,
     "roundtrip_pcm_sha256": {
-      "SW_BRD_STEP_LITTLERED_01": "b13ae1ebcf2434ef3e4cd414918a02bf745b5b4124d8a25c0e5c8331935ca56a",
-      "SW_BRD_STEP_LITTLERED_02": "460ebe27db24dea3cedf008bd5a1c0abe6fa3770ae699feb959265b2eaf837e1",
-      "SW_BRD_STEP_LITTLERED_03": "0f72badcd2a2373eddbd0d63b2bf57ba889f163266c79f278612a07298298966",
-      "SW_BRD_STEP_LITTLERED_04": "ba1e7c5fc41e76752388b1d326a76b6374af9ea9e70d5a75f8f1db77f530668b",
-      "SW_BRD_STEP_LITTLERED_05": "f3d33bc6465d217ddb044bc02e83ebfa546847f0d5c66fa5336fff157517bb39",
-      "SW_CMB_LUNGE_LITTLERED_01": "baaaa35ffbdf74ebae4299e7ded4cf2ea58e8eac06fd220149ee70b0b475fc0e",
-      "SW_CMB_LUNGE_LITTLERED_02": "001361e2a8852d43f1bf14aa860e5fe89325e155b9cf91ce6a104b91d1c4fce7",
-      "SW_CMB_LUNGE_LITTLERED_03": "ed6af2000a05b70e7c95d6bdd2f9422b4563339e58031892e574408be507e8a3",
-      "SW_CMB_HIT_LITTLERED_01": "901ffdffede9ef241e048446eca5486e17ea75862527b4fe171ef50d83046558",
-      "SW_CMB_HIT_LITTLERED_02": "0f01e33a1b3e30610f0071b137bf9d4d001a4e46a01b21f2ccdbe55aeae59a41",
-      "SW_CMB_HIT_LITTLERED_03": "4b5f72e3e18bf1755a91fd313a991e4f6462649e26a3e903e6165710dfb8609a",
-      "SW_CMB_BLOCK_LITTLERED_01": "8e6bcdfcc299375b1d7b63b611124f9cbead0ebbb02346f73292fd6e8c790101",
-      "SW_CMB_BLOCK_LITTLERED_02": "b23e6ef4d4a194ab7ab4bc46fb97fdcc04adebb796a8b5628e81236d9c9673bb",
-      "SW_DTH_LITTLERED_01": "986207d5245d2d0740a1c13b4f5f73b3d5dc82e12621d24e5f09a0d102fc824d",
-      "SW_DTH_LITTLERED_02": "b46f570cff3f48044c3f72398ccf0c47039fd23d7ca8bcb504ce6b25671feb88",
-      "SW_FX_LITTLERED_BASKET_01": "47787e3db2d38b8e22e571f7c01261c0977dd05aa0659cacb1d1b5639ae26881",
-      "SW_FX_LITTLERED_BASKET_02": "4d4376c94b6282504933649416c0d4ef4927a58214b6faea03131dab46655ed9",
-      "SW_FX_LITTLERED_BASKET_03": "9a131663f678743ebec50f2a41a76923ccb5fac21ab001a8423ee5429221ffb0"
+      "SW_BRD_STEP_LITTLERED_01": "53990cbaf411fc788e7159f67427c815de00f7fe6c70d01874f4a195baffec39",
+      "SW_BRD_STEP_LITTLERED_02": "2e7690b1da0507e73930ff9b5d61221ae383e30e4785761425b2f886f8810ed4",
+      "SW_BRD_STEP_LITTLERED_03": "2bc50bf46e2f96b57eef0083929736cdfda649937529ae7049056aa0908c2d73",
+      "SW_BRD_STEP_LITTLERED_04": "0eb7f6a0b53e061f5e573761b5a294f895e4f35986713a5af10082f79f8c0153",
+      "SW_BRD_STEP_LITTLERED_05": "a7c2f87ff74986b8fd0dd2b8e54f64e02c34abddf63c360e913912e53113bab1",
+      "SW_CMB_LUNGE_LITTLERED_01": "15b96d14cd4eb9295710259c6978505832e9d54d2f11b50457bc25eccb26bf6f",
+      "SW_CMB_LUNGE_LITTLERED_02": "aa644710c76f0d80cc724317ce7fd4761125118462eb4089cff9a311931daed7",
+      "SW_CMB_LUNGE_LITTLERED_03": "c8333aeca72c29f13c47d38afa3e56e70c89d8a128c323f6e1c11910f228799a",
+      "SW_CMB_HIT_LITTLERED_01": "9d9ea3a423c30f49dc7131e569bc11babb38abc0abb47c89f1cf99bdfc609c80",
+      "SW_CMB_HIT_LITTLERED_02": "7f16df1f7fcc4f473eadfa2e6bcffd948f54def527ea7a290ede03421bd7a3d2",
+      "SW_CMB_HIT_LITTLERED_03": "11ddc42f61d86c80ee6be9952940fbe7e8b96b5914536628d2073a1cb345c1e4",
+      "SW_CMB_BLOCK_LITTLERED_01": "da9e7d6242d67a38ea494b88a794d77fc2a0bbe7d7ffd4411dac20259c771f33",
+      "SW_CMB_BLOCK_LITTLERED_02": "1fe1e26aa4ea3f1c7956a3625e096ccce13ed1e75b9a4119c419efcaf0f53662",
+      "SW_DTH_LITTLERED_01": "980c7a057fd1deed975f621fc6384401a6748356bbea1e2666cfe29f92b9add2",
+      "SW_DTH_LITTLERED_02": "7e9557041ca99a88239ceb2e4fe593d8ec701e99195b15db18b1eeaeb88a11c6",
+      "SW_FX_LITTLERED_BASKET_01": "e26e38a2da3559184b91bc508fc38e6a885ab9a7eaab1f663dbbd27abfdb716d",
+      "SW_FX_LITTLERED_BASKET_02": "6aff028142fbbd9171bdfebe897b8cd89429b760841345292d3768589c5217e5",
+      "SW_FX_LITTLERED_BASKET_03": "424fc009d1268397214b8574949c297627fd70fb649a4ed49cb4fcd5796f3a84",
+      "SW_FX_LITTLERED_IDLE_01": "d3f3299b8a0c29826ae3c7f074f702b4f6393e2745ea560a3574a81e52f58665",
+      "SW_FX_LITTLERED_IDLE_02": "9e50696b1b36034b1f4d4a2808ca202cd0b7dd91f043f769aabb174fa7e4dda5",
+      "SW_CMB_REACT_LITTLERED_01": "db3c57b8cd066f77907a2f29456607063541b90d49c86a83bee9d99626bd03c6",
+      "SW_CMB_REACT_LITTLERED_02": "4ed91745ffe8351e7c7e7c813ff91226d1affb6aef693aec5d7a79764902caa3",
+      "SW_CMB_REACT_LITTLERED_03": "4f5a6d2b56f648a2fdf33b73b4667192ca4e42ff03e5d5d1005294089e6d95d4",
+      "SW_FX_LITTLERED_VICTORY_01": "6d42ba4b5ec21815adfd83dc427e90d7a5b65b7dc7ce34121cadf96f8f7f2f50",
+      "SW_FX_LITTLERED_VICTORY_02": "4c1093b6889bbd310a415ce2d0e8c33c2ccbfc5641ebcb98ad8fe172321498d4",
+      "SW_FX_LITTLERED_DEFEAT_01": "ff01189b4f4bab1b618687c60b38ff08be1304f1b2a03684ccc9d500c5e58838",
+      "SW_FX_LITTLERED_DEFEAT_02": "5e8e426cc7cc7914fdcd9ee84cae3063ac4f770ef9accd609798f3c0eccf84f0",
+      "SW_FX_LITTLERED_CARD_BASKET_01": "40d29b65e2425e4850c8e5de4c30db4d5b420fc14ffd84dc62e9eaeaf9de7f7a",
+      "SW_FX_LITTLERED_CARD_BASKET_02": "f06ef3108d7151f013bd2ed198d6b18097e580f6cd8de4e1872082c6f2a87ad6",
+      "SW_FX_LITTLERED_CARD_EYES_01": "7063fcb75b5343cd81fe45f5a4c63995f4507fa22b7fcb4301999cd3ca90fb6b",
+      "SW_FX_LITTLERED_CARD_EYES_02": "9b445bc148cbe79841f1f0aeede8f17fd6fe8564742d06251b25f5da8a04b2e6",
+      "SW_FX_LITTLERED_SCHEME_01": "5cd07802f1490ecd146ded5f37f22ac18617e3685eaa07205238e029bf4a54bd",
+      "SW_FX_LITTLERED_SCHEME_02": "ab97f2863a8b27757e67a2966d25ff657d5697050067ccc4c918d4927282ef2f",
+      "SW_VO_LITTLERED_IDLE_03": "6848f83928cee3f2871475d7d5d542c1fad26679930c4af4bdacf9398cd4ed6d",
+      "SW_VO_LITTLERED_IDLE_04": "d7dae77b7739600e670900ff922c3dcbbee3c8fdc8bdfff24814ac13462efccf",
+      "SW_VO_LITTLERED_MOVE_01": "7364e964fcd894bd8a23536c9ca23cf804f714174271e1598a55486e9ce6323e",
+      "SW_VO_LITTLERED_MOVE_02": "8d58bfe058298147046f6c07efdfdda666b17ee67a010dee3ab0c30bec0c4490",
+      "SW_VO_LITTLERED_MOVE_03": "2d59ec5cd1e0f9b9c640009e416bc49f1284c8e0dcd8122beaa99d6382ed6c52",
+      "SW_VO_LITTLERED_LUNGE_01": "afc96c590708882fa27d745ab59fd621105dff90282480e2c0e3ed4c5df48027",
+      "SW_VO_LITTLERED_LUNGE_02": "606b40bd5c749aef36f1c57aef8c3c5c55b31d8b453800cab2fe05ca5c15dac6",
+      "SW_VO_LITTLERED_IMPACT_01": "3f4db33de0c6dea4e92d96cc810c65a823e552ac49a9edd59e930aba33fb8f24",
+      "SW_VO_LITTLERED_IMPACT_02": "55013a6ea42d65543ca89db1c36512b0c50327190e8855200a4d25e02743cf7e",
+      "SW_VO_LITTLERED_BLOCK_01": "ce26de7b5e11b2bccc4db9b6d82d88f22c8e9ec12322c5c59b22342abc89c81f",
+      "SW_VO_LITTLERED_BLOCK_02": "f6c7cd15fe873d820e7ab42634147d99467b22e7d81c3dc7db16966a105b45fe",
+      "SW_VO_LITTLERED_HURT_04": "a1de8dcce496e3685a7105708e034859954abe7344fa4a314dca92b81df02c4e",
+      "SW_VO_LITTLERED_HURT_05": "90e54f1880e983c4481011bb778f02f2cbec56207bd5fedaf54c833029e00978",
+      "SW_VO_LITTLERED_HURT_BIG_03": "64aeb0466e3e27483bfa5aa41d013fb04ab1b407f5401f970531238ffd9366d2",
+      "SW_VO_LITTLERED_DEATH_02": "ca2e9031adf6f80c8c9cf1fd686f3071900ceeafec39a56bcc3769432d92fbc8",
+      "SW_VO_LITTLERED_DEATH_03": "11c085307b11b3a5cf0c77abd70250abbcc90adf06e7139448ce2d784e36f644",
+      "SW_VO_LITTLERED_VICTORY_03": "45e1814c9945dd4dc679c10fbaa3c337c77ab73447b7d8cd85bd79e6c78d7e6c",
+      "SW_VO_LITTLERED_VICTORY_04": "ff53010c3dc035efea7158a112b7c0c18eba528e3fec99547e0fb4bf3149bd26",
+      "SW_VO_LITTLERED_DEFEAT_03": "f3fce47a0d2f1eace87f9d8db1a78d657cb8c18190f1df5023547b22d1b6e3ca",
+      "SW_VO_LITTLERED_ABILITY_03": "86a6d99f5b50d6e762047e2fe4d743d5c75788c1c60244d5d023002bd00cfd94",
+      "SW_VO_LITTLERED_ABILITY_04": "4f96de239bd05dc735e3828f0ea2e2880d9551dbaf4fd496513d920dd71e643b",
+      "SW_VO_LITTLERED_CARD_BASKET_03": "8cebcfd592925bc1d36f137cbea6975b885860c611273887fb144682907312ab",
+      "SW_VO_LITTLERED_CARD_EYES_03": "c65625f7b7ca6048de5e82bc671ddd924e6878a196a39c465949076bcb4d1a8d",
+      "SW_VO_LITTLERED_SCHEME_03": "8829e994b116cd98714739d19c2a0e8648e8db296fbbfc8b6447bbf7586722f7",
+      "SW_VO_LITTLERED_ATTACK_06": "b7ed38d76c7133d4245d4b767c13cf95c0b2b964c6b064dedd648a32b87b0e35",
+      "SW_VO_LITTLERED_DEFEND_03": "f1b8ef37e55dc547f82fabca5f58d6c0b52c9b8240922818eca94ca8757c0da7",
+      "SW_VO_LITTLERED_TURN_START_04": "ff93c8dcaa28a04f27c1ac034164f1bcdc6b22f7481f141ddd764ca9d1dd4b55",
+      "SW_VO_LITTLERED_MATCH_START_04": "a40151b91fc99e77969a572c606a65c575ad09247ed37ff5b5990ddd7e6a142b",
+      "SW_VO_LITTLERED_SELECT_03": "3f7b23426adbafd1f7f17504d9cbc4e641edc9ad30fa7864bd0783b40d109813",
+      "SW_VO_LITTLERED_MATCHUP_BEOWULF_03": "a770bc076153999e0857333c8d59069322fdd7f5ee40a2fbf99cf97a6fb7e1d7",
+      "SW_VO_LITTLERED_LOW_HP_03": "a5ccd29a863198b4d2ae50fae0cf96f508f0cf4044e32405028689f251205e22",
+      "SW_VO_LITTLERED_ALLY_DOWN_03": "2d91873f052b346e83fae51fc7ffa536071197d3ade26b3ec63fb84757b358e7",
+      "SW_VO_LITTLERED_ENEMY_DOWN_02": "3dc7ca30ffe0a30d1afba579dfb47a4c550dd16758491927cec18b0eb7f4cc88"
     },
     "quantization": {
       "SW_BRD_STEP_LITTLERED_01": {
         "sample_count": 10704,
-        "changed_samples": 20,
+        "changed_samples": 9,
         "max_error_lsb": 1
       },
       "SW_BRD_STEP_LITTLERED_02": {
         "sample_count": 10704,
-        "changed_samples": 37,
+        "changed_samples": 48,
         "max_error_lsb": 1
       },
       "SW_BRD_STEP_LITTLERED_03": {
         "sample_count": 10704,
-        "changed_samples": 0,
-        "max_error_lsb": 0
+        "changed_samples": 31,
+        "max_error_lsb": 1
       },
       "SW_BRD_STEP_LITTLERED_04": {
         "sample_count": 10704,
-        "changed_samples": 0,
-        "max_error_lsb": 0
+        "changed_samples": 9,
+        "max_error_lsb": 1
       },
       "SW_BRD_STEP_LITTLERED_05": {
         "sample_count": 10704,
-        "changed_samples": 24,
+        "changed_samples": 22,
         "max_error_lsb": 1
       },
       "SW_CMB_LUNGE_LITTLERED_01": {
         "sample_count": 16176,
-        "changed_samples": 301,
+        "changed_samples": 344,
         "max_error_lsb": 1
       },
       "SW_CMB_LUNGE_LITTLERED_02": {
         "sample_count": 16176,
-        "changed_samples": 231,
+        "changed_samples": 520,
         "max_error_lsb": 1
       },
       "SW_CMB_LUNGE_LITTLERED_03": {
         "sample_count": 16176,
-        "changed_samples": 344,
+        "changed_samples": 352,
         "max_error_lsb": 1
       },
       "SW_CMB_HIT_LITTLERED_01": {
         "sample_count": 26544,
-        "changed_samples": 1531,
+        "changed_samples": 2342,
         "max_error_lsb": 1
       },
       "SW_CMB_HIT_LITTLERED_02": {
         "sample_count": 26544,
-        "changed_samples": 1477,
+        "changed_samples": 4328,
         "max_error_lsb": 1
       },
       "SW_CMB_HIT_LITTLERED_03": {
         "sample_count": 26544,
-        "changed_samples": 1791,
+        "changed_samples": 1399,
         "max_error_lsb": 1
       },
       "SW_CMB_BLOCK_LITTLERED_01": {
         "sample_count": 23136,
-        "changed_samples": 248,
+        "changed_samples": 64,
         "max_error_lsb": 1
       },
       "SW_CMB_BLOCK_LITTLERED_02": {
         "sample_count": 23136,
-        "changed_samples": 237,
+        "changed_samples": 23,
         "max_error_lsb": 1
       },
       "SW_DTH_LITTLERED_01": {
         "sample_count": 61728,
-        "changed_samples": 1575,
+        "changed_samples": 1656,
         "max_error_lsb": 1
       },
       "SW_DTH_LITTLERED_02": {
         "sample_count": 61728,
-        "changed_samples": 1623,
+        "changed_samples": 2006,
         "max_error_lsb": 1
       },
       "SW_FX_LITTLERED_BASKET_01": {
         "sample_count": 22032,
-        "changed_samples": 44,
+        "changed_samples": 58,
         "max_error_lsb": 1
       },
       "SW_FX_LITTLERED_BASKET_02": {
         "sample_count": 22032,
-        "changed_samples": 82,
+        "changed_samples": 46,
         "max_error_lsb": 1
       },
       "SW_FX_LITTLERED_BASKET_03": {
         "sample_count": 22032,
-        "changed_samples": 45,
+        "changed_samples": 154,
         "max_error_lsb": 1
+      },
+      "SW_FX_LITTLERED_IDLE_01": {
+        "sample_count": 46080,
+        "changed_samples": 0,
+        "max_error_lsb": 0
+      },
+      "SW_FX_LITTLERED_IDLE_02": {
+        "sample_count": 46080,
+        "changed_samples": 0,
+        "max_error_lsb": 0
+      },
+      "SW_CMB_REACT_LITTLERED_01": {
+        "sample_count": 19392,
+        "changed_samples": 7,
+        "max_error_lsb": 1
+      },
+      "SW_CMB_REACT_LITTLERED_02": {
+        "sample_count": 19392,
+        "changed_samples": 0,
+        "max_error_lsb": 0
+      },
+      "SW_CMB_REACT_LITTLERED_03": {
+        "sample_count": 19392,
+        "changed_samples": 0,
+        "max_error_lsb": 0
+      },
+      "SW_FX_LITTLERED_VICTORY_01": {
+        "sample_count": 59520,
+        "changed_samples": 0,
+        "max_error_lsb": 0
+      },
+      "SW_FX_LITTLERED_VICTORY_02": {
+        "sample_count": 59520,
+        "changed_samples": 1,
+        "max_error_lsb": 1
+      },
+      "SW_FX_LITTLERED_DEFEAT_01": {
+        "sample_count": 52800,
+        "changed_samples": 2,
+        "max_error_lsb": 1
+      },
+      "SW_FX_LITTLERED_DEFEAT_02": {
+        "sample_count": 52800,
+        "changed_samples": 0,
+        "max_error_lsb": 0
+      },
+      "SW_FX_LITTLERED_CARD_BASKET_01": {
+        "sample_count": 32160,
+        "changed_samples": 146,
+        "max_error_lsb": 1
+      },
+      "SW_FX_LITTLERED_CARD_BASKET_02": {
+        "sample_count": 32160,
+        "changed_samples": 32,
+        "max_error_lsb": 1
+      },
+      "SW_FX_LITTLERED_CARD_EYES_01": {
+        "sample_count": 35520,
+        "changed_samples": 0,
+        "max_error_lsb": 0
+      },
+      "SW_FX_LITTLERED_CARD_EYES_02": {
+        "sample_count": 35520,
+        "changed_samples": 28,
+        "max_error_lsb": 1
+      },
+      "SW_FX_LITTLERED_SCHEME_01": {
+        "sample_count": 27840,
+        "changed_samples": 50,
+        "max_error_lsb": 1
+      },
+      "SW_FX_LITTLERED_SCHEME_02": {
+        "sample_count": 27840,
+        "changed_samples": 63,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_IDLE_03": {
+        "sample_count": 71391,
+        "changed_samples": 34,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_IDLE_04": {
+        "sample_count": 95366,
+        "changed_samples": 90,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_MOVE_01": {
+        "sample_count": 48436,
+        "changed_samples": 49,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_MOVE_02": {
+        "sample_count": 41760,
+        "changed_samples": 65,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_MOVE_03": {
+        "sample_count": 71844,
+        "changed_samples": 117,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_LUNGE_01": {
+        "sample_count": 36041,
+        "changed_samples": 12,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_LUNGE_02": {
+        "sample_count": 21135,
+        "changed_samples": 2,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_IMPACT_01": {
+        "sample_count": 58775,
+        "changed_samples": 1,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_IMPACT_02": {
+        "sample_count": 73067,
+        "changed_samples": 1,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_BLOCK_01": {
+        "sample_count": 54230,
+        "changed_samples": 35,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_BLOCK_02": {
+        "sample_count": 53760,
+        "changed_samples": 3,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_HURT_04": {
+        "sample_count": 87250,
+        "changed_samples": 4,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_HURT_05": {
+        "sample_count": 38170,
+        "changed_samples": 41,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_HURT_BIG_03": {
+        "sample_count": 84684,
+        "changed_samples": 3,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_DEATH_02": {
+        "sample_count": 22155,
+        "changed_samples": 0,
+        "max_error_lsb": 0
+      },
+      "SW_VO_LITTLERED_DEATH_03": {
+        "sample_count": 35211,
+        "changed_samples": 0,
+        "max_error_lsb": 0
+      },
+      "SW_VO_LITTLERED_VICTORY_03": {
+        "sample_count": 88147,
+        "changed_samples": 12,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_VICTORY_04": {
+        "sample_count": 91304,
+        "changed_samples": 7,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_DEFEAT_03": {
+        "sample_count": 92557,
+        "changed_samples": 8,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_ABILITY_03": {
+        "sample_count": 54234,
+        "changed_samples": 21,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_ABILITY_04": {
+        "sample_count": 81151,
+        "changed_samples": 2,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_CARD_BASKET_03": {
+        "sample_count": 76016,
+        "changed_samples": 104,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_CARD_EYES_03": {
+        "sample_count": 66720,
+        "changed_samples": 1,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_SCHEME_03": {
+        "sample_count": 60887,
+        "changed_samples": 43,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_ATTACK_06": {
+        "sample_count": 58506,
+        "changed_samples": 23,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_DEFEND_03": {
+        "sample_count": 60981,
+        "changed_samples": 58,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_TURN_START_04": {
+        "sample_count": 53990,
+        "changed_samples": 13,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_MATCH_START_04": {
+        "sample_count": 94412,
+        "changed_samples": 83,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_SELECT_03": {
+        "sample_count": 71779,
+        "changed_samples": 55,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_MATCHUP_BEOWULF_03": {
+        "sample_count": 94669,
+        "changed_samples": 54,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_LOW_HP_03": {
+        "sample_count": 94465,
+        "changed_samples": 9,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_ALLY_DOWN_03": {
+        "sample_count": 88845,
+        "changed_samples": 4,
+        "max_error_lsb": 1
+      },
+      "SW_VO_LITTLERED_ENEMY_DOWN_02": {
+        "sample_count": 77777,
+        "changed_samples": 0,
+        "max_error_lsb": 0
       }
     },
-    "existing_voice_lines": 42,
+    "existing_voice_lines": 75,
     "existing_stings": 4,
     "looping": false,
     "status": "PASS"

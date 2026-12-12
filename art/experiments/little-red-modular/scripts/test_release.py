@@ -136,7 +136,7 @@ def validate_package():
         for p in CONTENT.rglob("*")
         if p.suffix in (".uasset", ".umap")
     }
-    assert len(files) == ue["packages_dependency_checked"] == 213
+    assert len(files) == ue["packages_dependency_checked"] == 228
     assert (
         hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
         == board["source_packages_sha256"]
@@ -149,8 +149,8 @@ def validate_package():
             ini.count('+DirectoriesToAlwaysCook=(Path="/Game/Experiments/LittleRedModular/' + part + '")')
             == 1
         )
-    assert board["status"] == "PASS" and board["cooked"]["exports"] == 212
-    assert board["cooked"]["by_directory"]["Audio"] == 18 and len(board["cases"]) == 8
+    assert board["status"] == "PASS" and board["cooked"]["exports"] == 227
+    assert board["cooked"]["by_directory"]["Audio"] == 33 and len(board["cases"]) == 8
     for key, paths in existing_sounds().items():
         measured = board["cooked"]["outside_hero_folder"][key]
         assert sorted(measured) == paths and all(measured.values())
@@ -163,16 +163,38 @@ def validate_package():
     for result in board["comparisons"].values():
         assert result["frame_sha256"] in board["evidence"].values()
         assert result["max_channel_change_above_45"] >= 100
-    comparison = report("pre_dialogue_qa")
-    assert comparison["source_packages_sha256"] == board["source_packages_sha256"]
-    frames = comparison["frame_comparison"]
-    assert frames["build"] == board["build"] and comparison["build"] != board["build"]
+    # The original 18 effects were remastered and 15 were added. Compare their
+    # original capture with its own build and prove that all non-audio assets
+    # stayed intact when moving to this new one.
+    before = report("pre_performance")
+    legacy = report("pre_dialogue_qa")
+    assert before["build"] == legacy["frame_comparison"]["build"] != board["build"]
+    assert before["source_packages_sha256"] == legacy["source_packages_sha256"]
+    assert {k: r["after"] for k, r in legacy["frame_comparison"]["frames"].items()} == before["frames"]
+    stable = {k: v for k, v in files.items() if not k.startswith("Audio/")}
+    assert (
+        len(stable) == 195
+        and hashlib.sha256(json.dumps(stable, sort_keys=True).encode()).hexdigest()
+        == before["geometry_sha256"]
+    )
+    assert len(before["previous_foley"]) == 18 and all(
+        files[name] != h for name, h in before["previous_foley"].items()
+    )
+    historical = {**stable, **before["previous_foley"]}
+    assert (
+        hashlib.sha256(json.dumps(historical, sort_keys=True).encode()).hexdigest()
+        == before["source_packages_sha256"]
+    )
     current = {
         f"{case}/{name}": digest
         for case, entry in board["cases"].items()
         for name, digest in entry["images"].items()
     }
-    assert len(current) == 25 and {k: item["after"] for k, item in frames["frames"].items()} == current
+    assert len(current) == 25 and set(current) == set(before["frames"])
+    comparison = report("performance_frames")
+    assert comparison["build"] == board["build"] and comparison["previous"] == before["build"]
+    assert {k: t["before"] for k, t in comparison["frames"].items()} == before["frames"]
+    assert {k: t["after"] for k, t in comparison["frames"].items()} == current
     costs = report("render_cost")
     assert costs["status"] == "PASS" and set(costs["runs"]) == {"Marmoreal", "Sarpedon"}
     assert board["build"] == costs["build"]
@@ -223,18 +245,18 @@ def validate_package():
         )
     audio = ue["audio"]
     assert (
-        audio["status"] == "PASS" and audio["existing_voice_lines"] == 42 and audio["existing_stings"] == 4
+        audio["status"] == "PASS" and audio["existing_voice_lines"] == 75 and audio["existing_stings"] == 4
     )
-    assert audio["wave_count"] == 18 and audio["bank_count"] == 6 and not audio["looping"]
+    assert audio["wave_count"] == 33 and audio["bank_count"] == 13 and not audio["looping"]
     registry_stats = sound_registry()
     assert (
         not registry_stats["hero_errors"]
         and registry_stats["local_banks"] == tests["registry"]["local_banks"]
     )
     foley = report("foley")
-    assert foley["external_samples"] == 0 and foley["variations"] == 18 and foley["rate_hz"] == 48000
+    assert foley["external_samples"] == 33 and foley["variations"] == 33 and foley["rate_hz"] == 48000
     cues = [s for values in foley["banks"].values() for s in values]
-    assert len({s["sha256"] for s in cues}) == len(cues) == 18
+    assert len({s["sha256"] for s in cues}) == len(cues) == 33
     for cue in cues:
         assert cue["true_peak_dbtp"] <= -2 and 0 <= cue["onset_ms"] < 70
         assert 0 < cue["near_peak_samples"] <= 0.01 * cue["active_samples"]
@@ -243,7 +265,7 @@ def validate_package():
     assert live["runtime"] == "packaged Windows Development" and live["status"] == "PASS"
     assert live["build"] == board["build"] == costs["build"]
     assert live["banks_sha256"] in json_sha(ROOT / "work/foley.json")
-    assert live["routed_hero_sounds"] == len({m["file"] for m in live["matches"]}) == 18
+    assert live["routed_hero_sounds"] == len({m["file"] for m in live["matches"]}) == 33
     assert live["min_normalized_correlation"] >= 0.90 and live["peak_dbfs_any_channel"] < 0
     assert live["additional_dissolve_events"] == 2 and live["duplicate_basket_events"] == 0
     assert max(abs(m["dispatch_delta_ms"]) for m in live["matches"]) <= 50
@@ -292,9 +314,22 @@ def validate_package():
             "overlapping_voice",
         ):
             assert f"{problem}_{lang}" in controls["rejected"]
+    for lang, sample in report("voice_qa")["locales"].items():
+        assert controls["source_voice"][lang] == sample["recording_sha256"]
+        for problem in (
+            "caption_lost",
+            "stale_caption",
+            "missing_event",
+            "wrong_language",
+            "silent",
+            "weak_left",
+            "swapped",
+            "clipped",
+        ):
+            assert f"red_{problem}_{lang}" in controls["rejected"]
     assert controls["source_focus"] == tests["runs"]["focus"]["report_sha256"]
     assert (
-        len(controls["rejected"]) >= 30
+        len(controls["rejected"]) >= 46
         and {
             "missing_channel",
             "hard_clip",
@@ -321,6 +356,8 @@ def validate_package():
     )
     reel = report("reel_qa")
     assert reel["status"] == "PASS" and reel["frame_count"] == 256 and reel["contact_frame"] == 111
+    assert sha(ROOT / "review/little_red_elevenlabs.mp4") == reel["mp4_sha256"]
+    assert sha(ROOT / "review/little_red_live_foley.wav") == live["recording_sha256"]
     assert len(reel["chapter_audio"]) == 7 and reel["source_sha256"] == sweep["master_sha256"]
     assert set(reel["chapter_video"]) == set(profile["triangles_by_skin"])
     for poses in reel["chapter_video"].values():
@@ -331,16 +368,33 @@ def validate_package():
         assert walk["loop_join_mae"] <= walk["non_join_peak_mae"] * 1.1
     assert all(abs(v["lag_samples"]) <= 48 for v in reel["chapter_audio"].values())
     assert reel["aac_decoded_peak_dbtp"] <= -1 and -22 <= reel["aac_decoded_lufs_i"] <= -18
+    from red_audio_check import client as check_performance
+
+    check_performance()
+    distances = report("take_similarity")
+    assert distances["manifest_sha256"] == report("performance_import")["manifest_sha256"]
+    assert distances["status"] == "PASS" and distances["pairs"] == sum(distances["counts"].values()) == 4917
+    assert distances["counts"] == {
+        "SFX/SFX": 528,
+        "SFX/VO": 1089,
+        "SFX/legacy": 1386,
+        "VO/VO": 528,
+        "VO/legacy": 1386,
+    }
+    sources = json.loads((ROOT / "audio/performance.json").read_bytes())["takes"]
+    assert set(distances["nearest"]) == {t["name"] for t in sources}
+    for group in (distances["maxima"], distances["nearest"]):
+        assert all(0 < pair["max_abs"] < distances["limit"] == 0.88 for pair in group.values())
     for source in (ROOT / "scripts").glob("*.py"):
         ast.parse(source.read_text(encoding="utf-8"))
-    for doc in ROOT.glob("*.md"):
+    for doc in [*ROOT.glob("*.md"), ROOT / "audio/README.md"]:
         for link in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
             if "://" not in link:
                 target = link.partition("#")[0]
                 if target:
-                    assert (ROOT / target).is_file(), (doc, target)
+                    assert (doc.parent / target).is_file(), (doc, target)
     print(
-        f"PASS {score:g}/10 | 213 UE packages | 25 bench shots | {tests['runs']['regression']['passed']} tests | 18 live sounds"
+        f"PASS {score:g}/10 | 228 UE packages | 25 bench shots | {tests['runs']['regression']['passed']} tests | 33 live SFX | 75 VO x RU/EN"
     )
 
 
@@ -394,6 +448,8 @@ def validate_authoring():
     assert motion["level_unchanged"] and motion["fps"] == 24 and motion["frames"] == 256
     assert sha(folder / "little_red_motion.mp4") == reel["mp4_sha256"] == motion["mp4_sha256"]
     assert sha(folder / "audio/motion.wav") == reel["sha256"] == motion["audio_sha256"]
+    for bus, h in reel["stems"].items():
+        assert sha(folder / "audio" / ("motion_" + bus + ".wav")) == h
     assert sha(folder / "little_red_live_foley.wav") == report("runtime_audio_qa")["recording_sha256"]
     for key, variations in report("foley")["banks"].items():
         for i, item in enumerate(variations, 1):

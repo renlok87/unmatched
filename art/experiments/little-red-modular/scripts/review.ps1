@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory=$true)]
-    [ValidateSet('Focus','Reduced','Regression','Mix','VoiceRu','VoiceEn','Classic','Wolf','Village','Ash','Hover','ReducedArc','Hit','Travel')]
+    [ValidateSet('Focus','Reduced','Regression','Mix','VoiceRu','VoiceEn','RedRu','RedEn','Classic','Wolf','Village','Ash','Hover','ReducedArc','Hit','Travel')]
     [string]$Suite,
     [ValidatePattern('^[a-zA-Z0-9_-]{1,40}$')][string]$Label = '',
     [switch]$Packaged
@@ -72,6 +72,16 @@ if ($Automation) {
             $Extra = '-AudioMixer -culture='+$Lang+' -S08Lang='+$Lang+' -S08HuntsmanVoQA -S08AudioRecord="'+$OutDir+'\dialogue.wav"'
             $Report = "$OutDir\voice"
             $Test = 'Unmatched.S08.Playtest.HuntsmanVoice'
+        }
+        { $_ -in 'RedRu','RedEn' } {
+            $Warmup = 270
+            $Views = 'K1'
+            $Poses = ''
+            $Lang = if ($Suite -eq 'RedRu') { 'ru' } else { 'en' }
+            if ($Lang -eq 'en') { $Map = 'Sarpedon' }
+            $Extra = '-AudioMixer -culture='+$Lang+' -S08Lang='+$Lang+' -S08LittleRedVoQA -S08AudioRecord="'+$OutDir+'\little-red.wav"'
+            $Report = "$OutDir\voice"
+            $Test = 'Unmatched.S08.Audio.LittleRedVoice'
         }
         'Classic' {
             $Views = 'K2x5+K1'
@@ -148,6 +158,11 @@ if ($Test) {
 if ($Suite -eq 'Mix') {
     python -B -X utf8 "$PSScriptRoot\red_live_mix.py" $OutDir
     if ($LASTEXITCODE -ne 0) { throw 'Foley playback check failed' }
+} elseif ($Suite -in 'RedRu','RedEn') {
+    $Trace = Get-Content "$OutDir\bench.trace.log" -Encoding UTF8 -Raw
+    if (($Trace -split 'LITTLERED-VO take=').Count -ne 76 -or !(Test-Path "$OutDir\little-red.wav")) {
+        throw 'Incomplete Little Red voice run'
+    }
 } elseif ($Suite -in 'VoiceRu','VoiceEn') {
     $Trace = Get-Content "$OutDir\bench.trace.log" -Encoding UTF8 -Raw
     if (($Trace -split 'HUNTSMAN-VO take=').Count -ne 26 -or !(Test-Path "$OutDir\dialogue.wav")) {

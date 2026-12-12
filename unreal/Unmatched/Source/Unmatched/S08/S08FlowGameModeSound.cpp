@@ -82,7 +82,10 @@ void AS08FlowGameMode::TickStepSounds() {
     if (AudioDirector->AudioPlaceSteps.Remove(FString::Printf(TEXT("%s|%d"), *Step.FighterId, Step.Seq)) > 0) {
       Request.BankId = TEXT("BRD-PLACE");
     } else {
-      Request.BankId = S08AudioBank::FighterBank(S08AudioBank::EFighterSound::Step, AudioKeyOf(Step.FighterId));
+      const FString Key = AudioKeyOf(Step.FighterId);
+      Request.BankId = S08AudioBank::FighterBank(S08AudioBank::EFighterSound::Step, Key);
+      // The first travelling edge can carry a line. No chatter per cell, placement or snap.
+      if (Step.Edge == 0 && Key == TEXT("LITTLERED")) OfferVoLine(TEXT("MOVE"), Key);
     }
     PlayCueSound(Request);
   }

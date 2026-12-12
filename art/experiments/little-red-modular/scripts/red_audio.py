@@ -1,5 +1,5 @@
-"""Little Red Foley. Deterministic synthesis from noise, damped modes and impulses.
-No stock samples or other fighters' sounds are required.
+"""The 48 kHz Little Red game masters and the cloth layers used in the audition film.
+No service calls or API key are needed to rebuild the import packet.
 """
 
 from __future__ import annotations
@@ -30,6 +30,13 @@ SOUNDS = {
     "parry": ("CMB-BLOCK-LITTLERED", 2, 0.482, -16),
     "settle": ("DTH-LITTLERED", 2, 1.286, -12),
     "basket": ("FX-LITTLERED-BASKET", 3, 0.459, -17),
+    "idle": ("FX-LITTLERED-IDLE", 2, 0.96, -27),
+    "reaction": ("CMB-REACT-LITTLERED", 3, 0.404, -21),
+    "victory": ("FX-LITTLERED-VICTORY", 2, 1.24, -19),
+    "defeat": ("FX-LITTLERED-DEFEAT", 2, 1.1, -22),
+    "card_basket": ("FX-LITTLERED-CARD-BASKET", 2, 0.67, -19),
+    "card_eyes": ("FX-LITTLERED-CARD-EYES", 2, 0.74, -19),
+    "scheme": ("FX-LITTLERED-SCHEME", 2, 0.58, -20),
 }
 
 
@@ -234,47 +241,6 @@ class Sound:
         return y
 
 
-def master(x, target, kind):
-    # Control transients before final PCM quantisation; no hard clipping.
-    y = x / amplitude(x)
-    # Spread a short, high-crest contact over the decaying room response.
-    # A 6 ms look-ahead protects the attack. Local RMS smoothing preserves the grain
-    # of the tail instead of pinning the whole transient against a soft clipper.
-    if kind == "impact":
-        from scipy.ndimage import maximum_filter1d, uniform_filter1d
-
-        peak = maximum_filter1d(abs(y), int(0.012 * SR), mode="nearest")
-        env = np.sqrt(np.maximum(0.0, uniform_filter1d(y * y, int(0.016 * SR), mode="nearest")))
-        follower = np.maximum(0.37 * peak, env)
-        follower = uniform_filter1d(follower, int(0.008 * SR), mode="nearest")
-        for floor in (0.027, 0.019, 0.013):
-            controlled = y / np.maximum(follower, floor) ** 0.82
-            val, _ = loudness(controlled)
-            wet = controlled * (10 ** ((target - val) / 20))
-            # A continuous knee is engaged only above 0.532. Retain low and
-            # medium samples without changing their phase or spectrum.
-            excess = np.maximum(abs(wet) - 0.532, 0.0)
-            wet = np.sign(wet) * (np.minimum(abs(wet), 0.532) + 0.143 * np.tanh(excess / 0.143))
-            val, pk = loudness(wet)
-
-            if pk + target - val <= -2.15:
-                wet *= 10 ** ((target - val) / 20)
-                return np.rint(wet * 32767).astype("<i2")
-        raise ValueError("Extreme contact peak")
-    gain = 0.8
-    for _ in range(11):
-        wet = np.tanh(y * gain)
-        wet *= 0.73 / amplitude(rate(wet))
-        val, pk = loudness(wet)
-        if val >= target - 0.1 and pk + target - val <= -2.5:
-            break
-        gain *= 1.37
-    wet *= 10 ** ((target - val) / 20)
-    if amplitude(rate(wet)) > 0.86:
-        raise ValueError(f"Cannot meet crest factor goal for {target}")
-    return np.rint(wet * 32767).astype("<i2")
-
-
 def measure(p, target):
     sr, x = wavfile.read(p)
     if sr != SR or x.ndim != 1 or x.dtype != np.int16 or np.abs(x.astype(float)).max() >= 32767:
@@ -305,6 +271,10 @@ def measure(p, target):
 
 def build():
     DEST.mkdir(exist_ok=True, parents=True)
+    manifest = json.loads((ROOT / "audio/performance.json").read_bytes())
+    by_id = {x["id"]: x for x in manifest["takes"] if x["kind"] == "SFX"}
+    if len(by_id) != sum(b[1] for b in SOUNDS.values()):
+        raise ValueError("Incorrect action bank size")
     sounds = {}
     rows = []
     imports = []
@@ -315,9 +285,19 @@ def build():
         for i in range(1, count + 1):
             name = f"{bank}_{i:02d}"
             p = DEST / (name + ".wav")
-            x = master(Sound(duration, name).render(kind), target, kind)
-            wavfile.write(p, SR, x)
-            info = measure(p, target)
+            record = by_id[name]
+            src = ROOT / "audio/SFX" / (name + ".wav")
+            info = measure(src, target)
+            if (
+                record["key"] != kind
+                or record["bank"] != bank
+                or record["target"] != target
+                or info["samples"] != round(duration * SR)
+                or info["sha256"] != record["sha256"]
+            ):
+                raise ValueError(("Mismatched SFX source", name))
+            p.write_bytes(src.read_bytes())
+            _, x = wavfile.read(p)
             ue_name = "SW_" + name.replace("-", "_")
             data.append(dict(name=ue_name, **info))
             paths.append(UE + "/" + ue_name + "." + ue_name)
@@ -337,8 +317,8 @@ def build():
         raise ValueError(f"Reconcile {DEST / 'bank.inl'} with {BANK} before importing")
     wavfile.write(DEST / "audition.wav", SR, np.concatenate(audition))
     report = dict(
-        source="Original local synthesis • red_audio.py",
-        external_samples=0,
+        source="ElevenLabs eleven_text_to_sound_v3 with local Foley accents. See audio/credits.json.",
+        external_samples=len(hashes),
         rate_hz=SR,
         channels=1,
         pcm_bits=16,

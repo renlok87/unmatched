@@ -62,6 +62,13 @@ bool FS08LittleRedMixTest::RunTest(const FString& Output) {
       {FighterBank(EFighterSound::Block, Key), 2, .64f},
       {FighterBank(EFighterSound::Death, Key), 2, 2.58f},
       {TEXT("FX-LITTLERED-BASKET"), 3, .87f},
+      {TEXT("FX-LITTLERED-IDLE"), 2, 1.25f},
+      {TEXT("CMB-REACT-LITTLERED"), 3, .75f},
+      {TEXT("FX-LITTLERED-VICTORY"), 2, 1.56f},
+      {TEXT("FX-LITTLERED-DEFEAT"), 2, 1.41f},
+      {TEXT("FX-LITTLERED-CARD-BASKET"), 2, .93f},
+      {TEXT("FX-LITTLERED-CARD-EYES"), 2, 1.02f},
+      {TEXT("FX-LITTLERED-SCHEME"), 2, .88f},
   };
   for (const auto& Cue : Sequence) {
     const TArray<FString>* Paths = Find(Cue.Id);
@@ -148,7 +155,7 @@ bool FS08LittleRedMixTest::RunTest(const FString& Output) {
       Stage = FS09CombatStage();
     } else if (I == 4) {
       Mode->AudioOnDeath(Hero, true, Seq, 1633);
-    } else {
+    } else if (I == 5) {
       // Replay an unchanged public state after each change. No duplicate effect may fire.
       auto& Fighters = Mode->MatchState.Fighters;
       const auto Before = Fighters;
@@ -163,6 +170,41 @@ bool FS08LittleRedMixTest::RunTest(const FString& Output) {
         Mode->AudioOnApplied(Next, Fighters);
         Fighters = Before;
       }
+    } else if (I == 6) {
+      Mode->AudioOnIdle(Mode->AudioKeyOf(Hero));
+    } else if (I == 7) {
+      // Keep the real target reaction, isolate it from the unrelated primary hit bank.
+      const FS08BoardFighter* Target = Mode->FindFighter(Hero);
+      if (TestNotNull(TEXT("living target"), Target)) {
+        const auto Before = Mixer->PendingHits;
+        Mixer->AudioLastHp.Add(Hero, Target->Health + 1);
+        Mode->AudioOnHit(Hero, Seq, Now);
+        TestEqual(TEXT("one primary hit"), Mixer->PendingHits.Num(), Before.Num() + 1);
+        Mixer->PendingHits = Before;
+      }
+    } else if (I == 8 || I == 9) {
+      const auto Before = Mixer->DelayedSounds;
+      Mode->QueueResultAudio(Mode->AudioKeyOf(Hero), I == 8);
+      int32 Count = 0;
+      for (auto& Pending : Mixer->DelayedSounds) {
+        if (Pending.BankId != Sound.Id || Pending.SoundClass != TEXT("SFX")) continue;
+        TestTrue(TEXT("delayed result accent"), Pending.DueMs >= Now + 3200 && Pending.DueMs < Now + 3350);
+        Pending.DueMs = Now;
+        ++Count;
+      }
+      TestEqual(TEXT("one result accent"), Count, 1);
+      Mode->TickAudioRuntime();
+      Mixer->DelayedSounds = Before;
+    } else if (I == 10 || I == 11) {
+      // The reveal normally adds a simultaneous card slam. Test its selector in
+      // Audio.LittleRedCards and isolate each accent here for PCM comparison.
+      Mode->PlayBankSfx(Sound.Id, TEXT("SFX"), TEXT("card"));
+    } else {
+      FS09SlotCard Card;
+      Card.Seq = Seq;
+      Card.OwnerId = Mode->FindFighter(Hero)->OwnerId;
+      Card.Ribbon = ES09SlotRibbon::Scheme;
+      Mode->AudioOnCardSlot(Card);
     }
     Due = Time + Sound.Spacing;
     if (++J == Sound.Count) {

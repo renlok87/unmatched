@@ -19,6 +19,7 @@ import red_automation as automation
 import red_board_qa as board
 import red_live_mix as live
 import red_partner as partner
+import red_voice_qa as vo
 from red_output import write_text
 from red_registry import ROOT, WORK, load
 
@@ -170,6 +171,65 @@ def run(inputs, target):
             reject(label + "_" + lang, expected, partner.inspect, folder, lang, client["build"])
 
     # Test motion faults even if the automation wrapper claimed success.
+    # Corrupt each locale independently. A successful automation log alone must
+    # not allow a muted, swapped or clipped take to pass the waveform check.
+    red = load("voice_qa.json")
+    if red["build"] != client["build"]:
+        raise ValueError("Mismatched Little Red evidence")
+    proof = load("performance_import.json")
+    rows = vo.check_lines()
+    for lang in ("ru", "en"):
+        original = getattr(inputs, "red_" + lang)
+        event = red["locales"][lang]
+        folder = target / ("red-" + lang)
+        for name, field in [
+            ("bench.trace.log", "trace_sha256"),
+            ("voice/index.json", "report_sha256"),
+            ("little-red.wav", "recording_sha256"),
+            ("client.log", None),
+            ("staged.json", None),
+        ]:
+            if field:
+                confirm(original / name, event[field])
+            (folder / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(original / name, folder / name)
+        case = (vo.inspect, folder, lang, proof, client["build"], rows, ROOT / "scratch/voice-reference")
+        trace = folder / "bench.trace.log"
+        raw = trace.read_text(encoding="utf-8-sig")
+        entry = next(t for t in raw.splitlines() if "LITTLERED-VO take=" in t and "subtitle=1" in t)
+        silent = next(t for t in raw.splitlines() if "LITTLERED-VO take=" in t and "subtitle=0" in t)
+        for label, old, new, expected in (
+            ("red_caption_lost", entry, entry.replace("subtitle=1", "subtitle=0"), "Caption mismatch"),
+            ("red_stale_caption", silent, silent.replace("subtitle=0", "subtitle=1"), "Caption mismatch"),
+            ("red_missing_event", entry, "", "Missing line"),
+            ("red_wrong_language", entry, entry.replace("lang=" + lang, "lang=xx"), "incorrect language"),
+        ):
+            if old == new:
+                raise ValueError(label)
+            trace.write_text(raw.replace(old, new), encoding="utf8")
+            reject(label + "_" + lang, expected, *case)
+        trace.write_text(raw, encoding="utf8")
+        sr, source = wavfile.read(original / "little-red.wav")
+        first, second = list(event["takes"].values())[:2]
+        a, n, b = first["sample"], first["samples"], second["sample"]
+        for label, expected in (
+            ("red_silent", "Missing, overlapping or incorrect"),
+            ("red_weak_left", "Weak or unbalanced voice"),
+            ("red_swapped", "Missing, overlapping or incorrect"),
+            ("red_clipped", "Clipped or empty voice"),
+        ):
+            damaged = source.copy()
+            if label == "red_silent":
+                damaged[a : a + n] = 0
+            elif label == "red_weak_left":
+                damaged[a : a + n, 0] //= 16
+            elif label == "red_swapped":
+                damaged[a : a + n] = source[b : b + n]
+            else:
+                damaged[a, 1] = -32768
+            wavfile.write(folder / "little-red.wav", sr, damaged)
+            reject(label + "_" + lang, expected, *case)
+
     run_folder = target / "Editor"
     file = run_folder / "report/index.json"
     file.parent.mkdir(parents=True)
@@ -230,6 +290,7 @@ def run(inputs, target):
         method="Negative controls on disposable copies only. No injected case is a defect in live evidence.",
         build=audio["build"],
         source_audio=audio["recording_sha256"],
+        source_voice={lang: d["recording_sha256"] for lang, d in red["locales"].items()},
         source_focus=editor["runs"]["focus"]["report_sha256"],
         source_dialogue={lang: d["recording_sha256"] for lang, d in voice["locales"].items()},
         rejected=rejected,
@@ -242,7 +303,7 @@ def run(inputs, target):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    for role in ("focus", "classic", "travel", "mix", "ru", "en"):
+    for role in ("focus", "classic", "travel", "mix", "ru", "en", "red_ru", "red_en"):
         ap.add_argument(role, type=Path)
     args = ap.parse_args()
     with tempfile.TemporaryDirectory(prefix="fault-", dir=ROOT / "scratch") as private:

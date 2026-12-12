@@ -247,22 +247,41 @@ def inventory(path):
         for group in prior.values()
         for sound in group
     }
+    # A path in the registry or an export header alone cannot prove a playable cooked wave.
+    master = json.loads((ROOT / "audio/performance.json").read_bytes())
+    wave_paths = set(prior["voice"]) | {x["package"] for x in master["takes"] if x["kind"] == "SFX"}
+    if len(wave_paths) != 108:
+        raise ValueError("Expected 75 voice recordings and 33 effects")
+    wave_names = {audio_prefix + s.removeprefix("/Game/") + ".uasset": s for s in wave_paths}
+    wave_chunks = {s: {} for s in sorted(wave_paths)}
     entries, packed = [], {}
     with path.open(encoding="utf-8-sig", newline="") as stream:
         for row in csv.DictReader(stream, skipinitialspace=True):
             name = row["Filename"]
             if name.startswith(key):
                 entries.append(row)
+            if name in wave_names and row["ChunkType"] in ("ExportBundleData", "BulkData"):
+                key_type = row["ChunkType"]
+                item = wave_chunks[wave_names[name]]
+                if key_type in item or not row["Hash"] or int(row["CompressedSize"]) <= 0:
+                    raise ValueError(("Invalid audio chunk", name, key_type))
+                item[key_type] = {"sha": row["Hash"], "bytes": int(row["CompressedSize"])}
             if name in expected and row["ChunkType"] == "ExportBundleData":
                 if expected[name] in packed or int(row["Size"]) <= 0 or not row["Hash"]:
                     raise ValueError(("Invalid existing sound", name))
                 packed[expected[name]] = row["Hash"]
+    if any(set(x) != {"ExportBundleData", "BulkData"} for x in wave_chunks.values()):
+        raise ValueError(
+            ("Missing audio export or stream", [s for s, v in wave_chunks.items() if len(v) != 2])
+        )
+    if len({x["BulkData"]["sha"] for x in wave_chunks.values()}) != len(wave_paths):
+        raise ValueError("Duplicate cooked voice or Foley audio")
     if set(packed) != set(expected.values()):
         raise ValueError(("Unpackaged audio", sorted(set(expected.values()) - set(packed))))
     assets = [r["Filename"][len(key) :] for r in entries if r["ChunkType"] == "ExportBundleData"]
     required = {p.relative_to(CONTENT).as_posix() for p in CONTENT.rglob("*.uasset")}
     if (
-        len(assets) != 212
+        len(assets) != 227
         or set(assets) != required
         or any(int(r["Size"]) <= 0 or not r["Hash"] for r in entries)
     ):
@@ -274,6 +293,7 @@ def inventory(path):
         containers="Unmatched-Windows.utoc",
         listing_sha256=sha(path),
         exports=len(assets),
+        soundwaves=wave_chunks,
         outside_hero_folder={k: {s: packed[s] for s in group} for k, group in prior.items()},
         by_directory=dict(sorted(Counter(a.split("/")[0] for a in assets).items())),
         chunks=dict(sorted(Counter(r["ChunkType"] for r in entries).items())),
@@ -282,9 +302,49 @@ def inventory(path):
     )
 
 
+def compare_captures(args, board):
+    """Keep the pre-audio measurements tied to their own build and hashes."""
+    baseline = json.loads((WORK / "pre_performance.json").read_bytes())
+    frames = {}
+    for key, case in board["cases"].items():
+        for name, after in case["images"].items():
+            tag = f"{key}/{name}"
+            before = baseline["frames"][tag]
+            item = {"before": before, "after": after}
+            if args.prior_root is not None:
+                label = "ReducedArc" if key == "reducedarc" else key.title()
+                previous = args.prior_root / (label + "Vo") / name
+                if sha(previous) != before:
+                    raise ValueError("Changed baseline frame: " + tag)
+                with Image.open(previous) as a, Image.open(getattr(args, key) / name) as b:
+                    if a.size != b.size or a.size != (1920, 1080):
+                        raise ValueError("Wrong comparison size")
+                    diff = np.abs(
+                        np.array(a.convert("RGB"), dtype=np.int16)
+                        - np.array(b.convert("RGB"), dtype=np.int16)
+                    )
+                item["mean_absolute_rgb"] = round(float(diff.mean()), 5)
+                item["pixels_above_45"] = int(np.count_nonzero(diff.max(axis=2) > 45))
+            frames[tag] = item
+    if set(frames) != set(baseline["frames"]):
+        raise ValueError("Incomplete comparison with 41d62573c")
+    return dict(
+        build=board["build"],
+        previous=baseline["build"],
+        compared_pixels=args.prior_root is not None,
+        method="Same 25 board views. Preserve both SHA-256 lists. Optional comparison of full RGB frames at 1920x1080, threshold >45 in any channel.",
+        frames=frames,
+    )
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("uat", type=Path)
+    ap.add_argument(
+        "--prior-root",
+        type=Path,
+        help="Optional directory with the original ClassicVo, WolfVo and other 41d62573c runs",
+    )
     for k in CASES:
         ap.add_argument(k, type=Path)
     args = ap.parse_args()
@@ -311,7 +371,7 @@ def main():
         for f in CONTENT.rglob("*")
         if f.suffix in (".uasset", ".umap")
     }
-    if len(files) != 213:
+    if len(files) != 228:
         raise ValueError(len(files))
     checked = {file.name: sha(file) for file in sorted((ROOT / "review").glob("*.png"))}
     if set(checked) != set(ARCHIVE.values()) or checked["contact.png"] == checked["reduced.png"]:
@@ -331,6 +391,10 @@ def main():
         evidence=checked,
         comparisons=visual_effects(args.classic),
         cases=cases,
+    )
+    pair = compare_captures(args, proof)
+    write_text(
+        WORK / "performance_frames.json", json.dumps(pair, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
     write_text((WORK / "board_qa.json"), json.dumps(proof, indent=2) + "\n", encoding="utf-8", newline="\n")
     print("Reviewed", proof["captured"], "packaged captures")

@@ -1,7 +1,7 @@
 {
   "rate_hz": 48000,
   "samples": 512000,
-  "sha256": "9d2891bf5d2fbc969ba72a71721bb7686c14aae727cb9854591b762c325ed757",
+  "sha256": "fc18e6cc8ac90436d76f3f6ec603952be96f532a527c67cc94e579cc636ccbea",
   "chapters": [
     [
       "Idle",
@@ -40,167 +40,250 @@
     ]
   ],
   "frame_count": 256,
-  "lufs_i": -20.0,
-  "true_peak_dbtp": -4.7,
-  "master_gain_db": 0.0,
+  "lufs_i": -20.9,
+  "true_peak_dbtp": -3.0,
+  "master_gain_db": -1.95,
+  "stems": {
+    "VO": "9f5ae6cf696d3e3db49f022349583626b57f6c8d92dc0d16997f0f5795ff84ee",
+    "SFX": "0961ee8cad8264fae6a1f6324a6a25d4f88b59ea970247322c023a35729f9aa2"
+  },
   "events": [
     {
       "clip": "Idle",
-      "frame": 2,
-      "source": "linen",
-      "sample": 4000,
-      "db": -24
+      "frame": 1,
+      "source": "FX-LITTLERED-IDLE_02",
+      "sample": 2000,
+      "bus": "SFX",
+      "db": -1
     },
     {
       "clip": "Idle",
-      "frame": 34,
+      "frame": 43,
       "source": "FX-LITTLERED-BASKET_01",
-      "sample": 68000,
-      "db": -15
+      "sample": 86000,
+      "bus": "SFX",
+      "db": -10
+    },
+    {
+      "clip": "Idle",
+      "frame": 6,
+      "source": "LITTLERED-IDLE-03",
+      "sample": 12000,
+      "samples": 71391,
+      "bus": "VO",
+      "db": 0,
+      "tempo": 1.0,
+      "sha256": "803b5287bc239001ef4b2524e5ad8febca585b7ba57697b65c4924de2b7b75e2"
     },
     {
       "clip": "WalkCycle",
       "frame": 1,
       "source": "linen",
       "sample": 114000,
-      "db": -23
+      "bus": "SFX",
+      "db": -27
     },
     {
       "clip": "WalkCycle",
       "frame": 0,
       "source": "BRD-STEP-LITTLERED_02",
       "sample": 112000,
-      "db": -2
+      "bus": "SFX",
+      "db": 0
     },
     {
       "clip": "WalkCycle",
       "frame": 12,
       "source": "BRD-STEP-LITTLERED_04",
       "sample": 136000,
-      "db": -2
+      "bus": "SFX",
+      "db": 0
     },
     {
       "clip": "WalkCycle",
       "frame": 24,
       "source": "BRD-STEP-LITTLERED_01",
       "sample": 160000,
-      "db": -2
+      "bus": "SFX",
+      "db": 0
     },
     {
       "clip": "WalkCycle",
       "frame": 36,
       "source": "BRD-STEP-LITTLERED_03",
       "sample": 184000,
-      "db": -2
+      "bus": "SFX",
+      "db": 0
+    },
+    {
+      "clip": "WalkCycle",
+      "frame": 5,
+      "source": "LITTLERED-MOVE-03",
+      "sample": 122000,
+      "samples": 71844,
+      "bus": "VO",
+      "db": 0,
+      "tempo": 1.0,
+      "sha256": "03a9fcaf74b4569bc85945271bba44bdb553db8db457fe4a3bc5155f825c082f"
     },
     {
       "clip": "LungeAttack",
       "frame": 0,
-      "source": "CMB-LUNGE-LITTLERED_02",
+      "source": "CMB-LUNGE-LITTLERED_01",
       "sample": 208000,
-      "db": -2
+      "bus": "SFX",
+      "db": -5.5
     },
     {
       "clip": "LungeAttack",
       "frame": 7,
       "source": "CMB-HIT-LITTLERED_02",
       "sample": 222000,
-      "db": -2
+      "bus": "SFX",
+      "db": -5.7
+    },
+    {
+      "clip": "LungeAttack",
+      "frame": 0,
+      "source": "LITTLERED-LUNGE-02",
+      "sample": 208000,
+      "samples": 21135,
+      "bus": "VO",
+      "db": -1,
+      "tempo": 1.0,
+      "sha256": "5f29bc61eee49e9ac56277f583303f3969cf11f156daf8687ce80445f26c46ab"
     },
     {
       "clip": "HitReact",
       "frame": 0,
-      "source": "CMB-HIT-LITTLERED_03",
+      "source": "CMB-REACT-LITTLERED_01",
       "sample": 240000,
-      "db": -4.5
+      "bus": "SFX",
+      "db": -1
     },
     {
       "clip": "HitReact",
-      "frame": 4,
-      "source": "linen",
-      "sample": 248000,
-      "db": -17
+      "frame": 0,
+      "source": "CMB-HIT-LITTLERED_01",
+      "sample": 240000,
+      "bus": "SFX",
+      "db": -9.5
+    },
+    {
+      "clip": "HitReact",
+      "frame": 0,
+      "source": "LITTLERED-HURT-05",
+      "sample": 240000,
+      "samples": 38170,
+      "bus": "VO",
+      "db": -1.5,
+      "tempo": 1.0,
+      "sha256": "0724030ba6f8a8607f0da57e225d34bfa8cbd16fb95db07cd132b91ac41e7275"
     },
     {
       "clip": "DefenseBlock",
       "frame": 0,
       "source": "linen",
       "sample": 280000,
-      "db": -18
+      "bus": "SFX",
+      "db": -23
     },
     {
       "clip": "DefenseBlock",
       "frame": 7,
-      "source": "CMB-BLOCK-LITTLERED_01",
+      "source": "CMB-BLOCK-LITTLERED_02",
       "sample": 294000,
-      "db": -1.5
+      "bus": "SFX",
+      "db": -6.5
+    },
+    {
+      "clip": "DefenseBlock",
+      "frame": 0,
+      "source": "LITTLERED-BLOCK-01",
+      "sample": 280000,
+      "samples": 46504,
+      "bus": "VO",
+      "db": 0,
+      "tempo": 1.16124,
+      "sha256": "71908fd0dd3b365a70e1032c7133c82157319009d96dc913488ec78730c953c1"
     },
     {
       "clip": "DeathSettle",
       "frame": 0,
       "source": "DTH-LITTLERED_01",
       "sample": 328000,
-      "db": -3
+      "bus": "SFX",
+      "db": -6
+    },
+    {
+      "clip": "DeathSettle",
+      "frame": 1,
+      "source": "LITTLERED-DEATH-03",
+      "sample": 330000,
+      "samples": 35211,
+      "bus": "VO",
+      "db": -0.5,
+      "tempo": 1.0,
+      "sha256": "7a6cf12456ee830d19a30fcdc8c044ec8ad6578355a10820fe97dff35837dd85"
     },
     {
       "clip": "DeathSettle",
       "frame": 39,
       "source": "ashes",
       "sample": 406000,
-      "db": -13
+      "bus": "SFX",
+      "db": -12
     },
     {
       "clip": "Victory",
-      "frame": 4,
-      "source": "linen",
-      "sample": 442000,
-      "db": -18
-    },
-    {
-      "clip": "Victory",
-      "frame": 9,
-      "source": "FX-LITTLERED-BASKET_02",
-      "sample": 452000,
+      "frame": 1,
+      "source": "FX-LITTLERED-VICTORY_01",
+      "sample": 436000,
+      "bus": "SFX",
       "db": -6.5
     },
     {
       "clip": "Victory",
-      "frame": 22,
-      "source": "relief",
-      "sample": 478000,
-      "db": -10
+      "frame": 0,
+      "source": "LITTLERED-VICTORY-03",
+      "sample": 434000,
+      "samples": 77424,
+      "bus": "VO",
+      "db": 0,
+      "tempo": 1.14924,
+      "sha256": "226ffba9228381462b6ec60b204b2180eb902d971f6d8ce0bc2dc7e20d35c3da"
     }
   ],
-  "aac_decoded_lufs_i": -20.0,
-  "aac_decoded_peak_dbtp": -4.7,
+  "aac_decoded_lufs_i": -20.9,
+  "aac_decoded_peak_dbtp": -3.1,
   "chapter_audio": {
     "Idle": {
       "lag_samples": 0,
-      "correlation": 0.99985
+      "correlation": 0.9998
     },
     "WalkCycle": {
       "lag_samples": 0,
-      "correlation": 0.99997
+      "correlation": 0.99998
     },
     "LungeAttack": {
       "lag_samples": 0,
-      "correlation": 0.99996
+      "correlation": 0.99997
     },
     "HitReact": {
       "lag_samples": 0,
-      "correlation": 0.99983
+      "correlation": 0.99996
     },
     "DefenseBlock": {
       "lag_samples": 0,
-      "correlation": 0.99711
+      "correlation": 0.99998
     },
     "DeathSettle": {
       "lag_samples": 0,
-      "correlation": 0.99991
+      "correlation": 0.99994
     },
     "Victory": {
       "lag_samples": 0,
-      "correlation": 0.99997
+      "correlation": 0.99999
     }
   },
   "chapter_video": {
@@ -392,7 +475,7 @@
     }
   },
   "source_sha256": "0660b43cd0bfd51fcacd50c996585be711f9ffa1564001a7d54ea14464cf97df",
-  "mp4_sha256": "9c0ee8ad4307bddd28417be2b94e76302d36d42f183ec43bbdf8264784097dcf",
+  "mp4_sha256": "882876237809b9809464dbe65377366ee1da14a42303d5b083664976092908ea",
   "contact_frame": 111,
   "status": "PASS"
 }

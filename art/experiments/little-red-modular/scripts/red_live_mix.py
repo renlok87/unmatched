@@ -1,4 +1,4 @@
-"""Verify actual UE board mixer output against all eighteen Little Red sources."""
+"""Verify actual UE board mixer output against all 33 Little Red effects."""
 
 from red_output import write_text
 import argparse
@@ -68,16 +68,17 @@ def check(folder):
         if "due" in tokens and abs(int(tokens["due"]) - int(tokens["t"])) > 50:
             raise ValueError("Late or early dispatch: " + line)
         routed.append(tokens)
-    if len(routed) != 18 or [r.get("edge") for r in routed[:5]] != ["1/1"] * 4 + ["snap"]:
+    if len(routed) != 33 or [r.get("edge") for r in routed[:5]] != ["1/1"] * 4 + ["snap"]:
         raise ValueError(("Missing or repeated events", routed))
     triggers = ["CUE-007"] * 5 + ["lunge"] * 3 + ["CUE-011"] * 5 + ["CUE-013"] * 2 + ["CUE-014"] * 3
+    triggers += ["idle"] * 2 + ["reaction"] * 3 + ["result"] * 4 + ["card"] * 4 + ["CUE-006"] * 2
     if [r.get("id", r.get("tag")) for r in routed] != triggers:
         raise ValueError("Wrong trigger for a personal bank")
     if any(r.get("subject") != "f-1-hero" or "due" not in r for r in routed[:5]):
         raise ValueError("Wrong step owner or missing edge time")
     if any(r.get("subject") != "f-0-hero" for r in routed[8:11]):
         raise ValueError("Damage did not target the opponent")
-    if any(r.get("subject") != "f-1-hero" for r in routed[11:]):
+    if any(r.get("subject") != "f-1-hero" for r in routed[11:18]):
         raise ValueError("Wrong defender, death or basket sound owner")
     dissolve = [
         dict(re.findall(r"(\w+)=([^ ]+)", line))
@@ -163,9 +164,10 @@ def check(folder):
             raise ValueError(("Unexpected attenuation", hit))
         hit["dispatch_delta_ms"] = int(event["t"]) - int(event.get("due", event["t"]))
     offsets = np.array([h["seconds"] - h["command_seconds"] for h in hits])
-    if not (len(hits) == 18 and -60 < intensity < 0 and peak < 0):
+    if not (len(hits) == 33 and -60 < intensity < 0 and peak < 0):
         raise ValueError((len(hits), intensity, peak))
     export = ROOT / "export/little_red_live_foley.wav"
+    export.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(capture, export)
     if digest(export) != digest(capture):
         raise ValueError("Incomplete capture copy")
@@ -173,7 +175,7 @@ def check(folder):
         "build": json.loads((folder / "staged.json").read_bytes()) if packaged else None,
         "status": "PASS",
         "test": tests[0]["fullTestPath"],
-        "method": "Isolated game. Board steps, individual combat stage events, death and public basket changes through the game mode. Main submix before speaker mute.",
+        "method": "Isolated game. Board steps, individual combat stage events, death, basket changes, cloth reaction, delayed result, card accents and scheme through the game mode. Card accents are isolated from the slam. Main submix before speaker mute.",
         "routed_hero_sounds": len(routed),
         "additional_dissolve_events": len(dissolve),
         "dissolve_routes": [r["sound"] for r in dissolve],

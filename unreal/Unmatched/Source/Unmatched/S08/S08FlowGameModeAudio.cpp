@@ -199,16 +199,16 @@ const FSignatureCard* FindSignature(const FString& CardName, const FString& Figh
       {TEXT("Epic Poem"), TEXT("BEOWULF"), TEXT("CARD-HEIRLOOM"), TEXT(""), true},
       {TEXT("The Equal of Grendel"), TEXT("BEOWULF"), TEXT("CARD-GRENDEL"), TEXT(""), true},
       {TEXT("Golden Drinking Horn"), TEXT("BEOWULF"), TEXT("CARD-GRENDEL"), TEXT(""), true},
-      {TEXT("What's That In My Basket?"), TEXT("LITTLERED"), TEXT("CARD-BASKET"), TEXT(""), true, nullptr, true},
-      {TEXT("Into the Woods"), TEXT("LITTLERED"), TEXT("CARD-BASKET"), TEXT(""), true, nullptr, true},
-      {TEXT("Never Leave the Path"), TEXT("LITTLERED"), TEXT("CARD-BASKET"), TEXT(""), true, nullptr, true},
-      {TEXT("What Big Eyes You Have"), TEXT("LITTLERED"), TEXT("CARD-EYES"), TEXT(""), true, nullptr, true},
-      {TEXT("What Big Ears You Have"), TEXT("LITTLERED"), TEXT("CARD-EYES"), TEXT(""), true, nullptr, true},
+      {TEXT("What's That In My Basket?"), TEXT("LITTLERED"), TEXT("CARD-BASKET"), TEXT("FX-LITTLERED-CARD-BASKET"), true, nullptr, true},
+      {TEXT("Into the Woods"), TEXT("LITTLERED"), TEXT("CARD-BASKET"), TEXT("FX-LITTLERED-CARD-BASKET"), true, nullptr, true},
+      {TEXT("Never Leave the Path"), TEXT("LITTLERED"), TEXT("CARD-BASKET"), TEXT("FX-LITTLERED-CARD-BASKET"), true, nullptr, true},
+      {TEXT("What Big Eyes You Have"), TEXT("LITTLERED"), TEXT("CARD-EYES"), TEXT("FX-LITTLERED-CARD-EYES"), true, nullptr, true},
+      {TEXT("What Big Ears You Have"), TEXT("LITTLERED"), TEXT("CARD-EYES"), TEXT("FX-LITTLERED-CARD-EYES"), true, nullptr, true},
       // Schemes are looked up by the owner hero. Combat cards use the revealed fighter.
       {TEXT("A Grimm Tale"), TEXT("HUNTSMAN"), TEXT("CARD-TALE"), TEXT(""), true, TEXT("LITTLERED"), true},
       {TEXT("Long Have I Sought You"), TEXT("HUNTSMAN"), TEXT("CARD-TRAIL"), TEXT(""), true, nullptr, true},
       {TEXT("The Wolf's Skin"), TEXT("HUNTSMAN"), TEXT("CARD-PELT"), TEXT(""), true, nullptr, true},
-      {TEXT("The Wolf's Skin"), TEXT("LITTLERED"), TEXT("CARD-EYES"), TEXT(""), true, nullptr, true},
+      {TEXT("The Wolf's Skin"), TEXT("LITTLERED"), TEXT("CARD-EYES"), TEXT("FX-LITTLERED-CARD-EYES"), true, nullptr, true},
       {TEXT("A Hunter's Eye"), TEXT("ROBINHOOD"), TEXT("CARD-HUNTER"), TEXT(""), true},
       {TEXT("Piercing Shot"), TEXT("ROBINHOOD"), TEXT("CARD-HUNTER"), TEXT(""), true},
       {TEXT("Disarming Shot"), TEXT("ROBINHOOD"), TEXT("CARD-HUNTER"), TEXT(""), true},
@@ -270,6 +270,25 @@ const FSignatureCard* FindSignature(const FString& CardName, const FString& Figh
 }  // namespace
 
 #if WITH_AUTOMATION_TESTS
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08LittleRedCardAudioTest, "Unmatched.S08.Audio.LittleRedCards",
+                                 EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FS08LittleRedCardAudioTest::RunTest(const FString&) {
+  for (const FString& Card : TArray<FString>{TEXT("What's That In My Basket?"), TEXT("Into the Woods"),
+      TEXT("Never Leave the Path"), TEXT("What Big Eyes You Have"), TEXT("What Big Ears You Have"), TEXT("The Wolf's Skin")}) {
+    const FSignatureCard* S = FindSignature(Card, TEXT("LITTLERED"));
+    if (!TestNotNull(Card, S)) return false;
+    const FString Fx = FString(TEXT("FX-LITTLERED-")) + S->Event;
+    TestEqual(Card + TEXT(" sound and VO event"), FString(S->Fx), Fx);
+    TestTrue(Card + TEXT(" registered"), S08AudioBank::Find(Fx) != nullptr &&
+             S08AudioCues::HasVoBankAsset(TEXT("LITTLERED"), S->Event));
+    TestNull(Card + TEXT(" other roster"), FindSignature(Card, TEXT("ARTHUR")));
+  }
+  TestNull(TEXT("unknown face-down card"), FindSignature(TEXT(""), TEXT("LITTLERED")));
+  const FSignatureCard* Partner = FindSignature(TEXT("The Wolf's Skin"), TEXT("HUNTSMAN"));
+  TestTrue(TEXT("partner keeps his own cue"), Partner && !*Partner->Fx && FString(Partner->Speaker) == TEXT("HUNTSMAN"));
+  return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08HuntsmanCardVoTest, "Unmatched.S08.Audio.HuntsmanCards",
                                  EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
 bool FS08HuntsmanCardVoTest::RunTest(const FString&) {
@@ -461,7 +480,7 @@ void AS08FlowGameMode::TickAudioRuntime() {
     A.bIdleOffered = true;
     ++A.AudioIdleCount;
     const FString ActiveKey = HeroKeyOfOwner(ViewerIdNow());
-    OfferTeamVoLine(TEXT("IDLE"), ActiveKey.IsEmpty() ? A.AudioOwnHeroKey : ActiveKey, ViewerIdNow());
+    AudioOnIdle(ActiveKey.IsEmpty() ? A.AudioOwnHeroKey : ActiveKey);
   }
   WriteCueLines(Lines);
 }
@@ -473,6 +492,8 @@ void AS08FlowGameMode::OfferVoLine(const FString& Event, const FString& SpeakerK
   if (!AudioDirector || SpeakerKey.IsEmpty() || bBench) return;
   US08AudioDirectorComponent& A = *AudioDirector;
   if (!S08AudioCues::HasVoBankAsset(SpeakerKey, Event, HarpyIndex)) return;
+  if (SpeakerKey == TEXT("LITTLERED") && A.DelayedSounds.ContainsByPredicate(IsHuntsmanReply) &&
+      (Event == TEXT("MOVE") || Event == TEXT("BLOCK") || Event == TEXT("LUNGE") || Event == TEXT("IMPACT"))) return;
   FS08VoOffer Offer;
   Offer.Event = Event;
   Offer.Speaker = SpeakerKey;
@@ -829,7 +850,9 @@ void AS08FlowGameMode::AudioOnCombatEvent(const FS09CombatStageEvent& Event) {
         const FString DefenderKey = AudioKeyOf(In.TargetId);
         if (const FSignatureCard* S = FindSignature(R.Defense.Name, DefenderKey)) {
           if (*S->Speaker) OfferVoLine(S->Event, S08AudioBank::IsWaywardSister(DefenderKey) ? DefenderKey : S->Speaker);
-          if (FCString::Strcmp(S->Fx, TEXT("FX-HISS")) == 0) PlayBankSfx(TEXT("FX-HISS"), TEXT("SFX"), TEXT("card"));
+          if (FCString::Strcmp(S->Fx, TEXT("FX-HISS")) == 0 || FString(S->Fx).StartsWith(TEXT("FX-LITTLERED-CARD-"))) {
+            PlayBankSfx(S->Fx, TEXT("SFX"), TEXT("card"));
+          }
         }
       }
       const auto PresentAura = [this](int32 Bonus, const FString& FighterId) {
@@ -856,8 +879,9 @@ void AS08FlowGameMode::AudioOnCombatEvent(const FS09CombatStageEvent& Event) {
     }
     case ES09CombatEvent::Lunge: {
       if (Stage.LungePlayRate() <= 0.0f) break;  // speed "none": no lunge, no whoosh (02 §5.6)
-      PlayBankSfx(S08AudioBank::FighterBank(S08AudioBank::EFighterSound::Lunge, AudioKeyOf(In.AttackerId)),
-                  TEXT("SFX"), TEXT("lunge"));
+      const FString Key = AudioKeyOf(In.AttackerId);
+      PlayBankSfx(S08AudioBank::FighterBank(S08AudioBank::EFighterSound::Lunge, Key), TEXT("SFX"), TEXT("lunge"));
+      if (Key == TEXT("LITTLERED")) OfferVoLine(TEXT("LUNGE"), Key);
       break;
     }
     case ES09CombatEvent::Block: {
@@ -873,6 +897,9 @@ void AS08FlowGameMode::AudioOnCombatEvent(const FS09CombatStageEvent& Event) {
       Hit.BankId = bIllusion ? FString(TEXT("CMB-BLOCK-ILLUSION"))
                              : S08AudioBank::FighterBank(S08AudioBank::EFighterSound::Block, AudioKeyOf(In.TargetId));
       PlayCueSound(Hit);
+      if (!bIllusion && AudioKeyOf(In.TargetId) == TEXT("LITTLERED")) {
+        OfferVoLine(TEXT("BLOCK"), TEXT("LITTLERED"));
+      }
       break;
     }
     case ES09CombatEvent::End: {
@@ -949,6 +976,13 @@ void AS08FlowGameMode::AudioOnHit(const FString& FighterId, int32 Seq, int64 Due
       }
     }
   }
+  // The defender keeps the first opportunity to speak. Never mask the lethal cue.
+  if (!bLethal && !(bStaged && In.bLethal) && Damage > 0) {
+    if (Key == TEXT("LITTLERED")) PlayBankSfx(TEXT("CMB-REACT-LITTLERED"), TEXT("SFX"), TEXT("reaction"));
+    if (bStaged && AudioKeyOf(In.AttackerId) == TEXT("LITTLERED")) {
+      OfferVoLine(TEXT("IMPACT"), TEXT("LITTLERED"));
+    }
+  }
   if (Target) A.AudioLastHp.Add(FighterId, Target->Health);
 }
 
@@ -1006,8 +1040,9 @@ void AS08FlowGameMode::AudioOnCardSlot(const FS09SlotCard& Card) {
     return;
   }
   // a scheme (CUE-006): the seal and page for everyone; the signature effect and line (Prophecy: the owner only)
-  PlayCueBank(TEXT("CUE-006"), Card.OwnerId, Seq, TEXT("CRD-SCHEME"));
   const FString HeroKey = HeroKeyOfOwner(Card.OwnerId);
+  PlayCueBank(TEXT("CUE-006"), Card.OwnerId, Seq,
+              HeroKey == TEXT("LITTLERED") ? TEXT("FX-LITTLERED-SCHEME") : TEXT("CRD-SCHEME"));
   if (HeroKey == TEXT("LOKI") && Card.Card.Name.StartsWith(TEXT("Trick:"), ESearchCase::IgnoreCase)) {
     OfferVoLine(TEXT("ABILITY"), HeroKey);
     return;
@@ -1058,11 +1093,22 @@ FString AS08FlowGameMode::AudioOnResult() {
   A.Ambience.Stop();
   if (Outcome == ES08MatchOutcome::Win || Outcome == ES08MatchOutcome::Lose) {
     const FString ActiveKey = HeroKeyOfOwner(ViewerIdNow());
-    DelaySoundVo(Outcome == ES08MatchOutcome::Win ? TEXT("VICTORY") : TEXT("DEFEAT"),
-                 ActiveKey.IsEmpty() ? A.AudioOwnHeroKey : ActiveKey, 3900, false, ViewerIdNow());
+    QueueResultAudio(ActiveKey.IsEmpty() ? A.AudioOwnHeroKey : ActiveKey, Outcome == ES08MatchOutcome::Win);
   }
   if (A.bAudioRecording) A.AudioRecordStopMs = NowMs() + 8000;  // the sting, the theme and the last line are in
   return Sting;
+}
+
+void AS08FlowGameMode::AudioOnIdle(const FString& Speaker) {
+  if (Speaker == TEXT("LITTLERED")) PlayBankSfx(TEXT("FX-LITTLERED-IDLE"), TEXT("SFX"), TEXT("idle"));
+  OfferTeamVoLine(TEXT("IDLE"), Speaker, ViewerIdNow());
+}
+
+void AS08FlowGameMode::QueueResultAudio(const FString& Speaker, bool bWin) {
+  if (Speaker == TEXT("LITTLERED")) {
+    DelaySound(3200, bWin ? TEXT("FX-LITTLERED-VICTORY") : TEXT("FX-LITTLERED-DEFEAT"), TEXT("SFX"), TEXT("result"));
+  }
+  DelaySoundVo(bWin ? TEXT("VICTORY") : TEXT("DEFEAT"), Speaker, 3900, false, ViewerIdNow());
 }
 
 void AS08FlowGameMode::NoteAudioInput() {

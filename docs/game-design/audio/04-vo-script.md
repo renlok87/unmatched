@@ -1385,7 +1385,7 @@ Make a dry voice-over pickup reel. Match the actor from the previous full reel i
 | BEOWULF-HURT-BIG-02 | — | — | [effort] |
 | BEOWULF-DEATH-01 | — | — | [death effort] |
 
-## 35. Little Red — 42 записей (ElevenLabs `eleven_v4`)
+## 35. Little Red — 75 записей (ElevenLabs `eleven_v4`)
 
 | ID | EN (текст озвучки) | RU (субтитр) | Направление |
 |---|---|---|---|
@@ -1431,6 +1431,39 @@ Make a dry voice-over pickup reel. Match the actor from the previous full reel i
 | LITTLERED-HURT-03 | — | — | [effort] |
 | LITTLERED-HURT-BIG-02 | — | — | [effort] |
 | LITTLERED-DEATH-01 | — | — | [death effort] |
+| LITTLERED-IDLE-03 | Hear that twig snap? | Слышишь, ветка хрустнула? | [hushed, listening] |
+| LITTLERED-IDLE-04 | Even the birds went quiet. | Даже птицы притихли. | [low, uneasy] |
+| LITTLERED-MOVE-01 | This way. | Сюда. | [quiet, decisive] |
+| LITTLERED-MOVE-02 | Over the roots. | Шагай через корни. | [quick, alert] |
+| LITTLERED-MOVE-03 | I know a shortcut. | Я знаю короткий путь. | [confident, playful] |
+| LITTLERED-LUNGE-01 | Now! | Сейчас! | [sharp, forceful] |
+| LITTLERED-LUNGE-02 | — | — | [quick burst of effort] |
+| LITTLERED-IMPACT-01 | Right on the mark. | Точно в цель. | [triumphant] |
+| LITTLERED-IMPACT-02 | That one landed! | Вот это удар! | [triumphant] |
+| LITTLERED-BLOCK-01 | Missed me! | Мимо! | [taunting] |
+| LITTLERED-BLOCK-02 | Too late! | Поздно! | [confident, breathless] |
+| LITTLERED-HURT-04 | Just a scratch. | Всего лишь царапина. | [through gritted teeth] |
+| LITTLERED-HURT-05 | — | — | [quick pained gasp] |
+| LITTLERED-HURT-BIG-03 | I can still stand. | Я ещё на ногах. | [strained, breathless] |
+| LITTLERED-DEATH-02 | — | — | [single short sharp cry of pain] |
+| LITTLERED-DEATH-03 | — | — | [one strained falling cry] |
+| LITTLERED-VICTORY-03 | Grandmother, I'm home! | Бабушка, я дома! | [relieved, calls out] |
+| LITTLERED-VICTORY-04 | The path is safe again. | Тропа снова безопасна. | [warm, relieved] |
+| LITTLERED-DEFEAT-03 | I lost the trail. | Я сбилась с пути. | [tired, disappointed] |
+| LITTLERED-ABILITY-03 | A new mark. | Новый знак. | [curious] |
+| LITTLERED-ABILITY-04 | Let's see what's inside. | Заглянем внутрь. | [playful, secretive] |
+| LITTLERED-CARD-BASKET-03 | A little surprise! | Небольшой сюрприз! | [amused] |
+| LITTLERED-CARD-EYES-03 | I see you now. | Теперь я тебя вижу. | [low, certain] |
+| LITTLERED-SCHEME-03 | Leave it to me. | Предоставь это мне. | [conspiratorial] |
+| LITTLERED-ATTACK-06 | Out of my way! | С дороги! | [shouts] |
+| LITTLERED-DEFEND-03 | Not this time! | В этот раз не выйдет! | [firm, defiant] |
+| LITTLERED-TURN-START-04 | My turn to lead. | Теперь я веду. | [assured] |
+| LITTLERED-MATCH-START-04 | Stay close, it's getting dark. | Держись рядом, уже темнеет. | [low, watchful] |
+| LITTLERED-SELECT-03 | Follow me into the woods. | За мной, в лес. | [bright, inviting] |
+| LITTLERED-MATCHUP-BEOWULF-03 | Lost in the woods, Beowulf? | Заблудился в лесу, Беовульф? | [teasing] |
+| LITTLERED-LOW-HP-03 | Nearly home. Keep going. | Почти дома. Держись. | [breathless, determined] |
+| LITTLERED-ALLY-DOWN-03 | Huntsman! Can you hear me? | Охотник! Ты меня слышишь? | [startled, worried] |
+| LITTLERED-ENEMY-DOWN-02 | One less shadow. | Одной тенью меньше. | [low, steady] |
 
 ## 36. Robin Hood — 42 записей (ElevenLabs `eleven_v4`)
 

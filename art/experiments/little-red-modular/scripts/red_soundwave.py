@@ -12,6 +12,7 @@ from red_design import ROOT, UE
 DEST = UE + "/Audio"
 SRC = ROOT / "export/audio"
 BANK = ROOT.parents[2] / "unreal/Unmatched/Source/Unmatched/S08/S08AudioBankData.inl"
+VOICE_DEST = "/Game/Audio/VO/LittleRed"
 COUNTS = {
     "BRD-STEP-LITTLERED": 5,
     "CMB-LUNGE-LITTLERED": 3,
@@ -19,12 +20,22 @@ COUNTS = {
     "CMB-BLOCK-LITTLERED": 2,
     "DTH-LITTLERED": 2,
     "FX-LITTLERED-BASKET": 3,
+    "FX-LITTLERED-IDLE": 2,
+    "CMB-REACT-LITTLERED": 3,
+    "FX-LITTLERED-VICTORY": 2,
+    "FX-LITTLERED-DEFEAT": 2,
+    "FX-LITTLERED-CARD-BASKET": 2,
+    "FX-LITTLERED-CARD-EYES": 2,
+    "FX-LITTLERED-SCHEME": 2,
 }
+SFX_COUNT = sum(COUNTS.values())
+NEW_VO_COUNT = 33
+VOICE_COUNT = 42 + NEW_VO_COUNT
 
 
 def packet():
     report = json.loads((ROOT / "work/foley.json").read_bytes())
-    if report["ue_dest"] != DEST or report["external_samples"] or report["rate_hz"] != 48000:
+    if report["ue_dest"] != DEST or report["external_samples"] != SFX_COUNT or report["rate_hz"] != 48000:
         raise ValueError("Incorrect Foley source")
     bank = (BANK.parent / "S08LittleRedAudioBankData.inl").read_text(encoding="utf-8")
     includes = (BANK.parent / "S08AudioBank.cpp").read_text(encoding="utf-8")
@@ -46,9 +57,28 @@ def packet():
         token = f'S08_AUDIO_BANK(TEXT("{key}"), TEXT("{"|".join(paths)}"))'
         if bank.count(token) != 1 or bank.count(f'S08_AUDIO_BANK(TEXT("{key}"),') != 1:
             raise ValueError(f"Missing or conflicting registered bank: {key}")
-    if len(rows) != 18 or len({m["sha256"] for _, m in rows.values()}) != 18:
+    manifest = json.loads((ROOT / "audio/performance.json").read_bytes())
+    for item in manifest["takes"]:
+        if item["kind"] != "VO":
+            continue
+        name = item["name"]
+        if (
+            not re.fullmatch(r"SW_VO_LITTLERED_[A-Z0-9_]+_[0-9]{2}", name)
+            or item["package"] != f"{VOICE_DEST}/{name}"
+        ):
+            raise ValueError("Voice outside the Little Red cast: " + name)
+        file = ROOT / "audio/VO" / (name + ".wav")
+        if hashlib.sha256(file.read_bytes()).hexdigest() != item["sha256"]:
+            raise ValueError("Changed voice master: " + name)
+        rows[name] = (file, item)
+    if len(rows) != SFX_COUNT + NEW_VO_COUNT or len({m["sha256"] for _, m in rows.values()}) != len(rows):
         raise ValueError("Missing or duplicate wave")
     return rows
+
+
+def sound_path(name):
+    root = VOICE_DEST if name.startswith("SW_VO_LITTLERED_") else DEST
+    return f"{root}/{name}"
 
 
 def unpack(p):
@@ -64,17 +94,20 @@ def import_sounds():
     rows = packet()
     tasks = []
     for name, (path, meta) in rows.items():
-        target = f"{DEST}/{name}"
+        target = sound_path(name)
         if u.EditorAssetLibrary.does_asset_exist(target):
             old = u.load_asset(target)
             if not isinstance(old, u.SoundWave):
                 raise ValueError(target)
-            if u.EditorAssetLibrary.get_metadata_tag(old, "LittleRedSourceSHA256") == meta["sha256"]:
+            tag = u.EditorAssetLibrary.get_metadata_tag(old, "LittleRedSourceSHA256")
+            if tag == meta["sha256"]:
                 continue
+            if not tag:
+                raise ValueError("Refusing to replace an unowned SoundWave: " + target)
         t = u.AssetImportTask()
         for k, v in dict(
             filename=str(path),
-            destination_path=DEST,
+            destination_path=target.rsplit("/", 1)[0],
             destination_name=name,
             automated=True,
             replace_existing=True,
@@ -86,7 +119,7 @@ def import_sounds():
         u.AssetToolsHelpers.get_asset_tools().import_asset_tasks(tasks)
         for t in tasks:
             name = t.get_editor_property("destination_name")
-            sound = u.load_asset(f"{DEST}/{name}")
+            sound = u.load_asset(sound_path(name))
             if not isinstance(sound, u.SoundWave) or sound not in t.get_objects():
                 raise ValueError("Import failed: " + name)
             sound.set_editor_property("looping", False)
@@ -101,7 +134,7 @@ def check_sounds():
     verified = {}
     quantization = {}
     for name, (path, meta) in rows.items():
-        wave_asset = u.load_asset(f"{DEST}/{name}")
+        wave_asset = u.load_asset(sound_path(name))
         if not isinstance(wave_asset, u.SoundWave) or wave_asset.get_editor_property("looping"):
             raise ValueError("Invalid one-shot: " + name)
         duration = float(wave_asset.get_editor_property("duration"))
@@ -148,8 +181,8 @@ def check_sounds():
     for key, paths in re.findall(r'S08_AUDIO_BANK\(TEXT\("([^"]+)"\), TEXT\("([^"]+)"\)\)', table):
         if key.startswith("VO-LITTLERED-"):
             voices.update(paths.split("|"))
-    if len(voices) != 42:
-        raise ValueError(f"Expected 42 Little Red lines, found {len(voices)}")
+    if len(voices) != VOICE_COUNT:
+        raise ValueError(f"Expected {VOICE_COUNT} Little Red lines, found {len(voices)}")
     table = (BANK.parent / "S08StageMagicAudioBankData.inl").read_text(encoding="utf-8")
     stings = {
         path
@@ -163,7 +196,8 @@ def check_sounds():
         if not isinstance(asset, u.SoundWave) or not asset.get_editor_property("duration") > 0:
             raise ValueError(path)
     return {
-        "wave_count": len(verified),
+        "wave_count": SFX_COUNT,
+        "new_voice_count": NEW_VO_COUNT,
         "bank_count": len(COUNTS),
         "roundtrip_pcm_sha256": verified,
         "quantization": quantization,

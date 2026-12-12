@@ -271,6 +271,7 @@ public:
 private:
 #if WITH_AUTOMATION_TESTS && !UE_BUILD_SHIPPING
   friend class FS08LittleRedMixTest;
+  friend class FS08LittleRedVoiceTest;
 #endif
   void BuildUi();
   void RefreshUi();
@@ -647,6 +648,8 @@ private:
   void AudioOnDeath(const FString& FighterId, bool bHero, int32 Seq, int32 DissolveAtMs);
   void AudioOnCardSlot(const FS09SlotCard& Card);
   void AudioOnTurn(bool bOwnTurn);
+  void AudioOnIdle(const FString& Speaker);
+  void QueueResultAudio(const FString& Speaker, bool bWin);
   /** CUE-016: the director picks the sting of the own hero and outcome; returns its bank id. */
   FString AudioOnResult();
   void NoteAudioInput();

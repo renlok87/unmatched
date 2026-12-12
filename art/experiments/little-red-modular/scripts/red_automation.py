@@ -20,6 +20,7 @@ from red_design import MESH, SKINS  # noqa: E402
 
 TESTS = {
     "Unmatched.S08.Audio.LittleRed",
+    "Unmatched.S08.Audio.LittleRedCards",
     "Unmatched.S08.Modular.LittleRed",
 }
 MODULE = "Unmatched.S08.Modular.LittleRed"
@@ -145,7 +146,7 @@ def existing_sounds():
         ),
         "shared_dissolve": sorted(set(banks["DTH-DISSOLVE"])),
     }
-    if {k: len(v) for k, v in groups.items()} != {"voice": 42, "stings": 4, "shared_dissolve": 2}:
+    if {k: len(v) for k, v in groups.items()} != {"voice": 75, "stings": 4, "shared_dissolve": 2}:
         raise ValueError("Missing voice, result/selection sting or dissolve take")
     return groups
 
@@ -161,7 +162,7 @@ def sound_registry():
     expected = {
         k: [manifest["ue_dest"] + "/" + take["name"] for take in v] for k, v in manifest["banks"].items()
     }
-    if local != expected or len(local) != 6 or sum(map(len, local.values())) != 18:
+    if local != expected or len(local) != 13 or sum(map(len, local.values())) != 33:
         raise ValueError("Incorrect Foley sample table")
     txt = "\n".join(p.read_text(encoding="utf-8-sig") for p in all_files)
     ids = [m[1] for m in registry.BANK_RE.finditer(txt)]

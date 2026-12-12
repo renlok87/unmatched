@@ -26,6 +26,11 @@ FS08VoDirector::FRule FS08VoDirector::RuleFor(const FString& Speaker, const FStr
   else if (Event.StartsWith(TEXT("MATCHUP-"))) Set(1.0f, 0, 2);
   else if (Speaker == TEXT("HUNTSMAN") && Event == TEXT("REPLY")) Set(0.6f, 15000, 4);
   else if (Event == TEXT("TURN-START")) Set(0.25f, 0, 4);
+  // Short reactions have their own bags. An existing combat line or a pending reply takes precedence.
+  else if (Speaker == TEXT("LITTLERED") && Event == TEXT("MOVE")) Set(0.32f, 18000, 5);
+  else if (Speaker == TEXT("LITTLERED") && Event == TEXT("LUNGE")) Set(0.40f, 13000, 4, false, true);
+  else if (Speaker == TEXT("LITTLERED") && Event == TEXT("BLOCK")) Set(0.55f, 12000, 4, false, true);
+  else if (Speaker == TEXT("LITTLERED") && Event == TEXT("IMPACT")) Set(0.35f, 18000, 4, false, true);
   else if (Event == TEXT("ATTACK")) Set(0.5f, 15000, 3, false, true);
   else if (Event == TEXT("DEFEND")) Set(0.3f, 15000, 4, false, true);
   else if (Event == TEXT("HURT")) Set(0.6f, 6000, 3, false, true);

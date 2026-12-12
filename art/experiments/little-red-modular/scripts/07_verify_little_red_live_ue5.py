@@ -497,7 +497,7 @@ def check_dependencies():
         for item in deps:
             dep = str(item)
             assert not dep.startswith("/Game/") or dep.startswith(UE + "/"), (obj, dep)
-    assert len(names) == 213 and sum("/Audio/" in p for p in names) == 18, len(names)
+    assert len(names) == 228 and sum("/Audio/" in p for p in names) == 33, len(names)
     return len(names)
 
 

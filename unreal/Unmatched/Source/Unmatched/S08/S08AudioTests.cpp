@@ -221,7 +221,7 @@ bool FS08AudioBankTest::RunTest(const FString&) {
   TestEqual("five step variants", S08AudioBank::Find(TEXT("BRD-STEP")) ? S08AudioBank::Find(TEXT("BRD-STEP"))->Num() : 0,
             5);
   const TArray<FS08VoLine>& VoiceLines = S08AudioBank::VoLines();
-  TestEqual("1553 registered VO lines", VoiceLines.Num(), 1553);
+  TestEqual("1586 registered VO lines", VoiceLines.Num(), 1586);
   struct FVoiceCounts {
     const TCHAR* Key;
     int32 Lines;
@@ -240,7 +240,7 @@ bool FS08AudioBankTest::RunTest(const FString&) {
       {TEXT("DRJEKYLL"), 23, 2}, {TEXT("MRHYDE"), 19, 2},
       {TEXT("YENNENGA"), 42, 4}, {TEXT("BLOODYMARY"), 42, 4},
       {TEXT("ACHILLES"), 42, 4}, {TEXT("BEOWULF"), 42, 4},
-      {TEXT("LITTLERED"), 42, 4}, {TEXT("HUNTSMAN"), 24, 6}, {TEXT("ROBINHOOD"), 42, 4},
+      {TEXT("LITTLERED"), 75, 8}, {TEXT("HUNTSMAN"), 24, 6}, {TEXT("ROBINHOOD"), 42, 4},
       {TEXT("BRUCELEE"), 42, 4}, {TEXT("MUHAMMADALI"), 42, 4},
       {TEXT("SHERLOCKHOLMES"), 42, 4}, {TEXT("SINBAD"), 42, 4},
       {TEXT("ALICE"), 42, 4}, {TEXT("BIGFOOT"), 42, 4},
@@ -802,6 +802,13 @@ bool FS08LittleRedAudioTest::RunTest(const FString&) {
       {FighterBank(EFighterSound::Block, Key), TEXT("CMB-BLOCK-LITTLERED"), 2, .482f, TEXT("CUE-011"), ES08SoundPoint::Hit},
       {FighterBank(EFighterSound::Death, Key), TEXT("DTH-LITTLERED"), 2, 1.286f, TEXT("CUE-013"), ES08SoundPoint::Cue},
       {TEXT("FX-LITTLERED-BASKET"), TEXT("FX-LITTLERED-BASKET"), 3, .459f, TEXT("CUE-014"), ES08SoundPoint::Cue},
+      {TEXT("FX-LITTLERED-IDLE"), TEXT("FX-LITTLERED-IDLE"), 2, .96f, nullptr, ES08SoundPoint::Cue},
+      {TEXT("CMB-REACT-LITTLERED"), TEXT("CMB-REACT-LITTLERED"), 3, .404f, nullptr, ES08SoundPoint::Cue},
+      {TEXT("FX-LITTLERED-VICTORY"), TEXT("FX-LITTLERED-VICTORY"), 2, 1.24f, nullptr, ES08SoundPoint::Cue},
+      {TEXT("FX-LITTLERED-DEFEAT"), TEXT("FX-LITTLERED-DEFEAT"), 2, 1.10f, nullptr, ES08SoundPoint::Cue},
+      {TEXT("FX-LITTLERED-CARD-BASKET"), TEXT("FX-LITTLERED-CARD-BASKET"), 2, .67f, nullptr, ES08SoundPoint::Cue},
+      {TEXT("FX-LITTLERED-CARD-EYES"), TEXT("FX-LITTLERED-CARD-EYES"), 2, .74f, nullptr, ES08SoundPoint::Cue},
+      {TEXT("FX-LITTLERED-SCHEME"), TEXT("FX-LITTLERED-SCHEME"), 2, .58f, TEXT("CUE-006"), ES08SoundPoint::Cue},
   };
   TSet<FString> All;
   for (const auto& Sample : Samples) {
@@ -833,7 +840,7 @@ bool FS08LittleRedAudioTest::RunTest(const FString&) {
       }
       TestEqual(Sample.Expected, Batch.Num(), Sample.Count);
     }
-    if (!Sample.Cue) continue;  // Lunge is a plain SFX at the beginning of the swing.
+    if (!Sample.Cue) continue;  // Plain or delayed one-shots are verified in the client mixer.
     FS08SoundRequest Req;
     Req.CueId = Sample.Cue;
     Req.Subject = TEXT("f-1-hero");
@@ -846,7 +853,7 @@ bool FS08LittleRedAudioTest::RunTest(const FString&) {
     Player.SetAudio(Settings, 300, false, Trace);
     TestEqual(TEXT("SFX off"), Player.Play(Req, 310, Trace).Result, ES08SoundResult::Silent);
   }
-  TestEqual(TEXT("independent local Foley variants"), All.Num(), 18);
+  TestEqual(TEXT("separate ElevenLabs effects"), All.Num(), 33);
   return true;
 }
 

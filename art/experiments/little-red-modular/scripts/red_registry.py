@@ -246,7 +246,7 @@ def approved_entry():
         or sweep.get("stitched_attachment_checks") != 839 * 5
     ):
         raise ValueError("Missing or stale interframe sweep")
-    if ue.get("audio", {}).get("wave_count") != 18 or ue["audio"].get("status") != "PASS":
+    if ue.get("audio", {}).get("wave_count") != 33 or ue["audio"].get("status") != "PASS":
         raise ValueError("Missing SoundWave check")
     hashes = {n: hashlib.sha256((ROOT / "renders" / n).read_bytes()).hexdigest() for n in sheet["renders"]}
     if hashes != {n: v["sha256"] for n, v in sheet["renders"].items()}:
@@ -288,7 +288,7 @@ def approved_entry():
             "Little Red has an isolated MetaHuman body and face, two Blender Essentials grooms, "
             "simulated wool, a handwoven basket and three modular outfits. "
             "Seven Fab clips run at 24 fps with contact on frame 7. Both socket position errors measure 0.0 cm. "
-            "All 18 local Foley variants passed PCM round-trip checks. "
+            "33 ElevenLabs sound effects and 33 new Ivy takes passed PCM round-trip checks. "
             "All three LOD0 outfits passed the modular MetaHuman budget and a 96 Hz scan of 87 co-visible mesh pairs. "
             f"Checked {len(drape['panel_triangles'])} connected panels for internal crossings. "
             "The two technical checks passed with 0 P0. "

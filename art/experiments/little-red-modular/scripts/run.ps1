@@ -1,11 +1,11 @@
 [CmdletBinding(DefaultParameterSetName="Build")]
 param(
-    [Parameter(Mandatory=$true, ParameterSetName="Build")][ValidateRange(0,7)][int]$Step,
+    [Parameter(Mandatory=$true, ParameterSetName="Build")][ValidateRange(0,8)][int]$Step,
     [Parameter(Mandatory=$true, ParameterSetName="Preview")][switch]$Motion
 )
 $JobIndex = if ($PSCmdlet.ParameterSetName -eq "Preview") {
     if (!$Motion) { throw "Expected -Motion" }
-    8
+    9
 } else {
     $Step
 }
@@ -25,7 +25,7 @@ foreach ($dir in 'work','scratch','renders','textures','export\fbx','contract\me
     New-Item -ItemType Directory -Force -Path "$Base\$dir" | Out-Null
 }
 $Log = "$Base\work\step$JobIndex"
-if ($JobIndex -in 0,4,5,7,8) {
+if ($JobIndex -in 0,4,5,7,8,9) {
     $Protected = Get-Content -LiteralPath "$Base\work\protected_before.json" -Raw | ConvertFrom-Json
     foreach ($entry in $Protected.PSObject.Properties) {
         $current = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $Repo $entry.Name)).Hash
@@ -73,9 +73,14 @@ if ($JobIndex -eq 6) {
     if ($LASTEXITCODE -ne 0) { throw "Registry error" }
     return
 }
-if ($JobIndex -eq 4 -and $env:LITTLERED_CAPTURE_ONLY -ne '1') {
+if ($JobIndex -eq 8) {
+    Set-PendingAudit "$Base/work/performance_import.json"
+}
+if ($JobIndex -eq 8 -or ($JobIndex -eq 4 -and $env:LITTLERED_CAPTURE_ONLY -ne '1')) {
     python -B -X utf8 "$PSScriptRoot/red_audio.py"
     if ($LASTEXITCODE -ne 0) { throw 'Foley mastering failed' }
+    python -B -X utf8 -c "import sys; sys.path.insert(0,sys.argv[1]); import red_audio_check; red_audio_check.masters()" $PSScriptRoot
+    if ($LASTEXITCODE -ne 0) { throw 'Sound or voice preflight failed' }
 }
 if ($Motion) {
     python -B -X utf8 "$PSScriptRoot/red_mix.py" mix
@@ -102,7 +107,7 @@ if ($JobIndex -in 1,2,3) {
         '{"FileVersion":3,"EngineAssociation":"5.9","Plugins":[{"Name":"PythonScriptPlugin","Enabled":true},{"Name":"EditorScriptingUtilities","Enabled":true},{"Name":"MetaHumanCharacter","Enabled":true}]}' | Set-Content -Encoding Ascii -LiteralPath $Project
     }
     $Arguments = """$Project"" -unattended -nop4 -nosplash -nosound -NoAutoSave -NoLiveCoding -NoRestoreOpenAssets -DisablePlugins=ModelContextProtocol -NoAssetRegistryCacheWrite -stdout -FullStdOutLogOutput -abslog=""$Log.ue.log"""
-    if ($JobIndex -eq 7) {
+    if ($JobIndex -in 7,8) {
         $Exe = "$UE\UnrealEditor-Cmd.exe"
         $Arguments += " -ExecutePythonScript=""$Script"" -NullRHI"
     } else {
@@ -116,13 +121,13 @@ Write-Output "LittleRed step $JobIndex pid=$($p.Id)"
 $p.WaitForExit()
 Get-Content -LiteralPath "$Log.out" -Tail 10
 Get-Content -LiteralPath "$Log.err" -Tail 6
-if ($JobIndex -in 0,4,5,7,8) {
+if ($JobIndex -in 0,4,5,7,8,9) {
     foreach ($entry in $Protected.PSObject.Properties) {
         if ((Get-FileHash -LiteralPath (Join-Path $Repo $entry.Name)).Hash -ne $entry.Value) {throw "Protected input changed $($entry.Name)"}
     }
 }
 if ($p.ExitCode -ne 0) { throw "Step $JobIndex exit $($p.ExitCode)" }
-if ($JobIndex -in 0,4,5,7,8 -and (Select-String -LiteralPath "$Log.out" -Pattern 'LogPython: Error:|Traceback \(most recent call last\)' -Quiet)) { throw "UE Python error in $Log.out" }
+if ($JobIndex -in 0,4,5,7,8,9 -and (Select-String -LiteralPath "$Log.out" -Pattern 'LogPython: Error:|Traceback \(most recent call last\)' -Quiet)) { throw "UE Python error in $Log.out" }
 if ($Motion) {
     $meta = Get-Content -LiteralPath "$Base\export\little_red_motion.json" -Raw | ConvertFrom-Json
     $video = Get-FileHash -Algorithm SHA256 -LiteralPath "$Base\export\little_red_motion.mp4"
@@ -139,6 +144,7 @@ $Outputs = @{
     4 = @('ue5_import_audit.json', 'OK')
     5 = @('marmoreal_board_audit.json', 'OK')
     7 = @('ue5_qa_audit.json', 'PASS')
+    8 = @('performance_import.json', 'PASS')
 }
 if ($JobIndex -eq 3 -and $env:LITTLERED_FITTING -eq '1') {
     if (!(Test-Path -LiteralPath "$Base\work\little_red_dressed_master.blend")) { throw 'Missing fitting master' }

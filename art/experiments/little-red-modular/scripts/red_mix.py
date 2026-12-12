@@ -1,4 +1,4 @@
-"""One centered Foley mix for the simultaneous three-costume demonstration."""
+"""One centered audio mix with separate, sample-aligned SFX and voice stems for the three outfits."""
 
 from red_output import write_text
 import hashlib
@@ -57,6 +57,10 @@ def mix():
     offset = {name: i for name, i, _ in chapters}
     report = json.loads(REPORT.read_bytes())
     mix = np.zeros(len(frames) * SPF)
+    speech = np.zeros_like(mix)
+    masters = json.loads((ROOT / "audio/performance.json").read_bytes())
+    takes = {x["id"]: x for x in masters["takes"] if x["kind"] == "VO"}
+    stops = {name: b for name, _, b in chapters}
     events = []
 
     def add(clip, frame, sample, x, db):
@@ -64,7 +68,7 @@ def mix():
         if start < 0 or start + len(x) > len(mix):
             raise ValueError(sample)
         mix[start : start + len(x)] += x * 10 ** (db / 20.0)
-        events.append(dict(clip=clip, frame=frame, source=sample, sample=start, db=db))
+        events.append(dict(clip=clip, frame=frame, source=sample, sample=start, bus="SFX", db=db))
 
     def play(clip, frame, kind, take, db):
         bank = SOUNDS[kind][0]
@@ -95,28 +99,84 @@ def mix():
         x[-650:] *= np.linspace(1, 0, 650) ** 2
         add(clip, frame, kind, x / amplitude(x), gain)
 
-    foley("Idle", 2, 1.24, -24)
-    play("Idle", 34, "basket", 1, -15)
-    foley("WalkCycle", 1, 1.79, -23)
-    for f, n in zip([0, 12, 24, 36], [2, 4, 1, 3], strict=True):
-        play("WalkCycle", f, "step", n, -2)
-    play("LungeAttack", 0, "swing", 2, -2)
-    play("LungeAttack", 7, "impact", 2, -2)
-    play("HitReact", 0, "impact", 3, -4.5)
-    foley("HitReact", 4, 0.59, -17)
-    foley("DefenseBlock", 0, 0.56, -18)
-    play("DefenseBlock", 7, "parry", 1, -1.5)
-    play("DeathSettle", 0, "settle", 1, -3)
-    foley("DeathSettle", 39, 0.535, -13, "ashes")
-    foley("Victory", 4, 0.65, -18)
-    play("Victory", 9, "basket", 2, -6.5)
-    foley("Victory", 22, 0.690, -10, "relief")
+    def say(clip, frame, take, db):
+        item = takes["LITTLERED-" + take]
+        src = ROOT / "audio" / item["file"]
+        if digest(src) != item["sha256"]:
+            raise ValueError(take)
+        sr, x = wavfile.read(src)
+        if sr != SR or x.ndim != 1:
+            raise ValueError(take)
+        start = (offset[clip] + frame) * SPF
+        room = stops[clip] * SPF - start
+        tempo = 1.0
+        y = x.astype(float) / 32768
+        if len(y) > room:
+            # Match this short edit only. The game and the delivered takes keep
+            # their original duration. No sample-rate or pitch shift.
+            tempo = round(len(y) / (room - 1300), 5)
+            if not 1 < tempo <= 1.22:
+                raise ValueError(take)
+            y = np.frombuffer(
+                subprocess.check_output(
+                    ["ffmpeg", "-v", "error", "-i", str(src), "-af", f"atempo={tempo}", "-f", "f32le", "-"]
+                ),
+                "<f4",
+            ).astype(float)
+        if len(y) > room or np.any(speech[start : start + len(y)]):
+            raise ValueError(("Voices overlap", take, len(y), room))
+        speech[start : start + len(y)] = y * 10 ** (db / 20)
+        events.append(
+            dict(
+                clip=clip,
+                frame=frame,
+                source=item["id"],
+                sample=start,
+                samples=len(y),
+                bus="VO",
+                db=db,
+                tempo=tempo,
+                sha256=item["sha256"],
+            )
+        )
+
+    play("Idle", 1, "idle", 2, -1)
+    play("Idle", 43, "basket", 1, -10)
+    say("Idle", 6, "IDLE-03", 0)
+    foley("WalkCycle", 1, 1.79, -27)
+    for frame, n in zip([0, 12, 24, 36], [2, 4, 1, 3], strict=True):
+        play("WalkCycle", frame, "step", n, 0)
+    say("WalkCycle", 5, "MOVE-03", 0)
+    play("LungeAttack", 0, "swing", 1, -5.5)
+    play("LungeAttack", 7, "impact", 2, -5.7)
+    say("LungeAttack", 0, "LUNGE-02", -1)
+    play("HitReact", 0, "reaction", 1, -1)
+    play("HitReact", 0, "impact", 1, -9.5)
+    say("HitReact", 0, "HURT-05", -1.5)
+    foley("DefenseBlock", 0, 0.56, -23)
+    play("DefenseBlock", 7, "parry", 2, -6.5)
+    say("DefenseBlock", 0, "BLOCK-01", 0)
+    play("DeathSettle", 0, "settle", 1, -6)
+    say("DeathSettle", 1, "DEATH-03", -0.5)
+    foley("DeathSettle", 39, 0.535, -12, "ashes")
+    play("Victory", 1, "victory", 1, -6.5)
+    say("Victory", 0, "VICTORY-03", 0)
+    effects = mix
+    mix = effects + speech
     peak = amplitude(rate(mix))
     lufs, _ = meter(mix)
     correction = min(-20 - lufs, -3 - 20 * np.log10(peak))
     mix *= 10 ** (correction / 20)
     pcm = np.rint(mix * 32767).astype("<i2")
     wavfile.write(PCM, SR, pcm)
+    stems = {}
+    for label, bus in (("VO", speech), ("SFX", effects)):
+        dest = DEST / f"motion_{label}.wav"
+        scaled = bus * 10 ** (correction / 20)
+        if np.max(abs(scaled)) >= 1:
+            raise ValueError("Overloaded stem")
+        wavfile.write(dest, SR, np.rint(scaled * 32767).astype("<i2"))
+        stems[label] = digest(dest)
     vol, pk = meter(pcm.astype(float) / 32768)
     if pk > -2.6 or not -23 <= vol <= -18:
         raise ValueError((vol, pk))
@@ -129,6 +189,7 @@ def mix():
         lufs_i=vol,
         true_peak_dbtp=pk,
         master_gain_db=round(correction, 2),
+        stems=stems,
         events=events,
     )
     write_text(PROOF, json.dumps(proof, indent=2) + "\n", encoding="utf-8")

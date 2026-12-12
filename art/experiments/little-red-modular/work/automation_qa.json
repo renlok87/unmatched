@@ -17,16 +17,23 @@
       "CMB-BLOCK-LITTLERED": 2,
       "CMB-HIT-LITTLERED": 3,
       "CMB-LUNGE-LITTLERED": 3,
+      "CMB-REACT-LITTLERED": 3,
       "DTH-LITTLERED": 2,
-      "FX-LITTLERED-BASKET": 3
+      "FX-LITTLERED-BASKET": 3,
+      "FX-LITTLERED-CARD-BASKET": 2,
+      "FX-LITTLERED-CARD-EYES": 2,
+      "FX-LITTLERED-DEFEAT": 2,
+      "FX-LITTLERED-IDLE": 2,
+      "FX-LITTLERED-SCHEME": 2,
+      "FX-LITTLERED-VICTORY": 2
     },
-    "csv_rows_verified": 6,
+    "csv_rows_verified": 13,
     "global_status": "FAIL",
     "global_counts": {
-      "bankIds": 1098,
-      "csvRows": 1043,
+      "bankIds": 1109,
+      "csvRows": 1054,
       "missingInCsv": 64,
-      "missingBankUassets": 0,
+      "missingBankUassets": 101,
       "bankPathPatternMismatch": 0,
       "csvIngameNotInBank": 0,
       "csvIngameMissingUasset": 0
@@ -35,13 +42,14 @@
   },
   "runs": {
     "focus": {
-      "passed": 2,
+      "passed": 3,
       "failed": 0,
       "not_run": 0,
       "warnings": {},
-      "report_sha256": "00b66f7e6fc37d1e1e94d27caa4a7c1418d7cddd1336d73eb9daa97f09a4bbbc",
+      "report_sha256": "630083232c89fa6658c955b91ad467fd83220083501317907ba4b0f9dd9b9c96",
       "suite": [
         "Unmatched.S08.Audio.LittleRed",
+        "Unmatched.S08.Audio.LittleRedCards",
         "Unmatched.S08.Modular.LittleRed"
       ],
       "clips": {
@@ -153,7 +161,7 @@
       "failed": 0,
       "not_run": 0,
       "warnings": {},
-      "report_sha256": "d0b1f8f1fe937727ccc58be3c7175866f6a2da017c1f8e9d82e000eb822bb9c9",
+      "report_sha256": "c443a92bec34d111345f2a903f8f30b1ece00c948ac3dec60a7a6646ba80fc9b",
       "suite": [
         "Unmatched.S08.Modular.LittleRed"
       ],
@@ -262,7 +270,7 @@
       "visible_arc_samples": 0
     },
     "regression": {
-      "passed": 76,
+      "passed": 77,
       "failed": 0,
       "not_run": 0,
       "warnings": {
@@ -270,7 +278,7 @@
         "Unmatched.S08.MoveAnim.CueSource": 30,
         "Unmatched.S08.MoveAnim.CueTrace": 4
       },
-      "report_sha256": "2e469a640557a730b73b488a569dc5dd7a4ef41dc9b7e3328ab821fb34ae82e9",
+      "report_sha256": "c7fc7c22aed46912b13a56aa57c786a8ae6f57d8f5ffad161eb4ca31965c4127",
       "suite": [
         "Unmatched.S08.Audio.Ambience",
         "Unmatched.S08.Audio.Bank",
@@ -280,6 +288,7 @@
         "Unmatched.S08.Audio.HuntsmanVoice",
         "Unmatched.S08.Audio.Limiter",
         "Unmatched.S08.Audio.LittleRed",
+        "Unmatched.S08.Audio.LittleRedCards",
         "Unmatched.S08.Audio.Music",
         "Unmatched.S08.Audio.Settings",
         "Unmatched.S08.Audio.Vo",
