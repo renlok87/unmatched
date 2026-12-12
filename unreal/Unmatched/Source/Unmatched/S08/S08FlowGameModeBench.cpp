@@ -172,6 +172,8 @@ void AS08FlowGameMode::RunRenderBench() {
   S08GmBench::FS08BenchState& B = S08GmBench::GS08Bench;
   if (B.Step == 99) return;
   auto Finish = [&](const FString& Line) {
+    // A PNG can exist before its worker has queued the final SHOT captured hash.
+    DrainPendingScreenshotWrites();
     FS08Trace::Write(Line);
     FS08Trace::Close();
     B.Step = 99;
