@@ -11,6 +11,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sync = importlib.import_module("06_sync_s08_heroes_v2")
+cook = importlib.import_module("check_cook")
 read = sync.read_json
 doc = read("contract/ue_manifest.json")
 blender = read("work/blend_qa_audit.json")
@@ -249,6 +250,93 @@ class HuntsmanRelease(unittest.TestCase):
                 self.assertLessEqual(abs(v["m_max"] - bank["target_m_max"]), 1.0)
                 hashes.add(v["ue_pcm_sha256"])
         self.assertEqual(len(hashes), 10)
+
+    def test_packaged_gameplay_evidence(self):
+        report = read("gameplay/verification.json")
+        shots = read("gameplay/captures.json")
+        capture_text = (sync.BASE / "gameplay/captures.json").read_text("utf-8")
+        self.assertEqual(hashlib.sha256(capture_text.encode()).hexdigest(), report["captures_json_sha256_lf"])
+        self.assertEqual(report["model"], live["delivery"]["ue"])
+        self.assertEqual(report["clean_match"]["total_frames"], 33)
+        self.assertEqual(report["with_local_scenery"]["total_frames"], 33)
+        self.assertEqual(report["clean_match"]["ordinary_model"], "AM_Huntsman_Idle")
+        self.assertEqual(report["clean_match"]["fx"], report["with_local_scenery"]["fx"])
+        self.assertTrue(report["negative_controls"]["original_capture_without_hash_rejected"])
+        self.assertEqual(len(report["negative_controls"]["trace_changes_rejected_in_memory"]), 14)
+        self.assertEqual(sum(len(row["frames_bgra_sha256"]) for row in shots.values()), 33)
+        self.assertEqual(report["clean_editor_tests"]["failed"], 0)
+        self.assertEqual(report["clean_editor_tests"]["notRun"], 0)
+        self.assertEqual(report["packaged_soundwaves"], 10)
+        expected = cook.required_files(sync.GAME)
+        self.assertEqual(len(expected["board_bulk"]), 4)
+        for group, paths in expected.items():
+            section = report["cook"][group]
+            self.assertEqual(section["files"], len(paths), group)
+            self.assertGreater(section["compressed_bytes"], 0, group)
+            self.assertRegex(section["sha256"], r"^[a-f0-9]{64}$")
+        self.assertEqual(set(shots), {"forest", "winter", "hearth", "contact", "ash", "legacy"})
+        required = {"Idle", "Walk", "LungeAttack", "HitReact", "DefenseBlock", "DeathSettle", "Victory"}
+        for tag in ("forest", "winter"):
+            self.assertEqual(set(shots[tag]["poses"]), required)
+            self.assertEqual(shots[tag]["poses"]["LungeAttack"], 7)
+            self.assertEqual(len(shots[tag]["frames_bgra_sha256"]), 14)
+            for key in ("with_local_scenery", "clean_match"):
+                board = report[key]["boards"][shots[tag]["board"]]
+                self.assertEqual(board["id"], shots[tag]["boardId"])
+                self.assertEqual(board["fighters_v2"], 6)
+                self.assertEqual(board["loaded_clips"], 7)
+                self.assertLess(board["max_root_delta_uu"], 0.01)
+            first = shots[tag]["frames_bgra_sha256"]["bench-K1-Idle-f15-1920x1080.png"]
+            clean_board = report["clean_match"]["boards"][shots[tag]["board"]]
+            self.assertEqual(clean_board["idle_bgra_sha256"], first)
+        self.assertEqual(shots["hearth"]["skin"], "camp_hatless")
+        self.assertIsNone(shots["legacy"]["skin"])
+        self.assertEqual(shots["contact"]["fx"], "hit")
+        self.assertEqual(shots["ash"]["fx"], "ash")
+        self.assertEqual(
+            set(report["images_sha256"]), {"facing.png", "marmoreal.png", "sarpedon.png", "poses.png", "fields.png"}
+        )
+        self.assertEqual(set(report["media_sha256"]), {"motion.mp4", "cues.wav"})
+        for name, expected in (report["images_sha256"] | report["media_sha256"]).items():
+            file = sync.BASE / "gameplay" / name
+            self.assertEqual(hashlib.sha256(file.read_bytes()).hexdigest(), expected, name)
+
+    def test_required_board_surfaces(self):
+        # A board boot can return code 0 with only grey stand-ins if any of these are absent.
+        required = cook.board_surfaces(sync.GAME)
+        self.assertEqual(len(required), 7)
+        for item in required:
+            asset = sync.GAME / "Content" / item
+            with asset.open("rb") as stream:
+                self.assertEqual(stream.read(4), bytes.fromhex("c1832a9e"), item)
+
+    def test_cook_rejects_missing_empty_or_identical_streams(self):
+        paths = cook.required_files(sync.GAME)
+        rows = [
+            dict(
+                Filename=cook.MOUNT + name,
+                Size="80",
+                CompressedSize="40",
+                ChunkType="BulkData" if name.endswith(".ubulk") else "ExportBundleData",
+                Hash=f"0x{i:040x}",
+            )
+            for i, name in enumerate(sorted(set().union(*paths.values())), 1)
+        ]
+        self.assertEqual(cook.inspect_container(rows, paths)["audio_bulk"]["files"], 10)
+        streams = [r for r in rows if r["Filename"].endswith(".ubulk") and "/Audio/" in r["Filename"]]
+        a, b = streams[:2]
+        with self.assertRaisesRegex(ValueError, "Missing 1 cooked"):
+            cook.inspect_container([r for r in rows if r is not a], paths)
+        for override in (
+            {"Size": "0"},
+            {"CompressedSize": "0"},
+            {"ChunkType": "ExportBundleData"},
+            {"Hash": b["Hash"]},
+        ):
+            with self.subTest(override=override), patch.dict(a, override), self.assertRaises(ValueError):
+                cook.inspect_container(rows, paths)
+        with self.assertRaisesRegex(ValueError, "Authoring level"):
+            cook.inspect_container(rows + [{"Filename": cook.MOUNT + cook.MODEL + "Preview.umap"}], paths)
 
     def test_bench_fixtures(self):
         for name in ("Marmoreal", "Sarpedon"):

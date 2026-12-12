@@ -1,0 +1,451 @@
+{
+  "asset_id": "ASSET-HUNTSMAN-001",
+  "key": "Huntsman",
+  "owner": "little-red",
+  "build": {
+    "commit": "ed5f15a4fb2d1e3d5f34fed1225152ea7d59e6ca",
+    "project_source_sha256": "779cf37e6464361dee27bd71dce36dac0081f8f4d119a3c1050bc0a793d3d391",
+    "platform": "Windows Development",
+    "engine": "UE 5.9",
+    "editor_and_game_built": true,
+    "render": "Packaged game, D3D12 SM6, 1920x1080, frozen clip poses in offline bench fixtures"
+  },
+  "model": {
+    "count": 193,
+    "sha256": "68863a32a3e044ca476d0bd6f17171a27e50fbc2331e13cca069a09fcf4c2914"
+  },
+  "packaged_soundwaves": 10,
+  "showcase_in_game": false,
+  "cook": {
+    "model": {
+      "files": 192,
+      "compressed_bytes": 167815489,
+      "sha256": "de4477c04545f40b895a1a5616dff006d117dbda3f35630e83d42624bfcfd86a"
+    },
+    "audio": {
+      "files": 10,
+      "compressed_bytes": 5204,
+      "sha256": "3a155344f9158b47eee50896b02ed638e3503004de659b3d90da16f118f5d019"
+    },
+    "audio_bulk": {
+      "files": 10,
+      "compressed_bytes": 94194,
+      "sha256": "c4a327606a2c46981575ba3c1d41749623a0aed2dde30ae78a353cc257a59475"
+    },
+    "boards": {
+      "files": 7,
+      "compressed_bytes": 18310,
+      "sha256": "b488cca15c4ca936d826ca018340e7a6c5f7b3937bbb4c5aafbdc6edc274bfe7"
+    },
+    "board_bulk": {
+      "files": 4,
+      "compressed_bytes": 17655198,
+      "sha256": "7038f2bdcc857e4c2042aa4e77a9b89a9a92ec584f5dfc2f10b86960c32f373e"
+    },
+    "model_bulk": {
+      "files": 2,
+      "compressed_bytes": 3365,
+      "sha256": "8855570388e9bc0c4f914baa90ceda2def8fad146ac1ca688b6403ee7aa179e9"
+    },
+    "registry_sha256": "2023cf942920492c1bcaa58cda6abd05d90c56e720ee7aa4507e3a0a2c02ac5c"
+  },
+  "cook_hash_method": "SHA-256 over compact JSON of sorted relative paths and UnrealPak IoStore chunk hashes. Registry extracted byte-for-byte.",
+  "required_board_surfaces": {
+    "EnvMaps/M_MapBoard.uasset": "e181132ba15f4273f3ffde40babfccb77432d81f7bf11837df922fe0cf05868b",
+    "EnvMaps/Marmoreal/MI_Marmoreal_MapBoard.uasset": "a11ed3ef03e0d34f6572cf93051d294fdf746b9766f115b8f72eb907b3bc0110",
+    "EnvMaps/Marmoreal/T_Marmoreal_Map_BC_4K.uasset": "126d1877bcea634642c73382d44652f92201d36d4454210d681b20c1a17d82ea",
+    "EnvMaps/Marmoreal/T_Marmoreal_Map_GameMask_4K.uasset": "a3daccf90d3364bd245cc3d34c24633b73a70abaa465e494e5fa12b720343583",
+    "EnvMaps/Sarpedon/MI_Sarpedon_MapBoard.uasset": "09670fd56b7c97518d20cd70fb1d7a75ac732fc5d44cbf95ac98a97b109beb99",
+    "EnvMaps/Sarpedon/T_Sarpedon_Map_BC_4K.uasset": "45f95d28a640cb6c0ee05ea4243ccc99939ec44a714f9f71859c63fe560534b6",
+    "EnvMaps/Sarpedon/T_Sarpedon_Map_GameMask_4K.uasset": "47807f63683e36bdbcdeac71bc3a293ded78e7fcbcb141b46c15abd218a1e9ab"
+  },
+  "field_regression": {
+    "before_surfaces": {
+      "sound_waves": 10,
+      "board_mi_present": {
+        "Marmoreal": false,
+        "Sarpedon": false
+      },
+      "trace": "refused=map-image assets missing=3",
+      "grey_topology": true,
+      "model_packages": 192
+    },
+    "only_seven_surfaces": {
+      "Marmoreal": {
+        "figures_v2": 6,
+        "huntsman_parts": 12,
+        "props": 1,
+        "clips": 7,
+        "idle_bgra_sha256": {
+          "K1": "d513b5dcdd6d6902643ea8e89dfa978d44c4b1b2e86e59f1be9dc0ca741321c3",
+          "K2x2.5": "8b99530c3777ca1a565260e89716bcaf1b77f9d813de617e0ba9be4c6d3b7dd1"
+        },
+        "environment": "external assets absent"
+      },
+      "Sarpedon": {
+        "figures_v2": 6,
+        "huntsman_parts": 12,
+        "props": 1,
+        "clips": 7,
+        "idle_bgra_sha256": {
+          "K1": "7d910fc224e083b77c3edaed345e473e24350b0ccd94ccc245d06a2c859bc01f",
+          "K2x2.5": "5afb389098104f8a70e5d38fea256e4460425d2cbf89c1e38ba9013ea6ee0671"
+        },
+        "environment": "external assets absent"
+      }
+    },
+    "unchanged_model_audio_and_registry": true,
+    "matching_cook_groups_with_local_scenery": true,
+    "extra_local_environment_files_excluded_from_git": 387
+  },
+  "clean_editor_tests": {
+    "succeeded": 56,
+    "succeededWithWarnings": 3,
+    "failed": 0,
+    "notRun": 0,
+    "inProcess": 0,
+    "tests": [
+      "Unmatched.S08.Audio.Ambience",
+      "Unmatched.S08.Audio.Bank",
+      "Unmatched.S08.Audio.Cues",
+      "Unmatched.S08.Audio.Huntsman",
+      "Unmatched.S08.Audio.Limiter",
+      "Unmatched.S08.Audio.Music",
+      "Unmatched.S08.Audio.Settings",
+      "Unmatched.S08.Audio.Vo",
+      "Unmatched.S08.CueSound.Points",
+      "Unmatched.S08.CueSound.Steps",
+      "Unmatched.S08.CueSound.Table",
+      "Unmatched.S08.CueSound.Volumes",
+      "Unmatched.S08.Facing.Actor a snapshot keeps the v1 angle on the mesh; attack hold, Lunge snap, return (AN-23..25, Z-1 review F1)",
+      "Unmatched.S08.Facing.Attack to the target, clamped to +-90 from the camera axis (AN-24, VR-06)",
+      "Unmatched.S08.Facing.Board the first snapshot faces every figure with its enemy offset, both teams (AN-23, Z-1 review F2)",
+      "Unmatched.S08.Facing.Rest three-quarter to the camera, +-45 to the enemy, dead band, wrap (AN-23, VR-06)",
+      "Unmatched.S08.Facing.Return 150 ms, shortest arc through 0/360, dead band off, interrupted by a new Face (AN-25)",
+      "Unmatched.S08.HeroesV2.HarpyNumber the harpy digit 1..3 - the last label digit, 1 without one (AN-31, VR-07/72)",
+      "Unmatched.S08.HeroesV2.Actor fighter actor shows v2 figures by default, legacy figures with -S08HeroesLegacy, and plays the clips",
+      "Unmatched.S08.HeroesV2.Assets look-dev C meshes, MIs, canonical skeletons and H2Anim clips load and match",
+      "Unmatched.S08.HeroesV2.BaseDigitPlacement flat upright digit on the camera side inside the pedestal top (AN-31, VR-Z1R-03)",
+      "Unmatched.S08.HeroesV2.BaseDigitStates the digit hides for a Place transfer and from the death dissolve (AN-31, VR-Z1R-03)",
+      "Unmatched.S08.HeroesV2.BenchClipPose -BenchClipPose list parser and q resolution (AN-17, VR-17)",
+      "Unmatched.S08.HeroesV2.Clips chosen per combat event, Idle phase per fighter",
+      "Unmatched.S08.HeroesV2.Contact LungeAttack carries the Contact notify at the profile frame (DE-010)",
+      "Unmatched.S08.HeroesV2.Dissolve Masked dissolve MICs over the Opaque master, ash by default (DE-011, VR-13)",
+      "Unmatched.S08.HeroesV2.DissolveStyle ash by default, -S08DissolveFade and reduced motion fade (VR-13, AN-29 / FX-27)",
+      "Unmatched.S08.HeroesV2.Facing rig v2 (+X) turned to the legacy +Y / -Y facing on both board sides",
+      "Unmatched.S08.HeroesV2.FxChannels CPD 5-10 slots, neutral 0, cream RimColor, the flash / rim curves (FX-05)",
+      "Unmatched.S08.HeroesV2.FxChannelTiming the hit / defense / hover channels at the card time stamps, ms not s (FX-06/17/19)",
+      "Unmatched.S08.HeroesV2.HitTint M_UM_Figure_v2 has the CPD hit tint slot, neutral by default (DE-010)",
+      "Unmatched.S08.HeroesV2.Mapping fighter name to v2 assets on an art board by default, none with -S08HeroesLegacy or on the grey board",
+      "Unmatched.S08.HeroesV2.Registry loads data, and rejects an invalid registry without partial registration",
+      "Unmatched.S08.HeroesV2.Scale visible figure height normalised to the per-hero budget",
+      "Unmatched.S08.HeroesV2.SidekickNumber multi-digit and >3 sidekick labels parse full trailing integer",
+      "Unmatched.S08.HeroLight.Actor rig per figure on grid and map-image boards, channel 1 only, active, move, -NoHeroLight, budget",
+      "Unmatched.S08.HeroLight.Math placement, lux to candelas, state multipliers, board budget",
+      "Unmatched.S08.HeroLight.Parse heroLight block: valid, absent, broken fields fail the document",
+      "Unmatched.S08.HeroLight.Shipped every light profile carries an enabled key + rim heroLight (all scenes)",
+      "Unmatched.S08.Hud.Screens.Pause.Model",
+      "Unmatched.S08.Hud.Screens.Pause.Tree",
+      "Unmatched.S08.Modular.Actor spawns all 4 modular heroes with LeaderPose, sockets, Contact notify and 1-click skins",
+      "Unmatched.S08.Modular.CombatLifecycle drives Walk, LungeAttack, DefenseBlock, HitReact, HitTint, and Ash Dissolve",
+      "Unmatched.S08.Modular.Huntsman plays the complete sidekick lifecycle on the real assets",
+      "Unmatched.S08.Modular.Registry parses modular specs, skins, clips and honors -S08ModularLegacy",
+      "Unmatched.S08.MoveAnim.Actor",
+      "Unmatched.S08.MoveAnim.CueSource",
+      "Unmatched.S08.MoveAnim.CueTrace",
+      "Unmatched.S08.MoveAnim.Pose",
+      "Unmatched.S08.MoveAnim.Schedule",
+      "Unmatched.S08.MoveAnim.Settings",
+      "Unmatched.S08.MoveAnim.SettingsStore",
+      "Unmatched.S08.MoveAnim.StartFrame",
+      "Unmatched.S09.CombatStage.EffectLines",
+      "Unmatched.S09.CombatStage.Fixtures",
+      "Unmatched.S09.CombatStage.Reveal",
+      "Unmatched.S09.CombatStage.Timeline",
+      "Unmatched.S09.DeathStage.ResultGate",
+      "Unmatched.S09.DeathStage.Timeline"
+    ],
+    "warnings": {
+      "Unmatched.S08.MoveAnim.Actor": {
+        "count": 1,
+        "example": "PLACE: dissolve MIC missing - the transfer has no fade (fallback)"
+      },
+      "Unmatched.S08.MoveAnim.CueSource": {
+        "count": 30,
+        "example": "LogJson: Field attackType was not found."
+      },
+      "Unmatched.S08.MoveAnim.CueTrace": {
+        "count": 4,
+        "example": "LogJson: Field attackType was not found."
+      }
+    }
+  },
+  "animation_facing_comparison": [
+    {
+      "stage": "before",
+      "bgra_sha256": {
+        "Idle-f15": "9250f843f3c9291656ac08b30969054a9216a32627310674ac6b90f4325ad9b7",
+        "LungeAttack-f07": "630badb884c63afb0c6cbe18d0dc83f7c5b49bb2309284df731ee157c7b23c0f"
+      },
+      "rest_deg": 146,
+      "cap_deg": 45,
+      "key_lux": 5.5
+    },
+    {
+      "stage": "yaw1",
+      "bgra_sha256": {
+        "Idle-f15": "66cfb0db334f43cc40323aba22d93d81ae24a313881feb0944a5eb73ba091ce1",
+        "LungeAttack-f07": "98c34071c627e70308658f2da2468711967263cceccfddbacddcd43aa0e49326"
+      },
+      "rest_deg": 146,
+      "cap_deg": 45,
+      "key_lux": 5.5
+    },
+    {
+      "stage": "yaw2",
+      "bgra_sha256": {
+        "Idle-f15": "3ad238fe17414be507ac198eb0206a6153b5afbee35657d8c005f08bf915bad7",
+        "LungeAttack-f07": "65827ec5e27a4b00dea37960b3b197f19862fdd7874b0bf5547d675654536682"
+      },
+      "rest_deg": 116,
+      "cap_deg": 15,
+      "key_lux": 16.5
+    }
+  ],
+  "audio": {
+    "format": "PCM16 mono 48000 Hz",
+    "samples": 287284,
+    "max_pcm_delta_lsb": 1,
+    "checks": "Every sample re-exported by UE matches roundEven(float32(pcm16 / 32768) * 32767) before cooking.",
+    "banks": {
+      "CMB-LUNGE-HUNTSMAN": 3,
+      "CMB-HIT-HUNTSMAN": 3,
+      "CMB-BLOCK-HUNTSMAN": 2,
+      "DTH-HUNTSMAN": 2
+    },
+    "global_registry_before": {
+      "bankIds": 1078,
+      "csvRows": 1023,
+      "missingInCsv": 64,
+      "missingBankUassets": 101,
+      "bankPathPatternMismatch": 0,
+      "csvIngameNotInBank": 0,
+      "csvIngameMissingUasset": 0
+    },
+    "global_registry_after": {
+      "bankIds": 1082,
+      "csvRows": 1027,
+      "missingInCsv": 64,
+      "missingBankUassets": 101,
+      "bankPathPatternMismatch": 0,
+      "csvIngameNotInBank": 0,
+      "csvIngameMissingUasset": 0
+    },
+    "same_unrelated_missing_ids_and_paths": true
+  },
+  "preview": {
+    "fps": 24,
+    "video_frames": 256,
+    "codec": "H.264 + mono AAC 48 kHz",
+    "video_stream_sha256": "011be19e465596066ef3c2e3ccbaf997e6c17d90d6555b06fce0717938c6f643",
+    "sound": "Frame-aligned demonstration mix from UE re-export. No recorded network match."
+  },
+  "media_sha256": {
+    "motion.mp4": "675da4b273ab2eead38dfb8ff9d5991c541f784d8c8a26bb12e35f18a65d1bb1",
+    "cues.wav": "686b38448b8d40b4727a7ada4aadccf4d950898979bcd72daaef9b0c9b3b209f"
+  },
+  "auxiliary_tests": {
+    "passed": 109,
+    "suites": [
+      "tools/art/tests/test_check_sound_registry.py",
+      "tools/art/tests/test_de013_sound_list.py",
+      "tools/s08/hud_contract/test_hud_strings_build.py",
+      "tools/s08/cue_contract/test_cue_contract.py"
+    ]
+  },
+  "negative_controls": {
+    "original_capture_without_hash_rejected": true,
+    "trace_changes_rejected_in_memory": [
+      "grey_topology",
+      "missing_actor",
+      "incomplete_clip_set",
+      "wrong_costume",
+      "missing_team_ring",
+      "empty_click_target",
+      "key_light_leak",
+      "missing_hit_flash",
+      "wrong_clip",
+      "wrong_pose",
+      "root_drift",
+      "unconfirmed_save",
+      "wrong_pixels",
+      "wrong_render_profile"
+    ]
+  },
+  "clean_match": {
+    "total_frames": 33,
+    "boards": {
+      "Marmoreal": {
+        "id": "c121b47f8d6eb28daccb76d05",
+        "skin": "classic",
+        "fighters_v2": 6,
+        "parts": 12,
+        "props": 1,
+        "loaded_clips": 7,
+        "max_root_delta_uu": 0.0,
+        "scenery_mode": "none:none",
+        "layout_props": 0,
+        "decorative_meshes_missing": 21,
+        "skipped_props": 64,
+        "idle_bgra_sha256": "b36ced478e9f95b62ef35215f63068dae8f5e9834911ec722f0fa68f5f1cb353",
+        "views": {
+          "K1": {
+            "samples": 7,
+            "seconds_per_sample": 3.0,
+            "frames": 1258,
+            "median_fps": 59.98,
+            "highest_p95_frame_ms": 16.85,
+            "hitches_over_50ms": 0,
+            "median_gpu_ms": 2.53
+          },
+          "K2x2.5": {
+            "samples": 7,
+            "seconds_per_sample": 3.0,
+            "frames": 1259,
+            "median_fps": 59.97,
+            "highest_p95_frame_ms": 16.81,
+            "hitches_over_50ms": 0,
+            "median_gpu_ms": 2.56
+          }
+        }
+      },
+      "Sarpedon": {
+        "id": "c7fa64a26c29a0835f2383e63",
+        "skin": "winter_wolf",
+        "fighters_v2": 6,
+        "parts": 12,
+        "props": 1,
+        "loaded_clips": 7,
+        "max_root_delta_uu": 0.0,
+        "scenery_mode": "none:none",
+        "layout_props": 0,
+        "decorative_meshes_missing": 21,
+        "skipped_props": 54,
+        "idle_bgra_sha256": "8e819a93083fc8f01f25fda511a0f565368a16ef11077114ebb75bfd9201da9d",
+        "views": {
+          "K1": {
+            "samples": 7,
+            "seconds_per_sample": 3.0,
+            "frames": 1260,
+            "median_fps": 59.95,
+            "highest_p95_frame_ms": 17.15,
+            "hitches_over_50ms": 0,
+            "median_gpu_ms": 2.54
+          },
+          "K2x2.5": {
+            "samples": 7,
+            "seconds_per_sample": 3.0,
+            "frames": 1258,
+            "median_fps": 59.95,
+            "highest_p95_frame_ms": 17.31,
+            "hitches_over_50ms": 0,
+            "median_gpu_ms": 2.59
+          }
+        }
+      }
+    },
+    "fx": {
+      "hearth": "fighter=f-1-sk0 flash=0.00 rim=0.60 width=0.20",
+      "contact": "fighter=f-1-sk0 flash=1.00 rim=1.00 width=0.35",
+      "ash": "mode=ash fighter=f-1-sk0 ms=200 H=72 progress=0.50 mic=1 style=ash result=spawned"
+    },
+    "ordinary_model": "AM_Huntsman_Idle"
+  },
+  "with_local_scenery": {
+    "total_frames": 33,
+    "boards": {
+      "Marmoreal": {
+        "id": "c121b47f8d6eb28daccb76d05",
+        "skin": "classic",
+        "fighters_v2": 6,
+        "parts": 12,
+        "props": 1,
+        "loaded_clips": 7,
+        "max_root_delta_uu": 0.0,
+        "scenery_mode": "concept:ok",
+        "layout_props": 0,
+        "decorative_meshes_missing": 0,
+        "skipped_props": 0,
+        "idle_bgra_sha256": "26bb72ab5ceb99c78563d0c9f22727780a5830931008e542699d0becdff92331",
+        "views": {
+          "K1": {
+            "samples": 7,
+            "seconds_per_sample": 3.0,
+            "frames": 1259,
+            "median_fps": 59.88,
+            "highest_p95_frame_ms": 17.15,
+            "hitches_over_50ms": 0,
+            "median_gpu_ms": 2.44
+          },
+          "K2x2.5": {
+            "samples": 7,
+            "seconds_per_sample": 3.0,
+            "frames": 1257,
+            "median_fps": 59.89,
+            "highest_p95_frame_ms": 16.99,
+            "hitches_over_50ms": 0,
+            "median_gpu_ms": 2.54
+          }
+        }
+      },
+      "Sarpedon": {
+        "id": "c7fa64a26c29a0835f2383e63",
+        "skin": "winter_wolf",
+        "fighters_v2": 6,
+        "parts": 12,
+        "props": 1,
+        "loaded_clips": 7,
+        "max_root_delta_uu": 0.0,
+        "scenery_mode": "scene:ok",
+        "layout_props": 95,
+        "decorative_meshes_missing": 0,
+        "skipped_props": 0,
+        "idle_bgra_sha256": "5519312b9859bdc09adf5e3db335f8f587cc57931ab05d338178dea5546fe27c",
+        "views": {
+          "K1": {
+            "samples": 7,
+            "seconds_per_sample": 3.0,
+            "frames": 1239,
+            "median_fps": 59.81,
+            "highest_p95_frame_ms": 22.22,
+            "hitches_over_50ms": 0,
+            "median_gpu_ms": 3.0
+          },
+          "K2x2.5": {
+            "samples": 7,
+            "seconds_per_sample": 3.0,
+            "frames": 1259,
+            "median_fps": 59.84,
+            "highest_p95_frame_ms": 17.09,
+            "hitches_over_50ms": 0,
+            "median_gpu_ms": 2.68
+          }
+        }
+      }
+    },
+    "fx": {
+      "hearth": "fighter=f-1-sk0 flash=0.00 rim=0.60 width=0.20",
+      "contact": "fighter=f-1-sk0 flash=1.00 rim=1.00 width=0.35",
+      "ash": "mode=ash fighter=f-1-sk0 ms=200 H=72 progress=0.50 mic=1 style=ash result=spawned"
+    },
+    "ordinary_model": "AM_Huntsman_Idle"
+  },
+  "images_sha256": {
+    "facing.png": "bb6dd460840132eab499a2a47b89d5f658ee1abb7245b24093cebfb01f4da5f2",
+    "marmoreal.png": "a457e918bbd1709eaed0504263709033a5b8c1a4cb39409a61bf239190d325c3",
+    "sarpedon.png": "b2c40a7d73863dd19501cf52c67a962907085697e99f4e5040f43a8b37ed677b",
+    "poses.png": "ec9215f3b0785862296f375d7e920c0f6bb82747d12440500cc02b1c4ec06001",
+    "fields.png": "b95dfe2bf88cfc5a1143d5a45d306f818ab7718641647284a146e95be11b9ade"
+  },
+  "captures_json_sha256_lf": "440cf92e24835edc8fb59e2e404b79a3f49e1f950935132b6867bb98e04ee629"
+}
