@@ -35,6 +35,8 @@ def challenge(out):
     reject("incomplete_clip_set", "clips=7/7", "clips=6/7", "classic")
     reject("wrong_costume", "skin=classic", "skin=camp_hatless", "classic")
     reject("missing_team_ring", "team ring fighter=f-1-sk0", "hidden fighter=f-1-sk0", "Team ring")
+    reject("studio_body", "mesh=SK_Huntsman_Body_Board ", "mesh=SK_Huntsman_Body ", "Click capsule")
+    reject("missing_physics", "physicsAsset=1 radius=", "physicsAsset=0 radius=", "Click capsule")
     radius = re.search(r"click capsule fighter=f-1-sk0 .*?radius=([\d.]+)", trace).group(1)
     reject("empty_click_target", f"radius={radius} halfHeight=", "radius=0.0 halfHeight=", "Capsule bounds")
     reject("key_light_leak", "pedestal=0", "pedestal=1", "Character light")

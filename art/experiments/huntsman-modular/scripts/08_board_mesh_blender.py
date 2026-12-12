@@ -285,7 +285,9 @@ def main():
         )
     ):
         raise RuntimeError("Game rig integrity")
-    path = OUT / "huntsman_board.blend"
+    # Art Hub takes the first .blend anywhere under export/ as the approved master.
+    # Keep editable game geometry alongside the working files, FBXs under export/board.
+    path = WORK / "huntsman_board.blend"
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(path))
     for ob in parts.values():

@@ -279,6 +279,11 @@ class HuntsmanRelease(unittest.TestCase):
         self.assertEqual(build["source_sha256"], read("work/master_readback.json")["sha256"])
         self.assertEqual(contacts["master_sha256"], build["board_sha256"])
         self.assertLessEqual(build["max_bind_basis_adjustment"], 0.00002)
+        portable = sync.BASE / "work/huntsman_board.blend"
+        if portable.is_file():
+            with portable.open("rb") as f:
+                self.assertEqual(hashlib.file_digest(f, "sha256").hexdigest(), build["board_sha256"])
+        self.assertFalse(list((sync.BASE / "export/board").rglob("*.blend")), "Art Hub must link the studio master")
         self.assertEqual(len(set(build["fbx_sha256"].values())), 15)
         board = read("contract/board_manifest.json")
         self.assertEqual(board["fbx_sha256"], build["fbx_sha256"])
@@ -386,6 +391,91 @@ class HuntsmanRelease(unittest.TestCase):
         for name, expected in (report["images_sha256"] | report["media_sha256"]).items():
             file = sync.BASE / "gameplay" / name
             self.assertEqual(hashlib.sha256(file.read_bytes()).hexdigest(), expected, name)
+
+    def test_board_recording_uses_the_shipped_meshes(self):
+        movie = read("work/board_motion.json")
+        self.assertEqual(movie["status"], "OK")
+        self.assertEqual(movie["count"], 215)
+        self.assertEqual(movie["board_meshes"], read("contract/board_manifest.json")["meshes"])
+        self.assertEqual(movie["board_packages"], sync.board_checksums())
+        self.assertEqual(movie["master_sha256"], read("work/master_readback.json")["sha256"])
+        self.assertLessEqual(movie["max_attachment_error_cm"], 0.001)
+        self.assertEqual(set(movie["skins"]), set(doc["materials"]))
+        self.assertEqual(set(movie["clips"]), set(doc["clips"]))
+        self.assertEqual(movie["fps"], 24)
+        self.assertEqual(movie["stream"]["avg_frame_rate"], "24/1")
+        self.assertEqual(sum(clip["captured"] for clip in movie["timeline"]), movie["count"])
+        self.assertEqual(
+            sum(clip["duration"] for clip in movie["timeline"]), int(movie["stream"]["nb_read_frames"])
+        )
+        for clip in movie["timeline"]:
+            self.assertGreaterEqual(clip["distinct"], clip["captured"] - 1, clip)
+        local = sync.BASE / "export/board" / movie["movie"]
+        if local.exists():
+            self.assertEqual(hashlib.sha256(local.read_bytes()).hexdigest(), movie["sha256"])
+
+    def test_game_package_has_only_optimized_geometry(self):
+        report = read("gameplay/board/verification.json")
+        unreal = read("work/board_unreal.json")
+        self.assertEqual(report["skins"], unreal["skins"])
+        self.assertEqual(report["board_packages"], unreal["delivery"])
+        self.assertEqual(report["cook"]["model"]["files"], 192)
+        self.assertEqual(report["cook"]["audio_bulk"]["files"], 10)
+        self.assertEqual(report["cook"]["boards"]["files"], 7)
+        self.assertEqual(report["cook"]["model_bulk"]["files"], 2)
+        self.assertEqual(report["cook"]["audio_bulk"], read("gameplay/verification.json")["cook"]["audio_bulk"])
+        self.assertFalse(report["studio_meshes_in_game"])
+        sizes = report["geometry"]
+        for role, paths in (("studio", doc["meshes"]), ("game", read("contract/board_manifest.json")["meshes"])):
+            total = sum(
+                (sync.GAME / "Content" / (p.removeprefix("/Game/") + ".uasset")).stat().st_size
+                for p in paths.values()
+            )
+            self.assertEqual(sizes[role]["source_bytes"], total)
+        for field in ("source_bytes", "cooked_raw_bytes", "cooked_compressed_bytes"):
+            self.assertGreater(sizes["game"][field], 0)
+            self.assertLess(sizes["game"][field], sizes["studio"][field] * 0.10)
+        results = report["clean_editor_tests"]
+        self.assertFalse(results["failed"] + results["notRun"] + results["inProcess"])
+        self.assertTrue(any(n.startswith("Unmatched.S08.Modular.Huntsman") for n in results["tests"]))
+        self.assertIn("Unmatched.S08.Audio.Huntsman", results["tests"])
+
+    def test_gameplay_comparison_and_in_game_failures(self):
+        folder = sync.BASE / "gameplay/board"
+        report = read("gameplay/board/verification.json")
+        self.assertEqual(
+            set(report["proof_sha256"]),
+            {"fields.png", "scenery.png", "poses.png", "comparison.png", "motion.mp4", "captures.json"},
+        )
+        for name, checksum in report["proof_sha256"].items():
+            path = folder / name
+            data = path.read_text(encoding="utf-8").encode() if name.endswith(".json") else path.read_bytes()
+            self.assertEqual(hashlib.sha256(data).hexdigest(), checksum, name)
+        old, new = read("gameplay/captures.json"), read("gameplay/board/captures.json")
+        self.assertEqual(set(old), set(new))
+        self.assertEqual(sum(len(row["frames_bgra_sha256"]) for row in new.values()), 33)
+        for key, row in new.items():
+            for field in ("board", "boardId", "skin", "poses", "fx"):
+                self.assertEqual(row[field], old[key][field])
+            self.assertEqual(set(row["frames_bgra_sha256"]), set(old[key]["frames_bgra_sha256"]))
+        for tag in ("forest", "winter", "hearth"):
+            entry = report["comparison"][new[tag]["skin"]]
+            frame = entry["frame"]
+            self.assertEqual(entry["before_bgra"], old[tag]["frames_bgra_sha256"][frame])
+            self.assertEqual(entry["after_bgra"], new[tag]["frames_bgra_sha256"][frame])
+            self.assertNotEqual(entry["before_bgra"], entry["after_bgra"])
+        for run in ("clean_match", "with_local_scenery"):
+            payload = report[run]
+            self.assertEqual(payload["total_frames"], 33)
+            self.assertEqual(payload["ordinary_model"], "AM_Huntsman_Idle")
+            self.assertEqual(set(payload["boards"]), {"Marmoreal", "Sarpedon"})
+            for board in payload["boards"].values():
+                self.assertEqual(board["loaded_clips"], 7)
+                self.assertLess(board["max_root_delta_uu"], 0.01)
+        cases = report["rejected_trace_changes"]
+        self.assertIn("studio_body", cases)
+        self.assertIn("missing_physics", cases)
+        self.assertEqual(len(set(cases)), 16)
 
     def test_required_board_surfaces(self):
         # A board boot can return code 0 with only grey stand-ins if any of these are absent.
