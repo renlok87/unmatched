@@ -1,0 +1,351 @@
+{
+  "status": "PASS",
+  "engine": "5.9.0-60738873+++UE5+Release-5.9",
+  "board_sha256": "3f13b300cdedacdef6b627593581bf7f65bc79ffea1c3936c85cd11e65cabd30",
+  "runtime_sha256": "bd5fe4888313fb20b703ff874bf15cd46a833e48d8093779cda77bcdb3e6c2b6",
+  "meshes": {
+    "Body": {
+      "triangles": 15720,
+      "vertices": 9689,
+      "lods": 1
+    },
+    "Topknot": {
+      "triangles": 5164,
+      "vertices": 6408,
+      "lods": 1
+    },
+    "CourtHair": {
+      "triangles": 3756,
+      "vertices": 4840,
+      "lods": 1
+    },
+    "Beard": {
+      "triangles": 3348,
+      "vertices": 5108,
+      "lods": 1
+    },
+    "Diadem": {
+      "triangles": 888,
+      "vertices": 1247,
+      "lods": 1
+    },
+    "Turban": {
+      "triangles": 2324,
+      "vertices": 2324,
+      "lods": 1
+    },
+    "Jewels": {
+      "triangles": 354,
+      "vertices": 357,
+      "lods": 1
+    },
+    "Collar": {
+      "triangles": 1461,
+      "vertices": 2056,
+      "lods": 1
+    },
+    "Cuffs": {
+      "triangles": 1793,
+      "vertices": 1958,
+      "lods": 1
+    },
+    "Armlets": {
+      "triangles": 1428,
+      "vertices": 1646,
+      "lods": 1
+    },
+    "Sash": {
+      "triangles": 1120,
+      "vertices": 828,
+      "lods": 1
+    },
+    "Tassels": {
+      "triangles": 2321,
+      "vertices": 3140,
+      "lods": 1
+    },
+    "Vest": {
+      "triangles": 3476,
+      "vertices": 2850,
+      "lods": 1
+    },
+    "Mantle": {
+      "triangles": 4027,
+      "vertices": 5148,
+      "lods": 1
+    },
+    "Vortex": {
+      "triangles": 6539,
+      "vertices": 4169,
+      "lods": 1
+    },
+    "Lamp": {
+      "triangles": 2051,
+      "vertices": 3049,
+      "lods": 1
+    },
+    "Pedestal": {
+      "triangles": 1536,
+      "vertices": 1164,
+      "lods": 1
+    }
+  },
+  "skins": {
+    "classic": {
+      "figure": 42187,
+      "base": 1536,
+      "visible_triangles": 43723
+    },
+    "moonlit": {
+      "figure": 42802,
+      "base": 1536,
+      "visible_triangles": 44338
+    },
+    "ember": {
+      "figure": 41004,
+      "base": 1536,
+      "visible_triangles": 42540
+    }
+  },
+  "reference_pose": {
+    "bones": 69,
+    "max_delta_cm": 4.673372982182408e-05,
+    "max_basis_error": 9.348246770425091e-07,
+    "max_scale_error": 5.779196345943675e-06
+  },
+  "runtime": {
+    "bone_count": 69,
+    "skins_tested": {
+      "classic": {
+        "slots_bound": 42,
+        "visible_parts": 9,
+        "visible_props": 2
+      },
+      "moonlit": {
+        "slots_bound": 42,
+        "visible_parts": 8,
+        "visible_props": 2
+      },
+      "ember": {
+        "slots_bound": 42,
+        "visible_parts": 7,
+        "visible_props": 2
+      }
+    },
+    "cpd_12_13_14_written": true
+  },
+  "sockets": {
+    "sockets": {
+      "Socket_Jewels": {
+        "parent_bone": "head",
+        "live_readback_error_cm": 0.0
+      },
+      "Socket_Lamp": {
+        "parent_bone": "root",
+        "live_readback_error_cm": 0.0
+      }
+    },
+    "max_error_cm": 0.0
+  },
+  "motion_readback": {
+    "sha256": "a1b45f475c7139cde87fa27d0e7e783a8fcc63dc47324678d1c7500f5bccc796",
+    "clips": {
+      "Idle": {
+        "samples": 61,
+        "joint_count": 69,
+        "max_error_cm": 0.003477,
+        "joint": "eye_r",
+        "frame": 2,
+        "max_wrist_error_cm": 0.000114,
+        "max_foot_error_cm": 7.4e-05,
+        "loop_max_position_error_cm": 5e-06
+      },
+      "Walk": {
+        "samples": 33,
+        "joint_count": 69,
+        "max_error_cm": 0.000133,
+        "joint": "middle_03_r",
+        "frame": 28,
+        "max_wrist_error_cm": 9.8e-05,
+        "max_foot_error_cm": 7.5e-05,
+        "loop_max_position_error_cm": 5e-06
+      },
+      "LungeAttack": {
+        "samples": 21,
+        "joint_count": 69,
+        "max_error_cm": 0.000142,
+        "joint": "middle_03_r",
+        "frame": 15,
+        "max_wrist_error_cm": 0.000106,
+        "max_foot_error_cm": 8.5e-05,
+        "peak_forward_frame": 7
+      },
+      "HitReact": {
+        "samples": 23,
+        "joint_count": 69,
+        "max_error_cm": 0.000198,
+        "joint": "middle_03_r",
+        "frame": 14,
+        "max_wrist_error_cm": 0.000116,
+        "max_foot_error_cm": 6.1e-05
+      },
+      "DefenseBlock": {
+        "samples": 29,
+        "joint_count": 69,
+        "max_error_cm": 0.002683,
+        "joint": "eye_l",
+        "frame": 1,
+        "max_wrist_error_cm": 0.000114,
+        "max_foot_error_cm": 6e-05
+      },
+      "DeathSettle": {
+        "samples": 39,
+        "joint_count": 69,
+        "max_error_cm": 0.000143,
+        "joint": "index_03_r",
+        "frame": 6,
+        "max_wrist_error_cm": 0.000106,
+        "max_foot_error_cm": 8.6e-05
+      },
+      "Victory": {
+        "samples": 45,
+        "joint_count": 69,
+        "max_error_cm": 0.011911,
+        "joint": "middle_02_l",
+        "frame": 43,
+        "max_wrist_error_cm": 0.010517,
+        "max_foot_error_cm": 7.1e-05
+      }
+    },
+    "samples": 251,
+    "axis_left_y": -1
+  },
+  "frames_at_24fps": {
+    "Idle": 60,
+    "Walk": 32,
+    "LungeAttack": 20,
+    "HitReact": 22,
+    "DefenseBlock": 28,
+    "DeathSettle": 38,
+    "Victory": 44
+  },
+  "contact_frame": 7,
+  "dependencies": 58,
+  "packages": {
+    "Animations/Anim_TheGenie_DeathSettle.uasset": "378e2e7772d3f1abf7e15e563827b592ef7db6222ec6b892b3dd173e3a3ed45c",
+    "Animations/Anim_TheGenie_DefenseBlock.uasset": "ceb2998d6349fec3b6b110eb2b7a118c02e2eef1f5b87444ed9f0017c61f52e2",
+    "Animations/Anim_TheGenie_HitReact.uasset": "884711ea147a37e236b6b752cf5d4cd1bdcaa99ad28ec0fcf80378f740ef9f54",
+    "Animations/Anim_TheGenie_Idle.uasset": "12bb783a2201b01d56bd733efffd4f6d817c51fd139de840fb76679f3675389a",
+    "Animations/Anim_TheGenie_LungeAttack.uasset": "1c9c304735f3e1a4ab159985cb7d4a57204896d84e44a323a8d9abdea9ed26cf",
+    "Animations/Anim_TheGenie_Victory.uasset": "f72595dfe9d5d4198407f2843f1aa11ce1e4722450a12bdf758f0a0695a69e66",
+    "Animations/Anim_TheGenie_WalkCycle.uasset": "68f708d7101e91cf90f3c9db6099b0a7fdcbe71921c48a9169313533cbb01326",
+    "Board/SK_TheGenie_Armlets_Board.uasset": "39b13f61d0bad639b8c0f7a78bae136b1bb614c22727e445515fb2d7fec94fc8",
+    "Board/SK_TheGenie_Beard_Board.uasset": "4b1982156046ce84d752dd5ffccf2784bba98af94794450cd441c517fd410285",
+    "Board/SK_TheGenie_Body_Board.uasset": "0492e662713c6195daecac400efac5b70fa6ffa42320a4eea9654611f71ce81d",
+    "Board/SK_TheGenie_Collar_Board.uasset": "89a931a7cfde043cb0cc59584c2344552780d3bac31984c704f103ccbbaae5c8",
+    "Board/SK_TheGenie_CourtHair_Board.uasset": "4d0a794a0167c00ac42c526264fc9d94992e535b8594162be7b4bbeeb4983881",
+    "Board/SK_TheGenie_Cuffs_Board.uasset": "268aa9b5ec69357866e1ee1e857aa592337ee345cebaa4c4e324df0432a59a9a",
+    "Board/SK_TheGenie_Diadem_Board.uasset": "d8141ef7dff8c51f17065f747767c1340c94de3ee9924f82ac8bb842d9c854ca",
+    "Board/SK_TheGenie_Mantle_Board.uasset": "e8f0bb6b2a6ca28ce72c7a5dde1ee0b61c879dcd1e4774d9db32a03a83d15fef",
+    "Board/SK_TheGenie_Sash_Board.uasset": "d83d5992532eee4ac5f31f654d78c897078abf404566f20f5256800a71494599",
+    "Board/SK_TheGenie_Tassels_Board.uasset": "9513e1a99393dad452b6ba8bddb11b2bea5d3b73314ecd286f0780de015f097f",
+    "Board/SK_TheGenie_Topknot_Board.uasset": "0f0306e57c60b8a43694feb6a05339b36cd107413624890f1e0ec56db5273a3d",
+    "Board/SK_TheGenie_Turban_Board.uasset": "bb679cf6ff69e8ed87ff350598c7a85cb536b49fdb8c0d79ac9f887503eebd60",
+    "Board/SK_TheGenie_Vest_Board.uasset": "9b1434a8be5e87f91000a08f5b3da58098e8c773bb4d5deb3bcecf2986bd544c",
+    "Board/SK_TheGenie_Vortex_Board.uasset": "88633f0291a741760b3be4c85d2c7f61e063a2a048e2d8716f697f4c4f3def44",
+    "Board/SM_TheGenie_Jewels_Board.uasset": "645cd128a7eb9466afe6ce4ca2a87599e3b705401955414c43d020b089fcd651",
+    "Board/SM_TheGenie_Lamp_Board.uasset": "f37b174a6a3f6eb5e4bb6fbf9df22ffc0aa775a3bd547756becef0f18d7f03b9",
+    "Board/SM_TheGenie_Pedestal_Board.uasset": "cf291557f18aba785a9f13b7e7abaf2721c2fc2992d2e2832457fb05dee2eae3",
+    "Materials/M_Board_ContactAO.uasset": "e663be1ac433fc391e7fc544f1fc3eccf853c7b2dc725579e622f638d14fde5b",
+    "Materials/M_Studio_Backdrop.uasset": "d190e44a0a3b681c6dafa18390ef5c820f89a2fef091ee25e3f844a035bed798",
+    "Materials/M_TheGenie_Ash.uasset": "2327297be2d6e3269ca148c6ccdf56ad3a20cc81388a560b333dbdbc9efe4e6c",
+    "Materials/M_TheGenie_Aura.uasset": "7b648efa98a5da5a74232c2b92cadbfbe780f5a547f80a9c9c83001a70690ee9",
+    "Materials/M_TheGenie_Pulse.uasset": "e6769ad20fa07349c6f412fbf5b0d9a5955076e89cbb60217bd26d73c74016db",
+    "Materials/M_TheGeniePBR_V2.uasset": "5717c7c3660c9d75dba901ec610da003d8e9322a2f3bb7468d7cd3b0715ee18c",
+    "Materials/M_TheGenieSkin_SSS.uasset": "bc39f772b93762cc6af7c80613ce421fc8555e097d6d13b0493b1b4d407f02e4",
+    "Materials/Skins/MI_TheGenie_Body_ember.uasset": "4f114b4c86dc01d7ff9dd9aea4c7a168318444239ab3560bf728510c296b0167",
+    "Materials/Skins/MI_TheGenie_Body_moonlit.uasset": "09ab85fac35fa5bd1d32a0f8ecf8242fd0882f17605575e97b3f5cc710a1c8d1",
+    "Materials/Skins/MI_TheGenie_Body_Shared.uasset": "ac4e8e26404098758984bfc3d90270df17cb2360f85497e8e6ab53d07b0af482",
+    "Materials/Skins/MI_TheGenie_Bronze_classic.uasset": "7c3526c71e051da7c86d444bd1af30bca696c9c3e9f03e3635f6d5b5825ebe2b",
+    "Materials/Skins/MI_TheGenie_Bronze_ember.uasset": "da4f4e683a6b3a41fe96615dd509fb2aada0915795d81fbb78096bcedb2609bd",
+    "Materials/Skins/MI_TheGenie_Bronze_moonlit.uasset": "37a3620af62b1416ab7f28ff31f018a8952ebe3efe96935a87baf264309a3f52",
+    "Materials/Skins/MI_TheGenie_Brows_ember.uasset": "38a00a7853dcdb9176147b8994062c3bbc8fcf1ea4e742d81b4722d8a3e11d5e",
+    "Materials/Skins/MI_TheGenie_Brows_moonlit.uasset": "697d1a83985ff3246fabfa88a44b265dd97f490737e3e2317feca16a4625fd19",
+    "Materials/Skins/MI_TheGenie_Brows_Shared.uasset": "59d7eaa8e11e97ba20ecb3da2fb26dad12ec5e99665ce69b37507db5dc4c2f14",
+    "Materials/Skins/MI_TheGenie_Eye_Shared.uasset": "a448f038bd18166a61ab627bf4ee5dfa86637ff7c534e9cd741eff932c85889d",
+    "Materials/Skins/MI_TheGenie_Eyelashes_Shared.uasset": "fab2a4e65ec4f457d2a05084de220265b664ce161ebb8add1d053443a6aba001",
+    "Materials/Skins/MI_TheGenie_Gem_classic.uasset": "821fc870cb0b4cf077e5887e72856c36cfd7b6b97aad1fcbeb9adc7c1eccccaf",
+    "Materials/Skins/MI_TheGenie_Gem_ember.uasset": "54245a0eed71995be08cd07b7d3901656579e65aa500d36092b19b5e1e804dd2",
+    "Materials/Skins/MI_TheGenie_Gem_moonlit.uasset": "c8679b43c7e40a07bacdb64f5f21820abd5e4409b2033171c5e5e7e1a2b1ebe8",
+    "Materials/Skins/MI_TheGenie_Gold_classic.uasset": "0243edf4085242ecae3a39254e59144d174e33be96c6fc15aa06aab87e31fb2b",
+    "Materials/Skins/MI_TheGenie_Gold_ember.uasset": "ecf80d423d84909a3224a05210844c450ff0c1429441cb9ff38ce1af2d8ff7b8",
+    "Materials/Skins/MI_TheGenie_Gold_moonlit.uasset": "224608ef56e36f26da0e91b9953d2b96f8b5661f1e4a2f1fbc5d682f81e76702",
+    "Materials/Skins/MI_TheGenie_Hair_ember.uasset": "b8bb999037d11f489effa183ee3ba66dffae63912059c72b53f4ff4cc6f102a3",
+    "Materials/Skins/MI_TheGenie_Hair_moonlit.uasset": "700f77cf4f85d8f13f786814b3b8c8408df0b7813ec452d81ec6cbaffb5bc7e2",
+    "Materials/Skins/MI_TheGenie_Hair_Shared.uasset": "06b41ff51b1d6bfeb3bc81f1df3f0269b8628ab2bfc448174584da74347cf1ab",
+    "Materials/Skins/MI_TheGenie_Head_ember.uasset": "787e8a3e1b253abc94c81458c5ec2c93d333106d72b5a09dc47a4effa67106a6",
+    "Materials/Skins/MI_TheGenie_Head_moonlit.uasset": "1349de5082539a65fb7bb7d621ce6fe1cf414939bb285df92f2bbd769b96e682",
+    "Materials/Skins/MI_TheGenie_Head_Shared.uasset": "1621d383a3f90b7025b427dcc27d8a0a759ba336b9786c1190cbfceaf78a2eae",
+    "Materials/Skins/MI_TheGenie_InvisibleMask_Shared.uasset": "0076fa021bbb38144e3f49bb6f28771f05040ca57a561a992bf05cd965b7077b",
+    "Materials/Skins/MI_TheGenie_Linen_classic.uasset": "7805b8a418e5026453266cdbd9d686b5aee4eb2363effc6cf74caaa44e48fa84",
+    "Materials/Skins/MI_TheGenie_Linen_ember.uasset": "db207aac342289e34a88c8477bee2efffff0368422a26db701350ef8622d3e78",
+    "Materials/Skins/MI_TheGenie_Linen_moonlit.uasset": "5454c1bcbe1eb404f593a7b4431a1af05cb291d038becdc3644d317bea798097",
+    "Materials/Skins/MI_TheGenie_Mist_classic.uasset": "02c0420ca75e179bc84efff1e675ba89463c63e534403a883e3b8b9c1b440c79",
+    "Materials/Skins/MI_TheGenie_Mist_ember.uasset": "ad01378f8cf7158171c27422b89f620c9c30bd9cdaf3c32aab03c05eaffcb660",
+    "Materials/Skins/MI_TheGenie_Mist_moonlit.uasset": "a2083d313da5bfe9971318bc3e04618a6933a5f67e99a68dc98f4816d2fdcf08",
+    "Materials/Skins/MI_TheGenie_Silk_classic.uasset": "dd25800eac320d86b1e25fed7760762019ee4d3efcb6d8e6139fd20c20c6a72f",
+    "Materials/Skins/MI_TheGenie_Silk_ember.uasset": "29ae1262d12f97a8b44147d04aab9f05d69aa477f9d2adfdd3caf268a26516eb",
+    "Materials/Skins/MI_TheGenie_Silk_moonlit.uasset": "7239cf92b40541415b1c429a7d04c1fa298ce60423ddfd148c3a2bbc1b2f5854",
+    "Materials/Skins/MI_TheGenie_Slate_Shared.uasset": "07ea981750d617504771e7c04dec6d1f6e0ae2115b024844df194edad1324c82",
+    "Materials/Skins/MI_TheGenie_StudioBackdrop.uasset": "97afd2c281da192d952e9b1e7a605bdba19235802b996e75d68aaacecb9129d7",
+    "Materials/Skins/MI_TheGenie_StudioFloor.uasset": "f92fc4f7a5d222b96005b21eb29ed8572abbd92b5581127b198cbec530f65e11",
+    "Materials/SSP_TheGenie_Skin.uasset": "c2781733f0376933955eb52c8d747b2983f1199e305f468e29940b4bfdb1f722",
+    "Meshes/SK_TheGenie_Body_PhysicsAsset.uasset": "aefce51acd4f6ddb6b3c6db4d1b7901c872e6c6df2bf5517e30c9e20d8e83fec",
+    "Meshes/SK_TheGenie_Body_Skeleton.uasset": "cffc7f5ab5d96616b4710c5b881057f8084b4748eeafdcdb7558bd4d1c08f384",
+    "Textures/Baked/T_TheGenie_Body_AO.uasset": "69528c250e6d477f90e456de3b46703372298c431474d0ecde11e50e2bb6c755",
+    "Textures/Baked/T_TheGenie_Body_BC.uasset": "3da99267c6d72cd539b29e8a58196c021448c0fafd21221a298f605d875de7a1",
+    "Textures/Baked/T_TheGenie_Body_ember_BC.uasset": "6a6e6e8cc065ca3812708c3316b93d915b3c1bf3d11ba7cd20d726e51ce2bdb5",
+    "Textures/Baked/T_TheGenie_Body_moonlit_BC.uasset": "7084cc692f2adaea1b48e2fba122ace3361eff7b4aa4c802912a95e0b6a7390e",
+    "Textures/Baked/T_TheGenie_Body_Normal_DX.uasset": "78f9e41b3db1836202f2f37ebd5db0c7770252a26c1c2f83497dc848473c01f6",
+    "Textures/Baked/T_TheGenie_Body_Roughness.uasset": "68a9a595233fa5a5fd069d1bb9992843f1bb53b4527645754c3fce4f3497e8fb",
+    "Textures/Baked/T_TheGenie_Bronze_BC.uasset": "8ba0e9b31eca133d9d049058e719b90bc2194dbca5f7afd10a10d258a8357c3d",
+    "Textures/Baked/T_TheGenie_Bronze_Normal_DX.uasset": "2ec9c880da7844cd073d27dca877e4b1111eb6a332a88848b7c827d6fd7373c9",
+    "Textures/Baked/T_TheGenie_Bronze_Roughness.uasset": "e78fae4f8dde9887000d784f819d909da955e4a501d73fd00eb1ee1f0a38e585",
+    "Textures/Baked/T_TheGenie_Dermis_Normal_DX.uasset": "907d63f6dd8a3b265e84f977dfb2d2a602127932f9ea633432e6498c38c41056",
+    "Textures/Baked/T_TheGenie_Eye_BC.uasset": "d732d487528ee2966809d7e25a7aac176eba2f99ae6fb91df57d6a22f1f7b949",
+    "Textures/Baked/T_TheGenie_Eyelashes_Mask.uasset": "a0ee2022fb6889dc95a7715acf4f83b18fe55862c1a3a854b0327831c678bf45",
+    "Textures/Baked/T_TheGenie_Eyelashes_RGBA.uasset": "d8e6e57d59a3d5612e87013cfd61b5ed9f1f523cee4082492fe4fc1b1b3ed4fd",
+    "Textures/Baked/T_TheGenie_Gold_BC.uasset": "63e6ab06645a505635711a2c64fd2c6905bc61375020f9c4d28db177bb3db75c",
+    "Textures/Baked/T_TheGenie_Gold_Normal_DX.uasset": "6ec0d0d3986a84d4068976ce485013cf23cf8a3bf6aa39166ac0a5888dbc7e89",
+    "Textures/Baked/T_TheGenie_Gold_Roughness.uasset": "14afc1e7f79881b8d1e17e1aed3391ef6d180b4b3a6a9f95ad3e96df7fee9776",
+    "Textures/Baked/T_TheGenie_Hair_ember_RGBA.uasset": "9f9c98754e09747f1f5eec4c8dc2986cf9a222c93a876cb72583f864d09ad5ac",
+    "Textures/Baked/T_TheGenie_Hair_Mask.uasset": "fc097d47ec6c578120f957a54b312faa96e5c710bb41e90987d99eedb12e537b",
+    "Textures/Baked/T_TheGenie_Hair_moonlit_RGBA.uasset": "909e22eddeb9bc2446de726f2645d68c39d068fe8aec2e450e56ea81a9d3be30",
+    "Textures/Baked/T_TheGenie_Hair_Normal_DX.uasset": "0f78ac16de437807630f5cd57c48a7c0aae635ef24ef14cbc3e14842dfe095c4",
+    "Textures/Baked/T_TheGenie_Hair_RGBA.uasset": "2b327d127868f2445f3d0917eec582e1669b4b07d9c5dc28475aafe2e13d7660",
+    "Textures/Baked/T_TheGenie_Hair_Roughness.uasset": "3d467dff39444023b6291327f895e512a25888f6785a5db560662318ce363f30",
+    "Textures/Baked/T_TheGenie_Head_AO.uasset": "45b949d5914367f1232af3e38fea20f9cc94146919b7bd70218afa85014ac5d5",
+    "Textures/Baked/T_TheGenie_Head_BC.uasset": "8bdba06914f2a7ac79c9b16174635589f28a518be2760f5dc0cd854e1e549005",
+    "Textures/Baked/T_TheGenie_Head_ember_BC.uasset": "7bc0eacf85972ce55dfdc2756d9b18698528320506b67eb4618af385c94ae9d6",
+    "Textures/Baked/T_TheGenie_Head_moonlit_BC.uasset": "eba563b0663066d4c3444b03a019a97f7d2fe08ad1a33ac49391abdb71d7a463",
+    "Textures/Baked/T_TheGenie_Head_Normal_DX.uasset": "6867dc053f2b4cd4f31c014197a0824971f0706676b858c6f83d09bf7e7f5ab6",
+    "Textures/Baked/T_TheGenie_Head_Roughness.uasset": "325d5acc0e1216dbcdc0bf2f5a90b30d7a98b3e60ac9c22c337489f9a62cfed7",
+    "Textures/Baked/T_TheGenie_Linen_BC.uasset": "de7ea881dcd8f1b02f9bc29376038e9f0bcf7d83babc4a471195a4c5f1e564e5",
+    "Textures/Baked/T_TheGenie_Linen_Normal_DX.uasset": "9f5bf85809e9f617530d5b863e9b5c7a1e0706963f5212123b1ddc3e3251fa9f",
+    "Textures/Baked/T_TheGenie_Linen_Roughness.uasset": "04831a2359700547663c0e2476f2a38b6f50aa4a68dc23e8d071b9f03271b747",
+    "Textures/Baked/T_TheGenie_Mist_BC.uasset": "7935612ed87fd7783d7e1a1252ad139547611f87de33c8a16bb24b7727510c73",
+    "Textures/Baked/T_TheGenie_Mist_Normal_DX.uasset": "05f655fe0e424735e0d51992fb5bee12aa98602ccf0091b7785699a30cea1f01",
+    "Textures/Baked/T_TheGenie_Mist_Roughness.uasset": "7b782ec3c742820b4e2708a650cdb1bb6cd5d00c258710939e5d317a4118b0cd",
+    "Textures/Baked/T_TheGenie_Silk_BC.uasset": "07b2fec5886fa871966b3932b1a6f2489761dbfff3ec1c875759fd3e79fec4e3",
+    "Textures/Baked/T_TheGenie_Silk_Normal_DX.uasset": "e9eb967206c023b6099fef835756202f871f93f55a27a2cc985a73fd782fdcb6",
+    "Textures/Baked/T_TheGenie_Silk_Roughness.uasset": "ade394fdd2435777496c98e17dcd6824d01baa0eecb791622e4c2b6db8248642",
+    "Textures/Baked/T_TheGenie_Slate_BC.uasset": "40f06abd1a1e984ba0760f3ecb1f9e6afd255989f3c64d32913ccd774c9af6ce",
+    "Textures/Baked/T_TheGenie_Slate_Normal_DX.uasset": "cfe76a16d438020803039d465d1613493b18c80518248fc0c03988741302687c",
+    "Textures/Baked/T_TheGenie_Slate_Roughness.uasset": "632f967e3fcdebbb5e5ee7e05fa6a2075f5679627d6664b329fa62b5b08424f0",
+    "Textures/CC0/T_Default_Black.uasset": "942c040954bbe712042ab98805b56800e35aa10c16f98b8c3810c67214d8e165",
+    "Textures/CC0/T_Default_FlatNormal.uasset": "894129d4e69edab64bdad3dcb05193403b0dd2dd72ddc28ca4241996b3cdc0cf",
+    "Textures/CC0/T_Default_MidGray.uasset": "0d4989d06bd5469036118557b3e1bfb26d7773c42d43033d8606e2afa5ad949f",
+    "Textures/CC0/T_Default_White.uasset": "a73c287e45b975ae8f2ddce108c9796f84e38fa7e8c9f0c8bbe4be7a43a4e2a2",
+    "Textures/CC0/T_TheGenie_WhiteMask.uasset": "867818186d4a773a7b4dc1579e6d3aa8a211dda65bde11266ec5409c3f192697"
+  }
+}

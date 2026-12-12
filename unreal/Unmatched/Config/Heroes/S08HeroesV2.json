@@ -2079,7 +2079,363 @@
       "artHubAssetId": "ASSET-THE-GENIE-001",
       "ownerHeroSlug": "the-genie",
       "artHubPreview": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-04/marmoreal/K2-TheGenie.png",
-      "showcaseMeshPath": "/Game/PipelineCandidates/TheGenie/HPLD/SM_TheGenie_HP_Showcase.SM_TheGenie_HP_Showcase"
+      "showcaseMeshPath": "/Game/PipelineCandidates/TheGenie/HPLD/SM_TheGenie_HP_Showcase.SM_TheGenie_HP_Showcase",
+      "modular": {
+        "enabled": true,
+        "bodyMeshPath": "/Game/Experiments/TheGenieModular/Board/SK_TheGenie_Body_Board",
+        "pedestalMeshPath": "/Game/Experiments/TheGenieModular/Board/SM_TheGenie_Pedestal_Board",
+        "defaultSkin": "classic",
+        "figureTopUU": 239.95864,
+        "boundsTopUU": 239.95864,
+        "lungeContactFrame": 7,
+        "parts": [
+          {
+            "id": "Topknot",
+            "meshPath": "/Game/Experiments/TheGenieModular/Board/SK_TheGenie_Topknot_Board"
+          },
+          {
+            "id": "CourtHair",
+            "meshPath": "/Game/Experiments/TheGenieModular/Board/SK_TheGenie_CourtHair_Board"
+          },
+          {
+            "id": "Beard",
+            "meshPath": "/Game/Experiments/TheGenieModular/Board/SK_TheGenie_Beard_Board"
+          },
+          {
+            "id": "Diadem",
+            "meshPath": "/Game/Experiments/TheGenieModular/Board/SK_TheGenie_Diadem_Board"
+          },
+          {
+            "id": "Turban",
+            "meshPath": "/Game/Experiments/TheGenieModular/Board/SK_TheGenie_Turban_Board"
+          },
+          {
+            "id": "Collar",
+            "meshPath": "/Game/Experiments/TheGenieModular/Board/SK_TheGenie_Collar_Board"
+          },
+          {
+            "id": "Cuffs",
+            "meshPath": "/Game/Experiments/TheGenieModular/Board/SK_TheGenie_Cuffs_Board"
+          },
+          {
+            "id": "Armlets",
+            "meshPath": "/Game/Experiments/TheGenieModular/Board/SK_TheGenie_Armlets_Board"
+          },
+          {
+            "id": "Sash",
+            "meshPath": "/Game/Experiments/TheGenieModular/Board/SK_TheGenie_Sash_Board"
+          },
+          {
+            "id": "Tassels",
+            "meshPath": "/Game/Experiments/TheGenieModular/Board/SK_TheGenie_Tassels_Board"
+          },
+          {
+            "id": "Vest",
+            "meshPath": "/Game/Experiments/TheGenieModular/Board/SK_TheGenie_Vest_Board"
+          },
+          {
+            "id": "Mantle",
+            "meshPath": "/Game/Experiments/TheGenieModular/Board/SK_TheGenie_Mantle_Board"
+          },
+          {
+            "id": "Vortex",
+            "meshPath": "/Game/Experiments/TheGenieModular/Board/SK_TheGenie_Vortex_Board"
+          }
+        ],
+        "props": [
+          {
+            "id": "Jewels",
+            "meshPath": "/Game/Experiments/TheGenieModular/Board/SM_TheGenie_Jewels_Board",
+            "socketName": "Socket_Jewels"
+          },
+          {
+            "id": "Lamp",
+            "meshPath": "/Game/Experiments/TheGenieModular/Board/SM_TheGenie_Lamp_Board",
+            "socketName": "Socket_Lamp"
+          }
+        ],
+        "clips": {
+          "Idle": "/Game/Experiments/TheGenieModular/Animations/Anim_TheGenie_Idle",
+          "Walk": "/Game/Experiments/TheGenieModular/Animations/Anim_TheGenie_WalkCycle",
+          "LungeAttack": "/Game/Experiments/TheGenieModular/Animations/Anim_TheGenie_LungeAttack",
+          "HitReact": "/Game/Experiments/TheGenieModular/Animations/Anim_TheGenie_HitReact",
+          "DefenseBlock": "/Game/Experiments/TheGenieModular/Animations/Anim_TheGenie_DefenseBlock",
+          "DeathSettle": "/Game/Experiments/TheGenieModular/Animations/Anim_TheGenie_DeathSettle",
+          "Victory": "/Game/Experiments/TheGenieModular/Animations/Anim_TheGenie_Victory"
+        },
+        "skins": [
+          {
+            "id": "classic",
+            "displayName": "Lamp Sovereign",
+            "hiddenParts": [
+              "Turban",
+              "CourtHair",
+              "Vest",
+              "Mantle"
+            ],
+            "hiddenProps": [],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Head_Shared",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Body_Shared",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Body_Shared",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Eye_Shared",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_InvisibleMask_Shared",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Eyelashes_Shared"
+              ],
+              "Topknot": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Hair_Shared"
+              ],
+              "CourtHair": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Hair_Shared"
+              ],
+              "Beard": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Hair_Shared",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Brows_Shared"
+              ],
+              "Diadem": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Bronze_classic",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_classic"
+              ],
+              "Turban": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Linen_classic",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_classic",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Silk_classic",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gem_classic"
+              ],
+              "Jewels": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_classic",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Bronze_classic"
+              ],
+              "Collar": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Bronze_classic",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_classic",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gem_classic"
+              ],
+              "Cuffs": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Bronze_classic",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_classic",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gem_classic"
+              ],
+              "Armlets": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Bronze_classic",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_classic"
+              ],
+              "Sash": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Linen_classic"
+              ],
+              "Tassels": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Linen_classic",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Silk_classic",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_classic",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Bronze_classic"
+              ],
+              "Vest": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Silk_classic",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_classic"
+              ],
+              "Mantle": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Linen_classic",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Silk_classic",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_classic",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Bronze_classic",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gem_classic"
+              ],
+              "Vortex": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Mist_classic"
+              ],
+              "Lamp": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_classic",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Bronze_classic"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Slate_Shared"
+              ]
+            }
+          },
+          {
+            "id": "moonlit",
+            "displayName": "Moonlit Vizier",
+            "hiddenParts": [
+              "Topknot",
+              "Mantle",
+              "Armlets",
+              "Diadem",
+              "Collar"
+            ],
+            "hiddenProps": [],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Head_moonlit",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Body_moonlit",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Body_moonlit",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Eye_Shared",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_InvisibleMask_Shared",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Eyelashes_Shared"
+              ],
+              "Topknot": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Hair_moonlit"
+              ],
+              "CourtHair": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Hair_moonlit"
+              ],
+              "Beard": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Hair_moonlit",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Brows_moonlit"
+              ],
+              "Diadem": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Bronze_moonlit",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_moonlit"
+              ],
+              "Turban": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Linen_moonlit",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_moonlit",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Silk_moonlit",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gem_moonlit"
+              ],
+              "Jewels": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_moonlit",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Bronze_moonlit"
+              ],
+              "Collar": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Bronze_moonlit",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_moonlit",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gem_moonlit"
+              ],
+              "Cuffs": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Bronze_moonlit",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_moonlit",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gem_moonlit"
+              ],
+              "Armlets": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Bronze_moonlit",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_moonlit"
+              ],
+              "Sash": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Linen_moonlit"
+              ],
+              "Tassels": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Linen_moonlit",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Silk_moonlit",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_moonlit",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Bronze_moonlit"
+              ],
+              "Vest": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Silk_moonlit",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_moonlit"
+              ],
+              "Mantle": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Linen_moonlit",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Silk_moonlit",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_moonlit",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Bronze_moonlit",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gem_moonlit"
+              ],
+              "Vortex": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Mist_moonlit"
+              ],
+              "Lamp": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_moonlit",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Bronze_moonlit"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Slate_Shared"
+              ]
+            }
+          },
+          {
+            "id": "ember",
+            "displayName": "Ember Unbound",
+            "hiddenParts": [
+              "CourtHair",
+              "Turban",
+              "Collar",
+              "Vest",
+              "Tassels",
+              "Armlets"
+            ],
+            "hiddenProps": [],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Head_ember",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Body_ember",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Body_ember",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Eye_Shared",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_InvisibleMask_Shared",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Eyelashes_Shared"
+              ],
+              "Topknot": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Hair_ember"
+              ],
+              "CourtHair": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Hair_ember"
+              ],
+              "Beard": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Hair_ember",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Brows_ember"
+              ],
+              "Diadem": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Bronze_ember",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_ember"
+              ],
+              "Turban": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Linen_ember",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_ember",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Silk_ember",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gem_ember"
+              ],
+              "Jewels": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_ember",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Bronze_ember"
+              ],
+              "Collar": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Bronze_ember",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_ember",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gem_ember"
+              ],
+              "Cuffs": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Bronze_ember",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_ember",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gem_ember"
+              ],
+              "Armlets": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Bronze_ember",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_ember"
+              ],
+              "Sash": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Linen_ember"
+              ],
+              "Tassels": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Linen_ember",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Silk_ember",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_ember",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Bronze_ember"
+              ],
+              "Vest": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Silk_ember",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_ember"
+              ],
+              "Mantle": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Linen_ember",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Silk_ember",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_ember",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Bronze_ember",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gem_ember"
+              ],
+              "Vortex": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Mist_ember"
+              ],
+              "Lamp": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Gold_ember",
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Bronze_ember"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/TheGenieModular/Materials/Skins/MI_TheGenie_Slate_Shared"
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "fighterName": "Bigfoot",

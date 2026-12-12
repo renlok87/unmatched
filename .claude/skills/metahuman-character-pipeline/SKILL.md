@@ -94,7 +94,8 @@ art/experiments/<hero-slug>-modular/
    - Драпирующиеся ткани (плащи, полотенца, ленты): реальный Blender `CLOTH + COLLISION`, перенос весов на торс без ключиц (если поднятие рук рвёт воротник), цикл проверки зазора в живой позе `Idle` **БЕЗ `smooth_vert` после финального clamp**, затем `Solidify(offset=+1.0)` наружу.
    - Плотные обмотки/рукава/бинты поверх кистей или конечностей: клонировать напрямую из `SK_<Hero>_Body` с сохранением нативных весов MetaHuman, отсекать манжеты через `bmesh.ops.bisect_plane`, локально удалять только выступающие пальцы по весам, верифицировать зазоры в живом `Idle` (LBS) против BVH без дистальных фаланг.
 3. Построй двухъярусный сланцевый пьедестал `SM_<Hero>_Pedestal` (`Z = [0.0, +21.0 cm]`), подними фигуру и скелет (кроме `root`) на `+21.0 cm`, проверь и зажми касание подошв обуви в `DeathSettle` / `LungeAttack` (`Z = +21.0 cm`, `0` провалов и `0` свесов).
-4. Выполни внутренний аудит → `work/blend_qa_audit.json` (`PASS`, `0 P0`, `0` NaN/ngon/zero-weight) и экспортируй все SK/SM/Anim FBX в сантиметрах UE5 + `sockets_ue5.json`.
+4. Для модульных MetaHuman в Next Level используй профиль `docs/art-pipeline/metahuman-poly-budget.json` вместо лимита H2 из карточки TabletopMetal. Порог составляет 750 000 треугольников на один видимый комплект LOD0 вместе с волосами и предметами и 2 500 отдельно на подставку. Учитывай каждый скин по `hiddenParts` и `hiddenProps`. Перед приёмкой выполни `python tools/art/acceptance/metahuman_budget.py art/experiments/<hero-slug>-modular`. Лимиты обычных настольных фигур остаются прежними.
+5. Выполни внутренний аудит → `work/blend_qa_audit.json` (`PASS`, `0 P0`, `0` NaN/ngon/zero-weight) и экспортируй все SK/SM/Anim FBX в сантиметрах UE5 + `sockets_ue5.json`.
 
 ### Этап 5 — Live UE 5.9 импорт, Look-Dev, рендеры и доска Marmoreal (`04`, `05`, `06`)
 1. `04_ue5_import_and_render.py` (`UnrealEditor.exe -unattended -nop4 -nosplash`):

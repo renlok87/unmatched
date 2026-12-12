@@ -1,0 +1,226 @@
+{
+  "hero_key": "TheGenie",
+  "hero_slug": "the-genie",
+  "asset_id": "ASSET-THE-GENIE-001",
+  "fighter_name": "The Genie",
+  "role": "hero",
+  "ownerHeroSlug": "the-genie",
+  "hitType": "MAGIC",
+  "zero_tripo_body": true,
+  "zero_cross_hero_reuse": true,
+  "budgetUU": 87.999,
+  "budgetRange": [
+    83.199,
+    89.599
+  ],
+  "anatomy": {
+    "provider": "metahuman_ue5",
+    "age": 43,
+    "gender": "male",
+    "target_height_m": 1.96,
+    "reference_weight_kg": 115,
+    "body_fat_pct": 10,
+    "pedestal_height_m": 0.21,
+    "pedestal_radius_m": 0.555,
+    "support": "Lamp and skinned vortex",
+    "metahuman_constraints": {
+      "height": 196,
+      "masculine/feminine": -1.95,
+      "muscularity": 1.95,
+      "fat": -0.56,
+      "across_shoulder": 51,
+      "chest": 123,
+      "waist": 87,
+      "hip": 102,
+      "neck": 46,
+      "neck_base": 51,
+      "bicep": 44,
+      "forearm": 35,
+      "wrist": 19,
+      "hand_circumference": 23,
+      "thigh": 62,
+      "knee": 40,
+      "calf": 42
+    }
+  },
+  "hair_library": {
+    "provider": "blender_5_2_procedural_hair_nodes",
+    "asset_blend": "C:/Program Files/Blender Foundation/Blender 5.2/5.2/datafiles/assets/nodes/procedural_hair_node_assets.blend",
+    "nodes": [
+      "Generate Hair Curves",
+      "Curl Hair Curves",
+      "Frizz Hair Curves"
+    ],
+    "atlas_res": 2048,
+    "modules": [
+      "Topknot",
+      "CourtHair",
+      "Beard"
+    ]
+  },
+  "animation_library": {
+    "provider": "Fab",
+    "fps": 24,
+    "idle_frames": 60,
+    "lunge_contact_frame": 7,
+    "clips": {
+      "Idle": {
+        "frames": 60,
+        "source": "A_Magic_idle.fbx"
+      },
+      "WalkCycle": {
+        "frames": 32,
+        "source": "dodge_left.fbx"
+      },
+      "LungeAttack": {
+        "frames": 20,
+        "source": "cross_left.fbx"
+      },
+      "HitReact": {
+        "frames": 22,
+        "source": "hit_react_face.fbx"
+      },
+      "DefenseBlock": {
+        "frames": 28,
+        "source": "block_high.fbx"
+      },
+      "DeathSettle": {
+        "frames": 38,
+        "source": "knockdown_fall.fbx"
+      },
+      "Victory": {
+        "frames": 44,
+        "source": "combo_hook_uppercut.fbx"
+      }
+    }
+  },
+  "modules": [
+    {
+      "id": "Body",
+      "mode": "leader_body",
+      "mesh": "SK_TheGenie_Body"
+    },
+    {
+      "id": "Topknot",
+      "mode": "skinned",
+      "mesh": "SK_TheGenie_Topknot"
+    },
+    {
+      "id": "CourtHair",
+      "mode": "skinned",
+      "mesh": "SK_TheGenie_CourtHair"
+    },
+    {
+      "id": "Beard",
+      "mode": "skinned",
+      "mesh": "SK_TheGenie_Beard"
+    },
+    {
+      "id": "Diadem",
+      "mode": "skinned",
+      "mesh": "SK_TheGenie_Diadem"
+    },
+    {
+      "id": "Turban",
+      "mode": "skinned",
+      "mesh": "SK_TheGenie_Turban"
+    },
+    {
+      "id": "Jewels",
+      "mode": "socket",
+      "mesh": "SM_TheGenie_Jewels",
+      "bone": "head",
+      "socket": "Socket_Jewels"
+    },
+    {
+      "id": "Collar",
+      "mode": "skinned",
+      "mesh": "SK_TheGenie_Collar"
+    },
+    {
+      "id": "Cuffs",
+      "mode": "skinned",
+      "mesh": "SK_TheGenie_Cuffs"
+    },
+    {
+      "id": "Armlets",
+      "mode": "skinned",
+      "mesh": "SK_TheGenie_Armlets"
+    },
+    {
+      "id": "Sash",
+      "mode": "skinned",
+      "mesh": "SK_TheGenie_Sash"
+    },
+    {
+      "id": "Tassels",
+      "mode": "skinned",
+      "mesh": "SK_TheGenie_Tassels"
+    },
+    {
+      "id": "Vest",
+      "mode": "skinned",
+      "mesh": "SK_TheGenie_Vest"
+    },
+    {
+      "id": "Mantle",
+      "mode": "skinned",
+      "mesh": "SK_TheGenie_Mantle"
+    },
+    {
+      "id": "Vortex",
+      "mode": "skinned",
+      "mesh": "SK_TheGenie_Vortex"
+    },
+    {
+      "id": "Lamp",
+      "mode": "socket",
+      "mesh": "SM_TheGenie_Lamp",
+      "bone": "root",
+      "socket": "Socket_Lamp"
+    },
+    {
+      "id": "Pedestal",
+      "mode": "static_pedestal",
+      "mesh": "SM_TheGenie_Pedestal"
+    }
+  ],
+  "skins": [
+    {
+      "id": "classic",
+      "displayName": "Lamp Sovereign",
+      "hiddenParts": [
+        "Turban",
+        "CourtHair",
+        "Vest",
+        "Mantle"
+      ],
+      "hiddenProps": []
+    },
+    {
+      "id": "moonlit",
+      "displayName": "Moonlit Vizier",
+      "hiddenParts": [
+        "Topknot",
+        "Mantle",
+        "Armlets",
+        "Diadem",
+        "Collar"
+      ],
+      "hiddenProps": []
+    },
+    {
+      "id": "ember",
+      "displayName": "Ember Unbound",
+      "hiddenParts": [
+        "CourtHair",
+        "Turban",
+        "Collar",
+        "Vest",
+        "Tassels",
+        "Armlets"
+      ],
+      "hiddenProps": []
+    }
+  ]
+}

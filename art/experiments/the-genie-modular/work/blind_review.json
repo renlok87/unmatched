@@ -1,0 +1,960 @@
+{
+  "assetId": "ASSET-THE-GENIE-001",
+  "round": 14,
+  "inputs": {
+    "the-genie-front.png": "26e06f19fef3b4cbcd285ca337750ebe0e8f81d0fe95718a1ce3c1641c0ee86a",
+    "sheet-the-genie.png": "661077e448fae15e08187ef8ab881fdee58ed173396df69bac7be7d3e4841059",
+    "the-genie-side.png": "520ccc4f90c07335b7094342c9a8e0fae61dc5cb7ebbf6a8739c0bcf5ab0ea85",
+    "the-genie-back.png": "c1352c3ec6f31e466ae641d90f880178b8bc118b1e42b9d9348d90e3b68690e8",
+    "01_turnaround_4views.png": "30f2802fb09f31b8ded34365535ef8dc6d69b130a84ee1a2cf1148bf88bef4bf",
+    "02_closeup_head_hands.png": "f8df2666950032e662e1f909da9b5d8f5d73ddb15d2805402db8f2187cddd32f",
+    "03_animations_strip.png": "06c20a4bb3198c4a36757bd1faea9707de4e7bfa89bf6951be2872a51479a033",
+    "04_skins_strip.png": "339af97ed2da571d81d4d8a06b348c1a687111013160baf6e5d8f09110c42c59",
+    "05_combat_vfx_hittint_dissolve.png": "a3577e63314c9f93d1d59856609e6ca8f90e109392604b764b1ff64ffedf954c",
+    "06_marmoreal_board_55deg.png": "f18ede4ab648cb36f1a64b1820268a784547d4517c91090690696b3d2475da0d"
+  },
+  "reviews": [
+    {
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "scores": {
+        "face_hair": 8.8,
+        "body_skin_plinth": 8.8,
+        "gear_hands": 9,
+        "animations": 8.6,
+        "skins": 9.1,
+        "vfx_board": 9
+      },
+      "weighted_score": 8.86,
+      "verdict": "SHIP",
+      "p0_count": 0,
+      "notes": [
+        "Recognisable brows, amber eyes, beard and knot. Tail tips separate into flat locks and the moustache is stiff and symmetric.",
+        "Credible anatomy and skin texture, grounded lamp and strong S-curve. Some softer curls merge.",
+        "Clear relief, stones, fabric and tassels. Lower hand looks tense on the elbow.",
+        "Seven readable poses and a fixed spout. Plume stretches almost straight in attack, fist covers part of the face in guard. Poses only.",
+        "Distinct head silhouettes. Strong embroidered vizier. Pale strands grainy at the edge.",
+        "Clear cast, hit and dissolution. Appropriate scale, some foreshortening of the blue plume."
+      ]
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "scores": {
+        "face_hair": 8.7,
+        "body_skin_plinth": 8.9,
+        "gear_hands": 8.8,
+        "animations": 8.9,
+        "skins": 9.1,
+        "vfx_board": 9
+      },
+      "weighted_score": 8.87,
+      "verdict": "SHIP",
+      "p0_count": 0,
+      "notes": [
+        "Strong gaze, brows and knot. Even dense hairline and parallel fibres at the beard edge.",
+        "Credible torso and support, strong S-curve. Soft pinched rolls lose some definition.",
+        "Coherent metalwork and folds. Crossed hands look loose in profile. Stiff flared ends.",
+        "Distinct recoil, collapse, victory and lunge. Guard obscures the face, subdued walk. Poses only, timing not assessed.",
+        "Strong turban, embroidery, split beard and crown. Rear view of the pale hair and crown looks noisy.",
+        "Readable cast, hit and embers. Good scale. Teal has less contrast against cool sectors."
+      ]
+    }
+  ],
+  "rubric": ".agents/skills/metahuman-character-pipeline/references/blind-qa-rubric.md",
+  "protocol": "Independent GPT reviewers in separate fresh contexts authorized by the user. Four concepts, six live Unreal renders and the rubric only.",
+  "previous": [
+    {
+      "round": 1,
+      "inputs": {
+        "the-genie-front.png": "26e06f19fef3b4cbcd285ca337750ebe0e8f81d0fe95718a1ce3c1641c0ee86a",
+        "sheet-the-genie.png": "661077e448fae15e08187ef8ab881fdee58ed173396df69bac7be7d3e4841059",
+        "the-genie-side.png": "520ccc4f90c07335b7094342c9a8e0fae61dc5cb7ebbf6a8739c0bcf5ab0ea85",
+        "the-genie-back.png": "c1352c3ec6f31e466ae641d90f880178b8bc118b1e42b9d9348d90e3b68690e8",
+        "01_turnaround_4views.png": "5980252b1c996308a4c085a6042532e36d4dc8e15707e6f37a9aa390907cce2a",
+        "02_closeup_head_hands.png": "cdd8ae0402f1f361a1eef5da36cf7a21c4267369fba3a47931a9b12e6145f833",
+        "03_animations_strip.png": "909d962a99a619ff65de3fd3e1b07e9045f81736bec894974135b69c0f6798e5",
+        "04_skins_strip.png": "5988cfd4718e443f9a5c79e71175318bfc1218b2926fb1521eb51ac05f7e3eff",
+        "05_combat_vfx_hittint_dissolve.png": "34ebd64d31807e60766566d6fd2e7978dfe1c5cbcddf2fd7c44c2a21069e3733",
+        "06_marmoreal_board_55deg.png": "fac66a94661f782ed9c16d5c24f8f6102337fc7feedc38174732fe311f5e820a"
+      },
+      "reviews": [
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "xhigh",
+          "scores": {
+            "face_hair": 8.1,
+            "body_skin_plinth": 8,
+            "gear_hands": 8.5,
+            "animations": 8.4,
+            "skins": 8.6,
+            "vfx_board": 8.8
+          },
+          "weighted_score": 8.34,
+          "verdict": "REWORK",
+          "p0_count": 0,
+          "notes": [
+            "Straight fringe, sharp triangular beard clumps and dark ponytail. Brow and cheeks need more severity.",
+            "Shallow grooves and repetitive diagonal bands in smoke. Blunt side protrusions.",
+            "Repeated ornament, stacked sash ridges, round knot and pale nails.",
+            "Weak attack thrust and compressed DeathSettle curl.",
+            "More silhouette variety in ember.",
+            "Thin attack spiral, weak teal board contrast."
+          ]
+        },
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "scores": {
+            "face_hair": 7.9,
+            "body_skin_plinth": 8.1,
+            "gear_hands": 8.4,
+            "animations": 8.3,
+            "skins": 8.5,
+            "vfx_board": 8.8
+          },
+          "weighted_score": 8.27,
+          "verdict": "REWORK",
+          "p0_count": 0,
+          "notes": [
+            "Hard hairline, temples and beard. Weak brow and cheek planes.",
+            "Smoke has crosswise bands, dents and blunt side branches. Soft shoulders and abs.",
+            "Cord-like folds and spherical knot.",
+            "Death curl flattens and attack torso stays upright.",
+            "Longer hair and flared cloth for moonlit, distinct red shape.",
+            "Attack spiral lacks contrast."
+          ]
+        }
+      ],
+      "changes": [
+        "Combined a graduated scalp and beard shadow with fine tapered roots, combed waves, longer court hair and stronger brow and cheek planes. Retuned the shoulder, chest, abdomen and nail shading.",
+        "Sculpted longitudinal rolls in the smoke, new profile eddies, isotropic density and a deeper bow with less compression of the whirl.",
+        "Changed the attack reach and rear arm, the charge core and filaments. Retained exact frame 7 contact.",
+        "Changed sash draping to staggered folds with a crossed knot and a diagonal wrap. Extended the vizier coat and added a gold solar crest to Ember Unbound.",
+        "Removed two internal cavities in the remeshed column and tightened the upper cap. Rechecked the revised vizier coat against the smoke mesh in every pose."
+      ]
+    },
+    {
+      "round": 2,
+      "inputs": {
+        "the-genie-front.png": "26e06f19fef3b4cbcd285ca337750ebe0e8f81d0fe95718a1ce3c1641c0ee86a",
+        "sheet-the-genie.png": "661077e448fae15e08187ef8ab881fdee58ed173396df69bac7be7d3e4841059",
+        "the-genie-side.png": "520ccc4f90c07335b7094342c9a8e0fae61dc5cb7ebbf6a8739c0bcf5ab0ea85",
+        "the-genie-back.png": "c1352c3ec6f31e466ae641d90f880178b8bc118b1e42b9d9348d90e3b68690e8",
+        "01_turnaround_4views.png": "c172dd677b6b69a2d98cb458c5433b4d0f6867763c33b79d82f143897860917f",
+        "02_closeup_head_hands.png": "c49115198264992dbdba27f686335063f0a75d5512d93e46e6c07290bba4552b",
+        "03_animations_strip.png": "9f5214e3422a15ec462c0dbdacc506feb39d48f225f3d68ed79c3afeb004466f",
+        "04_skins_strip.png": "b587558b45630262006da8778c0e6e704cff4bd2a58b66ea368cde2cb36fe1f4",
+        "05_combat_vfx_hittint_dissolve.png": "ffd1b53d85d4a64a3ba600dd49560938d2122593ae7cbfe6cfd4f80cde1a2b2d",
+        "06_marmoreal_board_55deg.png": "8fbf2f5dfdbe1bc3fb7663b3dd7588db0a4c63300fd7313e585238ca0ec66516"
+      },
+      "reviews": [
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "xhigh",
+          "scores": {
+            "face_hair": 8.6,
+            "body_skin_plinth": 8.1,
+            "gear_hands": 8.4,
+            "animations": 8.5,
+            "skins": 8.7,
+            "vfx_board": 8.8
+          },
+          "weighted_score": 8.495,
+          "verdict": "REWORK",
+          "p0_count": 0,
+          "notes": [
+            "Amber gaze, brow and profile read. Taper the ponytail and beard tips.",
+            "Smoke starts too straight, loses depth in profile and needs softer variation.",
+            "Side knot still looks square. Refine fingertips.",
+            "Attack and fall read well. Recoil and victory silhouettes similar.",
+            "More ornament and flowing hair on the teal back.",
+            "Thin spiral and overhead overlap of lamp and mist."
+          ]
+        },
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "scores": {
+            "face_hair": 8.5,
+            "body_skin_plinth": 8.2,
+            "gear_hands": 8.5,
+            "animations": 8.8,
+            "skins": 8.7,
+            "vfx_board": 8.9
+          },
+          "weighted_score": 8.565,
+          "verdict": "REWORK",
+          "p0_count": 0,
+          "notes": [
+            "Blunt ponytail, repeated strips along hairline, hard beard shadow.",
+            "Smooth cylinder below sash and compressed, pinched curls in profile.",
+            "Square overlaps on sash. Soft nail definition.",
+            "Distinct poses, crowded smoke in death.",
+            "Flowing silhouette weaker than metal reference.",
+            "Excellent fingertip, hit and ember read. Full red tint hides material separation."
+          ]
+        }
+      ],
+      "changes": [
+        "Rebuilt the upper curls and folded the flow in depth below the sash. Added a density and Fresnel response driven by the surface relief of the plume.",
+        "Reshaped the knots into open loops that merge into the tails, and edged the back of the vizier vest in silver.",
+        "Attenuated the cheek mask beneath the beard, tapered the ponytail, extended the court locks and scaled the fibre occlusion field to each groom. Reworked the nail beds.",
+        "Added a view-dependent, additive halo to the charge. Check both material slots of the imported pulse and re-read the additive blend mode on a cold UE start."
+      ]
+    },
+    {
+      "round": 3,
+      "inputs": {
+        "the-genie-front.png": "26e06f19fef3b4cbcd285ca337750ebe0e8f81d0fe95718a1ce3c1641c0ee86a",
+        "sheet-the-genie.png": "661077e448fae15e08187ef8ab881fdee58ed173396df69bac7be7d3e4841059",
+        "the-genie-side.png": "520ccc4f90c07335b7094342c9a8e0fae61dc5cb7ebbf6a8739c0bcf5ab0ea85",
+        "the-genie-back.png": "c1352c3ec6f31e466ae641d90f880178b8bc118b1e42b9d9348d90e3b68690e8",
+        "01_turnaround_4views.png": "ff73597beadf66e1484e362df04e52eeffe1e61bdd6e7a259c9086e28896cff2",
+        "02_closeup_head_hands.png": "f164d42444e49ee6b2ba12ce6f4cb4590c219361646446b80898f3326bd68fb6",
+        "03_animations_strip.png": "3fe110f0fac1e79c11eb01d54e800633883a43e9904b0c0478d7f12c019609f1",
+        "04_skins_strip.png": "9fe8fb25d8b2282d6f0dbd8a68aaf4b8ba84b08661876cb3da3bd521c5fdea50",
+        "05_combat_vfx_hittint_dissolve.png": "f51d8b9d8e515f8afce319e55e4a782bb60e926719b5fcdad49fd19baa113dac",
+        "06_marmoreal_board_55deg.png": "111469f18e0c8fe25614e331d00716d09855841b044481dbaf8d017c682cd7a6"
+      },
+      "reviews": [
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "xhigh",
+          "scores": {
+            "face_hair": 8.6,
+            "body_skin_plinth": 8.8,
+            "gear_hands": 9,
+            "animations": 8.5,
+            "skins": 9.1,
+            "vfx_board": 9.2
+          },
+          "weighted_score": 8.825,
+          "verdict": "SHIP",
+          "p0_count": 0,
+          "notes": [
+            "Distinctive profile, amber eyes and brow. Pointed beard clumps and stippled tail tip.",
+            "Muscle volume and solid lamp contact read well. A few pinched curls and sharp fins in profile.",
+            "Crisp shared metal relief, clear hand and good folded contact. Stiff sash ends and faint nails.",
+            "Poses read, though the rear shoulder steps in the lunge and the fall resembles a bow. Timing is outside stills.",
+            "Strong costume differentiation, especially the coat and silverwork. Red silhouette similar to classic.",
+            "Legible cast, hit and ember edge. Distinct board presence, lamp partly hidden from above."
+          ]
+        },
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "scores": {
+            "face_hair": 8.5,
+            "body_skin_plinth": 8.4,
+            "gear_hands": 8.6,
+            "animations": 8.7,
+            "skins": 8.6,
+            "vfx_board": 9.1
+          },
+          "weighted_score": 8.625,
+          "verdict": "REWORK",
+          "p0_count": 0,
+          "notes": [
+            "Beard and temples show hard strips, tail reads as a single dark wave.",
+            "Muscular torso and lamp work. Smoke pinches in the back and fins in profile.",
+            "Sash stands away at the back with sharp folds. Improve nail and joint definition.",
+            "Seven distinct poses, a sharp smoke zigzag in movement and bow in death.",
+            "Distinct teal costume. More volume in turban and flowing hair needed. Red silhouette close to classic.",
+            "Spell, response and ember edge read. Hit tint masks metal relief."
+          ]
+        }
+      ],
+      "changes": [
+        "Resampled the centreline of the main plume and individual scrolls in 3D before generating circular sections. Reduced profile shear, added a front spiral and an interleaved fold, and supported the bronze spout with a flared lip.",
+        "Split the tail into three sweeping locks, added finer beard fibres and a full nape fan for the turban. Tuned the anisotropic highlights, shadow and coverage. Raised the nail contrast.",
+        "Fitted the belt from neighbouring torso samples before cloth simulation, tightened the rear clearance and varied the tassel falls. Added height to the crossed turban and sun crown.",
+        "Lowered the trailing shoulder, added forward travel to the walk, and introduced a more asymmetric sideways collapse with staggered hands. Reduced hit tint on metal."
+      ]
+    },
+    {
+      "round": 4,
+      "inputs": {
+        "the-genie-front.png": "26e06f19fef3b4cbcd285ca337750ebe0e8f81d0fe95718a1ce3c1641c0ee86a",
+        "sheet-the-genie.png": "661077e448fae15e08187ef8ab881fdee58ed173396df69bac7be7d3e4841059",
+        "the-genie-side.png": "520ccc4f90c07335b7094342c9a8e0fae61dc5cb7ebbf6a8739c0bcf5ab0ea85",
+        "the-genie-back.png": "c1352c3ec6f31e466ae641d90f880178b8bc118b1e42b9d9348d90e3b68690e8",
+        "01_turnaround_4views.png": "094b2e9af5eaaffb44e7178b51a141589b665c0833a839e7f270340dbadeae8a",
+        "02_closeup_head_hands.png": "5b97977469c3edef434d88d685de1e39b15161a0cd5f9a909d5213e988af0524",
+        "03_animations_strip.png": "8afb446ab915b244c22fbe31dcaff588bd27848bbecb7fa3c2b3924d18b98564",
+        "04_skins_strip.png": "1c25ac7d51efe57213ea34055b83cef76426a5df08a3a10a790be37761fd80c4",
+        "05_combat_vfx_hittint_dissolve.png": "3b88215d1889e06056d20a3e16dd00cb49cd42649a3b82f1586957f84c32a09e",
+        "06_marmoreal_board_55deg.png": "720de7c22f407bcc6dd65eaeceb19c64eec77c9e0245f18c4ebae08eabf12dec"
+      },
+      "reviews": [
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "xhigh",
+          "scores": {
+            "face_hair": 8.4,
+            "body_skin_plinth": 8.5,
+            "gear_hands": 8.6,
+            "animations": 8.7,
+            "skins": 9.1,
+            "vfx_board": 9
+          },
+          "weighted_score": 8.655,
+          "verdict": "REWORK",
+          "p0_count": 0,
+          "notes": [
+            "Distinct profile, amber gaze. Even spikes on the beard and parallel tail tips.",
+            "Clear S and good contact. Blunt curls, needs more flowing ridges.",
+            "Strong goldwork. Rear sash and grip are stiff.",
+            "Distinct poses. Relaxed rear wrist and limited reach, lower plume movement.",
+            "Strong module changes. Metal sculpt has larger robe ornament.",
+            "Clear melt, spell and board. Spell lines thin."
+          ]
+        },
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "scores": {
+            "face_hair": 8.3,
+            "body_skin_plinth": 8.6,
+            "gear_hands": 8.6,
+            "animations": 8.7,
+            "skins": 9,
+            "vfx_board": 8.8
+          },
+          "weighted_score": 8.61,
+          "verdict": "REWORK",
+          "p0_count": 0,
+          "notes": [
+            "Harsh beard edge and temple stripes, dark volume in ponytail.",
+            "Broad curls, soft ridges side and back.",
+            "Pale nails and thin belt edge. Lamp and metal hold up well.",
+            "Dropped trailing wrist, tall death pose.",
+            "Strong variants. Short coat and open back.",
+            "Flat spiral at hand, occluded lamp at board angle."
+          ]
+        }
+      ],
+      "changes": [
+        "Reprojected continuous flutes across each curl after voxel fusion and drove the cavity and colour response from those same folds. Rounded the sash binding at the rear and built a sewn lining behind both hanging ends.",
+        "Combed the beard in tapered groups that converge towards the chin, reshaped the three individual arcs of the tail and softened the temple and nail shading.",
+        "Re-posed the trailing wrist and curled its fingers, pushed the casting palm farther and deepened the final collapse. Increased finger contact in Idle.",
+        "Added a larger core, winding three-dimensional streams, colour variation by depth and radial spill to the spell.",
+        "In the pre-review turntable, the new lining covered parts of the brocade. Tucked it inside the cuff. Rerouted the left fall clear of an upper scroll. Added separate intersections tests for both sets of tails in every pose."
+      ]
+    },
+    {
+      "round": 5,
+      "inputs": {
+        "the-genie-front.png": "26e06f19fef3b4cbcd285ca337750ebe0e8f81d0fe95718a1ce3c1641c0ee86a",
+        "sheet-the-genie.png": "661077e448fae15e08187ef8ab881fdee58ed173396df69bac7be7d3e4841059",
+        "the-genie-side.png": "520ccc4f90c07335b7094342c9a8e0fae61dc5cb7ebbf6a8739c0bcf5ab0ea85",
+        "the-genie-back.png": "c1352c3ec6f31e466ae641d90f880178b8bc118b1e42b9d9348d90e3b68690e8",
+        "01_turnaround_4views.png": "606bede061f964075137024c58491b34c0ae598a64ccffc1ef9675b07a5acbd9",
+        "02_closeup_head_hands.png": "49cd2386a27fd51128b7967567f84643c58fc99587d684e388c3c29420a4a592",
+        "03_animations_strip.png": "82a0663f9d22d472489787fdc8b2d9bdf4da5a71ef345b20379176d4f08fefe2",
+        "04_skins_strip.png": "8148ea1bbee9ac6a652e59e9306b013b9a1659eca89b180d1ac0f43176fadae2",
+        "05_combat_vfx_hittint_dissolve.png": "df4a216ec8e00456217e7d2d17721272f5f8b8b752be304787b75d0ae5ba432e",
+        "06_marmoreal_board_55deg.png": "d17dad00176ae74c56b8a0d5d997c63361c6f438e2a8cd37e7e5cf1327e9dcd7"
+      },
+      "reviews": [
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "xhigh",
+          "scores": {
+            "face_hair": 8.2,
+            "body_skin_plinth": 8.7,
+            "gear_hands": 8.6,
+            "animations": 9,
+            "skins": 9.1,
+            "vfx_board": 9
+          },
+          "weighted_score": 8.69,
+          "verdict": "REWORK",
+          "p0_count": 0,
+          "notes": [
+            "Sharp steps in highlights, stiff sideburns and serrated hairline.",
+            "Torso and lamp convincing. Opaque gloss, blunt side curls.",
+            "Readable fingers, good lamp. Rigid hand, flat nails and similar tail shapes.",
+            "Seven clear poses, good compression and reach. Guard touches the collar in projection.",
+            "Strong differentiation, shorter beard than silver reference.",
+            "Good cast placement, hit and dissolve. Some camouflage against the board."
+          ]
+        },
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "scores": {
+            "face_hair": 8.5,
+            "body_skin_plinth": 9,
+            "gear_hands": 8.6,
+            "animations": 9,
+            "skins": 9,
+            "vfx_board": 9.1
+          },
+          "weighted_score": 8.83,
+          "verdict": "SHIP",
+          "p0_count": 0,
+          "notes": [
+            "Amber gaze and brow read well. Overlap at temples and tail, central seam on moustache.",
+            "Convincing proportions, skin, contact and S-curve. Opaque smoke.",
+            "Brushed relief and articulation. Some flex in the upper arm band and stiffness in the sash.",
+            "Distinct recoil, lunge, death and victory. Open-arm similarity. Stills show poses only.",
+            "Strong changes on both sides. Shorter beard and narrower vest than the metal study.",
+            "Well placed cast, ember and board read. Hit tint flattens some material variation."
+          ]
+        }
+      ],
+      "changes": [
+        "Smoothed the shading normals along both sides of each hair card. Regrouped the ponytail with more depth, brought the beard to a single point and filled the centre seam between the moustache halves.",
+        "Lowered the tips of the moustache to match the colour study, reduced hard specular steps on facial hair and added a grazing light to the studio. Rendered the portrait and detail panels at 3840 × 3840 before resolving them to the contact sheet.",
+        "Smoothed the skin weights across each armlet rim. Gave the sash tails different lengths and curves, and made the plume finish more diffuse. Checked all four sets of garment clearances again.",
+        "Turned the guard to separate the hands from the face in projection. Changed the casting-hand view to show the palm and finger depth."
+      ]
+    },
+    {
+      "round": 6,
+      "inputs": {
+        "the-genie-front.png": "26e06f19fef3b4cbcd285ca337750ebe0e8f81d0fe95718a1ce3c1641c0ee86a",
+        "sheet-the-genie.png": "661077e448fae15e08187ef8ab881fdee58ed173396df69bac7be7d3e4841059",
+        "the-genie-side.png": "520ccc4f90c07335b7094342c9a8e0fae61dc5cb7ebbf6a8739c0bcf5ab0ea85",
+        "the-genie-back.png": "c1352c3ec6f31e466ae641d90f880178b8bc118b1e42b9d9348d90e3b68690e8",
+        "01_turnaround_4views.png": "cb89d9a4503596eb43a27b3f49a31006fc895a7b649f486f8060b0ab6ecb3d31",
+        "02_closeup_head_hands.png": "da14b96e509f7243e3c2e47e3371a1cdaa5980e13657b8cbf8f0ee461acc8911",
+        "03_animations_strip.png": "c1f2e55a2ee5c9b286debc39262569a0a9ec7af6ae3d5e049926238ca414c93c",
+        "04_skins_strip.png": "e579a6cd3811ae8484ecd2ce88e9cdc86e80ff2ca6af6534f41882fca56639cd",
+        "05_combat_vfx_hittint_dissolve.png": "7052ac66f59f6b16f86132247d6a820145117f14a9f0b5b503e44163d0fdc6f8",
+        "06_marmoreal_board_55deg.png": "be7ebc6148a8d5a204df7baf22c3b370df9eefc820de9580e45aa7111e9fdbd3"
+      },
+      "reviews": [
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "xhigh",
+          "scores": {
+            "face_hair": 8.4,
+            "body_skin_plinth": 8.7,
+            "gear_hands": 8.5,
+            "animations": 8.9,
+            "skins": 9,
+            "vfx_board": 9.1
+          },
+          "weighted_score": 8.715,
+          "verdict": "REWORK",
+          "p0_count": 0,
+          "notes": [
+            "Strong likeness, but flat strips and dense black ponytail.",
+            "Good skin and support. Understated shoulder blade definition and pinched ends in profile.",
+            "Fit of upper-arm bands in lunge, stiff crossed grip, sharp bends in tails.",
+            "Lunge and defeat read. Guard leaves face exposed.",
+            "Strong coat and turban. Some hair detail lost in Ember.",
+            "Readable spell, dissolve and board. Red flash hides material detail."
+          ]
+        },
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "scores": {
+            "face_hair": 8.1,
+            "body_skin_plinth": 8.6,
+            "gear_hands": 8.4,
+            "animations": 8.8,
+            "skins": 9,
+            "vfx_board": 9.1
+          },
+          "weighted_score": 8.59,
+          "verdict": "REWORK",
+          "p0_count": 0,
+          "notes": [
+            "Comb-like fringe and overlapping strips, dark ponytail and narrow jaw.",
+            "S-curve holds, waist transition and grooves heavy.",
+            "Upper-arm clearance, stiff fingers and taut tassel bends. Excellent metalwork.",
+            "Casting, recoil and defeat clear. Open guard.",
+            "Distinct variants. Silver reference has longer beard.",
+            "Pronounced cast and ember. Arms partially obscured at board angle."
+          ]
+        }
+      ],
+      "changes": [
+        "Built bronze returns from the visible band edges down to the arm and reduced stand-off. Refitted rim and filigree on the moving biceps. Eased out the bend immediately above the hanging tassels.",
+        "Narrowed the cards at the temples, beard and moustache. Combed the lower beard into a continuous point, kept tapering strands and encoded a continuous lighting field across the curls in FibreDepth. Checked the compiled hair mode after restart.",
+        "Blended the smoke into a wider waist, adjusted the tonal range and rim lighting. Preserved a skin-colour response during the flash. Adjusted the guard and hand views for finger separation."
+      ]
+    },
+    {
+      "round": 7,
+      "inputs": {
+        "the-genie-front.png": "26e06f19fef3b4cbcd285ca337750ebe0e8f81d0fe95718a1ce3c1641c0ee86a",
+        "sheet-the-genie.png": "661077e448fae15e08187ef8ab881fdee58ed173396df69bac7be7d3e4841059",
+        "the-genie-side.png": "520ccc4f90c07335b7094342c9a8e0fae61dc5cb7ebbf6a8739c0bcf5ab0ea85",
+        "the-genie-back.png": "c1352c3ec6f31e466ae641d90f880178b8bc118b1e42b9d9348d90e3b68690e8",
+        "01_turnaround_4views.png": "fbb383e9b463d0eb75e85d928eeba76d435f97dff4eaa0611ab7947deabd0221",
+        "02_closeup_head_hands.png": "2fd15e64f3a1d54edeb5fb2d3d08ab3967ffde283d781a7250b51aa67b324d27",
+        "03_animations_strip.png": "be3975168946ff10c4ed8105fbaf57a430dea6c53a8dde91fdff5a8d011e40bc",
+        "04_skins_strip.png": "b09c5a80cefd3e59702641e6dc85645f8c6813dafcaea5b64bd3c06596ed311f",
+        "05_combat_vfx_hittint_dissolve.png": "28e7cccb1cadc45545db0372f8e956b235ab59cc2355841bfd30e77846a562e9",
+        "06_marmoreal_board_55deg.png": "054d1a9d863992aa8893a9e8eb688b54fcc5ba03447b35e14277f3b4c0536cc1"
+      },
+      "reviews": [
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "xhigh",
+          "scores": {
+            "face_hair": 8.7,
+            "body_skin_plinth": 8.8,
+            "gear_hands": 8.7,
+            "animations": 8.9,
+            "skins": 9.1,
+            "vfx_board": 9.2
+          },
+          "weighted_score": 8.865,
+          "verdict": "SHIP",
+          "p0_count": 0,
+          "notes": [
+            "Strong gaze, brow and beard. Parallel temple hairs and layered bends in the ponytail.",
+            "Convincing skin and continuous lamp connection. Lighter shoulders and narrow smoke below sash.",
+            "Consistent metalwork. Loosely curled hand and firm sash tails.",
+            "Readable lunge, collapse and victory. Recoil and victory both use open arms. Scores cover stills only.",
+            "Distinct costume, metal and smoke. Turquoise coat stands out, white hair loses detail in bright light.",
+            "Clear casting point, hit and ember edge. All three variants read well at board scale."
+          ]
+        },
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "scores": {
+            "face_hair": 8.4,
+            "body_skin_plinth": 8.8,
+            "gear_hands": 8.5,
+            "animations": 9,
+            "skins": 8.7,
+            "vfx_board": 9.1
+          },
+          "weighted_score": 8.72,
+          "verdict": "REWORK",
+          "p0_count": 0,
+          "notes": [
+            "Amber gaze and profile. Straight spikes in hairline and sparse cheek roots.",
+            "Strong torso, curve and lamp attachment. Waist transition steep, pinched curls.",
+            "Legible hand and coherent metal. Collar sits high and centre stone looks flat. Tails narrow at knot.",
+            "Distinct action and collapse. Walk reads as an invitation.",
+            "Three distinct outfits, silver reference has a wider embroidered back. Pale hair grain.",
+            "Scale and cast read well. Lamp is partly hidden above."
+          ]
+        }
+      ],
+      "changes": [
+        "Added a second layer of offset short tapered fibres at the temples, backed by a graded skin mask. Vary the sweep at the hairline, comb the beard along the jaw and reduce the sideburn edge.",
+        "Widened the upper vortex where it meets the fabric. Kept four separate collision checks and the anchored contact below.",
+        "Fitted the collar over the moving shoulders, added a rolled inner return, a deeper cabochon with twin rings and an angle-dependent inner reflection. Embroidered a pair of silver scrolls on each rear coat panel.",
+        "Changed the movement sample to the forward part of the cycle and framed the casting hand against the cuff."
+      ]
+    },
+    {
+      "round": 8,
+      "inputs": {
+        "the-genie-front.png": "26e06f19fef3b4cbcd285ca337750ebe0e8f81d0fe95718a1ce3c1641c0ee86a",
+        "sheet-the-genie.png": "661077e448fae15e08187ef8ab881fdee58ed173396df69bac7be7d3e4841059",
+        "the-genie-side.png": "520ccc4f90c07335b7094342c9a8e0fae61dc5cb7ebbf6a8739c0bcf5ab0ea85",
+        "the-genie-back.png": "c1352c3ec6f31e466ae641d90f880178b8bc118b1e42b9d9348d90e3b68690e8",
+        "01_turnaround_4views.png": "f05f90055864d2618b19b2a91f99885616d7881cd099f976631e731331e472ac",
+        "02_closeup_head_hands.png": "e8cb7643fa847bdb97c447da2a344b166eb6ea03949aa7bcdca28f5a332aa7e6",
+        "03_animations_strip.png": "2c1ec79351bfe825568a03e2335f2d840fdbd73249764ad39ef2bc30039cfda4",
+        "04_skins_strip.png": "d034a77039ca9aa205b477a2f7fd40f8443c9e8090d610f269227869e481aed7",
+        "05_combat_vfx_hittint_dissolve.png": "6105e30893d0a1027246e088bbc7828d59746673d9cc03cfaa8660c515a3ca68",
+        "06_marmoreal_board_55deg.png": "f16e07ef4b20308dfb21cc015e3b5dc3b19f1085e374fc35678727b6bac16f80"
+      },
+      "reviews": [
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "xhigh",
+          "scores": {
+            "face_hair": 8.3,
+            "body_skin_plinth": 8.8,
+            "gear_hands": 8.7,
+            "animations": 8.6,
+            "skins": 9.1,
+            "vfx_board": 8.9
+          },
+          "weighted_score": 8.675,
+          "verdict": "REWORK",
+          "p0_count": 0,
+          "notes": [
+            "Strong stare. Faceted tail and pale crossing fibres, visible directional strips at jaw.",
+            "Clear front smoke, deep grooves and abrupt ends in profile.",
+            "Excellent lamp and fingers. Repeated ornament and rigid tails.",
+            "Distinct lunge, recoil and victory. Open hands in guard, conversational walk.",
+            "Clear changes from both sides. Pale hair loses definition.",
+            "Readable cast and burn. Material separation in hit, lamp partly hidden from above."
+          ]
+        },
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "scores": {
+            "face_hair": 8.5,
+            "body_skin_plinth": 8.8,
+            "gear_hands": 8.6,
+            "animations": 8.7,
+            "skins": 9.1,
+            "vfx_board": 9
+          },
+          "weighted_score": 8.74,
+          "verdict": "REWORK",
+          "p0_count": 0,
+          "notes": [
+            "Angular ponytail bends and hard beard edge. Fuller moustache in reference.",
+            "Good volume and contact, tight folds under belt.",
+            "Brushed metal and lamp strong. Repeated cuff motif and loose hand contact.",
+            "Good attack and defeat. Open guard and shared recoil and victory gesture.",
+            "Turban and coat silhouette work. Pale hair loses detail.",
+            "Consistent board scale. Lamp partly obscured."
+          ]
+        }
+      ],
+      "changes": [
+        "Resampled each ponytail guide with six steps per Catmull-Rom span and smoothed displaced positions before generating the cards. Softened the temple and jaw strands, added volume and a curl to the moustache and preserved tonal detail in the pale groom.",
+        "Changed forearm ornaments to a woven gold braid around eight gemstones. Broadened both ties at the knot, softened the vortex ridges and separated smoke, hair and brass during the impact flash.",
+        "Raised both fists in DefenseBlock, added an opposed arm swing to the gliding cycle and led Victory with a single raised fist. Corrected wrist and fingertip contact in Idle. Added an animated hand vs head mesh test across the complete deck."
+      ]
+    },
+    {
+      "round": 9,
+      "inputs": {
+        "the-genie-front.png": "26e06f19fef3b4cbcd285ca337750ebe0e8f81d0fe95718a1ce3c1641c0ee86a",
+        "sheet-the-genie.png": "661077e448fae15e08187ef8ab881fdee58ed173396df69bac7be7d3e4841059",
+        "the-genie-side.png": "520ccc4f90c07335b7094342c9a8e0fae61dc5cb7ebbf6a8739c0bcf5ab0ea85",
+        "the-genie-back.png": "c1352c3ec6f31e466ae641d90f880178b8bc118b1e42b9d9348d90e3b68690e8",
+        "01_turnaround_4views.png": "4c9178cdbf411ae22f4b5a6502674f14fb54629726b77a52c1836fa3c2058b45",
+        "02_closeup_head_hands.png": "512c0cd1d24b79d6f253118d9ef2fea06319de660f79d52df396da5063e7daa4",
+        "03_animations_strip.png": "4fb49f7832d7a1f22c8c067c605cf5a46fef4f8dfda23914689f90eab6520e09",
+        "04_skins_strip.png": "27f9de095eeca3ea0208ea5c6a3785b9bd5782c256c57d615008636d3b8201de",
+        "05_combat_vfx_hittint_dissolve.png": "c98663a70613139ecc252a1c93f8d0028459eb0d82e3eec9dbd8f7c61f6c4696",
+        "06_marmoreal_board_55deg.png": "b91a82c1f862335d1e4f89b18886bbf09949488af555733ae0f49067da2a08c2"
+      },
+      "reviews": [
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "xhigh",
+          "scores": {
+            "face_hair": 8.6,
+            "body_skin_plinth": 8.6,
+            "gear_hands": 8.7,
+            "animations": 8.5,
+            "skins": 9.1,
+            "vfx_board": 9
+          },
+          "weighted_score": 8.71,
+          "verdict": "REWORK",
+          "p0_count": 0,
+          "notes": [
+            "Strong gaze. Wiry cheek wedge and central moustache join, flat parallel tail locks.",
+            "Good taper and support. Shoulders crowd the neck. Broad matte smoke needs luminous layers.",
+            "Consistent metalwork. Stiff sash and weak Idle hand contact.",
+            "Clear attack, hit and victory. Guard obscures face. More compression in collapse.",
+            "Distinct variants. Pale hair loses strand definition at back.",
+            "Clear vortex and ash. Tint masks some detail, all skins read on board."
+          ]
+        },
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "scores": {
+            "face_hair": 8.6,
+            "body_skin_plinth": 8.9,
+            "gear_hands": 8.5,
+            "animations": 8.5,
+            "skins": 9,
+            "vfx_board": 9.1
+          },
+          "weighted_score": 8.745,
+          "verdict": "REWORK",
+          "p0_count": 0,
+          "notes": [
+            "Strong likeness. Blunt hairline and wiry cheeks.",
+            "Strong form and contact. Chalky smoke and pinched profile.",
+            "Detailed lamp and metalwork. Spread fingers, stiff sash ties.",
+            "Clear lunge. Victory elbow narrows. Collar obscures face in collapse.",
+            "Three distinct kits. Simpler ember back and coarse pale hair.",
+            "Cast, tint and ash read. Turquoise upper body has lower contrast on board."
+          ]
+        }
+      ],
+      "changes": [
+        "Feathered the hairline with a lower density at its outer edge and introduced a second overlapping fall across the philtrum. Thinner cheek fibres follow the contours of the jaw. Added variation to the twist of the ponytail and widened the tonal range of Ember hair.",
+        "Gave the mist a denser body colour, highlights following the crest flow, and a separate scattering band. Retuned the directional lights and preserved more of the metal and skin hue during the hit response. Added an asymmetric twist and taper to both long sash ends.",
+        "Closed up the relaxed fingers, changed the angle of both wrists and moved the fists to either side of the sight line in the guard. Shared the twist across both arm bones on the raised arm in Victory. Lowered DeathSettle into the coils, changed the pitch of the neck and moved the observation angle to show the silhouette."
+      ]
+    },
+    {
+      "round": 10,
+      "inputs": {
+        "the-genie-front.png": "26e06f19fef3b4cbcd285ca337750ebe0e8f81d0fe95718a1ce3c1641c0ee86a",
+        "sheet-the-genie.png": "661077e448fae15e08187ef8ab881fdee58ed173396df69bac7be7d3e4841059",
+        "the-genie-side.png": "520ccc4f90c07335b7094342c9a8e0fae61dc5cb7ebbf6a8739c0bcf5ab0ea85",
+        "the-genie-back.png": "c1352c3ec6f31e466ae641d90f880178b8bc118b1e42b9d9348d90e3b68690e8",
+        "01_turnaround_4views.png": "e0428318c08e7877bf6ef62a1c7001a94eb4db5c3151dc3169da9ff53833995c",
+        "02_closeup_head_hands.png": "db8a6e51cbc42fae15fccd31384fc4db13a2ee4b5ab04128869f05051f035806",
+        "03_animations_strip.png": "51a5bdf88055fe8b31c2642f35a1e9739a16a721a4044ab02389b8daa4b381b4",
+        "04_skins_strip.png": "85edfde63efa726fe42beba500e69c4ac0bba7f08103c6e977073a77c94da43e",
+        "05_combat_vfx_hittint_dissolve.png": "b230529165b60bb260154c2d70fbcdd4fdf69c5478cfb5f1ceca3445d54acb1c",
+        "06_marmoreal_board_55deg.png": "da28acc245e3b2ff91b25a94f395828f5efbaa4028ef892c61e7769b126180fa"
+      },
+      "reviews": [
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "xhigh",
+          "scores": {
+            "face_hair": 8.7,
+            "body_skin_plinth": 9,
+            "gear_hands": 8.7,
+            "animations": 8.8,
+            "skins": 9,
+            "vfx_board": 9
+          },
+          "weighted_score": 8.85,
+          "verdict": "SHIP",
+          "p0_count": 0,
+          "notes": [
+            "Strong likeness. Angular moustache seam and visible cards at temples and tips.",
+            "Convincing shoulder mass and skin. Smoke heavier than reference.",
+            "Excellent raised metalwork. Stiff tails and hands high on arms.",
+            "Seven legible poses. Deep bow in DeathSettle.",
+            "Distinct shapes and palettes. Teal loses some beard and vest profile.",
+            "Clear effects, correct bases. Teal loses separation."
+          ]
+        },
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "scores": {
+            "face_hair": 8.4,
+            "body_skin_plinth": 8.6,
+            "gear_hands": 8.7,
+            "animations": 8.6,
+            "skins": 8.8,
+            "vfx_board": 9.1
+          },
+          "weighted_score": 8.66,
+          "verdict": "REWORK",
+          "p0_count": 0,
+          "notes": [
+            "Strong brow and eyes. Overlapping strips beneath nose, hard hairline and rigid beard point.",
+            "Good contact and shoulders. Repeated grooves and crowded curls.",
+            "Detailed metalwork. Stiff fingers and thin sash tails.",
+            "Readable upper poses. Plume and tails repeat. Death resembles a bow.",
+            "Turban and coat stand out. Silver reference has a longer split beard and fuller coat. Pale fibre noise.",
+            "Clear origin, burning edge and neighbours. Hit obscures some detail."
+          ]
+        }
+      ],
+      "changes": [
+        "Rebuilt the moustache using a continuous contour with roots sampled under the nose, fanning hairs at the centre and finer ends. Broke up the front hairline. Added two longer locks to Moonlit Vizier, blended the tips toward the chest frame and tested them against the hands and body throughout the deck.",
+        "Rebuilt the plume with fewer ribs per cross-section and a single sweep under the belt. Rounded tight edges, softened the shading on the ridges and added a travelling wave driven by the front skirt bone. The lamp stays fixed. Widened and twisted the fabric tails, reshaped the attachment, changed the flare and hem length of the moonlit vest and set up the rear pivot to lag the motion of the plume.",
+        "Adjusted hand curl and elbow heights in the folded pose. Changed the final breakdown pose to fold the body across the plume as the character sinks. Reframed the poses to separate the hands in the adjacent samples."
+      ]
+    },
+    {
+      "round": 11,
+      "inputs": {
+        "the-genie-front.png": "26e06f19fef3b4cbcd285ca337750ebe0e8f81d0fe95718a1ce3c1641c0ee86a",
+        "sheet-the-genie.png": "661077e448fae15e08187ef8ab881fdee58ed173396df69bac7be7d3e4841059",
+        "the-genie-side.png": "520ccc4f90c07335b7094342c9a8e0fae61dc5cb7ebbf6a8739c0bcf5ab0ea85",
+        "the-genie-back.png": "c1352c3ec6f31e466ae641d90f880178b8bc118b1e42b9d9348d90e3b68690e8",
+        "01_turnaround_4views.png": "8659c972c70b925dc500d384683714481ee4b924f8775a79271763337906d42d",
+        "02_closeup_head_hands.png": "6a8c4e5b184f1e3df494ff48baec44f29a5ecb14cee26988c2d62b6a59c94087",
+        "03_animations_strip.png": "22608f1c111335c21c7ff62df93da4d828521ed2a1bd6b7d66cfaf4b34a7c731",
+        "04_skins_strip.png": "2b5471e821d99abd20ab971bd522c1db371ca0f52b99e2d4819d156e283a4f6a",
+        "05_combat_vfx_hittint_dissolve.png": "8d3f147d7a7afff2331d2689d5ec92d6ef321e631bcd66ce4557b60a155904b4",
+        "06_marmoreal_board_55deg.png": "f83d28561cd0dd3ac0ba8b8b41de9dab8ffb8648f0a913fdcfbe1355e39871d9"
+      },
+      "reviews": [
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "xhigh",
+          "scores": {
+            "face_hair": 8.8,
+            "body_skin_plinth": 8.5,
+            "gear_hands": 8.8,
+            "animations": 8.9,
+            "skins": 9.1,
+            "vfx_board": 9
+          },
+          "weighted_score": 8.815,
+          "verdict": "SHIP",
+          "p0_count": 0,
+          "notes": [
+            "Strong stare, ears and ponytail. Ribbon-like moustache and uniform beard tip.",
+            "Fine skin and support. Glossy smoke has pinched areas. Back has soft definition.",
+            "Excellent metalwork. Parallel sash ridges and stiff crossed fingers.",
+            "Distinct poses. Tight plume in defeat.",
+            "Clear split beard, turban and embroidery. Some grain on pale hair.",
+            "Readable effects. Teal loses some contrast. Lamp partly hidden."
+          ]
+        },
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "scores": {
+            "face_hair": 8.6,
+            "body_skin_plinth": 8.8,
+            "gear_hands": 8.7,
+            "animations": 8.5,
+            "skins": 9.1,
+            "vfx_board": 9
+          },
+          "weighted_score": 8.75,
+          "verdict": "REWORK",
+          "p0_count": 0,
+          "notes": [
+            "Likeness and ponytail strong. Two stiff moustache strips, visible cards at temples and tail.",
+            "Good proportions and plume anchor. Glossy base and bundled profile.",
+            "Excellent lamp and bracers. Fingers and ties are stiff.",
+            "Seven clear poses. Mid-column compression in DeathSettle and hand foreshortening in Lunge.",
+            "Distinct turban, coat, crown and lamps. Pale hair loses details.",
+            "Clear spell, tint and dissolve. Teal against cool tiles."
+          ]
+        }
+      ],
+      "changes": [
+        "Regrew the moustache around a pair of elliptical profiles with individual curl and fibre trajectories. Reduced card widths in the temporal and ponytail layers. Added a small view-dependent corneal reflection to the three-dimensional eyes.",
+        "Spread the collapsing plume over more height, reduced the lateral wave at the centre of the collapse and changed the smoke to a softer surface with less specular reflection. The alternate teal skin has a brighter upper body and the red skin a less exposed groom.",
+        "Adjusted finger flexion per joint and wrist roll in Idle. Changed forearm position in the casting pose. Applied a twisting fold to the lining of the sash with an inset gold border. Checked the downturned profile from six viewpoints and framed the arms and plume separately."
+      ]
+    },
+    {
+      "round": 12,
+      "inputs": {
+        "the-genie-front.png": "26e06f19fef3b4cbcd285ca337750ebe0e8f81d0fe95718a1ce3c1641c0ee86a",
+        "sheet-the-genie.png": "661077e448fae15e08187ef8ab881fdee58ed173396df69bac7be7d3e4841059",
+        "the-genie-side.png": "520ccc4f90c07335b7094342c9a8e0fae61dc5cb7ebbf6a8739c0bcf5ab0ea85",
+        "the-genie-back.png": "c1352c3ec6f31e466ae641d90f880178b8bc118b1e42b9d9348d90e3b68690e8",
+        "01_turnaround_4views.png": "376e7ed96b57b6e78f1eb925a48c661825533ed2b90767e09d340b16b74aab17",
+        "02_closeup_head_hands.png": "202fc771189b1e1934d8d2d7066d384fa8654aaecd4de461d3e2f90bb3833a8a",
+        "03_animations_strip.png": "60dcb1466116d4018efd9c9e81477e42d10c941bc08a8236d06b269ab0d85763",
+        "04_skins_strip.png": "b3dae935d0317fe19a838ba0452e8c62c183ceff0d08d3413217c95f1a67cd53",
+        "05_combat_vfx_hittint_dissolve.png": "79737fc3113ff9dcf178abf8da1032d34f0d8717ba0b4df7bcf4f2f98d876ed7",
+        "06_marmoreal_board_55deg.png": "641827e0631ff44ea1e73411c3c68ece48fb4c37f9d208531c25057db013a51e"
+      },
+      "reviews": [
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "xhigh",
+          "scores": {
+            "face_hair": 8.8,
+            "body_skin_plinth": 8.7,
+            "gear_hands": 8.8,
+            "animations": 8.9,
+            "skins": 8.9,
+            "vfx_board": 9.1
+          },
+          "weighted_score": 8.85,
+          "verdict": "SHIP",
+          "p0_count": 0,
+          "notes": [
+            "Strong likeness. Symmetric moustache fans and hard temporal edge.",
+            "Strong shoulders, skin and lamp. Solid smoke grooves.",
+            "Strong relief, cuff settings and sash. Round fingers and light contact.",
+            "Distinct attacks, defence and victory. Tight smoke zigzag in death.",
+            "Clear turbaned variant. Ember relies more on colour and the back hair is grainy.",
+            "Good VFX and recognition, less contrast on teal."
+          ]
+        },
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "scores": {
+            "face_hair": 8.7,
+            "body_skin_plinth": 8.4,
+            "gear_hands": 8.7,
+            "animations": 8.8,
+            "skins": 9,
+            "vfx_board": 9
+          },
+          "weighted_score": 8.73,
+          "verdict": "REWORK",
+          "p0_count": 0,
+          "notes": [
+            "Strong amber eyes, brows and beard. Uniform roots and some broad strips.",
+            "Sound contact and skin. Torso needs definition. Soft smoke bands in profile.",
+            "Cohesive metal. Stiff fabric ends, straight resting fingers.",
+            "Clear poses and contact. Similar upright walk and guard.",
+            "Variant identities distinct. Grainy fire hair.",
+            "Good combat effects, similar scale. Folded arms merge into torso from above."
+          ]
+        }
+      ],
+      "changes": [
+        "Reworked deltoid insertion, pectoral transitions, scapular plane, spinal groove and back volumes on both resolutions of the original MetaHuman. Re-baked both 2K HP projections and contact shadows and graded the skin at the shoulder and sternum. Feathered the pigment under the temporal roots.",
+        "Opened the profile of the lower spiral, graded the secondary channels, and softened the dark bands in the mist. Changed the viewing directions of the three idle models in the board comparison.",
+        "Continued the fire circlet into an articulated shape at the nape with two arcs, five downward rays, cabochons and a brass clasp. Preserved the bare upper body silhouette and lowered brightness on the ivory hair."
+      ]
+    },
+    {
+      "round": 13,
+      "inputs": {
+        "the-genie-front.png": "26e06f19fef3b4cbcd285ca337750ebe0e8f81d0fe95718a1ce3c1641c0ee86a",
+        "sheet-the-genie.png": "661077e448fae15e08187ef8ab881fdee58ed173396df69bac7be7d3e4841059",
+        "the-genie-side.png": "520ccc4f90c07335b7094342c9a8e0fae61dc5cb7ebbf6a8739c0bcf5ab0ea85",
+        "the-genie-back.png": "c1352c3ec6f31e466ae641d90f880178b8bc118b1e42b9d9348d90e3b68690e8",
+        "01_turnaround_4views.png": "09a94d6a3c6b21f40e6042130770fdcab9e16d50bc8cf26d54b0ebf3ecbaa15d",
+        "02_closeup_head_hands.png": "af661402889b2c4202387ce2856e5a3a47b1300ef0fa65d37144cbe5757acb34",
+        "03_animations_strip.png": "5add397a267ccad03d6d338e14c057ad4d51291aaed4c92ba6353ba83bd58063",
+        "04_skins_strip.png": "6c87bb37076607066aa12fc463b00a2d45f1aacd64e15eec1830fd21a73845b6",
+        "05_combat_vfx_hittint_dissolve.png": "9adbbef41bbc21ff2d5bddb8024e8f7046fac9d3dbcf274637952929bb0d2d1a",
+        "06_marmoreal_board_55deg.png": "9da73306fbda0e6f5e60eadbe5b3d51bd2f70ab91a64ef018532425a9bf9797f"
+      },
+      "reviews": [
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "xhigh",
+          "scores": {
+            "face_hair": 8.9,
+            "body_skin_plinth": 8.8,
+            "gear_hands": 8.7,
+            "animations": 8.8,
+            "skins": 9.1,
+            "vfx_board": 9
+          },
+          "weighted_score": 8.87,
+          "verdict": "SHIP",
+          "p0_count": 0,
+          "notes": [
+            "Strong likeness and eyes. Uniform hairline, stiff moustache.",
+            "Convincing torso and contact. Some back curls merge.",
+            "Clear metal relief. Stiff tails, light grip, chalky nails.",
+            "Strong poses. Sharp zigzag in DeathSettle.",
+            "Distinct vizier. Pale hair competes with crown.",
+            "Clear fingertip origin and burn. Smoke foreshortening."
+          ]
+        },
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "scores": {
+            "face_hair": 8.7,
+            "body_skin_plinth": 8.6,
+            "gear_hands": 8.8,
+            "animations": 8.5,
+            "skins": 9,
+            "vfx_board": 9.1
+          },
+          "weighted_score": 8.755,
+          "verdict": "REWORK",
+          "p0_count": 0,
+          "notes": [
+            "Strong gaze and silhouette. Rigid moustache and tail tips.",
+            "Good skin and lamp contact, softer scrolls, shoulders peak during lunge.",
+            "Excellent metal. Gap between arms in profile and even finger spacing.",
+            "Distinct poses. Trailing shoulder loses volume. Tight zigzag in DeathSettle.",
+            "Strong vizier. Abrupt flare, pale hair loses detail.",
+            "Good attack and breakup. Teal foreshortening."
+          ]
+        }
+      ],
+      "changes": [
+        "Reposed both folded arms after checking a set of hand and elbow placements from front and side. Rotated the palms independently, staggered the forearms and wrapped the lower hand round the elbow. Retuned the rear-arm swing, clavicle rotation and upper arm twist on the casting pose.",
+        "Broadened the deltoid profile along the arm with a smoother insertion and re-baked normal, AO and contact textures. Tapered the lower vortex, widened the middle cross section and kept more height and volume in the collapse. Reduced the flare of the vizier's lower hem.",
+        "Thinned the leading and trailing fibres and added variation in the curve of the moustache and the ends of the ponytail. Reduced the intensity of hit tint over skin."
+      ]
+    }
+  ]
+}
