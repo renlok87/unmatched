@@ -1612,7 +1612,470 @@
       "hitType": "BLADE",
       "artHubAssetId": "ASSET-HUNTSMAN-001",
       "ownerHeroSlug": "little-red",
-      "artHubPreview": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-06/marmoreal/K2-Huntsman.png"
+      "artHubPreview": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-06/marmoreal/K2-Huntsman.png",
+      "modular": {
+        "enabled": true,
+        "bodyMeshPath": "/Game/Experiments/HuntsmanModular/Meshes/SK_Huntsman_Body",
+        "pedestalMeshPath": "/Game/Experiments/HuntsmanModular/Meshes/SM_Huntsman_Pedestal",
+        "defaultSkin": "classic",
+        "figureTopUU": 210.58,
+        "boundsTopUU": 210.58,
+        "lungeContactFrame": 7,
+        "parts": [
+          {
+            "id": "HairUnderCap",
+            "meshPath": "/Game/Experiments/HuntsmanModular/Meshes/SK_Huntsman_HairUnderCap"
+          },
+          {
+            "id": "HairBare",
+            "meshPath": "/Game/Experiments/HuntsmanModular/Meshes/SK_Huntsman_HairBare"
+          },
+          {
+            "id": "Beard",
+            "meshPath": "/Game/Experiments/HuntsmanModular/Meshes/SK_Huntsman_Beard"
+          },
+          {
+            "id": "Cap",
+            "meshPath": "/Game/Experiments/HuntsmanModular/Meshes/SK_Huntsman_Cap"
+          },
+          {
+            "id": "Coat",
+            "meshPath": "/Game/Experiments/HuntsmanModular/Meshes/SK_Huntsman_Coat"
+          },
+          {
+            "id": "Collar",
+            "meshPath": "/Game/Experiments/HuntsmanModular/Meshes/SK_Huntsman_Collar"
+          },
+          {
+            "id": "WolfMantle",
+            "meshPath": "/Game/Experiments/HuntsmanModular/Meshes/SK_Huntsman_WolfMantle"
+          },
+          {
+            "id": "ShirtVest",
+            "meshPath": "/Game/Experiments/HuntsmanModular/Meshes/SK_Huntsman_ShirtVest"
+          },
+          {
+            "id": "Gear",
+            "meshPath": "/Game/Experiments/HuntsmanModular/Meshes/SK_Huntsman_Gear"
+          },
+          {
+            "id": "Bracers",
+            "meshPath": "/Game/Experiments/HuntsmanModular/Meshes/SK_Huntsman_Bracers"
+          },
+          {
+            "id": "Trousers",
+            "meshPath": "/Game/Experiments/HuntsmanModular/Meshes/SK_Huntsman_Trousers"
+          },
+          {
+            "id": "Boots",
+            "meshPath": "/Game/Experiments/HuntsmanModular/Meshes/SK_Huntsman_Boots"
+          }
+        ],
+        "props": [
+          {
+            "id": "Axe",
+            "meshPath": "/Game/Experiments/HuntsmanModular/Meshes/SM_Huntsman_Axe",
+            "socketName": "Socket_HandR_Axe"
+          }
+        ],
+        "clips": {
+          "Idle": "/Game/Experiments/HuntsmanModular/Animations/Anim_Huntsman_Idle",
+          "Walk": "/Game/Experiments/HuntsmanModular/Animations/Anim_Huntsman_WalkCycle",
+          "LungeAttack": "/Game/Experiments/HuntsmanModular/Animations/Anim_Huntsman_LungeAttack",
+          "HitReact": "/Game/Experiments/HuntsmanModular/Animations/Anim_Huntsman_HitReact",
+          "DefenseBlock": "/Game/Experiments/HuntsmanModular/Animations/Anim_Huntsman_DefenseBlock",
+          "DeathSettle": "/Game/Experiments/HuntsmanModular/Animations/Anim_Huntsman_DeathSettle",
+          "Victory": "/Game/Experiments/HuntsmanModular/Animations/Anim_Huntsman_Victory"
+        },
+        "skins": [
+          {
+            "id": "classic",
+            "displayName": "Forest Woodsman",
+            "hiddenParts": [
+              "HairBare",
+              "WolfMantle",
+              "ShirtVest"
+            ],
+            "hiddenProps": [],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Head_Shared",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_InvisibleMask",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Body_Shared",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_InvisibleMask",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Eye_Shared",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_InvisibleMask",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Eyelashes_Shared"
+              ],
+              "HairUnderCap": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Hair_Shared"
+              ],
+              "HairBare": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Hair_Shared"
+              ],
+              "Beard": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Beard_Shared",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Brow_Shared",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Lash_Shared"
+              ],
+              "Cap": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Felt",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Cognac",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Seam",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_CoatShadow",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Pelt",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Fur"
+              ],
+              "Coat": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Coat",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Tunic",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Braid",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_DarkHide",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Thread",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Bronze",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Cognac",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Gold",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_CoatShadow",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Seam",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Drape"
+              ],
+              "Collar": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Fur",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Pelt"
+              ],
+              "WolfMantle": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Fur",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Pelt"
+              ],
+              "ShirtVest": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Vest",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_DarkHide",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Cognac",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Thread",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Bronze",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Gold",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Linen",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Seam"
+              ],
+              "Gear": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Leather",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_DarkHide",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Seam",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Bronze",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Gold",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Edge",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Tunic",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Braid",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Thread",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Cognac",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Wood",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Horn",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Etch"
+              ],
+              "Bracers": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_DarkHide",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Cognac",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Gold",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Bronze",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Thread",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Leather"
+              ],
+              "Trousers": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Trouser",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_DarkHide"
+              ],
+              "Boots": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Sole",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Cognac",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Boot",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Leather",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_DarkHide",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Seam",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Bronze",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Thread",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Gold",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Pelt",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Fur"
+              ],
+              "Axe": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Wood",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_DarkHide",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Cognac",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Seam",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Leather",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Bronze",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Edge",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Steel",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Etch",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Gold"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_SlateShade",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_Slate",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_classic_SlateEdge"
+              ]
+            }
+          },
+          {
+            "id": "winter_wolf",
+            "displayName": "Winter Stalker",
+            "hiddenParts": [
+              "HairBare",
+              "ShirtVest",
+              "Collar"
+            ],
+            "hiddenProps": [],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Head_Shared",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_InvisibleMask",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Body_Shared",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_InvisibleMask",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Eye_Shared",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_InvisibleMask",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Eyelashes_Shared"
+              ],
+              "HairUnderCap": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Hair_Shared"
+              ],
+              "HairBare": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Hair_Shared"
+              ],
+              "Beard": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Beard_Shared",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Brow_Shared",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Lash_Shared"
+              ],
+              "Cap": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Felt",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Cognac",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Seam",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_CoatShadow",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Pelt",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Fur"
+              ],
+              "Coat": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Coat",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Tunic",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Braid",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_DarkHide",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Thread",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Bronze",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Cognac",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Gold",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_CoatShadow",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Seam",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Drape"
+              ],
+              "Collar": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Fur",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Pelt"
+              ],
+              "WolfMantle": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Fur",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Pelt"
+              ],
+              "ShirtVest": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Vest",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_DarkHide",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Cognac",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Thread",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Bronze",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Gold",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Linen",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Seam"
+              ],
+              "Gear": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Leather",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_DarkHide",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Seam",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Bronze",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Gold",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Edge",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Tunic",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Braid",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Thread",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Cognac",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Wood",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Horn",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Etch"
+              ],
+              "Bracers": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_DarkHide",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Cognac",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Gold",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Bronze",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Thread",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Leather"
+              ],
+              "Trousers": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Trouser",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_DarkHide"
+              ],
+              "Boots": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Sole",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Cognac",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Boot",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Leather",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_DarkHide",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Seam",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Bronze",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Thread",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Gold",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Pelt",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Fur"
+              ],
+              "Axe": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Wood",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_DarkHide",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Cognac",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Seam",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Leather",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Bronze",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Edge",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Steel",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Etch",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Gold"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_SlateShade",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_Slate",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_winter_wolf_SlateEdge"
+              ]
+            }
+          },
+          {
+            "id": "camp_hatless",
+            "displayName": "Hearth / Uncapped",
+            "hiddenParts": [
+              "HairUnderCap",
+              "Cap",
+              "Coat",
+              "Collar",
+              "WolfMantle"
+            ],
+            "hiddenProps": [],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Head_Shared",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_InvisibleMask",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Body_Shared",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_InvisibleMask",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Eye_Shared",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_InvisibleMask",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Eyelashes_Shared"
+              ],
+              "HairUnderCap": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Hair_Shared"
+              ],
+              "HairBare": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Hair_Shared"
+              ],
+              "Beard": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Beard_Shared",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Brow_Shared",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_Lash_Shared"
+              ],
+              "Cap": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Felt",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Cognac",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Seam",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_CoatShadow",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Pelt",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Fur"
+              ],
+              "Coat": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Coat",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Tunic",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Braid",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_DarkHide",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Thread",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Bronze",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Cognac",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Gold",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_CoatShadow",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Seam",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Drape"
+              ],
+              "Collar": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Fur",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Pelt"
+              ],
+              "WolfMantle": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Fur",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Pelt"
+              ],
+              "ShirtVest": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Vest",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_DarkHide",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Cognac",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Thread",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Bronze",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Gold",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Linen",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Seam"
+              ],
+              "Gear": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Leather",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_DarkHide",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Seam",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Bronze",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Gold",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Edge",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Tunic",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Braid",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Thread",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Cognac",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Wood",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Horn",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Etch"
+              ],
+              "Bracers": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_DarkHide",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Cognac",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Gold",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Bronze",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Thread",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Leather"
+              ],
+              "Trousers": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Trouser",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_DarkHide"
+              ],
+              "Boots": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Sole",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Cognac",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Boot",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Leather",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_DarkHide",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Seam",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Bronze",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Thread",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Gold",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Pelt",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Fur"
+              ],
+              "Axe": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Wood",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_DarkHide",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Cognac",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Seam",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Leather",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Bronze",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Edge",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Steel",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Etch",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Gold"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_SlateShade",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_Slate",
+                "/Game/Experiments/HuntsmanModular/Materials/Skins/MI_Huntsman_camp_hatless_SlateEdge"
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "fighterName": "The Genie",

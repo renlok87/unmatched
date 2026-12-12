@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0.0",
+  "hero_slug": "huntsman",
+  "hero_key": "Huntsman",
+  "asset_id": "ASSET-HUNTSMAN-001",
+  "fighter_name": "Huntsman",
+  "ownerHeroSlug": "little-red",
+  "role": "sidekick",
+  "isHero": false,
+  "WEAPON_HAND": "right",
+  "hitType": "BLADE",
+  "zero_tripo_body": true,
+  "zero_cross_hero_reuse": true,
+  "budgetUU": 71.999,
+  "budgetMinUU": 67.199,
+  "budgetMaxUU": 73.599,
+  "anatomy": {
+    "provider": "metahuman_ue5",
+    "gender": "male",
+    "target_height_m": 1.84,
+    "reference_weight_kg": 98,
+    "body_fat_pct": 18,
+    "pedestal_height_m": 0.21,
+    "pedestal_radius_m": 0.555,
+    "metahuman_constraints": {
+      "height": 184,
+      "masculine/feminine": -2,
+      "muscularity": 1.55,
+      "fat": 0.36,
+      "across_shoulder": 50,
+      "chest": 118,
+      "waist": 96,
+      "hip": 105,
+      "neck": 44,
+      "neck_base": 48,
+      "bicep": 40,
+      "forearm": 34,
+      "wrist": 19.5,
+      "hand_circumference": 23,
+      "thigh": 63,
+      "knee": 41,
+      "calf": 43
+    }
+  },
+  "hair_library": {
+    "provider": "blender_5_2_procedural_hair_nodes",
+    "asset_blend": "C:/Program Files/Blender Foundation/Blender 5.2/5.2/datafiles/assets/nodes/procedural_hair_node_assets.blend",
+    "style": "windswept shoulder waves, forked full beard, moustache",
+    "crown_length_m": 0.15,
+    "nape_length_m": 0.23,
+    "atlas_res": 2048,
+    "includes_3d_brows": true,
+    "includes_metahuman_eyelashes": true
+  },
+  "animation_library": {
+    "provider": "fab_motifect_combat_and_free_animation_pack",
+    "fps": 24,
+    "lunge_contact_frame": 7,
+    "idle_frames": 56,
+    "clips": {
+      "Idle": {
+        "frames": 56,
+        "source": "A_Guard_idle.fbx"
+      },
+      "WalkCycle": {
+        "frames": 24,
+        "source": "stagger_backward.fbx"
+      },
+      "LungeAttack": {
+        "frames": 16,
+        "source": "hook_right.fbx"
+      },
+      "HitReact": {
+        "frames": 20,
+        "source": "hit_react_chest.fbx"
+      },
+      "DefenseBlock": {
+        "frames": 24,
+        "source": "block_high.fbx"
+      },
+      "DeathSettle": {
+        "frames": 32,
+        "source": "knocked_to_knees.fbx"
+      },
+      "Victory": {
+        "frames": 36,
+        "source": "uppercut_right.fbx"
+      }
+    }
+  },
+  "modules": [
+    {
+      "id": "Body",
+      "mesh": "SK_Huntsman_Body",
+      "mode": "leader_body"
+    },
+    {
+      "id": "HairUnderCap",
+      "mesh": "SK_Huntsman_HairUnderCap",
+      "mode": "groom"
+    },
+    {
+      "id": "HairBare",
+      "mesh": "SK_Huntsman_HairBare",
+      "mode": "groom"
+    },
+    {
+      "id": "Beard",
+      "mesh": "SK_Huntsman_Beard",
+      "mode": "groom"
+    },
+    {
+      "id": "Cap",
+      "mesh": "SK_Huntsman_Cap",
+      "mode": "head"
+    },
+    {
+      "id": "Coat",
+      "mesh": "SK_Huntsman_Coat",
+      "mode": "cloth"
+    },
+    {
+      "id": "Collar",
+      "mesh": "SK_Huntsman_Collar",
+      "mode": "fur"
+    },
+    {
+      "id": "WolfMantle",
+      "mesh": "SK_Huntsman_WolfMantle",
+      "mode": "fur"
+    },
+    {
+      "id": "ShirtVest",
+      "mesh": "SK_Huntsman_ShirtVest",
+      "mode": "tailoring"
+    },
+    {
+      "id": "Gear",
+      "mesh": "SK_Huntsman_Gear",
+      "mode": "belt, baldric, pouch, sheath and left horn"
+    },
+    {
+      "id": "Bracers",
+      "mesh": "SK_Huntsman_Bracers",
+      "mode": "conformal"
+    },
+    {
+      "id": "Trousers",
+      "mesh": "SK_Huntsman_Trousers",
+      "mode": "tailoring"
+    },
+    {
+      "id": "Boots",
+      "mesh": "SK_Huntsman_Boots",
+      "mode": "laced_leather"
+    },
+    {
+      "id": "Axe",
+      "mesh": "SM_Huntsman_Axe",
+      "mode": "Socket_HandR_Axe"
+    },
+    {
+      "id": "Pedestal",
+      "mesh": "SM_Huntsman_Pedestal",
+      "mode": "slate"
+    }
+  ],
+  "skins": {
+    "classic": {
+      "label": "Forest Woodsman",
+      "hiddenParts": [
+        "HairBare",
+        "WolfMantle",
+        "ShirtVest"
+      ]
+    },
+    "winter_wolf": {
+      "label": "Winter Stalker",
+      "hiddenParts": [
+        "HairBare",
+        "ShirtVest",
+        "Collar"
+      ]
+    },
+    "camp_hatless": {
+      "label": "Hearth / Uncapped",
+      "hiddenParts": [
+        "HairUnderCap",
+        "Cap",
+        "Coat",
+        "Collar",
+        "WolfMantle"
+      ]
+    }
+  }
+}

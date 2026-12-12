@@ -1,0 +1,653 @@
+{
+  "fps": 24,
+  "source": {
+    "block_high.fbx": {
+      "archive": "motifect_combat_complete_v1_0_fbx.zip",
+      "member": "Animations/block_high.fbx",
+      "sha256": "7c2bac27b545d25e0a6025e12f371e94a1909dfa8aa27df706b2a357a6f50377",
+      "source_frames": [
+        1.0,
+        90.0
+      ],
+      "bones": 76
+    },
+    "hit_react_chest.fbx": {
+      "archive": "motifect_combat_complete_v1_0_fbx.zip",
+      "member": "Animations/hit_react_chest.fbx",
+      "sha256": "edaa78226077b01a39d5003d6b20a6e540eb38f4cd738560be5481da4bd58d4f",
+      "source_frames": [
+        1.0,
+        120.0
+      ],
+      "bones": 76
+    },
+    "hook_right.fbx": {
+      "archive": "motifect_combat_complete_v1_0_fbx.zip",
+      "member": "Animations/hook_right.fbx",
+      "sha256": "fdf271b513437134b9b6fd3f6aeb3755272cedea30962c184ab8be57a435c5cd",
+      "source_frames": [
+        1.0,
+        120.0
+      ],
+      "bones": 76
+    },
+    "knocked_to_knees.fbx": {
+      "archive": "motifect_combat_complete_v1_0_fbx.zip",
+      "member": "Animations/knocked_to_knees.fbx",
+      "sha256": "349c4c2d72afd93773a6db7bcc60d4a8c024156c850fb3fba6459fb40cf17376",
+      "source_frames": [
+        1.0,
+        150.0
+      ],
+      "bones": 76
+    },
+    "stagger_backward.fbx": {
+      "archive": "motifect_combat_complete_v1_0_fbx.zip",
+      "member": "Animations/stagger_backward.fbx",
+      "sha256": "81ad36a88eb7456963824a5039cf569eb6a59ecd621bc0e81b8aeff27dcc461d",
+      "source_frames": [
+        1.0,
+        150.0
+      ],
+      "bones": 76
+    },
+    "uppercut_right.fbx": {
+      "archive": "motifect_combat_complete_v1_0_fbx.zip",
+      "member": "Animations/uppercut_right.fbx",
+      "sha256": "4b713faaaf3ce7e0b41c9f17e571d5da02938d607fee2862d3bdb1c16ae762ca",
+      "source_frames": [
+        1.0,
+        120.0
+      ],
+      "bones": 76
+    },
+    "A_Guard_idle.fbx": {
+      "archive": "free_animation_pack_fbx.zip",
+      "member": "Free Animation Pack_Fbx/A_Guard_idle.fbx",
+      "sha256": "bb8b7730fa9863bbd015abcba4016e7a150486aced034c753b3d7525a8ab56af",
+      "source_frames": [
+        1.0,
+        301.0
+      ],
+      "bones": 160
+    }
+  },
+  "clips": {
+    "Idle": {
+      "source": "A_Guard_idle.fbx",
+      "frames": 56,
+      "samples": 57,
+      "duration": 2.3333333333333335,
+      "solved_substeps": 113,
+      "peak_half_step_rotation": [
+        0.513,
+        "jaw",
+        15.0
+      ],
+      "pose_times": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        14.0,
+        15.0,
+        16.0,
+        17.0,
+        18.0,
+        19.0,
+        20.0,
+        21.0,
+        22.0,
+        23.0,
+        24.0,
+        25.0,
+        26.0,
+        27.0,
+        28.0,
+        29.0,
+        30.0,
+        31.0,
+        32.0,
+        33.0,
+        34.0,
+        35.0,
+        36.0,
+        37.0,
+        38.0,
+        39.0,
+        40.0,
+        41.0,
+        42.0,
+        43.0,
+        44.0,
+        45.0,
+        46.0,
+        47.0,
+        48.0,
+        49.0,
+        50.0,
+        51.0,
+        52.0,
+        53.0,
+        54.0,
+        55.0,
+        56.0
+      ],
+      "predicted_midpoint_mm": 0.00217,
+      "unretimed_midpoint_mm": 0.00217,
+      "source_interval": [
+        0.0,
+        0.1,
+        0.206
+      ],
+      "peak_toe_z_error_mm": 0.00012945383787155151,
+      "peak_ankle_lift_cm": 5.21540641784668e-06,
+      "ankle_radius_m": 0.19813380272801642,
+      "joint_excursion_m": [
+        [
+          0.01156,
+          0.06648,
+          0.01313
+        ],
+        [
+          0.01141,
+          0.02476,
+          0.02847
+        ],
+        [
+          0.0153,
+          0.01668,
+          0.00096
+        ],
+        [
+          0.01392,
+          0.01253,
+          0.00148
+        ],
+        [
+          0.0219,
+          0.00025,
+          0.00252
+        ]
+      ],
+      "loop_error": 1.1920928955078125e-07
+    },
+    "WalkCycle": {
+      "source": "stagger_backward.fbx",
+      "frames": 24,
+      "samples": 25,
+      "duration": 1.0,
+      "solved_substeps": 49,
+      "peak_half_step_rotation": [
+        14.546,
+        "upperarm_l",
+        13.0
+      ],
+      "pose_times": [
+        0.0,
+        0.66076,
+        1.36701,
+        2.22693,
+        3.19864,
+        4.48906,
+        6.0,
+        7.53024,
+        8.66627,
+        9.67096,
+        10.59736,
+        11.39223,
+        12.0,
+        12.92572,
+        13.65035,
+        14.41293,
+        15.27408,
+        16.44594,
+        18.0,
+        19.53892,
+        20.72395,
+        21.69184,
+        22.52593,
+        23.26435,
+        24.0
+      ],
+      "predicted_midpoint_mm": 0.61907,
+      "unretimed_midpoint_mm": 1.24429,
+      "source_interval": [
+        0.44,
+        0.28,
+        0.12
+      ],
+      "peak_toe_z_error_mm": 0.00014435499906539917,
+      "peak_ankle_lift_cm": 4.666464775800705,
+      "ankle_radius_m": 0.20961869106568878,
+      "joint_excursion_m": [
+        [
+          0.10204,
+          0.39029,
+          0.09476
+        ],
+        [
+          0.16083,
+          0.37791,
+          0.25991
+        ],
+        [
+          0.07106,
+          0.16168,
+          0.03477
+        ],
+        [
+          0.07229,
+          0.20311,
+          0.03749
+        ],
+        [
+          0.13018,
+          0.0404,
+          0.04416
+        ]
+      ],
+      "loop_error": 2.9802322387695312e-08
+    },
+    "LungeAttack": {
+      "source": "hook_right.fbx",
+      "frames": 16,
+      "samples": 17,
+      "duration": 0.6666666666666666,
+      "solved_substeps": 33,
+      "peak_half_step_rotation": [
+        16.112,
+        "thumb_03_l",
+        9.0
+      ],
+      "pose_times": [
+        0.0,
+        1.25639,
+        1.99039,
+        2.74286,
+        3.5472,
+        4.43623,
+        5.48971,
+        7.0,
+        8.51652,
+        9.85891,
+        10.9071,
+        11.78513,
+        12.61218,
+        13.36429,
+        14.07002,
+        14.77254,
+        16.0
+      ],
+      "predicted_midpoint_mm": 0.7272,
+      "unretimed_midpoint_mm": 1.31726,
+      "source_interval": [
+        0.056,
+        0.311,
+        0.531
+      ],
+      "peak_toe_z_error_mm": 7.916241884231567e-05,
+      "peak_ankle_lift_cm": 5.382364243268967,
+      "ankle_radius_m": 0.2537965941717585,
+      "joint_excursion_m": [
+        [
+          0.02969,
+          0.27413,
+          0.0527
+        ],
+        [
+          0.06267,
+          0.56877,
+          0.20053
+        ],
+        [
+          0.02414,
+          0.06851,
+          0.07071
+        ],
+        [
+          0.08637,
+          0.30213,
+          0.05466
+        ],
+        [
+          0.09569,
+          0.11043,
+          0.09162
+        ]
+      ],
+      "contact_frame": 7,
+      "contact_s": 0.2916666666666667
+    },
+    "HitReact": {
+      "source": "hit_react_chest.fbx",
+      "frames": 20,
+      "samples": 21,
+      "duration": 0.8333333333333334,
+      "solved_substeps": 41,
+      "peak_half_step_rotation": [
+        10.514,
+        "upperarm_l",
+        4.5
+      ],
+      "pose_times": [
+        0.0,
+        1.27727,
+        1.94635,
+        2.65941,
+        3.5257,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        14.0,
+        15.0,
+        16.0,
+        17.0,
+        18.0,
+        19.0,
+        20.0
+      ],
+      "predicted_midpoint_mm": 0.24521,
+      "unretimed_midpoint_mm": 0.53938,
+      "source_interval": [
+        0.001,
+        0.096,
+        0.38
+      ],
+      "peak_toe_z_error_mm": 0.00012945383787155151,
+      "peak_ankle_lift_cm": 5.21540641784668e-06,
+      "ankle_radius_m": 0.19813380272801642,
+      "joint_excursion_m": [
+        [
+          0.05474,
+          0.1247,
+          0.13182
+        ],
+        [
+          0.03501,
+          0.04701,
+          0.09239
+        ],
+        [
+          0.05195,
+          0.06655,
+          0.0115
+        ],
+        [
+          0.01074,
+          0.05407,
+          0.01235
+        ],
+        [
+          0.04413,
+          0.04303,
+          0.0369
+        ]
+      ]
+    },
+    "DefenseBlock": {
+      "source": "block_high.fbx",
+      "frames": 24,
+      "samples": 25,
+      "duration": 1.0,
+      "solved_substeps": 49,
+      "peak_half_step_rotation": [
+        13.022,
+        "upperarm_l",
+        8.5
+      ],
+      "pose_times": [
+        0.0,
+        1.26967,
+        1.87574,
+        2.53728,
+        3.28988,
+        4.06602,
+        4.90914,
+        5.85736,
+        6.85473,
+        7.92099,
+        9.45945,
+        11.0,
+        12.50285,
+        14.00551,
+        15.3792,
+        16.47976,
+        17.43543,
+        18.27436,
+        19.01622,
+        19.68708,
+        20.33567,
+        21.00223,
+        21.71665,
+        22.51895,
+        24.0
+      ],
+      "predicted_midpoint_mm": 0.24577,
+      "unretimed_midpoint_mm": 0.6602,
+      "source_interval": [
+        0.15,
+        0.535,
+        0.902
+      ],
+      "peak_toe_z_error_mm": 0.00011455267667770386,
+      "peak_ankle_lift_cm": 1.1175870895385742e-05,
+      "ankle_radius_m": 0.2535709679656152,
+      "joint_excursion_m": [
+        [
+          0.02768,
+          0.2336,
+          0.42846
+        ],
+        [
+          0.26672,
+          0.20774,
+          0.09043
+        ],
+        [
+          0.08296,
+          0.09042,
+          0.0828
+        ],
+        [
+          0.05045,
+          0.20766,
+          0.02531
+        ],
+        [
+          0.03123,
+          0.02634,
+          0.12287
+        ]
+      ]
+    },
+    "DeathSettle": {
+      "source": "knocked_to_knees.fbx",
+      "frames": 32,
+      "samples": 33,
+      "duration": 1.3333333333333333,
+      "solved_substeps": 65,
+      "peak_half_step_rotation": [
+        12.354,
+        "upperarm_r",
+        21.5
+      ],
+      "pose_times": [
+        0.0,
+        1.55266,
+        3.10484,
+        4.24982,
+        5.02889,
+        5.81423,
+        6.62049,
+        7.35685,
+        8.07531,
+        8.74045,
+        9.43764,
+        10.23357,
+        11.10341,
+        12.07196,
+        13.06784,
+        14.14949,
+        15.35132,
+        16.50579,
+        17.70118,
+        19.0,
+        20.0,
+        21.0,
+        22.0,
+        23.0,
+        24.0,
+        25.0,
+        26.0,
+        27.0,
+        28.0,
+        29.0,
+        30.0,
+        31.0,
+        32.0
+      ],
+      "predicted_midpoint_mm": 0.26147,
+      "unretimed_midpoint_mm": 0.58196,
+      "source_interval": [
+        0.0,
+        0.315,
+        0.68
+      ],
+      "peak_toe_z_error_mm": 0.00012945383787155151,
+      "peak_ankle_lift_cm": 7.360055297613144,
+      "ankle_radius_m": 0.3365235328844774,
+      "joint_excursion_m": [
+        [
+          0.03268,
+          0.30426,
+          0.46064
+        ],
+        [
+          0.12822,
+          0.20369,
+          0.74563
+        ],
+        [
+          0.18321,
+          0.13799,
+          0.31452
+        ],
+        [
+          0.16632,
+          0.32791,
+          0.24139
+        ],
+        [
+          0.02723,
+          0.0535,
+          0.4106
+        ]
+      ]
+    },
+    "Victory": {
+      "source": "uppercut_right.fbx",
+      "frames": 36,
+      "samples": 37,
+      "duration": 1.5,
+      "solved_substeps": 73,
+      "peak_half_step_rotation": [
+        7.449,
+        "upperarm_r",
+        13.5
+      ],
+      "pose_times": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        14.0,
+        15.0,
+        16.0,
+        17.0,
+        18.0,
+        19.0,
+        20.0,
+        21.0,
+        22.0,
+        23.0,
+        24.0,
+        25.0,
+        26.0,
+        27.0,
+        28.0,
+        29.0,
+        30.0,
+        31.0,
+        32.0,
+        33.0,
+        34.0,
+        35.0,
+        36.0
+      ],
+      "predicted_midpoint_mm": 0.04192,
+      "unretimed_midpoint_mm": 0.04192,
+      "source_interval": [
+        0.0,
+        0.269,
+        0.68
+      ],
+      "peak_toe_z_error_mm": 0.00010896474123001099,
+      "peak_ankle_lift_cm": 1.1175870895385742e-05,
+      "ankle_radius_m": 0.19813380272801642,
+      "joint_excursion_m": [
+        [
+          0.02833,
+          0.12216,
+          0.0953
+        ],
+        [
+          0.07652,
+          0.11804,
+          0.66628
+        ],
+        [
+          0.01611,
+          0.0218,
+          0.00192
+        ],
+        [
+          0.00949,
+          0.01196,
+          0.00292
+        ],
+        [
+          0.01983,
+          0.01297,
+          0.00422
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,725 @@
+{
+  "status": "PASS",
+  "p0": 0,
+  "missing": 0,
+  "blockers": [],
+  "p0_failures": [],
+  "hero": "Huntsman",
+  "assetId": "ASSET-HUNTSMAN-001",
+  "bone_count": 69,
+  "root_bone": "root",
+  "skeletal_meshes": {
+    "Body": {
+      "socket_count": 1
+    },
+    "HairUnderCap": {
+      "socket_count": 0
+    },
+    "HairBare": {
+      "socket_count": 0
+    },
+    "Beard": {
+      "socket_count": 0
+    },
+    "Cap": {
+      "socket_count": 0
+    },
+    "Coat": {
+      "socket_count": 0
+    },
+    "Collar": {
+      "socket_count": 0
+    },
+    "WolfMantle": {
+      "socket_count": 0
+    },
+    "ShirtVest": {
+      "socket_count": 0
+    },
+    "Gear": {
+      "socket_count": 0
+    },
+    "Bracers": {
+      "socket_count": 0
+    },
+    "Trousers": {
+      "socket_count": 0
+    },
+    "Boots": {
+      "socket_count": 0
+    }
+  },
+  "level_audit": {
+    "attached_props": [
+      {
+        "id": "Axe",
+        "socket": "Socket_HandR_Axe",
+        "offset_err_cm": 0.0
+      }
+    ]
+  },
+  "engine": "5.9.0-60738873+++UE5+Release-5.9",
+  "root": "/Game/Experiments/HuntsmanModular",
+  "level": "/Game/Experiments/HuntsmanModular/L_HuntsmanModularShowcase",
+  "skeleton": "/Game/Experiments/HuntsmanModular/Meshes/SK_Huntsman_Body_Skeleton",
+  "lod0_locks": {
+    "Body": 1,
+    "HairUnderCap": 1,
+    "HairBare": 1,
+    "Beard": 1,
+    "Cap": 1,
+    "Coat": 1,
+    "Collar": 1,
+    "WolfMantle": 1,
+    "ShirtVest": 1,
+    "Gear": 1,
+    "Bracers": 1,
+    "Trousers": 1,
+    "Boots": 1,
+    "Axe": 1,
+    "Pedestal": 1
+  },
+  "socket_readback": {
+    "bones_count": 69,
+    "sockets": {
+      "Socket_HandR_Axe": {
+        "parent_bone": "hand_r",
+        "live_readback_error_cm": 0.0
+      }
+    },
+    "max_error_cm": 0.0,
+    "orientation": {
+      "imported_axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "direction_error": 0.0,
+      "up_error": 0.0
+    }
+  },
+  "clips": {
+    "Idle": {
+      "frames": 56,
+      "keys": 57,
+      "fps": 24.0,
+      "seconds": 2.3333333,
+      "raw": {
+        "keys": 57,
+        "half_frames": 56,
+        "interpolated_sole_error_cm": 0.000394,
+        "sole_plane_error_cm": 5.9e-05,
+        "max_heel_lift_cm": 0.0,
+        "right_wrist_excursion_cm": 1.9918
+      },
+      "compressed": {
+        "keys": 57,
+        "half_frames": 56,
+        "interpolated_sole_error_cm": 0.00483,
+        "sole_plane_error_cm": 0.004965,
+        "max_heel_lift_cm": 0.00235,
+        "right_wrist_excursion_cm": 1.9971
+      }
+    },
+    "WalkCycle": {
+      "frames": 24,
+      "keys": 25,
+      "fps": 24.0,
+      "seconds": 1.0,
+      "raw": {
+        "keys": 25,
+        "half_frames": 24,
+        "interpolated_sole_error_cm": 0.065563,
+        "sole_plane_error_cm": 5.2e-05,
+        "max_heel_lift_cm": 6.79438,
+        "right_wrist_excursion_cm": 24.4775
+      },
+      "compressed": {
+        "keys": 25,
+        "half_frames": 24,
+        "interpolated_sole_error_cm": 0.064452,
+        "sole_plane_error_cm": 0.010911,
+        "max_heel_lift_cm": 6.79567,
+        "right_wrist_excursion_cm": 24.4764
+      }
+    },
+    "LungeAttack": {
+      "frames": 16,
+      "keys": 17,
+      "fps": 24.0,
+      "seconds": 0.6666667,
+      "notify_class": "S08ContactAnimNotify",
+      "contact_time_s": 0.291667,
+      "contact_frame": 7,
+      "raw": {
+        "keys": 17,
+        "half_frames": 16,
+        "interpolated_sole_error_cm": 0.077351,
+        "sole_plane_error_cm": 5.4e-05,
+        "max_heel_lift_cm": 7.74799,
+        "right_wrist_excursion_cm": 58.1754
+      },
+      "compressed": {
+        "keys": 17,
+        "half_frames": 16,
+        "interpolated_sole_error_cm": 0.079301,
+        "sole_plane_error_cm": 0.008378,
+        "max_heel_lift_cm": 7.75019,
+        "right_wrist_excursion_cm": 58.1758
+      }
+    },
+    "HitReact": {
+      "frames": 20,
+      "keys": 21,
+      "fps": 24.0,
+      "seconds": 0.8333333,
+      "raw": {
+        "keys": 21,
+        "half_frames": 20,
+        "interpolated_sole_error_cm": 0.027194,
+        "sole_plane_error_cm": 7.1e-05,
+        "max_heel_lift_cm": 0.0,
+        "right_wrist_excursion_cm": 10.7196
+      },
+      "compressed": {
+        "keys": 21,
+        "half_frames": 20,
+        "interpolated_sole_error_cm": 0.026641,
+        "sole_plane_error_cm": 0.006367,
+        "max_heel_lift_cm": 0.00276,
+        "right_wrist_excursion_cm": 10.7183
+      }
+    },
+    "DefenseBlock": {
+      "frames": 24,
+      "keys": 25,
+      "fps": 24.0,
+      "seconds": 1.0,
+      "raw": {
+        "keys": 25,
+        "half_frames": 24,
+        "interpolated_sole_error_cm": 0.027846,
+        "sole_plane_error_cm": 8.9e-05,
+        "max_heel_lift_cm": 1e-05,
+        "right_wrist_excursion_cm": 33.5634
+      },
+      "compressed": {
+        "keys": 25,
+        "half_frames": 24,
+        "interpolated_sole_error_cm": 0.028779,
+        "sole_plane_error_cm": 0.006911,
+        "max_heel_lift_cm": 0.00414,
+        "right_wrist_excursion_cm": 33.5626
+      }
+    },
+    "DeathSettle": {
+      "frames": 32,
+      "keys": 33,
+      "fps": 24.0,
+      "seconds": 1.3333334,
+      "raw": {
+        "keys": 33,
+        "half_frames": 32,
+        "interpolated_sole_error_cm": 0.032813,
+        "sole_plane_error_cm": 0.000175,
+        "max_heel_lift_cm": 11.62946,
+        "right_wrist_excursion_cm": 78.1782
+      },
+      "compressed": {
+        "keys": 33,
+        "half_frames": 32,
+        "interpolated_sole_error_cm": 0.03445,
+        "sole_plane_error_cm": 0.008328,
+        "max_heel_lift_cm": 11.62682,
+        "right_wrist_excursion_cm": 78.1742
+      }
+    },
+    "Victory": {
+      "frames": 36,
+      "keys": 37,
+      "fps": 24.0,
+      "seconds": 1.5,
+      "raw": {
+        "keys": 37,
+        "half_frames": 36,
+        "interpolated_sole_error_cm": 0.004269,
+        "sole_plane_error_cm": 5.6e-05,
+        "max_heel_lift_cm": 0.00102,
+        "right_wrist_excursion_cm": 67.7457
+      },
+      "compressed": {
+        "keys": 37,
+        "half_frames": 36,
+        "interpolated_sole_error_cm": 0.004245,
+        "sole_plane_error_cm": 0.004904,
+        "max_heel_lift_cm": 0.00185,
+        "right_wrist_excursion_cm": 67.7436
+      }
+    }
+  },
+  "materials": {
+    "master_graphs": {
+      "M_HuntsmanPBR_V2": {
+        "expression_count": 52,
+        "cpd_indices": {
+          "CPD_HitTint": 12,
+          "CPD_Dissolve": 13,
+          "CPD_DissolveStyle": 14
+        },
+        "verified_by_graph": true
+      },
+      "M_HuntsmanSkin_SSS": {
+        "expression_count": 52,
+        "cpd_indices": {
+          "CPD_HitTint": 12,
+          "CPD_Dissolve": 13,
+          "CPD_DissolveStyle": 14
+        },
+        "verified_by_graph": true
+      }
+    },
+    "material_instances": 93,
+    "burley_profile": "SSP_Huntsman_Skin",
+    "shading_model": "MSM_SUBSURFACE_PROFILE",
+    "surface_parameters": {
+      "Head": {
+        "shadow_lift": 0.0,
+        "detail_normal_strength": 1.0199999809265137
+      },
+      "Body": {
+        "shadow_lift": 0.0,
+        "detail_normal_strength": 1.1200000047683716
+      },
+      "Eye": {
+        "shadow_lift": 0.0,
+        "eye_cornea_mode": 1.0
+      }
+    },
+    "fibre_variation": {
+      "Hair_Shared": 2.0,
+      "Beard_Shared": 2.0,
+      "Brow_Shared": 1.0,
+      "Lash_Shared": 1.0,
+      "classic_Fur": 1.0,
+      "winter_wolf_Fur": 1.0,
+      "camp_hatless_Fur": 1.0
+    },
+    "clamp": [
+      "Body_AO",
+      "Body_BC",
+      "Body_Normal_DX",
+      "Body_Roughness",
+      "Eye_BC",
+      "Eyelashes_Alpha",
+      "Head_AO",
+      "Head_BC",
+      "Head_Normal_DX",
+      "Head_Roughness",
+      "Strand_Alpha",
+      "Strand_AO",
+      "Strand_BC",
+      "Strand_Normal_DX",
+      "Strand_Roughness"
+    ],
+    "texture_size": {
+      "Body_AO": [
+        2048,
+        2048
+      ],
+      "Body_BC": [
+        2048,
+        2048
+      ],
+      "Body_Normal_DX": [
+        2048,
+        2048
+      ],
+      "Body_Roughness": [
+        2048,
+        2048
+      ],
+      "Drape_AO": [
+        2048,
+        2048
+      ],
+      "Drape_BC": [
+        2048,
+        2048
+      ],
+      "Drape_Normal_DX": [
+        2048,
+        2048
+      ],
+      "Drape_Roughness": [
+        2048,
+        2048
+      ],
+      "Eye_BC": [
+        1024,
+        1024
+      ],
+      "Eyelashes_Alpha": [
+        1024,
+        1024
+      ],
+      "FlatNormal": [
+        16,
+        16
+      ],
+      "Fleece_AO": [
+        2048,
+        2048
+      ],
+      "Fleece_BC": [
+        2048,
+        2048
+      ],
+      "Fleece_Normal_DX": [
+        2048,
+        2048
+      ],
+      "Fleece_Roughness": [
+        2048,
+        2048
+      ],
+      "Head_AO": [
+        2048,
+        2048
+      ],
+      "Head_BC": [
+        2048,
+        2048
+      ],
+      "Head_Normal_DX": [
+        2048,
+        2048
+      ],
+      "Head_Roughness": [
+        2048,
+        2048
+      ],
+      "Hide_AO": [
+        2048,
+        2048
+      ],
+      "Hide_BC": [
+        2048,
+        2048
+      ],
+      "Hide_Normal_DX": [
+        2048,
+        2048
+      ],
+      "Hide_Roughness": [
+        2048,
+        2048
+      ],
+      "Horn_AO": [
+        2048,
+        2048
+      ],
+      "Horn_BC": [
+        2048,
+        2048
+      ],
+      "Horn_Normal_DX": [
+        2048,
+        2048
+      ],
+      "Horn_Roughness": [
+        2048,
+        2048
+      ],
+      "Knot_AO": [
+        2048,
+        2048
+      ],
+      "Knot_BC": [
+        2048,
+        2048
+      ],
+      "Knot_Normal_DX": [
+        2048,
+        2048
+      ],
+      "Knot_Roughness": [
+        2048,
+        2048
+      ],
+      "Leather_AO": [
+        2048,
+        2048
+      ],
+      "Leather_BC": [
+        2048,
+        2048
+      ],
+      "Leather_Normal_DX": [
+        2048,
+        2048
+      ],
+      "Leather_Roughness": [
+        2048,
+        2048
+      ],
+      "Linen_AO": [
+        2048,
+        2048
+      ],
+      "Linen_BC": [
+        2048,
+        2048
+      ],
+      "Linen_Normal_DX": [
+        2048,
+        2048
+      ],
+      "Linen_Roughness": [
+        2048,
+        2048
+      ],
+      "Mask": [
+        16,
+        16
+      ],
+      "MidGray": [
+        16,
+        16
+      ],
+      "SkinDetail_Normal_DX": [
+        4096,
+        4096
+      ],
+      "Slate_AO": [
+        2048,
+        2048
+      ],
+      "Slate_BC": [
+        2048,
+        2048
+      ],
+      "Slate_Normal_DX": [
+        2048,
+        2048
+      ],
+      "Slate_Roughness": [
+        2048,
+        2048
+      ],
+      "Steel_AO": [
+        2048,
+        2048
+      ],
+      "Steel_BC": [
+        2048,
+        2048
+      ],
+      "Steel_Normal_DX": [
+        2048,
+        2048
+      ],
+      "Steel_Roughness": [
+        2048,
+        2048
+      ],
+      "Strand_Alpha": [
+        2048,
+        2048
+      ],
+      "Strand_AO": [
+        2048,
+        2048
+      ],
+      "Strand_BC": [
+        2048,
+        2048
+      ],
+      "Strand_Normal_DX": [
+        2048,
+        2048
+      ],
+      "Strand_Roughness": [
+        2048,
+        2048
+      ],
+      "White": [
+        16,
+        16
+      ],
+      "Wood_AO": [
+        2048,
+        2048
+      ],
+      "Wood_BC": [
+        2048,
+        2048
+      ],
+      "Wood_Normal_DX": [
+        2048,
+        2048
+      ],
+      "Wood_Roughness": [
+        2048,
+        2048
+      ],
+      "Wool_AO": [
+        2048,
+        2048
+      ],
+      "Wool_BC": [
+        2048,
+        2048
+      ],
+      "Wool_Normal_DX": [
+        2048,
+        2048
+      ],
+      "Wool_Roughness": [
+        2048,
+        2048
+      ]
+    },
+    "textures_never_stream_verified": 64
+  },
+  "dependencies": {
+    "packages": 193,
+    "foreign_game_references": []
+  },
+  "sha256": {
+    "01_turnaround_4views.png": "3676f7920f4bd096a4e39729b6e070aa813a45af3ba63070faa7fc0ee8ac185c",
+    "02_closeup_head_hands.png": "a463df28dfde1db21a169fad3b1995c9168e067157b3283163c73b4b072e89f0",
+    "03_animations_strip.png": "0b6a49bf6176805afee14b9b5441f992c7ace097e49861ff1b19fc239b1609b0",
+    "04_skins_strip.png": "038c1880f56fff79089ca515003bf8c72af48385c15b3610efad05a2fd56e30e",
+    "05_combat_vfx_hittint_dissolve.png": "dd970b6e238a2aed5014d101db86ccb3f80ecdd31aeed033bb74917a5be2e858",
+    "06_marmoreal_board_55deg.png": "45ed2df668866703736868e8da1b7d670e4c6f4a1662372d6a3a44856e304b5f"
+  },
+  "delivery": {
+    "ue": {
+      "count": 193,
+      "sha256": "68863a32a3e044ca476d0bd6f17171a27e50fbc2331e13cca069a09fcf4c2914"
+    },
+    "fbx": {
+      "count": 22,
+      "sha256": "3f2a4bec562b3a018049a241b171f9154e1c66192a518db7600b14042ba8b44f"
+    },
+    "textures": {
+      "count": 67,
+      "sha256": "e264c823fef96710dcfd04056739dacae60d28489965e726087aa2cd39e3093e"
+    }
+  },
+  "live_skin_and_cpd_runtime_verified": {
+    "skins_tested": {
+      "classic": {
+        "slots_bound": 86,
+        "hidden": [
+          "HairBare",
+          "ShirtVest",
+          "WolfMantle"
+        ],
+        "visible": [
+          "Axe",
+          "Beard",
+          "Body",
+          "Boots",
+          "Bracers",
+          "Cap",
+          "Coat",
+          "Collar",
+          "Gear",
+          "HairUnderCap",
+          "Pedestal",
+          "Trousers"
+        ]
+      },
+      "winter_wolf": {
+        "slots_bound": 86,
+        "hidden": [
+          "Collar",
+          "HairBare",
+          "ShirtVest"
+        ],
+        "visible": [
+          "Axe",
+          "Beard",
+          "Body",
+          "Boots",
+          "Bracers",
+          "Cap",
+          "Coat",
+          "Gear",
+          "HairUnderCap",
+          "Pedestal",
+          "Trousers",
+          "WolfMantle"
+        ]
+      },
+      "camp_hatless": {
+        "slots_bound": 86,
+        "hidden": [
+          "Cap",
+          "Coat",
+          "Collar",
+          "HairUnderCap",
+          "WolfMantle"
+        ],
+        "visible": [
+          "Axe",
+          "Beard",
+          "Body",
+          "Boots",
+          "Bracers",
+          "Gear",
+          "HairBare",
+          "Pedestal",
+          "ShirtVest",
+          "Trousers"
+        ]
+      }
+    },
+    "cpd_12_13_14_written": true,
+    "axe_attached": true,
+    "offset_err_cm": 0.0
+  },
+  "git_hygiene": {
+    "protected_clean": true,
+    "sha256": {
+      "unreal/Unmatched/Unmatched.uproject": "b3033f5df8609d0c6075c1862329b098eebb4c02d525108bcd6ea1bfe255ed7f",
+      "unreal/Unmatched/Content/S08/S08Arena.umap": "8a2a7467e28db3729c923743dd2536e03c2f37b2124e21fe2aad22bbfc6512d7",
+      ".agents/skills/character-model-polish/scripts/modular_common_ue5.py": "9677d1b0fee9d7aa99a76d9571e8a60b556823b126b912937e5360b88ac92df4"
+    }
+  },
+  "budgetUU": 71.999,
+  "renders_verified": 6,
+  "board": {
+    "hero": "Huntsman",
+    "board": "Marmoreal",
+    "board_scale": 0.3419080634438218,
+    "board_height_uu": 71.999,
+    "level": "/Game/S08/S08Arena.S08Arena",
+    "map_sha256_before": "8a2a7467e28db3729c923743dd2536e03c2f37b2124e21fe2aad22bbfc6512d7",
+    "scale_neighbors_ro": [
+      "KingArthur",
+      "Medusa"
+    ],
+    "elevation_deg": 55.00000000000001,
+    "camera": [
+      4.0,
+      298.99231359418326,
+      407.4482444615142
+    ],
+    "target": [
+      4.0,
+      34.0,
+      29.0
+    ],
+    "saved_s08_arena": false,
+    "renders": [
+      {
+        "name": "06_marmoreal_board_55deg.png",
+        "bytes": 15240011
+      }
+    ],
+    "map_sha256_after": "8a2a7467e28db3729c923743dd2536e03c2f37b2124e21fe2aad22bbfc6512d7",
+    "status": "OK"
+  }
+}
