@@ -384,6 +384,53 @@ class HuntsmanRelease(unittest.TestCase):
         for skin, height in build["height_uu"].items():
             self.assertTrue(67.199 <= height <= 73.599, skin)
 
+    def test_voice_delivery(self):
+        voice = cook.voice_check
+        voice.verify()
+        report = voice.load(voice.DELIVERY / "client.json")
+        self.assertEqual(report["verified_payloads"], 262)
+        self.assertEqual(report["provider_history"]["by_voice"], {"Brian": 27, "George": 3, "Harry": 3})
+        self.assertEqual(report["provider_history"]["selected"], 24)
+        demo = report["dialogue"]
+        self.assertEqual(demo["file"], "dialogue.wav")
+        self.assertEqual(voice.sha((voice.DELIVERY / demo["file"]).read_bytes()), demo["sha256"])
+        self.assertEqual(report["editor_tests"]["failed"], 0)
+        self.assertIn("Unmatched.S08.Audio.HuntsmanVoice", report["editor_tests"]["audio"])
+        for group in ("voice", "voice_bulk"):
+            self.assertEqual(report["cook"][group]["files"], 24)
+        self.assertEqual(set(report["languages"]), {"en", "ru"})
+        mix = importlib.import_module("check_voice_mix")
+        clips = {c["id"]: c for c in voice.load(voice.DELIVERY / "voice-production.json")["clips"]}
+        for language, result in report["languages"].items():
+            mix.validate(result, language, clips)
+            self.assertEqual(result["board"], {"en": "Sarpedon", "ru": "Marmoreal"}[language])
+            self.assertGreater(result["tail_seconds"], 0)
+            self.assertGreater(result["min_gap_seconds"], 0)
+            for key, bad_value in (("at", 0), ("id", mix.CALL), ("correlation", 0.3), ("subtitle", False)):
+                with self.subTest(language=language, bad=key), self.assertRaises(ValueError):
+                    bad = copy.deepcopy(result)
+                    bad["signals"][1][key] = bad_value
+                    mix.validate(bad, language, clips)
+
+    def test_voice_rejects_bad_receipts(self):
+        voice = cook.voice_check
+        report = voice.load(voice.DELIVERY / "voice-production.json")
+        ledger = voice.load(voice.DELIVERY / "credits.json")
+        casting = voice.load(voice.ROOT / "tools/audio/elevenlabs_cast.json")["voices"]["HUNTSMAN"]
+        for field, value in (
+            ("voiceId", "other"),
+            ("modelId", "other"),
+            ("requestId", "unverified"),
+            ("seconds", 0),
+            ("importedSeconds", 0),
+            ("truePeakDb", 0),
+            ("pcmSha256", "invalid"),
+        ):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                bad = copy.deepcopy(report)
+                bad["clips"][0][field] = value
+                voice.verify_receipts(bad, ledger, casting)
+
     def test_huntsman_audio(self):
         expected = {"CMB-LUNGE-HUNTSMAN": 3, "CMB-HIT-HUNTSMAN": 3, "CMB-BLOCK-HUNTSMAN": 2, "DTH-HUNTSMAN": 2}
         banks = read("work/soundwaves.json")["banks"]
@@ -424,7 +471,8 @@ class HuntsmanRelease(unittest.TestCase):
         self.assertEqual(report["clean_editor_tests"]["failed"], 0)
         self.assertEqual(report["clean_editor_tests"]["notRun"], 0)
         self.assertEqual(report["packaged_soundwaves"], 10)
-        expected = cook.required_files(sync.GAME)
+        # This is the original, pre-voice cook report.
+        expected = cook.required_files(sync.GAME, with_voice=False)
         self.assertEqual(len(expected["board_bulk"]), 4)
         for group, paths in expected.items():
             section = report["cook"][group]
@@ -585,7 +633,7 @@ class HuntsmanRelease(unittest.TestCase):
         self.assertNotEqual(sync.board_checks.runtime_hash(contract), digest)
 
     def test_release_rejects_stale_cooked_model_or_audio(self):
-        golden = read("gameplay/board/verification.json")["cook"]
+        golden = cook.release_hashes()
         for group in cook.CHARACTER_GROUPS:
             with self.subTest(group=group):
                 trial = copy.deepcopy(golden)
@@ -620,8 +668,14 @@ class HuntsmanRelease(unittest.TestCase):
             )
             for i, name in enumerate(sorted(set().union(*paths.values())), 1)
         ]
-        self.assertEqual(cook.inspect_container(rows, paths)["audio_bulk"]["files"], 10)
-        streams = [r for r in rows if r["Filename"].endswith(".ubulk") and "/Audio/" in r["Filename"]]
+        result = cook.inspect_container(rows, paths)
+        self.assertEqual(result["audio_bulk"]["files"], 10)
+        for group in ("voice", "voice_bulk"):
+            self.assertEqual(result[group]["files"], 24)
+            missing = next(iter(paths[group]))
+            with self.subTest(group=group), self.assertRaisesRegex(ValueError, "Missing 1 cooked"):
+                cook.inspect_container([r for r in rows if r["Filename"] != cook.MOUNT + missing], paths)
+        streams = [r for r in rows if r["Filename"].removeprefix(cook.MOUNT) in paths["audio_bulk"]]
         board = [r for r in rows if cook.BOARD in r["Filename"] and r["Filename"].endswith(".uasset")]
         with patch.dict(board[0], Hash=board[1]["Hash"]), self.assertRaisesRegex(ValueError, "Duplicate model"):
             cook.inspect_container(rows, paths)

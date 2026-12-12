@@ -16,6 +16,8 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
+import voice_check
+
 
 BASE = Path(__file__).resolve().parents[1]
 GAME = BASE.parents[2] / "unreal/Unmatched"
@@ -39,7 +41,7 @@ def board_surfaces(game):
     return {p.removeprefix("/Game/") + ".uasset" for p in paths}
 
 
-def required_files(game):
+def required_files(game, *, with_voice=True):
     content = game / "Content"
     expected = {
         path.removeprefix("/Game/") + ".uasset"
@@ -61,11 +63,17 @@ def required_files(game):
         for v in group["variants"]
     }
     boards = board_surfaces(game)
+    speech = voice_check.inventory(game) if with_voice else set()
     if (len(models), len(audio), len(boards)) != (192, 10, 7):
         raise ValueError("Incomplete source package list")
     return {
         "model": models,
         "audio": audio,
+        **(
+            {"voice": speech, "voice_bulk": {p.removesuffix(".uasset") + ".ubulk" for p in speech}}
+            if with_voice
+            else {}
+        ),
         "audio_bulk": {p.removesuffix(".uasset") + ".ubulk" for p in audio},
         "boards": boards,
         "board_bulk": {p.removesuffix(".uasset") + ".ubulk" for p in boards if Path(p).name.startswith("T_")},
@@ -78,6 +86,8 @@ def inspect_container(rows, required):
     found = {}
     for row in rows:
         path = row["Filename"].removeprefix(MOUNT)
+        if path.startswith(voice_check.VOICE) and path.endswith((".uasset", ".ubulk")) and path not in wanted:
+            raise ValueError(f"Unexpected Huntsman voice package: {path}")
         if path.startswith(MODEL) and path.endswith(".umap"):
             raise ValueError(f"Authoring level shipped in game: {path}")
         if path.startswith(STUDIO) and path.endswith((".uasset", ".ubulk")) and path not in wanted:
@@ -110,7 +120,14 @@ def inspect_container(rows, required):
     return report
 
 
-CHARACTER_GROUPS = ("model", "model_bulk", "audio", "audio_bulk")
+CHARACTER_GROUPS = ("model", "model_bulk", "audio", "audio_bulk", "voice", "voice_bulk")
+
+
+def release_hashes():
+    # Preserve the historical geometry proof. These banks were recorded later.
+    original = read(BASE / "gameplay/board/verification.json")["cook"]
+    voices = read(voice_check.DELIVERY / "client.json")["cook"]
+    return {**original, "voice": voices["voice"], "voice_bulk": voices["voice_bulk"]}
 
 
 def check_release_hashes(result, expected):
@@ -163,6 +180,7 @@ def verify(game, stage, out, unrealpak, *, candidate=False):
             raise FileNotFoundError(path)
     sync = importlib.import_module("06_sync_s08_heroes_v2")
     sync.verify_board()
+    voice_check.verify()
     text = registry.read_bytes().decode("utf-8-sig")
     if sync.registered(text, sync.read_json("contract/ue_manifest.json")) != text:
         raise ValueError("Source registry is not using the verified game wardrobe")
@@ -189,7 +207,7 @@ def verify(game, stage, out, unrealpak, *, candidate=False):
         rows = list(csv.DictReader(stream, skipinitialspace=True))
     report = inspect_container(rows, required)
     if not candidate:
-        check_release_hashes(report, read(BASE / "gameplay/board/verification.json")["cook"])
+        check_release_hashes(report, release_hashes())
     with TemporaryDirectory(dir=out) as tmp, (out / "unrealpak.log").open("ab") as log:
         subprocess.run(
             [unrealpak, container, "-Extract", tmp, "-Filter=*Huntsman*"],

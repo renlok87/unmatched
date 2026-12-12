@@ -4,7 +4,7 @@
 
 `ASSET-HUNTSMAN-001` · `Huntsman` · помощник Красной Шапочки (`little-red`)
 
-[Игровая модель в движении](gameplay/board/motion.mp4) · [Сравнение на поле](gameplay/board/comparison.png) · [Десять звуков](gameplay/cues.wav) · [Уровень UE 5.9](../../../unreal/Unmatched/Content/Experiments/HuntsmanModular/L_HuntsmanModularShowcase.umap)
+[Игровая модель в движении](gameplay/board/motion.mp4) · [Сравнение на поле](gameplay/board/comparison.png) · [Десять эффектов](gameplay/cues.wav) · [Голос и диалог](../../../docs/game-design/evidence/2026-12-12-huntsman-vo/README.md) · [Уровень UE 5.9](../../../unreal/Unmatched/Content/Experiments/HuntsmanModular/L_HuntsmanModularShowcase.umap)
 
 ![Forest Woodsman, Winter Stalker и Hearth в Unreal Engine](renders/04_skins_strip.png)
 
@@ -87,7 +87,7 @@
 
 ## Повторная проверка и сборка
 
-В Git входят брифы, скрипты, контракты, отчёты, шесть листов приёмки, 193 пакета Unreal с уровнем просмотра и десять SoundWave. В игровую сборку из каталога модели входят Animations, Board, Materials, Meshes и Textures. В матче используются меши Board. В папке [gameplay](gameplay/README.md) сохранены проверки, игровые кадры, ролик со звуком и подборка эффектов. Исходный экспорт MetaHuman, мастер Blender, FBX, исходные текстуры и немой ролик хранятся локально. Сверка ресурсов описана в [аудите UE](work/ue5_qa_audit.json), контрольные суммы мастера и немого исходного ролика — в [отчёте записи](work/motion_preview.json).
+В Git входят брифы, скрипты, контракты, отчёты, шесть листов приёмки, 193 пакета Unreal с уровнем просмотра, десять звуковых эффектов и 24 голосовых записи. В игровую сборку из каталога модели входят Animations, Board, Materials, Meshes и Textures. В матче используются меши Board. В папке [gameplay](gameplay/README.md) сохранены проверки, игровые кадры, ролик со звуком и подборка эффектов. Исходный экспорт MetaHuman, мастер Blender, FBX, исходные текстуры и немой ролик хранятся локально. Сверка ресурсов описана в [аудите UE](work/ue5_qa_audit.json), контрольные суммы мастера и немого исходного ролика — в [отчёте записи](work/motion_preview.json).
 
 Выполните все три проверки в чистой копии Git из корня репозитория. Для них достаточно Python 3.11 или новее.
 

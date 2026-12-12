@@ -1,0 +1,534 @@
+{
+  "date": "2026-12-12",
+  "asset": "ASSET-HUNTSMAN-001",
+  "config": "UE 5.9 Win64 Development",
+  "commit": "53f46d588c01439ea72fb783f1860fcf2b8cef99",
+  "source_sha256": "43fe887444f6273dc007b0e8bd17a4b6c53c14525cf983fbe97ab2ea2925eb68",
+  "binary_sha256": "429b9923b9154f2f77f7ebd7be9861532bd8ec3f1345a48aa4af11cd2092708f",
+  "verified_payloads": 262,
+  "registry_sha256": "203bd7cc14be40e263d81fa47c90fac88f42e37f5de0b0318aceef546c6c74bd",
+  "cook": {
+    "model": {
+      "files": 192,
+      "compressed_bytes": 146511246,
+      "sha256": "c2521a939465ce0829712005d80ef14a1567187ff053d918e8337dc03a3057d3"
+    },
+    "audio": {
+      "files": 10,
+      "compressed_bytes": 5204,
+      "sha256": "3a155344f9158b47eee50896b02ed638e3503004de659b3d90da16f118f5d019"
+    },
+    "voice": {
+      "files": 24,
+      "compressed_bytes": 12704,
+      "sha256": "2bb0e40ce4a5f775ecf781331d97350239c826b79d8ce746fa9f6e65dea37ffe"
+    },
+    "voice_bulk": {
+      "files": 24,
+      "compressed_bytes": 510311,
+      "sha256": "ec9108dc65c9df1d6e091d3018769d2e085e0710c57df29999ef7c8578bbdc81"
+    },
+    "audio_bulk": {
+      "files": 10,
+      "compressed_bytes": 94194,
+      "sha256": "c4a327606a2c46981575ba3c1d41749623a0aed2dde30ae78a353cc257a59475"
+    },
+    "boards": {
+      "files": 7,
+      "compressed_bytes": 18310,
+      "sha256": "b488cca15c4ca936d826ca018340e7a6c5f7b3937bbb4c5aafbdc6edc274bfe7"
+    },
+    "board_bulk": {
+      "files": 4,
+      "compressed_bytes": 17655198,
+      "sha256": "7038f2bdcc857e4c2042aa4e77a9b89a9a92ec584f5dfc2f10b86960c32f373e"
+    },
+    "model_bulk": {
+      "files": 2,
+      "compressed_bytes": 4164,
+      "sha256": "0051a52b245e90cc1574582458824a77af3bce536a8fae6413982443bca0fead"
+    }
+  },
+  "editor_tests": {
+    "succeeded": 58,
+    "succeededWithWarnings": 3,
+    "failed": 0,
+    "notRun": 0,
+    "warnings": {
+      "Unmatched.S08.MoveAnim.Actor": "PLACE: dissolve MIC missing - the transfer has no fade (fallback)",
+      "Unmatched.S08.MoveAnim.CueSource": "LogJson: Field attackType was not found.",
+      "Unmatched.S08.MoveAnim.CueTrace": "LogJson: Field attackType was not found."
+    },
+    "audio": [
+      "Unmatched.S08.Audio.Ambience",
+      "Unmatched.S08.Audio.Bank",
+      "Unmatched.S08.Audio.Cues",
+      "Unmatched.S08.Audio.Huntsman",
+      "Unmatched.S08.Audio.HuntsmanCards",
+      "Unmatched.S08.Audio.HuntsmanVoice",
+      "Unmatched.S08.Audio.Limiter",
+      "Unmatched.S08.Audio.Music",
+      "Unmatched.S08.Audio.Settings",
+      "Unmatched.S08.Audio.Vo"
+    ]
+  },
+  "provider_history": {
+    "view": "ElevenLabs / Text to Speech / History",
+    "voice_and_prompt_matches": 33,
+    "by_voice": {
+      "Brian": 27,
+      "George": 3,
+      "Harry": 3
+    },
+    "selected": 24
+  },
+  "languages": {
+    "en": {
+      "board": "Sarpedon",
+      "fighter": "f-1-sk0",
+      "mesh": "SK_Huntsman_Body_Board",
+      "min_gap_seconds": 0.46234,
+      "tail_seconds": 0.443,
+      "underrun_log_entries": 1,
+      "test": "Unmatched.S08.Playtest.HuntsmanVoice",
+      "state": "Success",
+      "language": "en",
+      "played": [
+        "HUNTSMAN-REPLY-01",
+        "HUNTSMAN-ATTACK-02",
+        "HUNTSMAN-ATTACK-03",
+        "HUNTSMAN-ATTACK-04",
+        "HUNTSMAN-DEFEND-01",
+        "HUNTSMAN-DEFEND-02",
+        "HUNTSMAN-DEFEND-03",
+        "HUNTSMAN-HURT-01",
+        "HUNTSMAN-HURT-02",
+        "HUNTSMAN-HURT-03",
+        "HUNTSMAN-DEATH-01",
+        "HUNTSMAN-DEATH-02",
+        "HUNTSMAN-ENEMY-DOWN-01",
+        "HUNTSMAN-ENEMY-DOWN-02",
+        "HUNTSMAN-ALLY-LOW-01",
+        "HUNTSMAN-ALLY-LOW-02",
+        "HUNTSMAN-CARD-TALE-01",
+        "HUNTSMAN-CARD-TALE-02",
+        "HUNTSMAN-CARD-TRAIL-01",
+        "HUNTSMAN-CARD-TRAIL-02",
+        "HUNTSMAN-CARD-PELT-01",
+        "HUNTSMAN-CARD-PELT-02",
+        "HUNTSMAN-ATTACK-01",
+        "HUNTSMAN-REPLY-02"
+      ],
+      "partner_calls": 1,
+      "subtitles": 18,
+      "mix_sha256": "b9ee296950eec91d1bb692fa57791af0ea9c745a614ff31cafca5b4d764c3985",
+      "seconds": 46.784,
+      "peak": 0.345642,
+      "signals": [
+        {
+          "id": "LITTLERED-TURN-START-03",
+          "at": 0.553,
+          "seconds": 1.526,
+          "correlation": 0.99851,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-REPLY-01",
+          "at": 2.64367,
+          "seconds": 1.133,
+          "correlation": 0.99823,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-ATTACK-02",
+          "at": 4.329,
+          "seconds": 1.028,
+          "correlation": 0.99862,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-ATTACK-03",
+          "at": 5.90767,
+          "seconds": 1.13,
+          "correlation": 0.99822,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-ATTACK-04",
+          "at": 7.593,
+          "seconds": 0.512,
+          "correlation": 0.99779,
+          "subtitle": false
+        },
+        {
+          "id": "HUNTSMAN-DEFEND-01",
+          "at": 8.65967,
+          "seconds": 1.169,
+          "correlation": 0.99786,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-DEFEND-02",
+          "at": 10.38767,
+          "seconds": 1.258,
+          "correlation": 0.99801,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-DEFEND-03",
+          "at": 12.201,
+          "seconds": 1.335,
+          "correlation": 0.99823,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-HURT-01",
+          "at": 13.99967,
+          "seconds": 0.516,
+          "correlation": 0.9975,
+          "subtitle": false
+        },
+        {
+          "id": "HUNTSMAN-HURT-02",
+          "at": 15.081,
+          "seconds": 0.579,
+          "correlation": 0.99731,
+          "subtitle": false
+        },
+        {
+          "id": "HUNTSMAN-HURT-03",
+          "at": 16.233,
+          "seconds": 0.707,
+          "correlation": 0.99825,
+          "subtitle": false
+        },
+        {
+          "id": "HUNTSMAN-DEATH-01",
+          "at": 17.413,
+          "seconds": 1.121,
+          "correlation": 0.99827,
+          "subtitle": false
+        },
+        {
+          "id": "HUNTSMAN-DEATH-02",
+          "at": 19.113,
+          "seconds": 0.919,
+          "correlation": 0.99884,
+          "subtitle": false
+        },
+        {
+          "id": "HUNTSMAN-ENEMY-DOWN-01",
+          "at": 20.585,
+          "seconds": 1.98,
+          "correlation": 0.99831,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-ENEMY-DOWN-02",
+          "at": 23.06633,
+          "seconds": 1.558,
+          "correlation": 0.99879,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-ALLY-LOW-01",
+          "at": 25.193,
+          "seconds": 1.511,
+          "correlation": 0.99794,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-ALLY-LOW-02",
+          "at": 27.26233,
+          "seconds": 1.814,
+          "correlation": 0.99829,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-CARD-TALE-01",
+          "at": 29.63033,
+          "seconds": 1.955,
+          "correlation": 0.9989,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-CARD-TALE-02",
+          "at": 32.04767,
+          "seconds": 1.63,
+          "correlation": 0.99828,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-CARD-TRAIL-01",
+          "at": 34.15967,
+          "seconds": 1.955,
+          "correlation": 0.99821,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-CARD-TRAIL-02",
+          "at": 36.59167,
+          "seconds": 1.783,
+          "correlation": 0.99841,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-CARD-PELT-01",
+          "at": 38.93167,
+          "seconds": 1.805,
+          "correlation": 0.99829,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-CARD-PELT-02",
+          "at": 41.29967,
+          "seconds": 1.513,
+          "correlation": 0.99833,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-ATTACK-01",
+          "at": 43.369,
+          "seconds": 1.234,
+          "correlation": 0.99707,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-REPLY-02",
+          "at": 45.161,
+          "seconds": 1.18,
+          "correlation": 0.99762,
+          "subtitle": true
+        }
+      ]
+    },
+    "ru": {
+      "board": "Marmoreal",
+      "fighter": "f-1-sk0",
+      "mesh": "SK_Huntsman_Body_Board",
+      "min_gap_seconds": 0.44867,
+      "tail_seconds": 0.42167,
+      "underrun_log_entries": 0,
+      "test": "Unmatched.S08.Playtest.HuntsmanVoice",
+      "state": "Success",
+      "language": "ru",
+      "played": [
+        "HUNTSMAN-REPLY-01",
+        "HUNTSMAN-ATTACK-02",
+        "HUNTSMAN-ATTACK-03",
+        "HUNTSMAN-ATTACK-04",
+        "HUNTSMAN-DEFEND-01",
+        "HUNTSMAN-DEFEND-02",
+        "HUNTSMAN-DEFEND-03",
+        "HUNTSMAN-HURT-01",
+        "HUNTSMAN-HURT-02",
+        "HUNTSMAN-HURT-03",
+        "HUNTSMAN-DEATH-01",
+        "HUNTSMAN-DEATH-02",
+        "HUNTSMAN-ENEMY-DOWN-01",
+        "HUNTSMAN-ENEMY-DOWN-02",
+        "HUNTSMAN-ALLY-LOW-01",
+        "HUNTSMAN-ALLY-LOW-02",
+        "HUNTSMAN-CARD-TALE-01",
+        "HUNTSMAN-CARD-TALE-02",
+        "HUNTSMAN-CARD-TRAIL-01",
+        "HUNTSMAN-CARD-TRAIL-02",
+        "HUNTSMAN-CARD-PELT-01",
+        "HUNTSMAN-CARD-PELT-02",
+        "HUNTSMAN-ATTACK-01",
+        "HUNTSMAN-REPLY-02"
+      ],
+      "partner_calls": 1,
+      "subtitles": 18,
+      "mix_sha256": "5dd4ee3b07444012259fce09a7a0ef3de93da7aabc02434b0f47da5b8e198333",
+      "seconds": 45.802667,
+      "peak": 0.345642,
+      "signals": [
+        {
+          "id": "LITTLERED-TURN-START-03",
+          "at": 0.43167,
+          "seconds": 1.526,
+          "correlation": 0.99851,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-REPLY-01",
+          "at": 2.41567,
+          "seconds": 1.133,
+          "correlation": 0.99823,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-ATTACK-02",
+          "at": 4.01567,
+          "seconds": 1.028,
+          "correlation": 0.99862,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-ATTACK-03",
+          "at": 5.53033,
+          "seconds": 1.13,
+          "correlation": 0.99822,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-ATTACK-04",
+          "at": 7.109,
+          "seconds": 0.512,
+          "correlation": 0.99779,
+          "subtitle": false
+        },
+        {
+          "id": "HUNTSMAN-DEFEND-01",
+          "at": 8.169,
+          "seconds": 1.169,
+          "correlation": 0.99786,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-DEFEND-02",
+          "at": 9.81833,
+          "seconds": 1.258,
+          "correlation": 0.99801,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-DEFEND-03",
+          "at": 11.525,
+          "seconds": 1.335,
+          "correlation": 0.99823,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-HURT-01",
+          "at": 13.417,
+          "seconds": 0.516,
+          "correlation": 0.9975,
+          "subtitle": false
+        },
+        {
+          "id": "HUNTSMAN-HURT-02",
+          "at": 14.405,
+          "seconds": 0.579,
+          "correlation": 0.99731,
+          "subtitle": false
+        },
+        {
+          "id": "HUNTSMAN-HURT-03",
+          "at": 15.57167,
+          "seconds": 0.707,
+          "correlation": 0.99825,
+          "subtitle": false
+        },
+        {
+          "id": "HUNTSMAN-DEATH-01",
+          "at": 16.75167,
+          "seconds": 1.121,
+          "correlation": 0.99827,
+          "subtitle": false
+        },
+        {
+          "id": "HUNTSMAN-DEATH-02",
+          "at": 18.33033,
+          "seconds": 0.919,
+          "correlation": 0.99884,
+          "subtitle": false
+        },
+        {
+          "id": "HUNTSMAN-ENEMY-DOWN-01",
+          "at": 19.717,
+          "seconds": 1.98,
+          "correlation": 0.99831,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-ENEMY-DOWN-02",
+          "at": 22.149,
+          "seconds": 1.558,
+          "correlation": 0.99879,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-ALLY-LOW-01",
+          "at": 24.28233,
+          "seconds": 1.511,
+          "correlation": 0.99794,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-ALLY-LOW-02",
+          "at": 26.26633,
+          "seconds": 1.814,
+          "correlation": 0.99829,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-CARD-TALE-01",
+          "at": 28.67033,
+          "seconds": 1.955,
+          "correlation": 0.9989,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-CARD-TALE-02",
+          "at": 31.18767,
+          "seconds": 1.63,
+          "correlation": 0.99828,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-CARD-TRAIL-01",
+          "at": 33.385,
+          "seconds": 1.955,
+          "correlation": 0.99821,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-CARD-TRAIL-02",
+          "at": 35.82367,
+          "seconds": 1.783,
+          "correlation": 0.99841,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-CARD-PELT-01",
+          "at": 38.06367,
+          "seconds": 1.805,
+          "correlation": 0.99829,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-CARD-PELT-02",
+          "at": 40.34633,
+          "seconds": 1.513,
+          "correlation": 0.99833,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-ATTACK-01",
+          "at": 42.409,
+          "seconds": 1.234,
+          "correlation": 0.99707,
+          "subtitle": true
+        },
+        {
+          "id": "HUNTSMAN-REPLY-02",
+          "at": 44.201,
+          "seconds": 1.18,
+          "correlation": 0.99762,
+          "subtitle": true
+        }
+      ]
+    }
+  },
+  "dialogue": {
+    "file": "dialogue.wav",
+    "language": "ru",
+    "sample_rate": 48000,
+    "channels": 2,
+    "start_frame": 15920,
+    "frames": 161616,
+    "sha256": "81b7dfb5fe73d4ad4ae96ec79f96ff7745c7872206ae9406da9d520af9b997b2"
+  }
+}
