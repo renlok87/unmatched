@@ -3,9 +3,28 @@
 #include "../S09/S09OpponentView.h"
 #include "S08FlowController.h"
 #include "S08AudioBank.h"
+#include "S08BoardModel.h"
 #include "Dom/JsonObject.h"
 #include "Math/RandomStream.h"
 #include "Misc/PackageName.h"
+
+bool S08AudioCues::HasHuntsmanPair(const TArray<FS08BoardFighter>& Fighters, const FString& OwnerId) {
+  if (OwnerId.IsEmpty()) return false;
+  bool bRed = false;
+  bool bHuntsman = false;
+  for (const FS08BoardFighter& Fighter : Fighters) {
+    if (Fighter.OwnerId != OwnerId || !Fighter.IsAlive() || Fighter.bDefeated) continue;
+    const FString Key = S08AudioBank::CharacterKey(Fighter.Name.IsEmpty() ? Fighter.Label : Fighter.Name);
+    bRed |= Fighter.bIsHero && Key == TEXT("LITTLERED");
+    bHuntsman |= Fighter.bIsSidekick && Key == TEXT("HUNTSMAN");
+  }
+  return bRed && bHuntsman;
+}
+
+bool S08AudioCues::CallsHuntsman(const FString& LineId) {
+  // Death reactions also mention him but never invite a response.
+  return LineId == TEXT("LITTLERED-MATCH-START-01") || LineId == TEXT("LITTLERED-TURN-START-03");
+}
 
 bool S08AudioCues::IsMedusaGazeHead(const FString& HeadId) {
   return HeadId.StartsWith(TEXT("ability-medusa-target"), ESearchCase::IgnoreCase);

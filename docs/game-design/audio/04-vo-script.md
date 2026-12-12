@@ -1854,3 +1854,34 @@ Make a dry voice-over pickup reel. Match the actor from the previous full reel i
 | ANGEL-HURT-03 | — | — | [effort] |
 | ANGEL-HURT-BIG-02 | — | — | [effort] |
 | ANGEL-DEATH-01 | — | — | [death effort] |
+
+## 45. Huntsman — 24 записи (ElevenLabs `eleven_v4`)
+
+Охотник — помощник Красной Шапочки. Для него выбран голос Brian. Слышны только открытые игровые события. Английская речь сопровождается субтитрами EN/RU, у шести бессловесных реакций нет субтитров. [Сценарий и проверка](../evidence/2026-12-12-huntsman-vo/README.md).
+
+| ID | EN (текст озвучки) | RU (субтитр) | Направление |
+|---|---|---|---|
+| HUNTSMAN-ATTACK-01 | End of the trail! | Дальше пути нет! | [shouts] |
+| HUNTSMAN-ATTACK-02 | There you are! | Ага, вот ты где! | [triumphant] |
+| HUNTSMAN-ATTACK-03 | No more hiding! | Хватит прятаться! | [gruff, forceful] |
+| HUNTSMAN-ATTACK-04 | — | — | [short chesty exertion] Hah! |
+| HUNTSMAN-DEFEND-01 | Steady now. | Спокойно. | [low, firm] |
+| HUNTSMAN-DEFEND-02 | You stop here. | Дальше не пройдёшь. | [firm, measured] |
+| HUNTSMAN-DEFEND-03 | Saw that coming. | Так и знал. | [dry, amused] |
+| HUNTSMAN-HURT-01 | — | — | [short rough grunt] Ugh! |
+| HUNTSMAN-HURT-02 | — | — | [sharp pained gasp] Ah! |
+| HUNTSMAN-HURT-03 | — | — | [clenched teeth, winded] Ngh! |
+| HUNTSMAN-DEATH-01 | — | — | [long fading breath] Haaah... |
+| HUNTSMAN-DEATH-02 | — | — | [low strained groan, fading] Uuugh... |
+| HUNTSMAN-ENEMY-DOWN-01 | The woods are quiet. | В лесу тихо. | [weary, relieved] |
+| HUNTSMAN-ENEMY-DOWN-02 | One less shadow. | Одной тенью меньше. | [grim, low] |
+| HUNTSMAN-ALLY-LOW-01 | Red, get behind me! | Шапочка, мне за спину! | [urgent] |
+| HUNTSMAN-ALLY-LOW-02 | Red! Stay with me. | Шапочка! Держись. | [worried, protective] |
+| HUNTSMAN-CARD-TALE-01 | The wolf forgot one thing. | Кое-что волк упустил. | [darkly amused] |
+| HUNTSMAN-CARD-TALE-02 | My turn to tell it. | Теперь я расскажу. | [quiet, wry] |
+| HUNTSMAN-CARD-TRAIL-01 | Three nights on your trail. | Три ночи по твоему следу. | [gravelly, intense] |
+| HUNTSMAN-CARD-TRAIL-02 | I know those tracks. | Знакомые следы. | [low, knowing] |
+| HUNTSMAN-CARD-PELT-01 | A fine winter coat. | Славная зимняя шуба. | [wry, amused] |
+| HUNTSMAN-CARD-PELT-02 | Good old wolfskin. | Волчья шкура не подвела. | [relieved, gruff] |
+| HUNTSMAN-REPLY-01 | Right behind you. | Я за тобой. | [low, reassuring] |
+| HUNTSMAN-REPLY-02 | On my way, Red! | Уже иду, Шапочка! | [confident] |

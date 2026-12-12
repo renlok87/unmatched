@@ -104,6 +104,97 @@ bool FS08HuntsmanAudioTest::RunTest(const FString&) {
   return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08HuntsmanVoiceBankTest, "Unmatched.S08.Audio.HuntsmanVoice",
+                                 EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+
+bool FS08HuntsmanVoiceBankTest::RunTest(const FString&) {
+  const FString Key = TEXT("HUNTSMAN");
+  TArray<FS08BoardFighter> Fighters;
+  auto Add = [&](const TCHAR* Owner, bool bHero) {
+    FS08BoardFighter& F = Fighters.AddDefaulted_GetRef();
+    F.Name = bHero ? TEXT("Little Red") : TEXT("Huntsman");
+    F.OwnerId = Owner;
+    F.Health = 7;
+    F.X = 2;
+    F.Y = 3;
+    F.bIsHero = bHero;
+    F.bIsSidekick = !bHero;
+  };
+  Add(TEXT("p1"), true);
+  Add(TEXT("p2"), false);
+  TestFalse(TEXT("other player's sidekick cannot answer"), S08AudioCues::HasHuntsmanPair(Fighters, TEXT("p1")));
+  Add(TEXT("p1"), false);
+  TestTrue(TEXT("living partners"), S08AudioCues::HasHuntsmanPair(Fighters, TEXT("p1")));
+  TestFalse(TEXT("no owner"), S08AudioCues::HasHuntsmanPair(Fighters, FString()));
+  Fighters[2].Health = 0;
+  TestFalse(TEXT("no answer after defeat"), S08AudioCues::HasHuntsmanPair(Fighters, TEXT("p1")));
+  Fighters[2].Health = 7;
+  Fighters[2].bDefeated = true;
+  TestFalse(TEXT("defeated flag takes precedence"), S08AudioCues::HasHuntsmanPair(Fighters, TEXT("p1")));
+  Fighters[2].bDefeated = false;
+  Fighters[0].Health = 0;
+  TestFalse(TEXT("no answer after Red falls"), S08AudioCues::HasHuntsmanPair(Fighters, TEXT("p1")));
+  TestTrue(TEXT("opening call"), S08AudioCues::CallsHuntsman(TEXT("LITTLERED-MATCH-START-01")));
+  TestTrue(TEXT("turn call"), S08AudioCues::CallsHuntsman(TEXT("LITTLERED-TURN-START-03")));
+  TestFalse(TEXT("no call on ally defeat"), S08AudioCues::CallsHuntsman(TEXT("LITTLERED-ALLY-DOWN-01")));
+  TestFalse(TEXT("no unrelated reply"), S08AudioCues::CallsHuntsman(TEXT("LITTLERED-TURN-START-02")));
+
+  struct FGroup { const TCHAR* Event; int32 Count; };
+  const FGroup Groups[] = {
+      {TEXT("ATTACK"), 4}, {TEXT("DEFEND"), 3}, {TEXT("HURT"), 3}, {TEXT("DEATH"), 2},
+      {TEXT("ENEMY-DOWN"), 2}, {TEXT("ALLY-LOW"), 2}, {TEXT("CARD-TALE"), 2},
+      {TEXT("CARD-TRAIL"), 2}, {TEXT("CARD-PELT"), 2}, {TEXT("REPLY"), 2},
+  };
+  TSet<FString> Heard;
+  for (const FGroup& Group : Groups) {
+    const FString BankId = TEXT("VO-HUNTSMAN-") + FString(Group.Event);
+    const TArray<FString>* Paths = S08AudioBank::Find(BankId);
+    if (!TestTrue(BankId, Paths && Paths->Num() == Group.Count)) continue;
+    TestTrue(BankId, S08AudioCues::HasVoBankAsset(Key, Group.Event));
+    for (const FString& Path : *Paths) {
+      TestTrue(Path, Path.StartsWith(TEXT("/Game/Audio/VO/Huntsman/SW_VO_HUNTSMAN_")));
+      const USoundWave* Wave = LoadObject<USoundWave>(nullptr, *Path);
+      if (!TestNotNull(*Path, Wave)) continue;
+      TestTrue(Path, !Wave->bLooping && Wave->NumChannels == 1 && Wave->Duration >= .2f && Wave->Duration <= 2.f);
+      if (FString(Group.Event) == TEXT("DEATH")) TestTrue(TEXT("finishes before Red grieves"), Wave->Duration < 1.4f);
+    }
+    // Use the real director and random bag. Restart for once-per-match events.
+    FS08VoOffer Offer;
+    Offer.Speaker = Key;
+    Offer.Event = Group.Event;
+    Offer.bAnswer = Offer.Event == TEXT("REPLY");
+    TSet<FString> Picks;
+    for (int32 Seed = 0; Seed < 256 && Picks.Num() < Group.Count; ++Seed) {
+      FS08VoDirector Director(Seed);
+      TArray<FString> Trace;
+      const FS08VoDecision D = Director.Offer(Offer, Trace);
+      if (!D.bPlay) continue;
+      const FS08VoLine* Line = S08AudioBank::FindVoLine(D.LineId);
+      if (!TestTrue(D.LineId, Line && Line->Event == Offer.Event && Line->Fighter == Key &&
+                                    Line->Path == D.Path && Paths->Contains(D.Path))) continue;
+      const bool bEffort = Offer.Event == TEXT("DEATH") || Offer.Event == TEXT("HURT") ||
+                           D.LineId == TEXT("HUNTSMAN-ATTACK-04");
+      TestTrue(D.LineId, D.En.IsEmpty() == bEffort && D.Ru.IsEmpty() == bEffort);
+      Picks.Add(D.Path);
+      Heard.Add(D.LineId);
+    }
+    TestEqual(BankId + TEXT(" selectable variants"), Picks.Num(), Group.Count);
+  }
+  TestEqual(TEXT("all recorded takes reachable"), Heard.Num(), 24);
+  FS08VoDirector Director;
+  TArray<FString> Trace;
+  FS08VoOffer Offer;
+  Offer.Speaker = Key;
+  Offer.Event = TEXT("DEATH");
+  TestTrue(TEXT("fall voiced"), Director.Offer(Offer, Trace).bPlay);
+  Director.Started(0, 1200);
+  Offer.Speaker = TEXT("LITTLERED");
+  Offer.Event = TEXT("ALLY-DOWN");
+  Offer.TMs = 1400;
+  TestTrue(TEXT("owner reaction still plays"), Director.Offer(Offer, Trace).bPlay);
+  return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08AudioBankTest, "Unmatched.S08.Audio.Bank",
                                  EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
 bool FS08AudioBankTest::RunTest(const FString&) {
@@ -130,7 +221,7 @@ bool FS08AudioBankTest::RunTest(const FString&) {
   TestEqual("five step variants", S08AudioBank::Find(TEXT("BRD-STEP")) ? S08AudioBank::Find(TEXT("BRD-STEP"))->Num() : 0,
             5);
   const TArray<FS08VoLine>& VoiceLines = S08AudioBank::VoLines();
-  TestEqual("1529 registered VO lines", VoiceLines.Num(), 1529);
+  TestEqual("1553 registered VO lines", VoiceLines.Num(), 1553);
   struct FVoiceCounts {
     const TCHAR* Key;
     int32 Lines;
@@ -149,7 +240,7 @@ bool FS08AudioBankTest::RunTest(const FString&) {
       {TEXT("DRJEKYLL"), 23, 2}, {TEXT("MRHYDE"), 19, 2},
       {TEXT("YENNENGA"), 42, 4}, {TEXT("BLOODYMARY"), 42, 4},
       {TEXT("ACHILLES"), 42, 4}, {TEXT("BEOWULF"), 42, 4},
-      {TEXT("LITTLERED"), 42, 4}, {TEXT("ROBINHOOD"), 42, 4},
+      {TEXT("LITTLERED"), 42, 4}, {TEXT("HUNTSMAN"), 24, 6}, {TEXT("ROBINHOOD"), 42, 4},
       {TEXT("BRUCELEE"), 42, 4}, {TEXT("MUHAMMADALI"), 42, 4},
       {TEXT("SHERLOCKHOLMES"), 42, 4}, {TEXT("SINBAD"), 42, 4},
       {TEXT("ALICE"), 42, 4}, {TEXT("BIGFOOT"), 42, 4},

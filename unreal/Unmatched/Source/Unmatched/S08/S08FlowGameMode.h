@@ -628,11 +628,15 @@ private:
                     const FString& OwnerId = FString());
   void StartTheme(const FString& Theme);
   void StartAmbience(const FString& MapKey, TArray<FString>& OutLines);
-  void OfferVoLine(const FString& Event, const FString& SpeakerKey, bool bAnswer = false, int32 HarpyIndex = 1);
+  void OfferVoLine(const FString& Event, const FString& SpeakerKey, bool bAnswer = false, int32 HarpyIndex = 1,
+                   const FString& VoiceOwnerId = FString());
   void OfferTeamVoLine(const FString& Event, const FString& TeamKey, const FString& OwnerId, bool bAnswer = false);
   FString AudioKeyOf(const FString& FighterId, int32* OutHarpyIndex = nullptr) const;
   FString HeroKeyOfOwner(const FString& OwnerId) const;
   void AudioOnApplied(const FS08Snapshot& Snapshot, const TArray<FS08BoardFighter>& Before);
+#if WITH_AUTOMATION_TESTS && !UE_BUILD_SHIPPING
+  friend class FS08HuntsmanVoiceRuntimeTest;
+#endif
   void AudioOnAttackDeclared(const FString& AttackerId, int32 Seq, bool bAbilityBoost = false);
   void AudioOnDefensePlayed(const FString& TargetId, int32 Seq);
   void AudioOnCombatEvent(const FS09CombatStageEvent& Event);

@@ -16,6 +16,9 @@
 // defense deadline beeps, the menu theme and the login sounds; -S08AudioRecord writes the client's output for the
 // loudness pass.
 #include "S08HeroesV2.h"
+#if WITH_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+#endif
 
 #include "Components/AudioComponent.h"
 #include "Engine/World.h"
@@ -62,6 +65,7 @@ FString SpeakerName(const FString& Key, bool bRu) {
   if (Key == TEXT("ACHILLES")) return bRu ? TEXT("Ахиллес") : TEXT("Achilles");
   if (Key == TEXT("BEOWULF")) return bRu ? TEXT("Беовульф") : TEXT("Beowulf");
   if (Key == TEXT("LITTLERED")) return bRu ? TEXT("Красная Шапочка") : TEXT("Little Red");
+  if (Key == TEXT("HUNTSMAN")) return bRu ? TEXT("Охотник") : TEXT("Huntsman");
   if (Key == TEXT("ROBINHOOD")) return bRu ? TEXT("Робин Гуд") : TEXT("Robin Hood");
   if (Key == TEXT("BRUCELEE")) return bRu ? TEXT("Брюс Ли") : TEXT("Bruce Lee");
   if (Key == TEXT("MUHAMMADALI")) return bRu ? TEXT("Мухаммед Али") : TEXT("Muhammad Ali");
@@ -196,7 +200,11 @@ const FSignatureCard* FindSignature(const FString& CardName, const FString& Figh
       {TEXT("Never Leave the Path"), TEXT("LITTLERED"), TEXT("CARD-BASKET"), TEXT(""), true, nullptr, true},
       {TEXT("What Big Eyes You Have"), TEXT("LITTLERED"), TEXT("CARD-EYES"), TEXT(""), true, nullptr, true},
       {TEXT("What Big Ears You Have"), TEXT("LITTLERED"), TEXT("CARD-EYES"), TEXT(""), true, nullptr, true},
-      {TEXT("The Wolf's Skin"), TEXT("LITTLERED"), TEXT("CARD-EYES"), TEXT(""), true, TEXT("HUNTSMAN"), true},
+      // Schemes are looked up by the owner hero. Combat cards use the revealed fighter.
+      {TEXT("A Grimm Tale"), TEXT("HUNTSMAN"), TEXT("CARD-TALE"), TEXT(""), true, TEXT("LITTLERED"), true},
+      {TEXT("Long Have I Sought You"), TEXT("HUNTSMAN"), TEXT("CARD-TRAIL"), TEXT(""), true, nullptr, true},
+      {TEXT("The Wolf's Skin"), TEXT("HUNTSMAN"), TEXT("CARD-PELT"), TEXT(""), true, nullptr, true},
+      {TEXT("The Wolf's Skin"), TEXT("LITTLERED"), TEXT("CARD-EYES"), TEXT(""), true, nullptr, true},
       {TEXT("A Hunter's Eye"), TEXT("ROBINHOOD"), TEXT("CARD-HUNTER"), TEXT(""), true},
       {TEXT("Piercing Shot"), TEXT("ROBINHOOD"), TEXT("CARD-HUNTER"), TEXT(""), true},
       {TEXT("Disarming Shot"), TEXT("ROBINHOOD"), TEXT("CARD-HUNTER"), TEXT(""), true},
@@ -256,6 +264,27 @@ const FSignatureCard* FindSignature(const FString& CardName, const FString& Figh
   return nullptr;
 }
 }  // namespace
+
+#if WITH_AUTOMATION_TESTS
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08HuntsmanCardVoTest, "Unmatched.S08.Audio.HuntsmanCards",
+                                 EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FS08HuntsmanCardVoTest::RunTest(const FString&) {
+  const auto Check = [this](const TCHAR* Name, const TCHAR* Fighter, const TCHAR* Speaker, const TCHAR* Event) {
+    const FSignatureCard* S = FindSignature(Name, Fighter);
+    TestTrue(Name, S && FString(S->Speaker) == Speaker && FString(S->Event) == Event);
+  };
+  Check(TEXT("A Grimm Tale 🌹"), TEXT("LITTLERED"), TEXT("HUNTSMAN"), TEXT("CARD-TALE"));
+  Check(TEXT("Long Have I Sought You ⚔️"), TEXT("HUNTSMAN"), TEXT("HUNTSMAN"), TEXT("CARD-TRAIL"));
+  Check(TEXT("The Wolf's Skin ⚔️"), TEXT("HUNTSMAN"), TEXT("HUNTSMAN"), TEXT("CARD-PELT"));
+  Check(TEXT("The Wolf's Skin ⚔️"), TEXT("LITTLERED"), TEXT("LITTLERED"), TEXT("CARD-EYES"));
+  TestNull(TEXT("other deck"), FindSignature(TEXT("A Grimm Tale"), TEXT("ARTHUR")));
+  TestNull(TEXT("face-down attack"), FindSignature(TEXT(""), TEXT("HUNTSMAN")));
+  TestNull(TEXT("wrong combatant"), FindSignature(TEXT("Long Have I Sought You"), TEXT("LITTLERED")));
+  TestEqual(TEXT("EN speaker"), SpeakerName(TEXT("HUNTSMAN"), false), FString(TEXT("Huntsman")));
+  TestEqual(TEXT("RU speaker"), SpeakerName(TEXT("HUNTSMAN"), true), FString(TEXT("Охотник")));
+  return true;
+}
+#endif
 
 // ---------------------------------------------------------------- loading and plain playback (delegated to AudioDirector)
 
@@ -424,7 +453,8 @@ void AS08FlowGameMode::TickAudioRuntime() {
 
 // ---------------------------------------------------------------- VO
 
-void AS08FlowGameMode::OfferVoLine(const FString& Event, const FString& SpeakerKey, bool bAnswer, int32 HarpyIndex) {
+void AS08FlowGameMode::OfferVoLine(const FString& Event, const FString& SpeakerKey, bool bAnswer, int32 HarpyIndex,
+                                  const FString& VoiceOwnerId) {
   if (!AudioDirector || SpeakerKey.IsEmpty() || bBench) return;
   US08AudioDirectorComponent& A = *AudioDirector;
   if (!S08AudioCues::HasVoBankAsset(SpeakerKey, Event, HarpyIndex)) return;
@@ -461,6 +491,13 @@ void AS08FlowGameMode::OfferVoLine(const FString& Event, const FString& SpeakerK
   A.bVoPlaying = true;
   const int32 LenMs = FMath::RoundToInt(Sound->GetDuration() * 1000.0f);
   A.Vo.Started(NowMs(), LenMs);
+  // Only an audible call can invite the sidekick. Leave a scheduled opponent introduction intact.
+  if (S08AudioCues::CallsHuntsman(D.LineId) && S08AudioCues::HasHuntsmanPair(MatchState.Fighters, VoiceOwnerId) &&
+      !A.DelayedSounds.ContainsByPredicate([](const FS08DelayedSound& Pending) {
+        return Pending.SoundClass == TEXT("VO") && Pending.BankId == TEXT("MATCH-START");
+      })) {
+    DelaySoundVo(TEXT("REPLY"), TEXT("HUNTSMAN"), LenMs + 260, true, VoiceOwnerId);
+  }
   A.Music.SetVoActive(true, NowMs());
   // subtitles (UI-ACC-015): the speaker and the line in the interface language; efforts and cries have none
   const FS08AudioSettings& Audio = A.CueSound.GetAudio();
@@ -495,7 +532,8 @@ void AS08FlowGameMode::OfferTeamVoLine(const FString& Event, const FString& Team
                                        bool bAnswer) {
   if (!AudioDirector) return;
   if (!S08AudioBank::IsWaywardSister(TeamKey)) {
-    OfferVoLine(Event, TeamKey, bAnswer);
+    if (TeamKey == TEXT("HUNTSMAN") && !S08AudioCues::HasHuntsmanPair(MatchState.Fighters, OwnerId)) return;
+    OfferVoLine(Event, TeamKey, bAnswer, 1, OwnerId);
     return;
   }
   if (OwnerId.IsEmpty()) return;
@@ -886,7 +924,9 @@ void AS08FlowGameMode::AudioOnHit(const FString& FighterId, int32 Seq, int64 Due
       A.AudioLowHpDone.Add(FighterId);
       if (BoardActor) BoardActor->SetWeatherFinalStand(true);
       OfferVoLine(TEXT("LOW-HP"), Key);
-      if (Key == TEXT("ARTHUR")) {
+      if (Key == TEXT("LITTLERED") && S08AudioCues::HasHuntsmanPair(MatchState.Fighters, Target->OwnerId)) {
+        DelaySoundVo(TEXT("ALLY-LOW"), TEXT("HUNTSMAN"), 3250, false, Target->OwnerId);
+      } else if (Key == TEXT("ARTHUR")) {
         DelaySoundVo(TEXT("ALLY-LOW"), TEXT("MERLIN"), 2600);  // Merlin answers, if alive (the director drops it if not)
       }
     }
@@ -922,9 +962,11 @@ void AS08FlowGameMode::AudioOnDeath(const FString& FighterId, bool bHero, int32 
         MatchPresentation->CombatStage.GetInput().TargetId == FighterId) {
       int32 KillerHarpy = 1;
       const FString Killer = AudioKeyOf(MatchPresentation->CombatStage.GetInput().AttackerId, &KillerHarpy);
-      if (S08AudioBank::IsWaywardSister(Killer)) {
+      if (S08AudioBank::IsWaywardSister(Killer) || Killer == TEXT("HUNTSMAN")) {
         if (const FS08BoardFighter* Actor = FindFighter(MatchPresentation->CombatStage.GetInput().AttackerId)) {
-          DelaySoundVo(TEXT("ENEMY-DOWN"), Killer, 2600, false, Actor->OwnerId);
+          // Give the bereaved hero's line (+1.4 s) its normal 3 s window.
+          const int32 DelayMs = Killer == TEXT("HUNTSMAN") ? 4600 : 2600;
+          DelaySoundVo(TEXT("ENEMY-DOWN"), Killer, DelayMs, false, Actor->OwnerId);
         }
       } else {
         DelaySoundVo(TEXT("ENEMY-DOWN"), Killer, 2600);

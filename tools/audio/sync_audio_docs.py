@@ -57,6 +57,7 @@ HERO_LABELS: dict[str, tuple[str, str]] = {
     "ACHILLES": ("Achilles", "Achilles"),
     "BEOWULF": ("Beowulf", "Beowulf"),
     "LITTLERED": ("Little Red", "Little Red"),
+    "HUNTSMAN": ("Huntsman", "Huntsman"),
     "ROBINHOOD": ("Robin Hood", "Robin Hood"),
     "BRUCELEE": ("Bruce Lee", "Bruce Lee"),
     "MUHAMMADALI": ("Muhammad Ali", "Muhammad Ali"),
@@ -72,7 +73,7 @@ ELEVENLABS_V4_HEROES = {
     "BLACKBEARD", "PANDORA", "NIKOLATESLA", "GOLDENBAT",
     "HARRYHOUDINI", "THEGENIE", "SUNWUKONG",
     "DRJEKYLL", "MRHYDE", "YENNENGA", "BLOODYMARY",
-    "ACHILLES", "BEOWULF", "LITTLERED", "ROBINHOOD",
+    "ACHILLES", "BEOWULF", "LITTLERED", "HUNTSMAN", "ROBINHOOD",
     "BRUCELEE", "MUHAMMADALI", "SHERLOCKHOLMES", "SINBAD",
     "ALICE", "BIGFOOT", "ANCIENTLESHEN", "ANGEL",
 }
@@ -345,8 +346,9 @@ def sync_sound_registry(repo: Path) -> tuple[int, int, int]:
             ev_lower = event.lower().replace("-", "_")
             is_el = hero_key in ELEVENLABS_V4_HEROES
             src_plan = "elevenlabs-v4" if is_el else "google-vids"
+            recorded = "2026-12-12" if hero_key == "HUNTSMAN" else "2026-11-30"
             lic = (
-                "ElevenLabs Creator subscription (eleven_v4, 2026-11-30)"
+                f"ElevenLabs Creator subscription (eleven_v4, {recorded})"
                 if is_el
                 else "Google Vids / ElevenLabs (2026-11-29)"
             )

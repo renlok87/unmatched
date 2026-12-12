@@ -24,6 +24,7 @@ FS08VoDirector::FRule FS08VoDirector::RuleFor(const FString& Speaker, const FStr
   if (Event == TEXT("SELECT")) Set(1.0f, 0, 2);
   else if (Event == TEXT("MATCH-START")) Set(1.0f, 0, 2);
   else if (Event.StartsWith(TEXT("MATCHUP-"))) Set(1.0f, 0, 2);
+  else if (Speaker == TEXT("HUNTSMAN") && Event == TEXT("REPLY")) Set(0.6f, 15000, 4);
   else if (Event == TEXT("TURN-START")) Set(0.25f, 0, 4);
   else if (Event == TEXT("ATTACK")) Set(0.5f, 15000, 3, false, true);
   else if (Event == TEXT("DEFEND")) Set(0.3f, 15000, 4, false, true);

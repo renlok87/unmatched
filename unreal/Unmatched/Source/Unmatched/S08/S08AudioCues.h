@@ -6,10 +6,15 @@
 #include "CoreMinimal.h"
 
 class FJsonValue;
+struct FS08BoardFighter;
 struct FS09LastMovement;
 struct FS08RoomState;
 
 namespace S08AudioCues {
+/** Recheck both speakers when a queued sidekick line becomes due, including mirror matches. */
+UNMATCHED_API bool HasHuntsmanPair(const TArray<FS08BoardFighter>& Fighters, const FString& OwnerId);
+UNMATCHED_API bool CallsHuntsman(const FString& LineId);
+
 /** Medusa's start-of-turn ability head: the server opens it as `ability-medusa-target-p<N>` (TARGET_FIGHTER,
  *  optional, 1 damage to an enemy in Medusa's zone; generic-hero-ability.handler.ts). */
 UNMATCHED_API bool IsMedusaGazeHead(const FString& HeadId);

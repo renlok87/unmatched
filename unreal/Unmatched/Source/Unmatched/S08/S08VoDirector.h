@@ -2,7 +2,7 @@
 // An event of the match is OFFERED to the director; it decides whether a line plays and which one:
 //   - per event: probability, cooldown per speaker and event, priority (1 = most important), once-per-match events;
 //   - one voice at a time: a higher priority (lower number) interrupts, an equal or lower one is dropped (no queue);
-//   - a global gap of 3 s between lines, except priority 1 and the opponent's answer at the match start;
+//   - a global gap of 3 s between lines, except priority 1 and direct answers;
 //   - budget: more than 3 lines in the last 60 s halves the chance of priority >= 3;
 //   - animation speed "fast" / "none" halves attack, defend and hurt;
 //   - the line: a bag without repeats over the lines of (speaker, event); harpies by their pitch version (H1-H3).
