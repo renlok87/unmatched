@@ -16,6 +16,7 @@ const FBankRow GBankRows[] = {
 #include "S08DioramaAudioBankData.inl"
 #include "S08WeatherAudioBankData.inl"
 #include "S08LittleRedAudioBankData.inl"
+#include "S08BruceLeeAudioBankData.inl"
 };
 #undef S08_AUDIO_BANK
 
@@ -50,6 +51,30 @@ const TMap<FString, TArray<FString>>& Bank() {
 }  // namespace
 
 const TArray<FString>* S08AudioBank::Find(const FString& Id) { return Bank().Find(Id); }
+
+FString S08AudioBank::ModularAudioKey(const FString& AssetPath) {
+  static const FString Root(TEXT("/Game/Experiments/"));
+  if (!AssetPath.StartsWith(Root)) return {};
+  const int32 End = AssetPath.Find(TEXT("Modular/Audio/"), ESearchCase::IgnoreCase, ESearchDir::FromStart, Root.Len());
+  if (End <= Root.Len()) return {};
+  const FString Key = AssetPath.Mid(Root.Len(), End - Root.Len());
+  return Key.Contains(TEXT("/")) ? FString() : Key.ToUpper();
+}
+
+const TArray<FString>* S08AudioBank::ModularSounds(const FString& CharacterKey) {
+  // Index soft paths only. A fighter outside this match should not load its waves.
+  static const TMap<FString, TArray<FString>> ByFighter = [] {
+    TMap<FString, TArray<FString>> Result;
+    for (const auto& Row : Bank()) {
+      for (const FString& Path : Row.Value) {
+        const FString Key = ModularAudioKey(Path);
+        if (!Key.IsEmpty()) Result.FindOrAdd(Key).AddUnique(Path);
+      }
+    }
+    return Result;
+  }();
+  return ByFighter.Find(CharacterKey);
+}
 
 int32 S08AudioBank::Num() { return Bank().Num(); }
 

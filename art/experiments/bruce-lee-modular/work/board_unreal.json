@@ -1,0 +1,574 @@
+{
+  "hero": "BruceLee",
+  "engine": "5.9.0-60738873+++UE5+Release-5.9",
+  "status": "PASS",
+  "p0": 0,
+  "board_sha256": "5e59fd63573fe14096ebd3989b311d4a430bac7a9cd272c753cde3b9284c9d4d",
+  "blender_sha256": "653fabbaa2f1a2ba954e7c4af6282e205154e31caeeb0060c412cf2c2c43a33d",
+  "manifest_sha256": "3e67e44a5ffab76e0092d2523f6b7139aae884e7cd67ebae5fd29d88f3db136a",
+  "runtime_sha256": "a336faf5dacb4df81aca881879a520944d386678a77d4d7c053e932d5030416e",
+  "native_bind_poses": {
+    "SK_BruceLee_Body": "SK_BruceLee_Body_Board.001",
+    "SK_BruceLee_Hair": "SK_BruceLee_Hair_Board.001",
+    "SK_BruceLee_Tracksuit": "SK_BruceLee_Tracksuit_Board.001",
+    "SK_BruceLee_Sneakers": "SK_BruceLee_Sneakers_Board.001",
+    "SK_BruceLee_KungFuPants": "SK_BruceLee_KungFuPants_Board.001",
+    "SK_BruceLee_Sash": "SK_BruceLee_Sash_Board.001",
+    "SK_BruceLee_Slippers": "SK_BruceLee_Slippers_Board.001",
+    "SK_BruceLee_MandarinShirt": "SK_BruceLee_MandarinShirt_Board.001",
+    "SK_BruceLee_WristWraps": "SK_BruceLee_WristWraps_Board.001"
+  },
+  "meshes": {
+    "Body": {
+      "path": "/Game/Experiments/BruceLeeModular/Board/SK_BruceLee_Board_Body",
+      "triangles": 30240,
+      "slots": [
+        "Head",
+        "Body",
+        "Eye",
+        "Edge",
+        "Lashes",
+        "Shoulder",
+        "Chest",
+        "UpperArm",
+        "InnerSleeve",
+        "Wrist"
+      ],
+      "lod_count": 1,
+      "hard_dependencies": [
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Body_Shared",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Edge",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Eye_Shared",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Head_Shared",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_InvisibleMask",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Lashes_Shared",
+        "/Game/Experiments/BruceLeeModular/Meshes/SK_BruceLee_Body_Skeleton"
+      ],
+      "sha256": "57a656c8a94015d400934a9b5fd1e701091a074e85cf9825875adcf7a1411d36"
+    },
+    "Hair": {
+      "path": "/Game/Experiments/BruceLeeModular/Board/SK_BruceLee_Board_Hair",
+      "triangles": 14688,
+      "slots": [
+        "Hair",
+        "Undercoat",
+        "Brows",
+        "UpperLash"
+      ],
+      "lod_count": 1,
+      "hard_dependencies": [
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Brows",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Hair_Shared",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Undercoat",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_UpperLash",
+        "/Game/Experiments/BruceLeeModular/Meshes/SK_BruceLee_Body_Skeleton"
+      ],
+      "sha256": "d4d76f5a31fbbc3bf0140894b8dfd8c7f19e2779e2bd21378388b57d9a546bd5"
+    },
+    "Tracksuit": {
+      "path": "/Game/Experiments/BruceLeeModular/Board/SK_BruceLee_Board_Tracksuit",
+      "triangles": 20213,
+      "slots": [
+        "Tracksuit",
+        "KnitGold",
+        "Zip",
+        "Hardware"
+      ],
+      "lod_count": 1,
+      "hard_dependencies": [
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Hardware",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_KnitGold",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Tracksuit",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Zip",
+        "/Game/Experiments/BruceLeeModular/Meshes/SK_BruceLee_Body_Skeleton"
+      ],
+      "sha256": "9c100e4c4814843b20ad42a99fda17c337fb6d317303fc9ba67351493a2e99e6"
+    },
+    "Sneakers": {
+      "path": "/Game/Experiments/BruceLeeModular/Board/SK_BruceLee_Board_Sneakers",
+      "triangles": 6655,
+      "slots": [
+        "Calfskin",
+        "Rubber",
+        "Foxing",
+        "Insert",
+        "Laces",
+        "Grommet"
+      ],
+      "lod_count": 1,
+      "hard_dependencies": [
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Calfskin",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Foxing",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Grommet",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Insert",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Laces",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Rubber",
+        "/Game/Experiments/BruceLeeModular/Meshes/SK_BruceLee_Body_Skeleton"
+      ],
+      "sha256": "15de71b4a008b1fb70066ec1a68856bfaec1434a126951880278a3c9a9babaf6"
+    },
+    "KungFuPants": {
+      "path": "/Game/Experiments/BruceLeeModular/Board/SK_BruceLee_Board_KungFuPants",
+      "triangles": 7978,
+      "slots": [
+        "KungFuPants",
+        "TwillRib"
+      ],
+      "lod_count": 1,
+      "hard_dependencies": [
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_KungFuPants",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_TwillRib",
+        "/Game/Experiments/BruceLeeModular/Meshes/SK_BruceLee_Body_Skeleton"
+      ],
+      "sha256": "0ebdb5e8c0368917523c90fb5b498b4603ab603e7a9ffe0143b4809018701df5"
+    },
+    "Sash": {
+      "path": "/Game/Experiments/BruceLeeModular/Board/SK_BruceLee_Board_Sash",
+      "triangles": 2949,
+      "slots": [
+        "SashCotton",
+        "SashWeave"
+      ],
+      "lod_count": 1,
+      "hard_dependencies": [
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_SashCotton",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_SashWeave",
+        "/Game/Experiments/BruceLeeModular/Meshes/SK_BruceLee_Body_Skeleton"
+      ],
+      "sha256": "ecfe271e7599d516af3aae86bda7a9c7245f2f73cb21e859a016599d541385b4"
+    },
+    "Slippers": {
+      "path": "/Game/Experiments/BruceLeeModular/Board/SK_BruceLee_Board_Slippers",
+      "triangles": 4048,
+      "slots": [
+        "Calfskin",
+        "Rubber",
+        "Foxing",
+        "Sock",
+        "Edging"
+      ],
+      "lod_count": 1,
+      "hard_dependencies": [
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Calfskin",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Edging",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Foxing",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Rubber",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Sock",
+        "/Game/Experiments/BruceLeeModular/Meshes/SK_BruceLee_Body_Skeleton"
+      ],
+      "sha256": "55d924c29515cffca7d4955dbe1ffff1d2e322f6790798f8bd38b40715ef459b"
+    },
+    "MandarinShirt": {
+      "path": "/Game/Experiments/BruceLeeModular/Board/SK_BruceLee_Board_MandarinShirt",
+      "triangles": 12902,
+      "slots": [
+        "MandarinShirt",
+        "Ivory",
+        "Binding"
+      ],
+      "lod_count": 1,
+      "hard_dependencies": [
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Binding",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Ivory",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_MandarinShirt",
+        "/Game/Experiments/BruceLeeModular/Meshes/SK_BruceLee_Body_Skeleton"
+      ],
+      "sha256": "3f8686d0e5c1851eed5d25a8495ca24510db13c4c2cdf30c998215c65acbd128"
+    },
+    "WristWraps": {
+      "path": "/Game/Experiments/BruceLeeModular/Board/SK_BruceLee_Board_WristWraps",
+      "triangles": 6100,
+      "slots": [
+        "Wrap",
+        "CottonEdge"
+      ],
+      "lod_count": 1,
+      "hard_dependencies": [
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_CottonEdge",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Wrap",
+        "/Game/Experiments/BruceLeeModular/Meshes/SK_BruceLee_Body_Skeleton"
+      ],
+      "sha256": "955a91476bfa00c328f28711aec47f2d9ac7efae9bd2db2c8623f7b952560639"
+    },
+    "Pedestal": {
+      "path": "/Game/Experiments/BruceLeeModular/Board/SM_BruceLee_Board_Pedestal",
+      "triangles": 2208,
+      "slots": [
+        "StoneEdge",
+        "StoneDeck",
+        "SlateInset"
+      ],
+      "lod_count": 1,
+      "hard_dependencies": [
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_SlateInset",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_StoneDeck",
+        "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_StoneEdge"
+      ],
+      "sha256": "62386fd1a5333591f3544502841537a6adaa73cd0e442ab196bd84844560a268"
+    }
+  },
+  "skins": {
+    "classic": {
+      "figure": 71796,
+      "base": 2208,
+      "visible_triangles": 74004
+    },
+    "enter_the_dragon": {
+      "figure": 59903,
+      "base": 2208,
+      "visible_triangles": 62111
+    },
+    "fist_of_fury": {
+      "figure": 75956,
+      "base": 2208,
+      "visible_triangles": 78164
+    }
+  },
+  "optional_dragon_wraps": 68211,
+  "scale": 0.45622355623045147,
+  "pedestal_z_cm": [
+    0.0,
+    21.0
+  ],
+  "runtime": {
+    "bones": 69,
+    "sockets": {
+      "hand.R": {
+        "parent_bone": "hand_r",
+        "live_readback_error_cm": 0.0
+      }
+    },
+    "optional_dragon_wraps": {
+      "visible_parts": [
+        "Hair",
+        "KungFuPants",
+        "Sash",
+        "Slippers",
+        "WristWraps"
+      ],
+      "slots_bound": 41
+    },
+    "skins_tested": {
+      "classic": {
+        "visible_parts": [
+          "Hair",
+          "Sneakers",
+          "Tracksuit"
+        ],
+        "slots_bound": 41
+      },
+      "enter_the_dragon": {
+        "visible_parts": [
+          "Hair",
+          "KungFuPants",
+          "Sash",
+          "Slippers"
+        ],
+        "slots_bound": 41
+      },
+      "fist_of_fury": {
+        "visible_parts": [
+          "Hair",
+          "KungFuPants",
+          "MandarinShirt",
+          "Slippers",
+          "WristWraps"
+        ],
+        "slots_bound": 41
+      }
+    },
+    "cpd_12_13_14_written": true
+  },
+  "clips": {
+    "Idle": {
+      "frames": 60,
+      "rate": 24.0,
+      "duration": 2.5,
+      "playback": {
+        "raw": {
+          "poses": 241,
+          "joint_samples": 16629,
+          "max_joint_error_mm": 0.005733,
+          "max_key_error_mm": 0.00568,
+          "worst_joint_index": 47,
+          "worst_frame": 29.25,
+          "joint_rms_mm": 0.002273,
+          "max_root_mm": 0.0,
+          "max_anchor_shift_mm": 0.0,
+          "min_ball_z_cm": 22.25504,
+          "max_ball_z_cm": 22.25506,
+          "pelvis_drop_cm": 0.9486,
+          "max_ankle_z_cm": 29.14355,
+          "furthest_hand_frame": 27,
+          "max_hand_travel_cm": 3.4338
+        },
+        "compressed": {
+          "poses": 241,
+          "joint_samples": 16629,
+          "max_joint_error_mm": 0.093747,
+          "max_key_error_mm": 0.093747,
+          "worst_joint_index": 44,
+          "worst_frame": 56.0,
+          "joint_rms_mm": 0.026646,
+          "max_root_mm": 0.0,
+          "max_anchor_shift_mm": 0.0,
+          "min_ball_z_cm": 22.25504,
+          "max_ball_z_cm": 22.25506,
+          "pelvis_drop_cm": 0.9487,
+          "max_ankle_z_cm": 29.14355,
+          "furthest_hand_frame": 27,
+          "max_hand_travel_cm": 3.4336
+        }
+      }
+    },
+    "WalkCycle": {
+      "frames": 24,
+      "rate": 24.0,
+      "duration": 1.0,
+      "playback": {
+        "raw": {
+          "poses": 97,
+          "joint_samples": 6693,
+          "max_joint_error_mm": 0.007707,
+          "max_key_error_mm": 0.007699,
+          "worst_joint_index": 47,
+          "worst_frame": 6.25,
+          "joint_rms_mm": 0.002358,
+          "max_root_mm": 0.0,
+          "max_anchor_shift_mm": 0.000206,
+          "min_ball_z_cm": 22.25503,
+          "max_ball_z_cm": 32.95506,
+          "pelvis_drop_cm": 4.6783,
+          "max_ankle_z_cm": 39.84353,
+          "furthest_hand_frame": 2,
+          "max_hand_travel_cm": 18.5892
+        },
+        "compressed": {
+          "poses": 97,
+          "joint_samples": 6693,
+          "max_joint_error_mm": 0.103727,
+          "max_key_error_mm": 0.103727,
+          "worst_joint_index": 41,
+          "worst_frame": 23.0,
+          "joint_rms_mm": 0.034284,
+          "max_root_mm": 0.0,
+          "max_anchor_shift_mm": 0.0,
+          "min_ball_z_cm": 22.25503,
+          "max_ball_z_cm": 32.95506,
+          "pelvis_drop_cm": 4.6783,
+          "max_ankle_z_cm": 39.84353,
+          "furthest_hand_frame": 2,
+          "max_hand_travel_cm": 18.5865
+        }
+      }
+    },
+    "LungeAttack": {
+      "frames": 14,
+      "rate": 24.0,
+      "duration": 0.583333,
+      "playback": {
+        "raw": {
+          "poses": 57,
+          "joint_samples": 3933,
+          "max_joint_error_mm": 0.007924,
+          "max_key_error_mm": 0.007921,
+          "worst_joint_index": 46,
+          "worst_frame": 6.75,
+          "joint_rms_mm": 0.002818,
+          "max_root_mm": 0.0,
+          "max_anchor_shift_mm": 0.0,
+          "min_ball_z_cm": 22.25504,
+          "max_ball_z_cm": 22.25506,
+          "pelvis_drop_cm": 7.388,
+          "max_ankle_z_cm": 30.21619,
+          "furthest_hand_frame": 7,
+          "max_hand_travel_cm": 29.9247
+        },
+        "compressed": {
+          "poses": 57,
+          "joint_samples": 3933,
+          "max_joint_error_mm": 0.098204,
+          "max_key_error_mm": 0.098204,
+          "worst_joint_index": 41,
+          "worst_frame": 11.0,
+          "joint_rms_mm": 0.031665,
+          "max_root_mm": 0.0,
+          "max_anchor_shift_mm": 0.0,
+          "min_ball_z_cm": 22.25504,
+          "max_ball_z_cm": 22.25506,
+          "pelvis_drop_cm": 7.388,
+          "max_ankle_z_cm": 30.21618,
+          "furthest_hand_frame": 7,
+          "max_hand_travel_cm": 29.9255
+        }
+      },
+      "contact_frame": 7,
+      "contact_s": 0.291667,
+      "notify": "US08ContactAnimNotify"
+    },
+    "HitReact": {
+      "frames": 10,
+      "rate": 24.0,
+      "duration": 0.416667,
+      "playback": {
+        "raw": {
+          "poses": 41,
+          "joint_samples": 2829,
+          "max_joint_error_mm": 0.004795,
+          "max_key_error_mm": 0.004795,
+          "worst_joint_index": 47,
+          "worst_frame": 10.0,
+          "joint_rms_mm": 0.00143,
+          "max_root_mm": 0.0,
+          "max_anchor_shift_mm": 0.0,
+          "min_ball_z_cm": 22.25504,
+          "max_ball_z_cm": 22.25506,
+          "pelvis_drop_cm": 2.9924,
+          "max_ankle_z_cm": 29.14355,
+          "furthest_hand_frame": 4,
+          "max_hand_travel_cm": 52.894
+        },
+        "compressed": {
+          "poses": 41,
+          "joint_samples": 2829,
+          "max_joint_error_mm": 0.083873,
+          "max_key_error_mm": 0.083873,
+          "worst_joint_index": 30,
+          "worst_frame": 3.0,
+          "joint_rms_mm": 0.027681,
+          "max_root_mm": 0.0,
+          "max_anchor_shift_mm": 0.0,
+          "min_ball_z_cm": 22.25504,
+          "max_ball_z_cm": 22.25506,
+          "pelvis_drop_cm": 2.9924,
+          "max_ankle_z_cm": 29.14355,
+          "furthest_hand_frame": 4,
+          "max_hand_travel_cm": 52.8943
+        }
+      }
+    },
+    "DefenseBlock": {
+      "frames": 24,
+      "rate": 24.0,
+      "duration": 1.0,
+      "playback": {
+        "raw": {
+          "poses": 97,
+          "joint_samples": 6693,
+          "max_joint_error_mm": 0.006302,
+          "max_key_error_mm": 0.006276,
+          "worst_joint_index": 47,
+          "worst_frame": 9.25,
+          "joint_rms_mm": 0.002227,
+          "max_root_mm": 0.0,
+          "max_anchor_shift_mm": 0.0,
+          "min_ball_z_cm": 22.25504,
+          "max_ball_z_cm": 22.25506,
+          "pelvis_drop_cm": 3.8104,
+          "max_ankle_z_cm": 29.14355,
+          "furthest_hand_frame": 9,
+          "max_hand_travel_cm": 36.4425
+        },
+        "compressed": {
+          "poses": 97,
+          "joint_samples": 6693,
+          "max_joint_error_mm": 0.10003,
+          "max_key_error_mm": 0.10003,
+          "worst_joint_index": 47,
+          "worst_frame": 14.0,
+          "joint_rms_mm": 0.025961,
+          "max_root_mm": 0.0,
+          "max_anchor_shift_mm": 0.0,
+          "min_ball_z_cm": 22.25504,
+          "max_ball_z_cm": 22.25506,
+          "pelvis_drop_cm": 3.8104,
+          "max_ankle_z_cm": 29.14355,
+          "furthest_hand_frame": 9,
+          "max_hand_travel_cm": 36.4391
+        }
+      }
+    },
+    "DeathSettle": {
+      "frames": 30,
+      "rate": 24.0,
+      "duration": 1.25,
+      "playback": {
+        "raw": {
+          "poses": 121,
+          "joint_samples": 8349,
+          "max_joint_error_mm": 0.008919,
+          "max_key_error_mm": 0.008914,
+          "worst_joint_index": 41,
+          "worst_frame": 28.5,
+          "joint_rms_mm": 0.002963,
+          "max_root_mm": 0.0,
+          "max_anchor_shift_mm": 0.0,
+          "min_ball_z_cm": 22.25504,
+          "max_ball_z_cm": 22.25506,
+          "pelvis_drop_cm": 43.8471,
+          "max_ankle_z_cm": 37.50436,
+          "furthest_hand_frame": 0,
+          "max_hand_travel_cm": 84.8994
+        },
+        "compressed": {
+          "poses": 121,
+          "joint_samples": 8349,
+          "max_joint_error_mm": 0.095732,
+          "max_key_error_mm": 0.095732,
+          "worst_joint_index": 63,
+          "worst_frame": 24.0,
+          "joint_rms_mm": 0.02353,
+          "max_root_mm": 0.0,
+          "max_anchor_shift_mm": 0.0,
+          "min_ball_z_cm": 22.25504,
+          "max_ball_z_cm": 22.25506,
+          "pelvis_drop_cm": 43.847,
+          "max_ankle_z_cm": 37.50436,
+          "furthest_hand_frame": 0,
+          "max_hand_travel_cm": 84.8965
+        }
+      }
+    },
+    "Victory": {
+      "frames": 40,
+      "rate": 24.0,
+      "duration": 1.666667,
+      "playback": {
+        "raw": {
+          "poses": 161,
+          "joint_samples": 11109,
+          "max_joint_error_mm": 0.004914,
+          "max_key_error_mm": 0.004795,
+          "worst_joint_index": 47,
+          "worst_frame": 0.5,
+          "joint_rms_mm": 0.001542,
+          "max_root_mm": 0.0,
+          "max_anchor_shift_mm": 0.0,
+          "min_ball_z_cm": 22.25504,
+          "max_ball_z_cm": 22.25506,
+          "pelvis_drop_cm": 0.0,
+          "max_ankle_z_cm": 29.14355,
+          "furthest_hand_frame": 25,
+          "max_hand_travel_cm": 57.1382
+        },
+        "compressed": {
+          "poses": 161,
+          "joint_samples": 11109,
+          "max_joint_error_mm": 0.090885,
+          "max_key_error_mm": 0.090885,
+          "worst_joint_index": 50,
+          "worst_frame": 23.0,
+          "joint_rms_mm": 0.025571,
+          "max_root_mm": 0.0,
+          "max_anchor_shift_mm": 0.0,
+          "min_ball_z_cm": 22.25504,
+          "max_ball_z_cm": 22.25506,
+          "pelvis_drop_cm": 0.0,
+          "max_ankle_z_cm": 29.14355,
+          "furthest_hand_frame": 25,
+          "max_hand_travel_cm": 57.1366
+        }
+      }
+    }
+  }
+}

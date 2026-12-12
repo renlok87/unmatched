@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Брюс Ли · Озвучка</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#f2c93e;--fg:#f5f3ed;--soft:#b6b6bc;--edge:#39393b}
+body{margin:0;background:#151515;color:var(--fg);font:16px/1.45 "Segoe UI",sans-serif}
+main{max-width:1190px;margin:auto;padding:36px 40px;display:grid;grid-template-columns:minmax(318px,40%) 1fr;gap:6%}
+button,input,a{font:inherit;color:inherit;accent-color:var(--gold)}
+button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+a{color:var(--soft);text-underline-offset:4px}
+small,.num,.time{font:13px/1.5 Consolas,monospace;font-variant-numeric:tabular-nums}
+small{letter-spacing:1.4px;color:var(--gold)}
+aside{position:sticky;top:26px;align-self:start}
+.art{width:100%;aspect-ratio:1.4;background:linear-gradient(0deg,rgba(0,0,0,.52),transparent 40%),url(../renders/01_turnaround_4views.png) 97% 21% / 440% auto no-repeat;position:relative;border-bottom:3px solid var(--gold)}
+.art small{background:#151515;padding:5px 10px;position:absolute;bottom:16px;left:18px}
+h1{font:800 clamp(44px,4.5vw,62px)/1.05 "Segoe UI",sans-serif;letter-spacing:-2.3px;margin:18px 0 8px}
+.sub{color:var(--soft);font-size:15px;margin:0 0 24px}
+#category{margin-top:22px;border-top:1px solid var(--edge);padding-top:16px;color:var(--gold);font-weight:600}
+h2{font-size:clamp(22px,2vw,27px);line-height:1.25;margin:6px 0;min-height:2.5em;letter-spacing:-.45px}
+#translation{min-height:3em;color:#d1ced0;font-size:17px}
+#play{background:var(--gold);color:#191717;height:44px;padding:0 21px;min-width:122px;text-align:center;font-weight:700}
+#play:hover{background:#fedd6d}
+.controls,.buttons{display:flex;align-items:center;gap:14px}
+.buttons{margin:20px 0 10px;flex-wrap:wrap}
+#all{padding:6px 0;border-bottom:1px solid #717171}
+#all:hover,a:hover{color:var(--gold)}
+.controls input{width:100%;min-width:0;cursor:pointer}
+.controls{margin-top:6px}
+.time,.num{color:var(--soft);white-space:nowrap}
+#file{font-size:14px}
+#msg{color:#ff8663;font-size:14px}
+nav{display:flex;gap:clamp(16px,2.6vw,36px);border-bottom:1px solid var(--edge);margin-bottom:14px}
+nav button{font-size:19px;color:var(--soft);font-weight:600;padding:0 0 13px;border-bottom:3px solid transparent}
+nav button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+nav span{font-size:13px;vertical-align:super;font-weight:400;margin-left:5px}
+#about{font-size:15px;color:var(--soft);min-height:2.9em;margin:12px 0 18px}
+#search{width:100%;border:1px solid #545455;background:#202021;color:var(--fg);padding:11px 15px;outline-offset:2px}
+#search::placeholder{color:#b5b5b5}
+#rows{margin-top:10px}
+.row{width:100%;display:grid;grid-template-columns:31px 1fr auto;gap:12px;border-bottom:1px solid var(--edge);align-items:center;padding:13px 10px 13px 7px}
+.row[aria-current=true]{background:#2c291e;box-shadow:inset 3px 0 var(--gold)}
+.row:hover{background:#2e2e2e}
+.row[aria-current=true] .num,.row[aria-current=true] b{color:var(--gold)}
+.row b{font-size:16px;font-weight:600}
+.row em{display:block;color:var(--soft);font-size:14px;font-style:normal;margin-top:3px}
+.num{text-align:center}
+#rows .time{font-size:13px}
+@media(max-height:795px) and (min-width:761px){.art{aspect-ratio:1.9}main{padding-top:18px}aside{top:12px}h1{font-size:44px}.sub{margin-bottom:8px}#category{margin-top:9px;padding-top:6px}h2{font-size:21px;min-height:auto}#translation{min-height:auto}.buttons{margin-top:11px}}
+@media(max-width:760px){main{display:block;padding:20px 18px}aside{position:static}.art{float:right;width:31%;aspect-ratio:1;margin:0 0 8px 12px}.art small{display:none}h1{margin:4px 0}.sub{margin:9px 0 14px}#category{clear:both;margin-top:10px;padding-top:10px}h2,#translation{min-height:0}.buttons{margin-top:12px}nav{margin-top:26px;justify-content:space-between;gap:4px;flex-wrap:wrap}nav button{font-size:14px}nav span{font-size:10px;margin-left:2px}#about{min-height:0}#play{height:42px;min-width:97px;padding:0 13px}.row{padding-left:2px;gap:6px}#file{margin:0}}
+</style>
+<main>
+  <aside>
+    <div class="art"><small>UNMATCHED &nbsp; / &nbsp; 09</small></div>
+    <h1>Брюс Ли</h1>
+    <p class="sub">Английская озвучка и звуки боя</p>
+    <div id="category"></div>
+    <div aria-live="polite"><h2 id="title"></h2><div id="translation"></div></div>
+    <div class="controls"><input id="progress" type="range" min="0" max="1" step="0.001" value="0" aria-label="Позиция в записи"><span id="clock" class="time"></span></div>
+    <div class="buttons">
+      <button id="play">Слушать</button><button id="all">Весь раздел</button>
+      <a id="file" download>WAV</a>
+    </div>
+    <div role="alert" id="msg"></div>
+    <audio preload="metadata"></audio>
+  </aside>
+  <section aria-label="Каталог">
+    <nav aria-label="Тип записи">
+      <button>Голос<span>42</span></button>
+      <button>Звуки<span>27</span></button>
+      <button>Микс игры</button>
+      <button>Музыка<span>3</span></button>
+    </nav>
+    <p id="about"></p>
+    <input id="search" type="search" aria-label="Поиск" placeholder="Поиск по записям">
+    <div id="rows"></div>
+  </section>
+</main>
+<script id="tracks" type="application/json">[{"file":"dialogue.wav","seconds":105.130667,"clips":[[0.638333,3.133313,"Выбор героя","Bruce Lee. Empty your mind and watch the stance.","Брюс Ли. Освободи разум и следи за стойкой."],[4.158333,3.005292,"Выбор героя","No wasted motion. Only truth in combat.","Никаких лишних движений. Только правда в бою."],[7.550333,2.986771,"Начало партии","Be like water. Take the shape of the fight.","Будь как вода. Прими форму боя."],[10.921,3.013583,"Начало партии","Do not think. Feel the opening and strike.","Не думай. Почувствуй брешь и бей."],[14.334333,3.033083,"Начало партии","Distance, timing, focus. Let us begin.","Дистанция, ритм, сосредоточенность. Начнём."],[17.747667,3.208,"Встреча с Мухаммедом Али","Fast hands, Ali. Let us test speed against speed.","Быстрые руки, Али. Проверим скорость против скорости."],[21.353,3.012104,"Встреча с Мухаммедом Али","Show me that footwork, champ. I will match your pace.","Покажи свою работу ног, чемпион. Я не отстану в темпе."],[24.745,1.514646,"Начало хода","Stay centered.","Держи центр."],[26.643667,1.885396,"Начало хода","Read the rhythm.","Читай ритм."],[28.905,1.567125,"Начало хода","One clean opening.","Одна чистая брешь."],[30.867667,2.046562,"Способность","Shift the stance. Keep flowing.","Смени стойку. Продолжай течь."],[33.299667,2.007833,"Способность","Close the step without warning.","Сократи шаг без предупреждения."],[35.689,2.220521,"Способность","Stillness, then sudden motion.","Покой, а затем резкое движение."],[38.313,2.004333,"Jeet Kune Do","Intercepting fist! Break their tempo!","Перехватывающий кулак! Сломай их темп!"],[40.623667,2.004437,"Jeet Kune Do","Jeet Kune Do! No hesitation!","Джит Кун-До! Без колебаний!"],[43.113,2.003083,"Be Like Water","Be like water, my friend.","Будь как вода, друг мой."],[45.502333,2.315521,"One-Inch Punch","One inch is all the distance I need.","Одного дюйма мне достаточно."],[48.190333,2.015854,"Приём","Bring it on! Show me your guard.","Давай же! Покажи свою защиту."],[50.601,2.019604,"Приём","Adapt first, then strike.","Сначала приспособься, затем бей."],[52.990333,0.816167,"Атака","Strike!","Удар!"],[54.206333,1.162667,"Атака","Too open!","Слишком открыт!"],[55.742333,1.282229,"Атака","Straight lead!","Прямой выпад!"],[57.427667,1.021854,"Атака","Break the line!","Прорви защиту!"],[58.835667,1.479542,"Защита","Flow past it.","Пропусти мимо."],[60.691667,2.012458,"Защита","Your strike hit empty air.","Твой удар пришёлся в пустоту."],[63.102333,1.082958,"Получен урон","Good reach.","Хорошая дистанция."],[64.574333,2.153938,"Получен урон","A taste of blood sharpens focus.","Вкус крови обостряет внимание."],[67.091667,2.014917,"Сильный удар","Strong blow! Now I wake up!","Сильный удар! Вот теперь я проснулся!"],[69.502333,2.998375,"Мало здоровья","Pain passes. Discipline remains.","Боль проходит. Дисциплина остаётся."],[72.894333,2.736708,"Мало здоровья","One clean strike decides everything.","Один чистый удар решает всё."],[76.009,1.697938,"Противник побеждён","Balance restored.","Равновесие восстановлено."],[78.078333,1.506854,"Противник побеждён","Respect the form.","Уважай технику."],[79.998333,2.354271,"Ожидание","Do not freeze. Keep your weight light.","Не замирай. Держи шаг лёгким."],[82.729,2.021271,"Ожидание","Waiting breaks your own rhythm.","Ожидание ломает твой собственный ритм."],[85.139667,2.676271,"Победа","Water can flow, or it can crash.","Вода может течь, а может крушить."],[88.211667,2.690271,"Победа","A worthy test of skill. Well fought.","Достойная проверка мастерства. Славный бой."],[91.305,2.948896,"Поражение","Even defeat is a lesson worth studying.","Даже поражение — урок, который стоит изучить."],[94.633,2.367375,"Поражение","You found the gap. Well earned.","Ты нашёл брешь. Заслуженная победа."],[97.385,0.976229,"Атака","Без слов",""],[98.750333,1.868917,"Получен урон","Без слов",""],[100.990333,1.82,"Сильный удар","Без слов",""],[103.209,1.672042,"Последний выдох","Без слов",""]]},{"file":"bruce_lee_foley.wav","seconds":19.593,"clips":[[0.0,0.218,"Исходник 01","Шаг и поворот",""],[0.398,0.218,"Исходник 02","Шаг и поворот",""],[0.796,0.218,"Исходник 03","Шаг и поворот",""],[1.194,0.218,"Исходник 04","Шаг и поворот",""],[1.592,0.218,"Исходник 05","Шаг и поворот",""],[2.22,0.294,"Исходник 01","Выпад",""],[2.694,0.294,"Исходник 02","Выпад",""],[3.168,0.294,"Исходник 03","Выпад",""],[3.642,0.294,"Исходник 04","Выпад",""],[4.346,0.432,"Исходник 01","Контакт",""],[4.958,0.432,"Исходник 02","Контакт",""],[5.57,0.432,"Исходник 03","Контакт",""],[6.182,0.432,"Исходник 04","Контакт",""],[7.024,0.399,"Исходник 01","Блок",""],[7.603,0.399,"Исходник 02","Блок",""],[8.182,0.399,"Исходник 03","Блок",""],[8.991,1.25,"Исходник 01","Падение",""],[10.421,1.25,"Исходник 02","Падение",""],[11.851,1.25,"Исходник 03","Падение",""],[13.511,0.387,"Исходник 01","Jeet Kune Do",""],[14.078,0.387,"Исходник 02","Jeet Kune Do",""],[14.645,0.387,"Исходник 03","Jeet Kune Do",""],[15.442,0.617,"Исходник 01","Be Like Water",""],[16.239,0.617,"Исходник 02","Be Like Water",""],[17.036,0.617,"Исходник 03","Be Like Water",""],[18.063,0.47,"Исходник 01","One-Inch Punch",""],[18.713,0.47,"Исходник 02","One-Inch Punch",""]]},{"file":"board_mix.wav","seconds":25.130667,"clips":[[0.472,0.384,"В игре 02","Шаг и поворот",""],[0.856,0.384,"В игре 04","Шаг и поворот",""],[1.24,0.384,"В игре 01","Шаг и поворот",""],[1.624,0.384,"В игре 03","Шаг и поворот",""],[2.008,0.384,"В игре 05","Шаг и поворот",""],[2.392,0.533333,"В игре 01","Выпад",""],[2.925333,0.533333,"В игре 02","Выпад",""],[3.458667,0.554667,"В игре 04","Выпад",""],[4.013333,0.533333,"В игре 03","Выпад",""],[4.546667,0.661333,"В игре 01","Контакт",""],[5.208,0.682667,"В игре 04","Контакт",""],[5.890667,0.661333,"В игре 03","Контакт",""],[6.552,0.682667,"В игре 02","Контакт",""],[7.234667,0.64,"В игре 01","Блок",""],[7.874667,0.64,"В игре 03","Блок",""],[8.514667,0.64,"В игре 02","Блок",""],[9.154667,2.56,"В игре 01","Падение",""],[11.714667,2.56,"В игре 03","Падение",""],[14.274667,2.56,"В игре 02","Падение",""],[16.834667,0.853333,"В игре 02","Jeet Kune Do",""],[17.688,0.896,"В игре 03","Jeet Kune Do",""],[18.584,0.853333,"В игре 01","Jeet Kune Do",""],[19.437333,1.002667,"В игре 03","Be Like Water",""],[20.44,1.002667,"В игре 01","Be Like Water",""],[21.442667,0.965667,"В игре 02","Be Like Water",""],[22.408333,1.322667,"В игре 02","One-Inch Punch",""],[23.731,1.399667,"В игре 01","One-Inch Punch",""]]},{"file":"stings.wav","seconds":8.51,"clips":[[0.0,2.16,"Google Flow Music","Выбор героя",""],[2.51,2.85,"Google Flow Music","Победа",""],[5.71,2.45,"Google Flow Music","Поражение",""]]}]</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const library = JSON.parse(el('tracks').textContent);
+const about = [
+  'ElevenLabs · Louis. У героя 38 фраз с субтитрами и 4 реакции без слов. Нажмите на строку, чтобы услышать дубль.',
+  'Шаги, выпады, удары, блоки, падения и эффекты карт. Здесь можно услышать каждый звук отдельно, до сведения в Unreal.',
+  'Запись теста Windows в Unreal 5.9. Слышны и общие звуки игры, в том числе раскрытие карт и растворение фигур. Голос в этом тесте отключён.',
+  'Три короткие инструментальные темы Google Flow Music. В игре они сопровождают выбор героя, победу и поражение.'
+];
+const audio = document.querySelector('audio');
+const tabs = [...document.querySelectorAll('nav button')];
+const two = i => String(i).padStart(2,'0');
+const timer = t => Math.floor(t / 60) + '∶' + two(Math.floor(t % 60));
+let group, selected, track, controls, sequence=false, atEnd=false, ticket=0;
+function highlight(i) {
+  if (controls[selected]) controls[selected].removeAttribute('aria-current');
+  selected = i;
+  const [, , label, text, ru] = track.clips[i];
+  controls[i].setAttribute('aria-current','true');
+  el('title').textContent=text;
+  el('translation').textContent=ru;
+  el('category').textContent=two(i+1)+'  /  '+label;
+}
+function update() {
+  let [base,len] = track.clips[selected];
+  if (sequence) {
+    let n=track.clips.findLastIndex(v => v[0] <= audio.currentTime);
+    if(n>=0 && n!==selected) highlight(n);
+    base=0; len=track.seconds;
+  }
+  if(!audio.paused && audio.currentTime>=base+len) {
+    audio.pause(); atEnd=true;
+  }
+  const pos=atEnd ? len : Math.max(0,Math.min(len,audio.currentTime-base));
+  el('progress').value=pos/len;
+  el('clock').textContent= sequence ? timer(pos)+' / '+timer(len) : pos.toFixed(2).replace('.',',')+' / '+len.toFixed(2).replace('.',',')+' с';
+}
+async function start() {
+  const id=++ticket;
+  el('msg').textContent='';
+  try { await audio.play(); }
+  catch(e) { if(ticket===id && e.name!=='AbortError') el('msg').textContent='Не удалось открыть файл '+track.file; }
+}
+function choose(i,play,all=false) {
+  ++ticket; audio.pause(); sequence=all; atEnd=false;
+  highlight(i); audio.currentTime=all ? 0 : track.clips[i][0]; update();
+  if(play) start();
+}
+function search() {
+  const q=el('search').value.trim().toLowerCase();
+  let total=0;
+  controls.forEach((btn,i)=>{
+    const show=track.clips[i].slice(2).join(' ').toLowerCase().includes(q);
+    btn.style.display=show?'':'none'; if(show) total++;
+  });
+  el('empty').hidden=total>0;
+}
+function openTab(key) {
+  ++ticket; audio.pause(); group=key; selected=0; track=library[group];
+  el('search').placeholder=key===0?'Поиск на русском или английском':'Поиск по записям';
+  el('search').value=''; el('msg').textContent='';
+  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===key)));
+  el('about').textContent=about[key]; el('file').href=track.file;
+  el('rows').replaceChildren();
+  controls=track.clips.map(([offset,len,label,text,ru],i)=>{
+    const row=document.createElement('button');
+    row.className='row';
+    row.innerHTML='<span class="num"></span><span><b></b><em></em></span><span class="time"></span>';
+    row.children[0].textContent=two(i+1);
+    row.querySelector('b').textContent=text;
+    row.querySelector('em').textContent=label+(ru?'  ·  '+ru:'');
+    row.children[2].textContent=len.toFixed(2).replace('.',',')+' с';
+    row.onclick=()=>choose(i,true);
+    el('rows').append(row); return row;
+  });
+  const empty=document.createElement('p');
+  empty.id='empty'; empty.textContent='Совпадений нет'; empty.hidden=true; el('rows').append(empty);
+  audio.src=track.file;
+  choose(0,false);
+}
+el('play').onclick=()=>{
+  if(!audio.paused){audio.pause();return;}
+  if(atEnd || audio.ended) choose(sequence ? 0 : selected,true,sequence);
+  else start();
+};
+el('all').onclick=()=>choose(0,true,true);
+el('search').oninput=search;
+el('progress').oninput=()=>{
+  atEnd=false;
+  const [base,len]=sequence?[0,track.seconds]:track.clips[selected];
+  audio.currentTime=base+Math.min(.999,Number(el('progress').value))*len; update();
+};
+audio.onplay=()=>el('play').textContent='Пауза';
+audio.onpause=()=>el('play').textContent=atEnd?'Повторить':'Слушать';
+audio.onended=()=>{atEnd=true;el('play').textContent='Повторить';update()};
+audio.onerror=()=>el('msg').textContent='Откройте страницу рядом с WAV-файлами из каталога gameplay.';
+tabs.forEach((b,i)=>b.onclick=()=>openTab(i));
+openTab(0);
+setInterval(()=>{if(!audio.paused) update()},12);
+</script>
+</html>

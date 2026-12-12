@@ -96,6 +96,7 @@ struct FSignatureCard {
   bool bRequireSpeaker = false;
   const TCHAR* AlternateFighter = nullptr;
   bool bPrefixMatch = false;
+  const TCHAR* RequiredLine = TEXT("");
 };
 const FSignatureCard* FindSignature(const FString& CardName, const FString& FighterKey) {
   static const FSignatureCard Cards[] = {
@@ -214,10 +215,19 @@ const FSignatureCard* FindSignature(const FString& CardName, const FString& Figh
       {TEXT("Disarming Shot"), TEXT("ROBINHOOD"), TEXT("CARD-HUNTER"), TEXT(""), true},
       {TEXT("Steal From the Rich"), TEXT("ROBINHOOD"), TEXT("CARD-STEAL"), TEXT(""), true},
       {TEXT("Defenders of Sherwood"), TEXT("ROBINHOOD"), TEXT("CARD-STEAL"), TEXT(""), true, TEXT("LITTLEJOHN")},
-      {TEXT("Jeet Kune Do:"), TEXT("BRUCELEE"), TEXT("CARD-JKD"), TEXT(""), true, nullptr, true},
-      {TEXT("Be Like Water"), TEXT("BRUCELEE"), TEXT("CARD-WATER"), TEXT(""), true},
-      {TEXT("One-Inch Punch"), TEXT("BRUCELEE"), TEXT("CARD-WATER"), TEXT(""), true},
-      {TEXT("Little Dragon"), TEXT("BRUCELEE"), TEXT("CARD-WATER"), TEXT(""), true},
+      // Card names in the English script share voice banks. Narrow the choice
+      // after the reveal, keeping their normal offer probability and cooldown.
+      {TEXT("Jeet Kune Do: Intercepting Fist"), TEXT("BRUCELEE"), TEXT("CARD-JKD"), TEXT("FX-BRUCELEE-JKD"),
+       true, nullptr, false, TEXT("BRUCELEE-CARD-JKD-01")},
+      {TEXT("Jeet Kune Do:"), TEXT("BRUCELEE"), TEXT("CARD-JKD"), TEXT("FX-BRUCELEE-JKD"),
+       true, nullptr, true, TEXT("BRUCELEE-CARD-JKD-02")},
+      {TEXT("Be Like Water"), TEXT("BRUCELEE"), TEXT("CARD-WATER"), TEXT("FX-BRUCELEE-WATER"),
+       true, nullptr, false, TEXT("BRUCELEE-CARD-WATER-01")},
+      {TEXT("One-Inch Punch"), TEXT("BRUCELEE"), TEXT("CARD-WATER"), TEXT("FX-BRUCELEE-INCH"),
+       true, nullptr, false, TEXT("BRUCELEE-CARD-WATER-02")},
+      {TEXT("Little Dragon"), TEXT("BRUCELEE"), TEXT("ABILITY"), TEXT(""), true},
+      {TEXT("Bring It On"), TEXT("BRUCELEE"), TEXT("SCHEME"), TEXT(""),
+       true, nullptr, false, TEXT("BRUCELEE-SCHEME-01")},
       {TEXT("The greatest"), TEXT("MUHAMMADALI"), TEXT("CARD-GREATEST"), TEXT(""), true},
       {TEXT("Champion of the world"), TEXT("MUHAMMADALI"), TEXT("CARD-GREATEST"), TEXT(""), true},
       {TEXT("Hard to be humble"), TEXT("MUHAMMADALI"), TEXT("CARD-GREATEST"), TEXT(""), true},
@@ -270,6 +280,50 @@ const FSignatureCard* FindSignature(const FString& CardName, const FString& Figh
 }  // namespace
 
 #if WITH_AUTOMATION_TESTS
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08BruceLeeCardsTest, "Unmatched.S08.Audio.BruceLee.Cards",
+                                 EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FS08BruceLeeCardsTest::RunTest(const FString&) {
+  const auto Check = [this](const TCHAR* Name, const TCHAR* Voice, const TCHAR* Effect, const TCHAR* Take) {
+    const FSignatureCard* Sig = FindSignature(Name, TEXT("BRUCELEE"));
+    if (!TestTrue(Name, Sig && FString(Sig->Event) == Voice && FString(Sig->Fx) == Effect &&
+                        (!*Effect || S08AudioBank::Find(Effect)) &&
+                        S08AudioBank::Find(FString(TEXT("VO-BRUCELEE-")) + Voice))) return;
+    TestNull(TEXT("another fighter"), FindSignature(Name, TEXT("ARTHUR")));
+    FS08VoOffer Offer;
+    Offer.Speaker = Sig->Speaker;
+    Offer.Event = Sig->Event;
+    Offer.RequiredLine = Sig->RequiredLine;
+    TestEqual(Name, Offer.RequiredLine, FString(Take));
+    if (!*Take) return;
+    int32 Played = 0;
+    for (int32 Seed = 1; Seed <= 48; ++Seed) {
+      FS08VoDirector Director(Seed);
+      TArray<FString> Trace;
+      const FS08VoDecision Decision = Director.Offer(Offer, Trace);
+      if (!Decision.bPlay) {
+        TestEqual(Name, Decision.Reason, FString(TEXT("chance")));
+        continue;
+      }
+      ++Played;
+      TestEqual(Name, Decision.LineId, FString(Take));
+      TestTrue(Name, !Decision.En.IsEmpty() && !Decision.Ru.IsEmpty());
+      TestEqual(Name, Director.Offer(Offer, Trace).Reason, FString(TEXT("cooldown")));
+    }
+    TestTrue(Name, Played > 0 && Played < 48);
+  };
+  Check(TEXT("Be Like Water"), TEXT("CARD-WATER"), TEXT("FX-BRUCELEE-WATER"), TEXT("BRUCELEE-CARD-WATER-01"));
+  Check(TEXT("One-Inch Punch"), TEXT("CARD-WATER"), TEXT("FX-BRUCELEE-INCH"), TEXT("BRUCELEE-CARD-WATER-02"));
+  Check(TEXT("Jeet Kune Do: Intercepting Fist"), TEXT("CARD-JKD"), TEXT("FX-BRUCELEE-JKD"), TEXT("BRUCELEE-CARD-JKD-01"));
+  for (const TCHAR* Form : {TEXT("High Straight Lead"), TEXT("Downward Side Kick"), TEXT("Short Lead Hook"),
+                            TEXT("Corkscrew Finger Jab"), TEXT("Wrist Lock")}) {
+    Check(*(FString(TEXT("Jeet Kune Do: ")) + Form), TEXT("CARD-JKD"), TEXT("FX-BRUCELEE-JKD"), TEXT("BRUCELEE-CARD-JKD-02"));
+  }
+  Check(TEXT("Little Dragon"), TEXT("ABILITY"), TEXT(""), TEXT(""));
+  Check(TEXT("Bring It On"), TEXT("SCHEME"), TEXT(""), TEXT("BRUCELEE-SCHEME-01"));
+  TestNull(TEXT("an unrevealed card cannot trigger a bank"), FindSignature(TEXT(""), TEXT("BRUCELEE")));
+  return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08LittleRedCardAudioTest, "Unmatched.S08.Audio.LittleRedCards",
                                  EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
 bool FS08LittleRedCardAudioTest::RunTest(const FString&) {
@@ -488,7 +542,7 @@ void AS08FlowGameMode::TickAudioRuntime() {
 // ---------------------------------------------------------------- VO
 
 void AS08FlowGameMode::OfferVoLine(const FString& Event, const FString& SpeakerKey, bool bAnswer, int32 HarpyIndex,
-                                  const FString& VoiceOwnerId) {
+                                  const FString& VoiceOwnerId, const FString& RequiredLine) {
   if (!AudioDirector || SpeakerKey.IsEmpty() || bBench) return;
   US08AudioDirectorComponent& A = *AudioDirector;
   if (!S08AudioCues::HasVoBankAsset(SpeakerKey, Event, HarpyIndex)) return;
@@ -498,6 +552,7 @@ void AS08FlowGameMode::OfferVoLine(const FString& Event, const FString& SpeakerK
   Offer.Event = Event;
   Offer.Speaker = SpeakerKey;
   Offer.HarpyIndex = HarpyIndex;
+  Offer.RequiredLine = RequiredLine;
   Offer.TMs = NowMs();
   Offer.SpeedMul = CombatSpeedMul();
   Offer.bAnswer = bAnswer;
@@ -567,11 +622,11 @@ void AS08FlowGameMode::OfferVoLine(const FString& Event, const FString& SpeakerK
 }
 
 void AS08FlowGameMode::OfferTeamVoLine(const FString& Event, const FString& TeamKey, const FString& OwnerId,
-                                       bool bAnswer) {
+                                       bool bAnswer, const FString& RequiredLine) {
   if (!AudioDirector) return;
   if (!S08AudioBank::IsWaywardSister(TeamKey)) {
     if (TeamKey == TEXT("HUNTSMAN") && !S08AudioCues::HasHuntsmanPair(MatchState.Fighters, OwnerId)) return;
-    OfferVoLine(Event, TeamKey, bAnswer, 1, OwnerId);
+    OfferVoLine(Event, TeamKey, bAnswer, 1, OwnerId, RequiredLine);
     return;
   }
   if (OwnerId.IsEmpty()) return;
@@ -839,7 +894,8 @@ void AS08FlowGameMode::AudioOnCombatEvent(const FS09CombatStageEvent& Event) {
       if (R.bAttackKnown) {
         const FString AttackerKey = AudioKeyOf(In.AttackerId);
         if (const FSignatureCard* S = FindSignature(R.Attack.Name, AttackerKey)) {
-          if (*S->Speaker) OfferVoLine(S->Event, S08AudioBank::IsWaywardSister(AttackerKey) ? AttackerKey : S->Speaker);
+          if (*S->Speaker) OfferVoLine(S->Event, S08AudioBank::IsWaywardSister(AttackerKey) ? AttackerKey : S->Speaker,
+                                       false, 1, FString(), S->RequiredLine);
           const FString Fx(S->Fx);
           if (Fx.StartsWith(TEXT("FX-")) || Fx.StartsWith(TEXT("DIO-"))) {
             PlayBankSfx(Fx, TEXT("SFX"), TEXT("card"));
@@ -849,8 +905,10 @@ void AS08FlowGameMode::AudioOnCombatEvent(const FS09CombatStageEvent& Event) {
       if (R.bDefenseKnown && !R.bNoDefense) {
         const FString DefenderKey = AudioKeyOf(In.TargetId);
         if (const FSignatureCard* S = FindSignature(R.Defense.Name, DefenderKey)) {
-          if (*S->Speaker) OfferVoLine(S->Event, S08AudioBank::IsWaywardSister(DefenderKey) ? DefenderKey : S->Speaker);
-          if (FCString::Strcmp(S->Fx, TEXT("FX-HISS")) == 0 || FString(S->Fx).StartsWith(TEXT("FX-LITTLERED-CARD-"))) {
+          if (*S->Speaker) OfferVoLine(S->Event, S08AudioBank::IsWaywardSister(DefenderKey) ? DefenderKey : S->Speaker,
+                                       false, 1, FString(), S->RequiredLine);
+          if (FCString::Strcmp(S->Fx, TEXT("FX-HISS")) == 0 || FCString::Strcmp(S->Fx, TEXT("FX-BRUCELEE-WATER")) == 0 ||
+              FString(S->Fx).StartsWith(TEXT("FX-LITTLERED-CARD-"))) {
             PlayBankSfx(S->Fx, TEXT("SFX"), TEXT("card"));
           }
         }
@@ -1050,7 +1108,7 @@ void AS08FlowGameMode::AudioOnCardSlot(const FS09SlotCard& Card) {
   if (const FSignatureCard* S = FindSignature(Card.Card.Name, HeroKey)) {
     const bool bPrivate = FCString::Strcmp(S->Name, TEXT("Prophecy")) == 0;
     if (*S->Fx && (!bPrivate || !Card.bOpponent)) DelaySound(450, S->Fx, TEXT("SFX"), TEXT("scheme"));
-    if (*S->Speaker) OfferTeamVoLine(S->Event, S->Speaker, Card.OwnerId);
+    if (*S->Speaker) OfferTeamVoLine(S->Event, S->Speaker, Card.OwnerId, false, S->RequiredLine);
     if (FCString::Strcmp(S->Name, TEXT("Winged Frenzy")) == 0) DelaySoundVo(TEXT("FRENZY"), TEXT("HARPY"), 900);
   } else {
     OfferTeamVoLine(TEXT("SCHEME"), HeroKey, Card.OwnerId);

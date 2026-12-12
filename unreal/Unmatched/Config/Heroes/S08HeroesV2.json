@@ -590,7 +590,284 @@
       "showcaseMeshPath": "/Game/PipelineCandidates/BruceLee/HP2/bruce-lee-h2-tripo-14235c8d-tex8k-pbr-clean.bruce-lee-h2-tripo-14235c8d-tex8k-pbr-clean",
       "artHubAssetId": "ASSET-BRUCE-LEE-001",
       "ownerHeroSlug": "bruce-lee",
-      "animationSourceStage": "H2LD"
+      "animationSourceStage": "H2LD",
+      "modular": {
+        "enabled": true,
+        "bodyMeshPath": "/Game/Experiments/BruceLeeModular/Board/SK_BruceLee_Board_Body",
+        "pedestalMeshPath": "/Game/Experiments/BruceLeeModular/Board/SM_BruceLee_Board_Pedestal",
+        "defaultSkin": "classic",
+        "figureTopUU": 192.8857,
+        "boundsTopUU": 192.8857,
+        "lungeContactFrame": 7,
+        "parts": [
+          {
+            "id": "Hair",
+            "meshPath": "/Game/Experiments/BruceLeeModular/Board/SK_BruceLee_Board_Hair"
+          },
+          {
+            "id": "Tracksuit",
+            "meshPath": "/Game/Experiments/BruceLeeModular/Board/SK_BruceLee_Board_Tracksuit"
+          },
+          {
+            "id": "Sneakers",
+            "meshPath": "/Game/Experiments/BruceLeeModular/Board/SK_BruceLee_Board_Sneakers"
+          },
+          {
+            "id": "KungFuPants",
+            "meshPath": "/Game/Experiments/BruceLeeModular/Board/SK_BruceLee_Board_KungFuPants"
+          },
+          {
+            "id": "Sash",
+            "meshPath": "/Game/Experiments/BruceLeeModular/Board/SK_BruceLee_Board_Sash"
+          },
+          {
+            "id": "Slippers",
+            "meshPath": "/Game/Experiments/BruceLeeModular/Board/SK_BruceLee_Board_Slippers"
+          },
+          {
+            "id": "MandarinShirt",
+            "meshPath": "/Game/Experiments/BruceLeeModular/Board/SK_BruceLee_Board_MandarinShirt"
+          },
+          {
+            "id": "WristWraps",
+            "meshPath": "/Game/Experiments/BruceLeeModular/Board/SK_BruceLee_Board_WristWraps"
+          }
+        ],
+        "props": [],
+        "clips": {
+          "Idle": "/Game/Experiments/BruceLeeModular/Animations/Anim_BruceLee_Idle",
+          "Walk": "/Game/Experiments/BruceLeeModular/Animations/Anim_BruceLee_WalkCycle",
+          "LungeAttack": "/Game/Experiments/BruceLeeModular/Animations/Anim_BruceLee_LungeAttack",
+          "HitReact": "/Game/Experiments/BruceLeeModular/Animations/Anim_BruceLee_HitReact",
+          "DefenseBlock": "/Game/Experiments/BruceLeeModular/Animations/Anim_BruceLee_DefenseBlock",
+          "DeathSettle": "/Game/Experiments/BruceLeeModular/Animations/Anim_BruceLee_DeathSettle",
+          "Victory": "/Game/Experiments/BruceLeeModular/Animations/Anim_BruceLee_Victory"
+        },
+        "skins": [
+          {
+            "id": "classic",
+            "displayName": "Game of Death",
+            "hiddenParts": [
+              "KungFuPants",
+              "Sash",
+              "Slippers",
+              "MandarinShirt",
+              "WristWraps"
+            ],
+            "hiddenProps": [],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Head_Shared",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Body_Shared",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Eye_Shared",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Edge",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Lashes_Shared",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_InvisibleMask",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_InvisibleMask",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_InvisibleMask",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Body_Shared",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Body_Shared"
+              ],
+              "Hair": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Hair_Shared",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Undercoat",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Brows",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_UpperLash"
+              ],
+              "Tracksuit": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Tracksuit",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_KnitGold",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Zip",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Hardware"
+              ],
+              "Sneakers": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Calfskin",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Rubber",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Foxing",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Insert",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Laces",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Grommet"
+              ],
+              "KungFuPants": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_KungFuPants",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_TwillRib"
+              ],
+              "Sash": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_SashCotton",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_SashWeave"
+              ],
+              "Slippers": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Calfskin",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Rubber",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Foxing",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Sock",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Edging"
+              ],
+              "MandarinShirt": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_MandarinShirt",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Ivory",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Binding"
+              ],
+              "WristWraps": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Wrap",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_CottonEdge"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_StoneEdge",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_StoneDeck",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_SlateInset"
+              ]
+            }
+          },
+          {
+            "id": "enter_the_dragon",
+            "displayName": "Enter the Dragon",
+            "hiddenParts": [
+              "Tracksuit",
+              "Sneakers",
+              "MandarinShirt",
+              "WristWraps"
+            ],
+            "hiddenProps": [],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Head_Shared",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Body_Shared",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Eye_Shared",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Edge",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Lashes_Shared",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Head_Shared",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_BodyScar",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Body_Shared",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Body_Shared",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Body_Shared"
+              ],
+              "Hair": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Hair_Shared",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Undercoat",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Brows",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_UpperLash"
+              ],
+              "Tracksuit": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Tracksuit",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_KnitGold",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Zip",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Hardware"
+              ],
+              "Sneakers": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Calfskin",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Rubber",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Foxing",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Insert",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Laces",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Grommet"
+              ],
+              "KungFuPants": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_KungFuPants",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_TwillRib"
+              ],
+              "Sash": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_SashCotton",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_SashWeave"
+              ],
+              "Slippers": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Calfskin",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Rubber",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Foxing",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Sock",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Edging"
+              ],
+              "MandarinShirt": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_MandarinShirt",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Ivory",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Binding"
+              ],
+              "WristWraps": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Wrap",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_CottonEdge"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_StoneEdge",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_StoneDeck",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_SlateInset"
+              ]
+            }
+          },
+          {
+            "id": "fist_of_fury",
+            "displayName": "Traditional Wing Chun",
+            "hiddenParts": [
+              "Tracksuit",
+              "Sneakers",
+              "Sash"
+            ],
+            "hiddenProps": [],
+            "materials": {
+              "Body": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Head_Shared",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Body_Shared",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Eye_Shared",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Edge",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Lashes_Shared",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_InvisibleMask",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_InvisibleMask",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_InvisibleMask",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_InvisibleMask",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_InvisibleMask"
+              ],
+              "Hair": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Hair_Shared",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Undercoat",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Brows",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_UpperLash"
+              ],
+              "Tracksuit": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Tracksuit",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_KnitGold",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Zip",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Hardware"
+              ],
+              "Sneakers": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Calfskin",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Rubber",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Foxing",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Insert",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Laces",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Grommet"
+              ],
+              "KungFuPants": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_KungFuPants",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_TwillRib"
+              ],
+              "Sash": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_SashCotton",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_SashWeave"
+              ],
+              "Slippers": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Calfskin",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Rubber",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Foxing",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Sock",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Edging"
+              ],
+              "MandarinShirt": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_MandarinShirt",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Ivory",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Binding"
+              ],
+              "WristWraps": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_Wrap",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_CottonEdge"
+              ],
+              "Pedestal": [
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_StoneEdge",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_StoneDeck",
+                "/Game/Experiments/BruceLeeModular/Materials/Skins/MI_BruceLee_SlateInset"
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "fighterName": "Muhammad Ali",

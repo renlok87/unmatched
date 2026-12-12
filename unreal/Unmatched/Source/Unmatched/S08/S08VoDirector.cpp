@@ -108,7 +108,10 @@ FS08VoDecision FS08VoDirector::Offer(const FS08VoOffer& In, TArray<FString>& Out
   } else {
     TArray<FString> Ids;
     for (const FS08VoLine& L : S08AudioBank::VoLines()) {
-      if (L.Fighter == In.Speaker && L.Event == In.Event) Ids.Add(L.Id);
+      if (L.Fighter == In.Speaker && L.Event == In.Event &&
+          (In.RequiredLine.IsEmpty() || L.Id == In.RequiredLine)) {
+        Ids.Add(L.Id);
+      }
     }
     if (!Ids.Num()) return Skip(TEXT("nolines"));
     D.LineId = Bag.Pick(Key, Ids, Rng);

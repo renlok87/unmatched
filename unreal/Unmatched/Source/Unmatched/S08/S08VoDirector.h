@@ -23,6 +23,7 @@ struct UNMATCHED_API FS08VoOffer {
   int64 TMs = 0;
   float SpeedMul = 1.0f;  // the combat animation speed (0 = none, 0.5 = fast)
   bool bAnswer = false;   // the opponent's answer to the match-start line (no gap, 60 %)
+  FString RequiredLine;   // a revealed card may name one take in a shared event
 };
 
 struct UNMATCHED_API FS08VoDecision {

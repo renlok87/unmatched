@@ -271,6 +271,7 @@ public:
 private:
 #if WITH_AUTOMATION_TESTS && !UE_BUILD_SHIPPING
   friend class FS08LittleRedMixTest;
+  friend class FS08BruceLeeMixerTest;
   friend class FS08LittleRedVoiceTest;
 #endif
   void BuildUi();
@@ -633,8 +634,9 @@ private:
   void StartTheme(const FString& Theme);
   void StartAmbience(const FString& MapKey, TArray<FString>& OutLines);
   void OfferVoLine(const FString& Event, const FString& SpeakerKey, bool bAnswer = false, int32 HarpyIndex = 1,
-                   const FString& VoiceOwnerId = FString());
-  void OfferTeamVoLine(const FString& Event, const FString& TeamKey, const FString& OwnerId, bool bAnswer = false);
+                   const FString& VoiceOwnerId = FString(), const FString& RequiredLine = FString());
+  void OfferTeamVoLine(const FString& Event, const FString& TeamKey, const FString& OwnerId, bool bAnswer = false,
+                       const FString& RequiredLine = FString());
   FString AudioKeyOf(const FString& FighterId, int32* OutHarpyIndex = nullptr) const;
   FString HeroKeyOfOwner(const FString& OwnerId) const;
   void AudioOnApplied(const FS08Snapshot& Snapshot, const TArray<FS08BoardFighter>& Before);

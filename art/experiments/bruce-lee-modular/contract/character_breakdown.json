@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.1.0",
+  "asset_id": "ASSET-BRUCE-LEE-001",
+  "hero_key": "BruceLee",
+  "hero_slug": "bruce-lee",
+  "ownerHeroSlug": "bruce-lee",
+  "role": "hero",
+  "reference_sha256": {
+    "art/imagegen/concept-bruce-lee-codex/sheet-bruce-lee.png": "250806024f8e2d71b7a01f6313eafad90d6fe4458319b8af3683ae70c0b100cc",
+    "art/imagegen/concept-bruce-lee-codex/bruce-lee-front.png": "6f8ddd5a9d6c65deda13fd0bd294b1d4591df05352d4bd495d3fce5ed0ebd38e",
+    "art/imagegen/concept-bruce-lee-codex/bruce-lee-side.png": "da72946b46715eaac8f930e89b794c72d0a2c1229c070904192179c23ad6d7b7",
+    "art/imagegen/concept-bruce-lee-codex/bruce-lee-back.png": "b4636cb7543337ac28a351ad066726a66a26d522d94d49a3ef87d1867599d159",
+    "art/imagegen/concept-bruce-lee-codex/design/bruce-lee-front.png": "b55ae26171f5283d20abafb6e474580065b554cbb9d4fc82083344439125fe62",
+    "art/pipeline-candidates/ASSET-BRUCE-LEE-001/asset-card.yaml": "81df3c29aaa077cea8a97b13402d5667b803923f4a44a5736f557c2b4c2e510a"
+  },
+  "fighter_name": "Bruce Lee",
+  "combat_archetype": "jeet_kune_do",
+  "zero_tripo_body": true,
+  "zero_cross_hero_reuse": true,
+  "hitType": "CLAW",
+  "WEAPON_HAND": "none",
+  "budgetUU": 87.999,
+  "budgetRangeUU": [
+    83.199,
+    89.599
+  ],
+  "anatomy": {
+    "provider": "metahuman_ue5",
+    "gender": "male",
+    "target_height_m": 1.72,
+    "reference_weight_kg": 63,
+    "body_fat_pct": 7,
+    "pedestal_height_m": 0.21,
+    "pedestal_radius_m": 0.555,
+    "metahuman_constraints": {
+      "height": 172,
+      "masculine/feminine": -1.85,
+      "muscularity": 1.36,
+      "fat": -0.9,
+      "across_shoulder": 44.8,
+      "chest": 100,
+      "waist": 70,
+      "hip": 89,
+      "neck": 36.5,
+      "neck_base": 39.5,
+      "bicep": 33.5,
+      "forearm": 29,
+      "wrist": 16.3,
+      "hand_circumference": 20.2,
+      "thigh": 52,
+      "knee": 35,
+      "calf": 35.5
+    }
+  },
+  "hair_library": {
+    "provider": "blender_5_2_procedural_hair_nodes",
+    "asset_blend": "C:/Program Files/Blender Foundation/Blender 5.2/5.2/datafiles/assets/nodes/procedural_hair_node_assets.blend",
+    "style": "layered_1970s_fringe_with_sideburns",
+    "crown_length_m": 0.104,
+    "temple_length_m": 0.054,
+    "atlas_res": 2048,
+    "includes_3d_brows": true,
+    "includes_metahuman_eyelashes": true
+  },
+  "animation_library": {
+    "provider": "fab",
+    "archives": [
+      "free_animation_pack_fbx.zip",
+      "motifect_combat_complete_v1_0_fbx.zip"
+    ],
+    "fps": 24,
+    "idle_frames": 60,
+    "lunge_contact_frame": 7,
+    "clips": {
+      "Idle": {
+        "frames": 60,
+        "source": "A_Combat_idle.fbx",
+        "loop": true
+      },
+      "WalkCycle": {
+        "frames": 24,
+        "source": "dodge_right.fbx",
+        "loop": true
+      },
+      "LungeAttack": {
+        "frames": 14,
+        "contact_frame": 7,
+        "source": "jab_right.fbx"
+      },
+      "HitReact": {
+        "frames": 10,
+        "source": "hit_react_chest.fbx"
+      },
+      "DefenseBlock": {
+        "frames": 24,
+        "source": "block_high.fbx"
+      },
+      "DeathSettle": {
+        "frames": 30,
+        "source": "knocked_to_knees.fbx"
+      },
+      "Victory": {
+        "frames": 40,
+        "source": "parry_right.fbx"
+      }
+    }
+  },
+  "modules": [
+    {
+      "id": "Body",
+      "source": "MetaHuman Head_LOD1 + Body_LOD0",
+      "mesh": "SK_BruceLee_Body"
+    },
+    {
+      "id": "Hair",
+      "source": "Essentials cards, brow and lash groom",
+      "mesh": "SK_BruceLee_Hair"
+    },
+    {
+      "id": "Tracksuit",
+      "source": "conformal jersey with shoulder and leg tapes",
+      "mesh": "SK_BruceLee_Tracksuit"
+    },
+    {
+      "id": "Sneakers",
+      "source": "low lace-up leather",
+      "mesh": "SK_BruceLee_Sneakers"
+    },
+    {
+      "id": "KungFuPants",
+      "source": "pleated twill",
+      "mesh": "SK_BruceLee_KungFuPants"
+    },
+    {
+      "id": "Sash",
+      "source": "cloth simulation",
+      "mesh": "SK_BruceLee_Sash"
+    },
+    {
+      "id": "Slippers",
+      "source": "cotton socks and kung fu flats",
+      "mesh": "SK_BruceLee_Slippers"
+    },
+    {
+      "id": "MandarinShirt",
+      "source": "fitted tunic with frog closures",
+      "mesh": "SK_BruceLee_MandarinShirt"
+    },
+    {
+      "id": "WristWraps",
+      "source": "MetaHuman topology and weights",
+      "mesh": "SK_BruceLee_WristWraps"
+    },
+    {
+      "id": "Pedestal",
+      "source": "two-tier bevelled slate",
+      "mesh": "SM_BruceLee_Pedestal"
+    }
+  ],
+  "skins": [
+    {
+      "id": "classic",
+      "label": "Game of Death",
+      "hiddenParts": [
+        "KungFuPants",
+        "Sash",
+        "Slippers",
+        "MandarinShirt",
+        "WristWraps"
+      ],
+      "hiddenProps": []
+    },
+    {
+      "id": "enter_the_dragon",
+      "label": "Enter the Dragon",
+      "hiddenParts": [
+        "Tracksuit",
+        "Sneakers",
+        "MandarinShirt",
+        "WristWraps"
+      ],
+      "hiddenProps": []
+    },
+    {
+      "id": "fist_of_fury",
+      "label": "Traditional Wing Chun",
+      "hiddenParts": [
+        "Tracksuit",
+        "Sneakers",
+        "Sash"
+      ],
+      "hiddenProps": []
+    }
+  ]
+}

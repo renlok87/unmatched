@@ -26,6 +26,9 @@ struct FS08BoardFighter;
 namespace S08AudioBank {
 /** The variants of a bank id (nullptr: not in the bank - the caller falls back, D10). */
 UNMATCHED_API const TArray<FString>* Find(const FString& Id);
+/** Fighter-local one-shots are cached for the lifetime of the match. */
+UNMATCHED_API FString ModularAudioKey(const FString& AssetPath);
+UNMATCHED_API const TArray<FString>* ModularSounds(const FString& CharacterKey);
 UNMATCHED_API int32 Num();
 /** All VO lines in script order. */
 UNMATCHED_API const TArray<FS08VoLine>& VoLines();

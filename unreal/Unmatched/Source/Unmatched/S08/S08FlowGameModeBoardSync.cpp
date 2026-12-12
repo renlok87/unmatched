@@ -265,16 +265,9 @@ void AS08FlowGameMode::SyncBoardFromApplied() {
         (BoardActor->TeamOfFighter(F) == ES08TeamSlot::P1 ? P1 : P2).Add(F.Id);
         // Resolve the short one-shots while building this match. No synchronous
         // package load on the first step or the frame of a combat notify.
-        if (F.bIsHero && F.HeroSlug == TEXT("little-red") && AudioDirector && GetWorld()->AllowAudioPlayback()) {
-          for (const TCHAR* Bank : {TEXT("BRD-STEP-LITTLERED"), TEXT("CMB-LUNGE-LITTLERED"), TEXT("CMB-HIT-LITTLERED"),
-                                    TEXT("CMB-BLOCK-LITTLERED"), TEXT("DTH-LITTLERED"), TEXT("FX-LITTLERED-BASKET"),
-                                    TEXT("FX-LITTLERED-IDLE"), TEXT("CMB-REACT-LITTLERED"),
-                                    TEXT("FX-LITTLERED-VICTORY"), TEXT("FX-LITTLERED-DEFEAT"),
-                                    TEXT("FX-LITTLERED-CARD-BASKET"), TEXT("FX-LITTLERED-CARD-EYES"),
-                                    TEXT("FX-LITTLERED-SCHEME")}) {
-            if (const auto* Paths = S08AudioBank::Find(Bank)) {
-              for (const auto& Path : *Paths) AudioDirector->LoadAudio(Path);  // cached until leaving the match
-            }
+        if (F.bIsHero && AudioDirector && GetWorld()->AllowAudioPlayback()) {
+          if (const auto* Paths = S08AudioBank::ModularSounds(AudioKeyOf(F.Id))) {
+            for (const auto& Path : *Paths) AudioDirector->LoadAudio(Path);
           }
         }
       }

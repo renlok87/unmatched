@@ -1,0 +1,373 @@
+{
+  "hero": "BruceLee",
+  "assetId": "ASSET-BRUCE-LEE-001",
+  "date": "2026-12-12",
+  "concept_sha256": {
+    "sheet-bruce-lee.png": "250806024f8e2d71b7a01f6313eafad90d6fe4458319b8af3683ae70c0b100cc",
+    "bruce-lee-front.png": "6f8ddd5a9d6c65deda13fd0bd294b1d4591df05352d4bd495d3fce5ed0ebd38e",
+    "bruce-lee-side.png": "da72946b46715eaac8f930e89b794c72d0a2c1229c070904192179c23ad6d7b7",
+    "bruce-lee-back.png": "b4636cb7543337ac28a351ad066726a66a26d522d94d49a3ef87d1867599d159"
+  },
+  "render_sha256": {
+    "01_turnaround_4views.png": "36b423f87b1e8840e2e113550848a76ee7794cb99ff731ad4be32b9ed2a734b8",
+    "02_closeup_head_hands.png": "e1a0efaf3b22aad39022c7bcc5fac32c6aa29dde51c007b00f9e5922ff3e3cb0",
+    "03_animations_strip.png": "55e4e2b4efa6bf3e5469c1b6993b025b5128a8cb7899bae509fd2dd0ac8a88ee",
+    "04_skins_strip.png": "6257f0311f3659183a726b5e775e458913fc2fd89cf303d9b36038fac11c5a2e",
+    "05_combat_vfx_hittint_dissolve.png": "ce5f97a21e7bc9ef467fd11d035c9e4528b762bfed34dd6adff67d905e320f95",
+    "06_marmoreal_board_55deg.png": "120f31d944815a5ccd5a589f378130875ef03d04252fbefbbe34cef07a2b824f"
+  },
+  "weights_percent": {
+    "face_likeness_hair": 25,
+    "body_skin_plinth": 20,
+    "gear_fabrics_hands": 15,
+    "animation_silhouette": 15,
+    "modular_skins": 10,
+    "vfx_board": 15
+  },
+  "threshold": 8.8,
+  "inspected_crops": {
+    "01_guard_and_cuff": [
+      643,
+      197,
+      954,
+      520
+    ],
+    "02_front": [
+      245,
+      122,
+      736,
+      651
+    ],
+    "02_eyes_and_temples": [
+      1006,
+      218,
+      1880,
+      663
+    ],
+    "02_hairline": [
+      995,
+      19,
+      1828,
+      407
+    ],
+    "02_wraps_and_fingers": [
+      14,
+      1178,
+      939,
+      1692
+    ],
+    "02_collar_zip": [
+      224,
+      663,
+      741,
+      958
+    ],
+    "02_footwear": [
+      995,
+      1225,
+      1874,
+      1832
+    ],
+    "03_strike_and_block": [
+      535,
+      94,
+      1439,
+      490
+    ],
+    "03_settle_and_salute": [
+      1457,
+      82,
+      2048,
+      535
+    ],
+    "04_track": [
+      18,
+      301,
+      603,
+      759
+    ],
+    "04_sash": [
+      667,
+      308,
+      1252,
+      745
+    ],
+    "04_tunic": [
+      1308,
+      304,
+      1902,
+      743
+    ],
+    "05_contact": [
+      0,
+      148,
+      608,
+      548
+    ],
+    "05_support": [
+      238,
+      501,
+      675,
+      858
+    ],
+    "06_arthur": [
+      104,
+      244,
+      827,
+      929
+    ],
+    "06_marmoreal": [
+      651,
+      41,
+      1269,
+      1040
+    ],
+    "06_medusa": [
+      1091,
+      214,
+      1833,
+      935
+    ]
+  },
+  "crop_scale": 2,
+  "modular_sha256": "0ce4c70b111ba304c36f213910afb31322168a6cc2ecc1c0d93e1e4a5137fbca",
+  "blend_audit_sha256": "aee48a2ed94664fa4d76bda482def4f5433a208c57b48ae6dc6619fe28c8f1ca",
+  "round": 4,
+  "reviews": [
+    {
+      "context": "/root/art_a4",
+      "scores": {
+        "face_likeness_hair": 8.6,
+        "body_skin_plinth": 8.9,
+        "gear_fabrics_hands": 8.8,
+        "animation_silhouette": 8.6,
+        "modular_skins": 9.3,
+        "vfx_board": 9.1
+      },
+      "p0": 0,
+      "verdict": "SHIP",
+      "evidence": [
+        "The cheekbones, brow and fringe establish Bruce's likeness. Wide glossy eyes and layered strands above the crown reduce the intensity slightly.",
+        "Torso, articulated hands, shoes and slate are convincing. Cuffs open wider than the reference and the stripes bend unevenly at the elbows.",
+        "The lunge and victory read immediately. The block exposes part of the face. Both shoes support the figure but the raised knee in the crouch weakens its weight.",
+        "Three outfits read from the board. Impact and dissolution read cleanly, though the red flash obscures the stripes."
+      ],
+      "notes": "Consider lid and crown refinement and give more weight to the defense and settle. Stills alone do not verify continuous motion or timing.",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "weighted_score": 8.835
+    },
+    {
+      "context": "/root/art_b4",
+      "scores": {
+        "face_likeness_hair": 8.55,
+        "body_skin_plinth": 8.95,
+        "gear_fabrics_hands": 9,
+        "animation_silhouette": 8.65,
+        "modular_skins": 9.35,
+        "vfx_board": 9.1
+      },
+      "p0": 0,
+      "verdict": "SHIP",
+      "evidence": [
+        "Angular cheeks, focused gaze and swept fringe carry the likeness. A blunt rectangular tuft is visible at the crown and the tips repeat along the fringe.",
+        "Lean anatomy, moving fingers, ribbed collar and finished footwear read well. The sleeves flare wider than in the drawing.",
+        "The attack and salute read clearly. The defeat pose feels like a controlled crouch. The knee stays above the base.",
+        "Outfits stay distinct overhead. The slate bases work beside the neighbours. The impact remains clear against the colored board."
+      ],
+      "notes": "Break up the hair edges and allow more collapse on defeat. Timing, sliding and transitions cannot be verified from the stills.",
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "weighted_score": 8.875
+    }
+  ],
+  "p0": 0,
+  "verdict": "SHIP",
+  "previous_rounds": [
+    {
+      "round": 1,
+      "reviews": [
+        {
+          "context": "/root/art_a1",
+          "scores": {
+            "face_likeness_hair": 8.3,
+            "body_skin_plinth": 8.5,
+            "gear_fabrics_hands": 8.4,
+            "animation_silhouette": 8.2,
+            "modular_skins": 9.2,
+            "vfx_board": 9
+          },
+          "p0": 0,
+          "verdict": "REWORK",
+          "evidence": [
+            "Strong cheekbones and focused brow. The wider jaw, rigid brows, uniformly pointed fringe and blunt nape weaken the likeness. Hair cards stand out along the crown in three-quarter view.",
+            "Convincing two-tier stone base and consistent contact in idle. Rounded shoulders and a sharply pinched waist exaggerate the torso. The exposed abdominal shading looks painted in.",
+            "Excellent shoe leather, laces, zipper and wrist wraps. Broad smooth yellow panels and repeated horizontal folds lack the concept’s fabric tension. Fingers look stiff and evenly curled.",
+            "Punch and recoil read immediately. The punch has little forward weight transfer, the block obscures the face, and victory resembles idle. The death pose reads as a crouch.",
+            "Three readily distinguishable outfits. The sash, exposed torso, frog closures and wraps preserve identity while changing the silhouette.",
+            "Impact remains legible at 55°. Dissolve has a clear ember edge, and scale and plinths sit comfortably alongside the other figures. The red tint flattens material differences."
+          ],
+          "notes": "No visible P0 defects. The animation strip supports pose review only. Timing, foot sliding and transitions remain unverified. Prioritize the facial proportions and hair silhouette, then vary fabric folds and hand articulation. Make the punch, victory and death poses more distinct at board scale.",
+          "model": "gpt-6.3-astra",
+          "effort": "xhigh",
+          "weighted_score": 8.535
+        },
+        {
+          "context": "/root/art_b1",
+          "scores": {
+            "face_likeness_hair": 7.6,
+            "body_skin_plinth": 8.1,
+            "gear_fabrics_hands": 8.2,
+            "animation_silhouette": 8.3,
+            "modular_skins": 9.1,
+            "vfx_board": 9.1
+          },
+          "p0": 0,
+          "verdict": "REWORK",
+          "evidence": [
+            "The brow and pronounced cheekbones convey intensity. The broad lower face, short fringe and blunt sideburns weaken the likeness. Repeated pointed clumps and exposed card edges stand out in the three-quarter portrait.",
+            "The stance and two-tier stone base feel grounded. The shoulders bulge behind the neck in profile. The shirtless torso shows unusually straight, evenly spaced abdominal grooves.",
+            "Convincing shoe leather, lacing and wrist wraps. The zipper jogs sideways at the collar. Repeated horizontal folds and smooth, rounded fingers lose the tension visible in the concept.",
+            "Attack and recoil read immediately. The walk resembles the idle guard, victory is subdued, and the death pose reads as a crouch. Stills cannot establish timing or foot sliding.",
+            "Three distinct looks remain recognizable from both sides. The sash, wraps and frog closures give each alternate a clear identity.",
+            "Contact spark, hit tint and dissolve read clearly. Scale and base treatment fit the neighboring figures. Black shoes and trousers lose definition against the slate."
+          ],
+          "notes": "The highest priorities are refining the jaw and fringe against the concept, reducing shoulder volume in profile, and correcting the collar zipper and repetitive cloth folds. No definite scalp opening, detachment, severe clipping or broken anatomy is visible in the supplied frames.",
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "weighted_score": 8.27
+        }
+      ],
+      "verdict": "REWORK",
+      "p0": 0,
+      "render_sha256": {
+        "01_turnaround_4views.png": "72f0145a9a9f390c308025683ba41833c6b3d0404053cf09ded7aa94c027272c",
+        "02_closeup_head_hands.png": "e5379dabc92d3d5b62bb112fd014df4b691b8482c5e3767e895d1b2bc4fd1fb7",
+        "03_animations_strip.png": "1d941d55f1738e47905c147f4691cb60aab9ef5264c9e2009fb72155fb4dd02e",
+        "04_skins_strip.png": "4db31a3ec35e821e343a412c336da8054dff7581d4679eb215829ffd91429034",
+        "05_combat_vfx_hittint_dissolve.png": "178de20c55302342543a150efa8f19c791efd8b7e7d6e7746abe9c6d5c5a57c8",
+        "06_marmoreal_board_55deg.png": "28dc03c8aff39051a3f8306713ac8df2b5367102420729dd0cc69c8f5190de61"
+      }
+    },
+    {
+      "round": 2,
+      "reviews": [
+        {
+          "context": "/root/art_a2",
+          "scores": {
+            "face_likeness_hair": 7.6,
+            "body_skin_plinth": 8.5,
+            "gear_fabrics_hands": 8.6,
+            "animation_silhouette": 8.3,
+            "modular_skins": 9.3,
+            "vfx_board": 9.1
+          },
+          "p0": 0,
+          "verdict": "REWORK",
+          "evidence": [
+            "Sharp cheek planes, hard brow edges and parallel fringe tips reduce likeness. The temple layers should extend farther.",
+            "Leather shoes, wraps, slate and costume separation hold up. Fingers look cylindrical and the rib folds repeat across the torso.",
+            "Punch and recoil read cleanly. The collapse resembles a supported crouch. Dark shoes merge with the base on the board."
+          ],
+          "notes": "Soften cheek planes and eyelids, layer and sweep the fringe. Still shots alone cannot establish timing and sliding.",
+          "model": "gpt-6.3-astra",
+          "effort": "xhigh",
+          "weighted_score": 8.43
+        },
+        {
+          "context": "/root/art_b2",
+          "scores": {
+            "face_likeness_hair": 8.1,
+            "body_skin_plinth": 8.8,
+            "gear_fabrics_hands": 8.6,
+            "animation_silhouette": 8.2,
+            "modular_skins": 9.2,
+            "vfx_board": 9.1
+          },
+          "p0": 0,
+          "verdict": "REWORK",
+          "evidence": [
+            "Focused brow and cheekbones read well. The three-quarter face shows a narrow lower jaw, pronounced nose and pointed fringe.",
+            "Ankle flexion compresses the lead shoe in both the lunge and the collapse. The latter reads as a crouch.",
+            "Wraps, zipper, slate and shoes hold up. The hands lack tendons and knuckle definition, with mirrored rib folds and some collar texture stretch.",
+            "All costumes and three effects read clearly. Black trousers and hair lose some detail on the board."
+          ],
+          "notes": "Refine nose, jaw and temples. Redistribute the weight through the hips and adjust foot roll. Motion quality cannot be judged from stills.",
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "weighted_score": 8.59
+        }
+      ],
+      "verdict": "REWORK",
+      "p0": 0,
+      "render_sha256": {
+        "01_turnaround_4views.png": "07818d8fedc3f869be6d17ac55ae4c28ab5af4dc05bb8eacf9550e97b79ec516",
+        "02_closeup_head_hands.png": "2ef713d4490b6194fae775782ed808cf9cf22f0f0060308be5f6c93967332b17",
+        "03_animations_strip.png": "650a0bf84eb3497adc70572327d9045befbf9960bc6a3f4a86bdb829c029afb2",
+        "04_skins_strip.png": "ce769ff6593d530f2c68b10408448464be09e62c38b4eb46a70fcedbd27d8a8d",
+        "05_combat_vfx_hittint_dissolve.png": "57c65c650a88de91008720b30f6248734f9807194320ce6f79980b94ba777198",
+        "06_marmoreal_board_55deg.png": "b35a19713f72f9a2b36d43a6375387a391f9c1ce996bb8568bfb6c5ef0d033ff"
+      }
+    },
+    {
+      "round": 3,
+      "reviews": [
+        {
+          "context": "/root/art_a3",
+          "scores": {
+            "face_likeness_hair": 8.2,
+            "body_skin_plinth": 8.7,
+            "gear_fabrics_hands": 8.6,
+            "animation_silhouette": 8.4,
+            "modular_skins": 9.1,
+            "vfx_board": 9
+          },
+          "p0": 0,
+          "verdict": "REWORK",
+          "evidence": [
+            "The concentrated look is clear. Cheeks and jaw are fuller, furrows deep and symmetrical, with straight brush-like tips to the fringe and temples.",
+            "The waist folds repeat and the upper thighs lack tension. Slate, torso, wraps, hands, laces and the zipper hold up well.",
+            "Lunge support looks light under a slanted shin and lifted heel. Guard hands overlap in profile and project onto the thighs from above.",
+            "Each pose and costume reads. Contact, hit tint and dissolve hold up, with coherent base scale next to Arthur and Medusa."
+          ],
+          "notes": "Refine cheek planes and strand edges. Vary waist tension, stagger the guard, and improve the perception of planted weight. Stills cannot establish timing.",
+          "model": "gpt-6.3-astra",
+          "effort": "xhigh",
+          "weighted_score": 8.6
+        },
+        {
+          "context": "/root/art_b3",
+          "scores": {
+            "face_likeness_hair": 8.35,
+            "body_skin_plinth": 8.9,
+            "gear_fabrics_hands": 8.75,
+            "animation_silhouette": 8.45,
+            "modular_skins": 9.3,
+            "vfx_board": 9.05
+          },
+          "p0": 0,
+          "verdict": "REWORK",
+          "evidence": [
+            "Cheekbones and jaw appear softer than the concept. Heavy brows and mirrored glabella folds freeze the expression. Straight card edges surround the hairline, with broad highlights on the crown.",
+            "Both hands curl similarly in the guard and project onto the thighs on the board. The raised arm in the lunge shows a light triangle of cloth under the shoulder.",
+            "The sculpted torso, shoes, toggles, three distinct outfits and effects hold up well. The plinth matches nearby pieces."
+          ],
+          "notes": "Break up locks and the cheek planes. Stagger hand heights and rotate the shoulder line for board clarity. Stills alone cannot confirm smooth playback.",
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "weighted_score": 8.735
+        }
+      ],
+      "verdict": "REWORK",
+      "p0": 0,
+      "render_sha256": {
+        "01_turnaround_4views.png": "473dc2e7271d1db26d22eadbc75c056710a0cceb34ae33d78a740961b0d7279f",
+        "02_closeup_head_hands.png": "d92e7916f6177376d8de5401345e01e103df6f3842fa8d113397d345cca7669f",
+        "03_animations_strip.png": "97d722fe83585310e9e853f9e1d6413b8e3823595d24a8ac27dca5d4e244856d",
+        "04_skins_strip.png": "acc436fa163c425938fb67c962a42b4e2cfb85e38e32d9155079343d96a40c0f",
+        "05_combat_vfx_hittint_dissolve.png": "b7b3ff88a7c30d97603f69803d958975eb0396e9941bc77a1bae6039b0824b32",
+        "06_marmoreal_board_55deg.png": "d7f350e274009e5a403a9d01bc7508e8020327ca3a3c7159e23ed3d6fa51d578"
+      }
+    }
+  ]
+}
