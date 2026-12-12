@@ -13,6 +13,7 @@ import unreal as u
 S = Path(__file__).resolve().parent
 sys.path[:0] = [str(S), str(S.parents[3] / ".agents/skills/character-model-polish/scripts")]
 from lookdev import BASE, DATA
+import board_validation as checks
 from ue_content import ROOT, MODULES, EAL, checked, package, slot_order, SOCKET
 from ue_grip import check_axes
 import modular_common_ue5 as mcu
@@ -83,11 +84,18 @@ def remap(materials, slots):
 def import_board():
     if not EAL.does_directory_exist(BOARD):
         EAL.make_directory(BOARD)
+    # Preflight every input before asking Interchange to update any package.
+    for part, mesh in MODULES.items():
+        source = FBX / (mesh + "_Board.fbx")
+        require(
+            source.is_file() and hashlib.sha256(source.read_bytes()).hexdigest() == BUILD["fbx_sha256"][part],
+            source,
+        )
     skeleton = checked(DOC["skeleton"])
     meshes, slots = {}, {}
     for part in MODULES:
         obj = import_one(part, skeleton)
-        slots[part] = slot_order(obj, BUILD["meshes"][part]["materials"])
+        slots[part] = slot_order(obj, BUILD["meshes"][part]["materials"], trim_unreferenced=True)
         meshes[part] = obj
     targets = {k: remap(v, slots) for k, v in DOC["materials"].items()}
     for part, obj in meshes.items():
@@ -171,10 +179,13 @@ def compare_reference_pose(old, board):
             actor.destroy_actor()
 
 
-def verify():
+def verify(originals):
     source = sync.read_json("contract/board_manifest.json")
-    require(set(source["meshes"]) == set(MODULES) == set(source["slots"]), "Incomplete board manifest")
-    require(source["board_sha256"] == BUILD["board_sha256"], "Re-import the current Blender output first")
+    checks.layout(DOC, source)
+    require(
+        source["board_sha256"] == BUILD["board_sha256"] and source["fbx_sha256"] == BUILD["fbx_sha256"],
+        "Re-import the current Blender output first",
+    )
     skeleton = checked(DOC["skeleton"])
     mesh_by_key, metrics = {}, {}
     for part, path in source["meshes"].items():
@@ -224,7 +235,7 @@ def verify():
         total = sum(metrics[p]["triangles"] for p in visible)
         base = metrics["Pedestal"]["triangles"]
         previous = sum(metrics[p]["original_triangles"] for p in visible)
-        require(0 < total <= 45000 and 0 < base <= 2500, (skin, total, base))
+        require(0 < total <= checks.MAX_TOTAL and 0 < base <= checks.MAX_BASE, (skin, total, base))
         skins[skin] = dict(
             figure=total - base,
             base=base,
@@ -239,45 +250,51 @@ def verify():
         require(checked(clip).get_editor_property("skeleton") == skeleton, clip)
     dependencies = qa.verify_dependencies()
     require(not dependencies["foreign_game_references"], dependencies)
-    save(
-        SEAL,
-        dict(
-            status="PASS",
-            engine=u.SystemLibrary.get_engine_version(),
-            source_sha256=BUILD["source_sha256"],
-            board_sha256=BUILD["board_sha256"],
-            delivery=sync.board_checksums(),
-            skeleton=DOC["skeleton"],
-            meshes=metrics,
-            skins=skins,
-            socket=sockets,
-            reference_pose=bind,
-            axes=axes,
-            wardrobe=wardrobe,
-            dependencies=dependencies,
-        ),
+    report = dict(
+        status="PASS",
+        engine=u.SystemLibrary.get_engine_version(),
+        source_sha256=BUILD["source_sha256"],
+        board_sha256=BUILD["board_sha256"],
+        delivery=sync.board_checksums(),
+        runtime_sha256=checks.runtime_hash(mod),
+        skeleton=DOC["skeleton"],
+        meshes=metrics,
+        skins=skins,
+        socket=sockets,
+        reference_pose=bind,
+        axes=axes,
+        wardrobe=wardrobe,
+        dependencies=dependencies,
     )
-    u.log(f"[H17_GAME] Readback PASS {skins}")
+    checks.readback(report, BUILD, source, mod, DOC, originals)
+    return report
 
 
 if __name__ == "__main__":
     try:
         require(u.SystemLibrary.get_engine_version().startswith("5.9."), "UE 5.9 expected")
-        require(
-            BUILD["status"] == "PASS"
-            and BUILD["source_sha256"] == sync.read_json("work/master_readback.json")["sha256"],
-            "Unverified Blender source",
+        originals = checks.build_result(
+            BUILD,
+            sync.read_json("work/master_readback.json"),
+            sync.read_json("work/board_clearance.json"),
+            sync.read_json("work/blend_qa_audit.json"),
         )
         before = sync.delivery_checksums(game_only=True)
         require(
             before["ue"] == sync.read_json("work/ue5_qa_audit.json")["delivery"]["ue"],
             "Original UE packages changed",
         )
+        report = None
         if os.environ.get("H17_IMPORT_BOARD") == "1":
             import_board()
         else:
-            verify()
+            preexisting = sync.board_checksums()
+            report = verify(originals)
+            require(report["delivery"] == preexisting, "Verification modified the game mesh packages")
         require(sync.delivery_checksums(game_only=True) == before, "Source assets were modified")
+        if report is not None:
+            save(SEAL, report)
+            u.log(f"[H17_GAME] Readback PASS {report['skins']}")
         u.log("[H17_GAME] SUCCESS")
     except Exception:
         u.log_error(traceback.format_exc())

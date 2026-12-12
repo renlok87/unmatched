@@ -28,11 +28,11 @@
 
 Из корня репозитория с Python, Pillow, NumPy, SciPy и UE 5.9 выполните `python -B art/experiments/huntsman-modular/scripts/test_release.py -v`. Проверке поставки не требуются исходники Blender, FBX или архивы Fab. Для подписей на листе используются системные шрифты Windows Georgia и Segoe UI.
 
-Для кадров нужен клиент Development в `unreal/Unmatched/Saved/StagedBuilds/Windows`. Скрипт запускает стандартный `live_tune.py bench` на двух оригинальных картах, с эталонным профилем High, 1920 × 1080. Для повторной съёмки выберите новые каталоги. Проверка архива использует UnrealPak из UE 5.9. Она сверяет распакованный реестр с версией на диске и требует, чтобы наряду с десятью SoundWave в контейнере были десять непустых различных потоков звука.
+Для кадров нужен клиент Development в `unreal/Unmatched/Saved/StagedBuilds/Windows`. Скрипт запускает стандартный `live_tune.py bench` на двух оригинальных картах, с эталонным профилем High, 1920 × 1080. Для повторной съёмки выберите новые каталоги. Проверка архива использует UnrealPak из UE 5.9 и библиотеку BLAKE3. Команда `uv run` устанавливает указанную в скрипте версию в отдельное окружение. Она сверяет распакованный реестр с версией на диске и требует, чтобы наряду с десятью SoundWave в контейнере были десять непустых различных потоков звука.
 
 ```powershell
 $H = 'art/experiments/huntsman-modular'
-python -B "$H/scripts/check_cook.py" "$H/scratch/cook"
+uv run --no-project --script "$H/scripts/check_cook.py" "$H/scratch/cook"
 python -B "$H/scripts/match_check.py" "$H/scratch/match" --capture forest winter hearth contact ash legacy
 python -B "$H/scripts/match_check.py" "$H/scratch/match"
 python -B "$H/scripts/check_rejections.py" "$H/scratch/match"

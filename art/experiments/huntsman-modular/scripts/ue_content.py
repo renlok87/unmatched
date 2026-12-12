@@ -72,7 +72,7 @@ def imported_textures():
     return textures
 
 
-def slot_order(ob, expected):
+def slot_order(ob, expected, *, trim_unreferenced=False):
     name = ob.get_name()
     prop = "materials" if isinstance(ob, u.SkeletalMesh) else "static_materials"
     slots = list(ob.get_editor_property(prop))
@@ -83,7 +83,7 @@ def slot_order(ob, expected):
         keys.append(key)
     # Interchange keeps removed slots on a reimport. Only trim a verified,
     # unreferenced suffix. Never reorder a material index used by a live section.
-    if isinstance(ob, u.SkeletalMesh) and len(keys) > len(expected):
+    if trim_unreferenced and isinstance(ob, u.SkeletalMesh) and len(keys) > len(expected):
         sub = u.get_editor_subsystem(u.SkeletalMeshEditorSubsystem)
         used = {sub.get_lod_material_slot(ob, 0, i) for i in range(sub.get_num_sections(ob, 0))}
         if used == set(range(len(expected))) and set(keys[: len(expected)]) == set(expected):
@@ -153,7 +153,7 @@ def import_assets():
     slots = {}
     for key, name in MODULES.items():
         target = sk[key] if key in sk else sm[name]
-        slots[key] = slot_order(target, blend["meshes"][name]["materials"])
+        slots[key] = slot_order(target, blend["meshes"][name]["materials"], trim_unreferenced=True)
     yaw, sockets = mcu.install_real_skeletal_mesh_sockets(
         sk["Body"], sm, FBX / "sockets_ue5.json", compass_prop_name=MODULES["Axe"], compass_expect="wide_x"
     )

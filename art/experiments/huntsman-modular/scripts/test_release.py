@@ -7,11 +7,13 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sync = importlib.import_module("06_sync_s08_heroes_v2")
 cook = importlib.import_module("check_cook")
+optimizer = importlib.import_module("prepare_board_opt")
 read = sync.read_json
 doc = read("contract/ue_manifest.json")
 blender = read("work/blend_qa_audit.json")
@@ -272,6 +274,70 @@ class HuntsmanRelease(unittest.TestCase):
             self.assertGreaterEqual(1 - total / original, 0.90)
             self.assertLessEqual(build["triangles_including_base"][skin["id"]], 45_000)
 
+    def test_optimizer_rejects_changed_sources_before_compile(self):
+        with TemporaryDirectory() as tmp, patch.object(optimizer, "ROOT", Path(tmp)):
+            cached = Path(tmp) / optimizer.ARCHIVE
+            cached.write_bytes(b"wrong source archive")
+            with patch.object(optimizer, "toolchain") as compiler, patch.object(optimizer, "urlopen") as fetch:
+                for archive in (None, cached):
+                    with self.subTest(archive=archive), self.assertRaisesRegex(ValueError, "Wrong meshoptimizer"):
+                        optimizer.build(archive)
+                compiler.assert_not_called()
+                fetch.assert_not_called()
+
+    def test_registration_rejects_damaged_game_data(self):
+        """Registration must fail even if the stored PASS and the package names are intact."""
+        cases = {
+            "contract/board_manifest.json": {
+                "permuted face materials": lambda v: v["slots"]["Body"].reverse(),
+                "missing slot": lambda v: v["slots"]["Bracers"].pop(),
+                "overridden clips": lambda v: v.update(clips={}),
+            },
+            "work/board_clearance.json": {
+                "unverified": lambda v: v.update(status="FAIL"),
+                "missing interpolations": lambda v: v["interpolated_midpoints"].clear(),
+                "stale mesh": lambda v: v.update(master_sha256="0" * 64),
+                "garment penetration": lambda v: v["overlaps"].append("Coat"),
+            },
+            "work/board_build.json": {
+                "missing weights": lambda v: v["meshes"]["Coat"].pop("max_bone_influences"),
+                "negative weight error": lambda v: v["meshes"]["Body"].update(maximum_weight_error=-1),
+                "UV channel swap": lambda v: v["meshes"]["Boots"]["uv_layers"].reverse(),
+                "empty section": lambda v: v["meshes"]["Body"]["sections"].update(
+                    dict.fromkeys(v["meshes"]["Body"]["sections"], 0)
+                ),
+                "floating boot": lambda v: v["actions"]["DeathSettle"].update(sole_min_cm=[23.0, 21.0]),
+                "lost frame": lambda v: v["actions"]["WalkCycle"].update(samples=24),
+                "missing FBX": lambda v: v["fbx_sha256"].pop("Beard"),
+                "garment collision": lambda v: v["actions"]["Idle"]["triangle_intersections"].update(
+                    {"Coat-Trousers": 1}
+                ),
+                "excessive total": lambda v: v["triangles_including_base"].update(classic=60_000),
+            },
+            "work/board_unreal.json": {
+                "old report": lambda v: v.update(board_sha256="0" * 64),
+                "wrong slot count": lambda v: v["meshes"]["Body"].update(sections=20),
+                "oversized mesh": lambda v: v["meshes"]["Coat"].update(triangles=22567),
+                "stale triangle count": lambda v: v["skins"]["winter_wolf"].update(visible_triangles=1000),
+                "unbound wardrobe": lambda v: v["wardrobe"]["skins_tested"].clear(),
+                "wrong module": lambda v: v["wardrobe"]["skins_tested"]["classic"]["visible"].append("WolfMantle"),
+                "wrong socket": lambda v: v["socket"].update(max_error_cm=15.0),
+                "wrong skeleton": lambda v: v.update(skeleton="/Game/Other/Body"),
+                "wrong bind pose": lambda v: v["reference_pose"].update(max_delta_cm=2.0),
+                "foreign dependency": lambda v: v["dependencies"]["foreign_game_references"].append("/Game/Other"),
+            },
+        }
+        for file, scenarios in cases.items():
+            for name, edit in scenarios.items():
+                changed = read(file)
+                edit(changed)
+                with (
+                    self.subTest(name=name),
+                    patch.object(sync, "read_json", side_effect=lambda p: changed if p == file else read(p)),
+                ):
+                    with self.assertRaises((RuntimeError, ValueError)):
+                        sync.verify_board()
+
     def test_board_deformation_and_contacts(self):
         build = read("work/board_build.json")
         contacts = read("work/board_clearance.json")
@@ -477,6 +543,62 @@ class HuntsmanRelease(unittest.TestCase):
         self.assertIn("missing_physics", cases)
         self.assertEqual(len(set(cases)), 16)
 
+    def test_check_only_is_portable_and_side_effect_free(self):
+        # Other artists can update unrelated rows while the UE packages are hashed.
+        with TemporaryDirectory() as temp:
+            registry, catalog = (Path(temp) / p.name for p in (sync.REGISTRY, sync.CATALOG))
+            before = {registry: sync.REGISTRY.read_bytes(), catalog: sync.CATALOG.read_bytes()}
+            for path, data in before.items():
+                path.write_bytes(data)
+            with (
+                patch.object(sync, "REGISTRY", registry),
+                patch.object(sync, "CATALOG", catalog),
+                patch.object(sync, "link_previews", side_effect=AssertionError),
+                patch.object(sync, "link_master", side_effect=AssertionError),
+                patch.object(sync.tempfile, "NamedTemporaryFile", side_effect=AssertionError),
+            ):
+                sync.synchronize(check=True, approve=True)
+            self.assertEqual({p: p.read_bytes() for p in Path(temp).iterdir()}, before)
+
+    def test_failed_approval_never_updates_registry_or_exports(self):
+        with (
+            patch.object(sync, "verify_content"),
+            patch.object(sync, "verify_local_board"),
+            patch.object(sync, "delivery_checksums", return_value=live["delivery"]),
+            patch.object(sync, "approval", side_effect=RuntimeError("Unreviewed render")),
+            patch.object(sync, "update") as write,
+            patch.object(sync, "link_previews") as previews,
+            patch.object(sync, "link_master") as master,
+        ):
+            with self.assertRaisesRegex(RuntimeError, "Unreviewed render"):
+                sync.synchronize(check=False, approve=True)
+            write.assert_not_called()
+            previews.assert_not_called()
+            master.assert_not_called()
+
+    def test_game_registration_is_bound_to_the_ordered_ue_readback(self):
+        contract = sync.runtime(doc)
+        digest = read("work/board_unreal.json")["runtime_sha256"]
+        self.assertEqual(sync.board_checks.runtime_hash(contract), digest)
+        self.assertEqual(sync.board_checks.runtime_hash(dict(reversed(list(contract.items())))), digest)
+        contract["skins"][0]["materials"]["Body"].reverse()
+        self.assertNotEqual(sync.board_checks.runtime_hash(contract), digest)
+
+    def test_release_rejects_stale_cooked_model_or_audio(self):
+        golden = read("gameplay/board/verification.json")["cook"]
+        for group in cook.CHARACTER_GROUPS:
+            with self.subTest(group=group):
+                trial = copy.deepcopy(golden)
+                trial[group]["sha256"] = "1" * 64
+                with self.assertRaisesRegex(ValueError, group):
+                    cook.check_release_hashes(trial, golden)
+        # Compression ratios and packages belonging to other fighters do not
+        # affect the hashes of the extracted character content.
+        trial = copy.deepcopy(golden)
+        trial["model"]["compressed_bytes"] += 1024
+        trial["registry_sha256"] = "0" * 64
+        cook.check_release_hashes(trial, golden)
+
     def test_required_board_surfaces(self):
         # A board boot can return code 0 with only grey stand-ins if any of these are absent.
         required = cook.board_surfaces(sync.GAME)
@@ -500,6 +622,9 @@ class HuntsmanRelease(unittest.TestCase):
         ]
         self.assertEqual(cook.inspect_container(rows, paths)["audio_bulk"]["files"], 10)
         streams = [r for r in rows if r["Filename"].endswith(".ubulk") and "/Audio/" in r["Filename"]]
+        board = [r for r in rows if cook.BOARD in r["Filename"] and r["Filename"].endswith(".uasset")]
+        with patch.dict(board[0], Hash=board[1]["Hash"]), self.assertRaisesRegex(ValueError, "Duplicate model"):
+            cook.inspect_container(rows, paths)
         a, b = streams[:2]
         with self.assertRaisesRegex(ValueError, "Missing 1 cooked"):
             cook.inspect_container([r for r in rows if r is not a], paths)

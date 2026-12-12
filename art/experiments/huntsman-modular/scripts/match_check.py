@@ -91,99 +91,186 @@ def verify(out, tag):
     return verify_trace(out, tag, (out / tag / "bench.trace.log").read_text("utf-8-sig"))
 
 
+def fields(line, *tokens):
+    # Match whole tokens. Prefix checks used to accept props=11 as props=1.
+    values = line.split()
+    if not set(tokens).issubset(values):
+        return False
+    # Hero-light logs use key= and rim= both for illuminance and for a
+    # position tuple. Only the scalar values belong to the fields tested here.
+    names = [
+        value.partition("=")[0] for value in values if "=" in value and not value.startswith(("key=(", "rim=("))
+    ]
+    return all(names.count(t.partition("=")[0]) == 1 for t in tokens if "=" in t)
+
+
 def verify_trace(out, tag, trace):
     board, skin, poses, effect = RUNS[tag]
     run = out / tag
     cmd = (run / "cmdline.txt").read_text("utf-8-sig")
-    need("Unmatched.exe" in cmd and "UnrealEditor" not in cmd and "-Bench" in cmd, "Expected packaged game")
-    need((run / "exit.txt").read_text().startswith("exit=0 ") and "BENCH done" in trace, tag)
-    refused = [l for l in trace.splitlines() if "refused=map-image" in l or "keeping grey" in l]
+    flags = cmd.replace('"', "").split()
+    expected_poses = ";".join(f"{key}@{frame}" for key, frame in poses.items())
+    need("Unmatched.exe" in cmd and "UnrealEditor" not in cmd and "-Bench" in flags, "Expected packaged game")
+    need(
+        f"-BenchFocusFighter={FIGHTER}" in flags
+        and "-BenchClipPoseFighter=Huntsman" in flags
+        and f"-BenchClipPose={expected_poses}" in flags
+        and "-BenchViews=" + "+".join(views(tag)) in flags,
+        "Bench inputs",
+    )
+    if skin:
+        need(
+            "-S08ModularNextLevel" in flags
+            and "-S08ModularLegacy" not in flags
+            and f"-BenchModularSkin=Huntsman:{skin}" in flags,
+            "Bench skin",
+        )
+    else:
+        need("-S08ModularLegacy" in flags and "-S08ModularNextLevel" not in flags, "Legacy command")
+    lines = trace.splitlines()
+
+    def events(prefix):
+        return [line for line in lines if (" " + prefix + " ") in (" " + line + " ")]
+
+    def event(prefix, *tokens):
+        return any(fields(line, *tokens) for line in events(prefix))
+
+    done = events("BENCH done")
+    need(
+        (run / "exit.txt").read_text().startswith("exit=0 ")
+        and len(done) == 1
+        and fields(done[0], f"views={len(views(tag))}", f"poses={len(poses)}"),
+        "Incomplete or repeated bench",
+    )
+    need(
+        event("BENCH clip-pose", f"views={len(views(tag))}", f"poses={len(poses)}", f"fighter={FIGHTER}"),
+        "Pose request",
+    )
+    refused = [l for l in lines if "refused=map-image" in l or "keeping grey" in l or "clippose error=" in l]
     need(not refused, refused[0] if refused else board)
     fixture = REPO / "unreal/Unmatched/Config/Bench" / f"S08Bench{board}-Huntsman.json"
     board_id = json.loads(fixture.read_text("utf-8-sig"))["benchBoardId"]
-    need(f"boardId={board_id} surface=map-image" in trace and "artFixture=0" in trace, board)
-    need(f"profile={board.lower()}-original" in trace and "ARTLOOK art=1 source=default heroes=v2" in trace, board)
-    need("heroesV2 summary fighters=6 mapped=6 v2=6" in trace, "Missing figure")
-    fighter_lines = "\n".join(t for t in trace.splitlines() if f"fighter={FIGHTER} " in t)
-    need("missing=1" not in fighter_lines and "fallback=" not in fighter_lines, "Unintended fallback")
     need(
-        any(
-            "team ring fighter=" in line and "team=P2" in line and "shown=1" in line and "blockout=0" in line
-            for line in fighter_lines.splitlines()
+        event(
+            "ARTPREVIEW board",
+            f"boardId={board_id}",
+            "surface=map-image",
+            "artFixture=0",
+            f"profile={board.lower()}-original",
         ),
-        "Team ring",
+        board,
     )
+    need(event("ARTLOOK", "art=1", "source=default", "heroes=v2"), board)
+    need(event("heroesV2 summary", "fighters=6", "mapped=6", "v2=6"), "Missing figure")
+    fighter = f"fighter={FIGHTER}"
+    fighter_lines = "\n".join(t for t in lines if fields(t, fighter))
+    need("missing=1" not in fighter_lines and "fallback=" not in fighter_lines, "Unintended fallback")
+    need(event("team ring", fighter, "team=P2", "shown=1", "blockout=0"), "Team ring")
     if skin:
         capsule = re.search(
-            rf"click capsule fighter={FIGHTER} mesh=SK_Huntsman_Body_Board physicsAsset=1 radius=([\d.]+) halfHeight=([\d.]+) top=([\d.]+) bodyCollision=0",
+            rf"click capsule fighter={FIGHTER} mesh=SK_Huntsman_Body_Board physicsAsset=1 radius=([\d.]+) halfHeight=([\d.]+) top=([\d.]+) bodyCollision=0(?:\s|$)",
             fighter_lines,
         )
         need(capsule, "Click capsule")
         radius, half_height, top = map(float, capsule.groups())
         need(
-            0 < radius <= half_height and abs(top - 72) < 0.1 and abs(top - 2 * half_height) < 0.1, "Capsule bounds"
+            14 <= radius <= 22
+            and radius <= half_height
+            and abs(top - 72) < 0.1
+            and abs(top - 2 * half_height) < 0.1,
+            "Capsule bounds",
         )
-        # The concept scene uses 5.5 lux. Both original boards without the concept sheet use 7 lux.
         base_lux = 5.5 if board == "Marmoreal" and "envVariant=concept:ok" in trace else 7.0
         need(
-            any(
-                "hero-light rig" in l
-                and "channel=1" in l
-                and "pedestal=0" in l
-                and f"key={base_lux * 3:.2f}lux" in l
-                for l in fighter_lines.splitlines()
-            ),
+            event("hero-light rig", fighter, "channel=1", "pedestal=0", f"key={base_lux * 3:.2f}lux"),
             "Character light",
         )
-        need(f"modular=1 skin={skin} parts=12 props=1" in fighter_lines and "clips=7/7" in fighter_lines, skin)
-        need("cap=15" in fighter_lines, "Rest angle")
-        need(f"modular skin fighter={FIGHTER} hero=Huntsman skin={skin}" in fighter_lines, "Wardrobe")
-    else:
-        need("modular=1" not in fighter_lines and "asset=AM_Huntsman_Idle" in fighter_lines, "Legacy figure")
-    if effect == "ash":
         need(
-            any(
-                "FX bench spawn mode=ash" in l and "progress=0.50 mic=1" in l and "result=spawned" in l
-                for l in fighter_lines.splitlines()
+            event(
+                "ARTPREVIEW heroesV2",
+                fighter,
+                "modular=1",
+                f"skin={skin}",
+                "parts=12",
+                "props=1",
+                "clips=7/7",
+                "budget=72.0",
             ),
-            "Ash effect",
+            skin,
         )
-    if effect in ("hit", "hover"):
-        need(
-            "FX bench channels" in fighter_lines
-            and ("flash=1.00" if effect == "hit" else "rim=0.60") in fighter_lines,
-            effect,
-        )
-    checks = {}
-    for clip, frame in poses.items():
-        asset = "WalkCycle" if clip == "Walk" else clip
-        if skin:
-            need(f"asset=Anim_Huntsman_{asset} " in fighter_lines, asset)
-        pose = re.search(
-            rf"clippose fighter={FIGHTER} clip={clip} frame={frame} t=([\d.]+) len=([\d.]+) rootDeltaUU=([\d.]+)",
+        facing = re.search(
+            rf"FACING fighter={FIGHTER} [^\n]*?rest=(-?\d+) cam=(-?\d+) off=(-?\d+) [^\n]*?cap=15(?:\s|$)",
             fighter_lines,
+        )
+        need(facing, "Rest angle")
+        rest, cam, off = map(int, facing.groups())
+        distance = abs((rest - cam + 180) % 360 - 180)
+        need(abs(off) <= 15 and abs(distance - abs(off)) <= 1, "Rest angle")
+        need(event("modular skin", fighter, "hero=Huntsman", f"skin={skin}"), "Wardrobe")
+    else:
+        need(
+            "modular=1" not in fighter_lines
+            and event("ARTPREVIEW anim", fighter, "clip=Idle", "asset=AM_Huntsman_Idle"),
+            "Legacy figure",
+        )
+    if effect == "ash":
+        need(event("FX bench spawn", fighter, "mode=ash", "progress=0.50", "mic=1", "result=spawned"), "Ash effect")
+    if effect in ("hit", "hover"):
+        need(event("FX bench channels", fighter, "flash=1.00" if effect == "hit" else "rim=0.60"), effect)
+    checks = {}
+    # The spawn event can name the right asset before the bench requests a
+    # different pose. Only the last animation bound before each hold is active.
+    batch = trace.partition("BENCH clip-pose poses=")[2].partition("BENCH done ")[0]
+    need(batch and trace.count("BENCH clip-pose poses=") == 1, "Mixed pose requests")
+    holds = list(re.finditer(rf"ARTPREVIEW clippose fighter={FIGHTER} [^\n]+", batch))
+    need(len(holds) == len(poses), "Unexpected pose count")
+    previous = 0
+    for index, (clip, frame) in enumerate(poses.items()):
+        asset = "WalkCycle" if clip == "Walk" else clip
+        held = holds[index]
+        prior = batch[previous : held.start()]
+        bound = [line for line in prior.splitlines() if f"ARTPREVIEW anim {fighter} " in line]
+        label = f"Anim_Huntsman_{asset}" if skin else "AM_Huntsman_Idle"
+        need(bound and fields(bound[-1], f"clip={clip}", f"asset={label}"), asset)
+        previous = held.end()
+        stop = holds[index + 1].start() if index + 1 < len(holds) else len(batch)
+        window = batch[previous:stop]
+        cameras = list(re.finditer(r"BENCH measure view=(\S+) ", window))
+        need([m.group(1) for m in cameras] == views(tag), f"Wrong camera for {clip}")
+        pose = re.search(
+            rf"clippose fighter={FIGHTER} clip={clip} frame={frame} t=([\d.]+) len=([\d.]+) rootDeltaUU=([\d.]+)(?:\s|$)",
+            held.group(),
         )
         need(pose, clip)
         time, seconds, drift = map(float, pose.groups())
         need(abs(time - frame / 24) < 0.001 and drift < 0.01, pose.group())
         if skin:
             need(abs(seconds - DURATIONS[asset]["frames"] / 24) < 0.001, pose.group())
-        for view in views(tag):
-            file = run / name(clip, frame, view)
-            saved = re.search(
-                rf"SHOT captured file={re.escape(file.name)} frame=\d+ px=1920x1080 sha256=(\w+) order=BGRA saved=1",
-                trace,
+        # Each screenshot must follow its camera measurement and render.
+        # The next animation binding ends the hold even before the next pose.
+        next_anim = window.find(f"ARTPREVIEW anim {fighter} ")
+        end = next_anim if next_anim >= 0 else len(window)
+        for i, camera in enumerate(cameras):
+            file = run / name(clip, frame, camera.group(1))
+            limit = min(end, cameras[i + 1].start()) if i + 1 < len(cameras) else end
+            sample = window[camera.end() : limit]
+            before, marker, rendered = sample.partition("RENDER tag=SHOT ")
+            need(marker and "SHOT captured" not in before, file)
+            saved = re.findall(
+                rf"SHOT captured file={re.escape(file.name)} frame=\d+ px=1920x1080 sha256=([a-f0-9]{{64}}) order=BGRA saved=1(?=\s|$)",
+                rendered,
             )
-            need(saved, file)
+            need(len(saved) == 1, file)
             with Image.open(file) as image:
                 need(image.size == (1920, 1080), file)
                 pixels = image.convert("RGBA").tobytes("raw", "BGRA")
-                need(hashlib.sha256(pixels).hexdigest() == saved.group(1), file)
-            checks[file.name] = saved.group(1)
+                need(hashlib.sha256(pixels).hexdigest() == saved[0], file)
+            checks[file.name] = saved[0]
     need(len(set(checks.values())) == len(checks), "Repeated frame")
+    shots = events("RENDER tag=SHOT")
     need(
-        trace.count("RENDER tag=SHOT") >= len(checks)
-        and all("reference=1" in l for l in trace.splitlines() if "RENDER tag=SHOT" in l),
+        len(shots) == len(checks) == len(events("SHOT captured"))
+        and all(fields(l, "rhi=D3D12", "featureLevel=SM6", "viewport=1920x1080", "reference=1") for l in shots),
         "Render profile",
     )
     return dict(board=board, boardId=board_id, skin=skin, fx=effect, poses=poses, frames_bgra_sha256=checks)

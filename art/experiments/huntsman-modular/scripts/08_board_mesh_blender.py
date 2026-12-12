@@ -27,6 +27,7 @@ from board_budget import SOLIDS, RIBBONS, TRIMS, OMIT
 from board_reduce import Optimizer, Source
 from board_bind import check_fbx_surface, fix_bind_frame
 from lookdev import DATA
+import board_validation as checks
 from mesh_audit import array, evaluate, mesh_details
 
 
@@ -271,20 +272,10 @@ def main():
     report = dict(source_sha256=master_digest, meshes=details, triangles_including_base=counts)
     temporary = BASE / "scratch/game-eval.json"
     temporary.write_text(json.dumps(report, indent=2) + "\n")
-    if (
-        len(arm.data.bones) != 69
-        or len(parts) != 15
-        or any(
-            v.get("zero_weight_verts")
-            or v.get("invalid_bone_groups")
-            or v.get("maximum_weight_error", 0) > 0.0001
-            or v["nonfinite_uv"]
-            or v["nan_verts"]
-            or v.get("max_bone_influences", 0) > 4
-            for v in details.values()
-        )
-    ):
+    if len(arm.data.bones) != 69:
         raise RuntimeError("Game rig integrity")
+    studio = read(WORK / "blend_qa_audit.json")
+    checks.geometry(details, studio)
     # Art Hub takes the first .blend anywhere under export/ as the approved master.
     # Keep editable game geometry alongside the working files, FBXs under export/board.
     path = WORK / "huntsman_board.blend"
@@ -297,7 +288,7 @@ def main():
     actions, bounds = evaluate(bpy.context.scene, arm, parts, read(BASE / "contract/grip.json"))
     report.update(actions=actions, bounds_m=bounds)
     temporary.write_text(json.dumps(report, indent=2) + "\n")
-    if max(counts.values()) > 45000 or details["Pedestal"]["triangles"] > 2500:
+    if max(counts.values()) > checks.MAX_TOTAL or details["Pedestal"]["triangles"] > checks.MAX_BASE:
         raise RuntimeError(f"Over budget {counts}")
     if any(sum(row["triangle_intersections"].values()) for row in actions.values()):
         raise RuntimeError("Garment overlap")
@@ -312,17 +303,7 @@ def main():
         )
         for skin, cfg in DATA["skins"].items()
     }
-    if not all(DATA["budgetMinUU"] <= height <= DATA["budgetMaxUU"] for height in heights.values()):
-        raise RuntimeError(f"Figure bounds {heights}")
-    for name, info in actions.items():
-        if (
-            info["min_grounded_vertices_per_boot"] < 6
-            or info["max_sole_radius_cm"] > 51.3
-            or any(abs(z - 21) > 0.01 for z in info["sole_min_cm"] + info["sole_max_cm"])
-            or info["grip_edge_clearance_mm"] < 0
-            or info["prop_min_z_cm"] <= 21
-        ):
-            raise ValueError(f"Invalid pose on {name}")
+    checks.poses(actions, heights)
     if details["Pedestal"]["min_z_cm"] != 0 or details["Pedestal"]["max_z_cm"] != 21:
         raise ValueError("Pedestal contact")
     report["height_uu"] = heights
@@ -336,6 +317,7 @@ def main():
     if digest(MASTER) != master_digest:
         raise RuntimeError("Source changed during game export")
     report.update(status="PASS", bones=69, board_sha256=digest(path))
+    checks.build_result(report, read(WORK / "master_readback.json"), read(WORK / "board_clearance.json"), studio)
     (WORK / "board_build.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
 

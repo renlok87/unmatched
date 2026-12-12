@@ -6,8 +6,10 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
-import sys
 import tarfile
+from io import BytesIO
+from tempfile import TemporaryDirectory
+from urllib.request import urlopen
 
 
 ARCHIVE = "meshoptimizer-0.2.30a0.tar.gz"
@@ -51,30 +53,32 @@ def toolchain():
     return tools / "bin/Hostx64/x64/cl.exe", env
 
 
+def read_source(archive):
+    # pip download --no-binary :all: runs metadata hooks and can recursively
+    # compile build dependencies. Only the three pinned C++ sources are used.
+    cached = ROOT / ARCHIVE
+    if archive is not None or cached.is_file():
+        data = (archive if archive is not None else cached).read_bytes()
+    else:
+        with urlopen(
+            "https://files.pythonhosted.org/packages/source/m/meshoptimizer/" + ARCHIVE, timeout=40
+        ) as response:
+            data = response.read(1024 * 1024)
+    if hashlib.sha256(data).hexdigest() != EXPECTED:
+        raise ValueError("Wrong meshoptimizer source archive")
+    if archive is None and not cached.exists():
+        with TemporaryDirectory(dir=ROOT) as tmp:
+            path = Path(tmp) / ARCHIVE
+            path.write_bytes(data)
+            os.replace(path, cached)
+    return data
+
+
 def build(archive):
     ROOT.mkdir(parents=True, exist_ok=True)
-    if archive is None:
-        archive = ROOT / ARCHIVE
-        if not archive.exists():
-            subprocess.run(
-                [
-                    sys.executable,
-                    "-m",
-                    "pip",
-                    "download",
-                    "--no-deps",
-                    "--no-binary",
-                    ":all:",
-                    "--dest",
-                    ROOT,
-                    "meshoptimizer==0.2.30a0",
-                ],
-                check=True,
-            )
-    if hashlib.sha256(archive.read_bytes()).hexdigest() != EXPECTED:
-        raise ValueError("Wrong meshoptimizer source archive")
-    # Read only the three needed MIT-licensed source files. The header includes its license.
-    with tarfile.open(archive) as package:
+    source = read_source(archive)
+    # Use the exact bytes that passed the checksum, even for a local archive.
+    with tarfile.open(fileobj=BytesIO(source), mode="r:gz") as package:
         for leaf in ("meshoptimizer.h", "simplifier.cpp", "allocator.cpp"):
             code = package.extractfile(f"meshoptimizer-0.2.30a0/src/{leaf}").read()
             (ROOT / leaf).write_bytes(code)

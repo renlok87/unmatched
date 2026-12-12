@@ -11,6 +11,7 @@ import re
 import tempfile
 
 from lookdev import BASE, DATA
+import board_validation as board_checks
 
 REPO = BASE.parents[2]
 GAME = REPO / "unreal/Unmatched"
@@ -36,23 +37,15 @@ def paths_in(data):
 
 
 def check_clearance():
-    check = read_json("work/prop_clearance.json")
-    samples = {k: 2 * spec["frames"] + 1 for k, spec in DATA["animation_library"]["clips"].items()}
-    master = read_json("work/master_readback.json")
-    expected = {r["id"] for r in DATA["modules"]} - {"Axe"}
-    if (
-        check["status"] != "PASS"
-        or check["overlaps"]
-        or check["samples"] != samples
-        or check["interpolated_midpoints"] != {k: n // 2 for k, n in samples.items()}
-        or set(check["modules"]) != expected
-        or check["master_sha256"] != master["sha256"]
-    ):
-        raise RuntimeError("Check the saved prop against every animated wardrobe")
-    return check["master_sha256"]
+    digest = read_json("work/master_readback.json")["sha256"]
+    try:
+        board_checks.clearance(read_json("work/prop_clearance.json"), digest)
+    except ValueError as exc:
+        raise RuntimeError("Check the saved prop against every animated wardrobe") from exc
+    return digest
 
 
-def delivery_checksums(*, game_only=False):
+def delivery_checksums(*, game_only=False, available_only=False):
     """Seal the UE delivery and, on the authoring machine, the two local source folders."""
     folders = {
         "ue": (GAME / "Content/Experiments/HuntsmanModular", {".uasset", ".umap"}),
@@ -71,6 +64,8 @@ def delivery_checksums(*, game_only=False):
             if path.suffix.lower() in extensions and path.is_file():
                 with path.open("rb") as stream:
                     manifest[path.relative_to(root).as_posix()] = hashlib.file_digest(stream, "sha256").hexdigest()
+        if available_only and not manifest and name != "ue" and not root.exists():
+            continue
         if not manifest:
             raise FileNotFoundError(root)
         raw = json.dumps(manifest, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -78,10 +73,13 @@ def delivery_checksums(*, game_only=False):
     return seals
 
 
-def verify_content(doc):
-    with (BASE / "work/huntsman_dressed_master.blend").open("rb") as stream:
-        if hashlib.file_digest(stream, "sha256").hexdigest() != check_clearance():
-            raise RuntimeError("The packed master has changed since the clearance check")
+def verify_content(doc, *, check_only=False):
+    digest = check_clearance()
+    master = BASE / "work/huntsman_dressed_master.blend"
+    if not check_only or master.exists():
+        with master.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
+                raise RuntimeError("The packed master has changed since the clearance check")
     if doc["key"] != KEY or doc["assetId"] != DATA["asset_id"] or doc["ueRoot"] != ROOT:
         raise ValueError("Foreign manifest")
     for path in set(paths_in(doc)) - {ROOT}:
@@ -156,18 +154,7 @@ def board_checksums():
 
 def board_contract(doc):
     board = read_json("contract/board_manifest.json")
-    if set(board["slots"]) != set(doc["slots"]) or set(board["meshes"]) != set(doc["meshes"]):
-        raise ValueError("Incomplete game wardrobe")
-    for name, path in board["meshes"].items():
-        expected = ROOT + "/Board/" + doc["meshes"][name].split("/")[-1] + "_Board"
-        slots = board["slots"][name]
-        if (
-            path != expected
-            or not slots
-            or len(set(slots)) != len(slots)
-            or not set(slots) <= set(doc["slots"][name])
-        ):
-            raise ValueError(f"Unexpected game mesh or material slots for {name}")
+    board_checks.layout(doc, board)
     # Only the game variants omit masked skin and tiny decorative sections.
     # Resolve overrides by slot name, not by layout index in the source mesh.
     materials = {
@@ -177,27 +164,45 @@ def board_contract(doc):
         }
         for skin, rows in doc["materials"].items()
     }
-    return {**doc, **board, "materials": materials}
+    return {**doc, "meshes": board["meshes"], "slots": board["slots"], "materials": materials}
 
 
 def verify_board():
     report = read_json("work/board_unreal.json")
     build = read_json("work/board_build.json")
-    for audit in (report, build):
-        if audit["status"] != "PASS" or audit["source_sha256"] != read_json("work/master_readback.json")["sha256"]:
-            raise ValueError("Rebuild and verify the game LOD from the approved master")
     manifest = read_json("contract/board_manifest.json")
-    if not report["board_sha256"] == build["board_sha256"] == manifest["board_sha256"]:
-        raise ValueError("Game audits belong to different builds")
-    if manifest["fbx_sha256"] != build["fbx_sha256"] or set(build["fbx_sha256"]) != set(build["meshes"]):
-        raise ValueError("Game FBX set does not match the Blender build")
+    studio = read_json("contract/ue_manifest.json")
+    originals = board_checks.build_result(
+        build,
+        read_json("work/master_readback.json"),
+        read_json("work/board_clearance.json"),
+        read_json("work/blend_qa_audit.json"),
+    )
+    board_checks.readback(report, build, manifest, runtime(studio), studio, originals)
     if report["delivery"] != board_checksums():
         raise ValueError("Game LOD changed after Unreal verification")
-    if set(report["skins"]) != set(DATA["skins"]):
-        raise ValueError("Missing game skin")
-    for name, skin in report["skins"].items():
-        if not (0 < skin["base"] <= 2500 and 0 < skin["figure"] <= skin["visible_triangles"] <= 45000):
-            raise ValueError(f"{name} exceeds its in-game budget")
+
+
+def verify_local_board(*, check_only):
+    # A Git checkout has the signed UE packages, not the local authoring outputs.
+    # Check any source that is present. A write always requires the complete set.
+    build = read_json("work/board_build.json")
+    packed = BASE / "work/huntsman_board.blend"
+    if not check_only or packed.exists():
+        with packed.open("rb") as f:
+            if hashlib.file_digest(f, "sha256").hexdigest() != build["board_sha256"]:
+                raise RuntimeError("Game blend changed after its saved-file checks")
+    folder = BASE / "export/board/fbx"
+    if not check_only or folder.exists():
+        paths = read_json("contract/board_manifest.json")["meshes"]
+        files = {Path(path).name + ".fbx": build["fbx_sha256"][key] for key, path in paths.items()}
+        if {p.name for p in folder.glob("*.fbx")} != set(files):
+            raise RuntimeError("Missing or extra game FBX")
+        for filename, expected in files.items():
+            if hashlib.sha256((folder / filename).read_bytes()).hexdigest() != expected:
+                raise RuntimeError(f"Game FBX changed after export: {filename}")
+    if any((BASE / "export/board").rglob("*.blend")):
+        raise RuntimeError("Keep the editable board file under work/ so Art Hub selects the studio master")
 
 
 def runtime(doc, *, board=True):
@@ -369,20 +374,37 @@ def update(path, transform, check):
     raise RuntimeError(f"Concurrent edits to {path}")
 
 
+def synchronize(*, check, approve):
+    manifest = read_json("contract/ue_manifest.json")
+    verify_content(manifest, check_only=check)
+    verify_board()
+    verify_local_board(check_only=check)
+    # Complete all acceptance checks before changing either shared file.
+    # Read-only verification always covers the Git assets. Publishing also
+    # requires the local source FBXs, the packed masters and the texture set.
+    signed = read_json("work/ue5_qa_audit.json")["delivery"]
+    actual = delivery_checksums(game_only=not approve, available_only=check)
+    if any(value != signed[name] for name, value in actual.items()):
+        raise RuntimeError("Huntsman content changed after the UE audit")
+    row = approval(manifest) if approve else None
+    if not check:
+        registered(REGISTRY.read_bytes().decode("utf-8-sig"), manifest)
+        if row is not None:
+            catalogued(CATALOG.read_bytes().decode("utf-8-sig"), row)
+        link_previews()
+        link_master()
+    update(REGISTRY, lambda t: registered(t, manifest), check)
+    if row is not None:
+        update(CATALOG, lambda t: catalogued(t, row), check)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--approve", action="store_true")
-    parser.add_argument("--check", action="store_true")
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Validate the saved release without writing or requiring local Blender exports",
+    )
     args = parser.parse_args()
-    manifest = read_json("contract/ue_manifest.json")
-    verify_content(manifest)
-    verify_board()
-    update(REGISTRY, lambda t: registered(t, manifest), args.check)
-    if not args.check:
-        link_previews()
-        link_master()
-    if args.approve:
-        if delivery_checksums() != read_json("work/ue5_qa_audit.json")["delivery"]:
-            raise RuntimeError("Local content changed after the UE audit")
-        row = approval(manifest)
-        update(CATALOG, lambda t: catalogued(t, row), args.check)
+    synchronize(check=args.check, approve=args.approve)
