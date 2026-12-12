@@ -252,6 +252,16 @@ def get_subscription_count(api_key: str) -> dict:
 
 
 def build_prompt(row: dict, vcfg: dict, attempt: int, default_model: str, fallback_model: str) -> tuple[str, str]:
+    # Opt in per speaker. Older sheets use the direction column for notes.
+    # For efforts it contains the full vocalization, never a subtitle.
+    if attempt == 1 and vcfg.get("use_script_directions"):
+        direction = row["direction"].strip()
+        tags = r"(?:\[[^\s\[\]][^\[\]\r\n]*\] *)+"
+        effort = r"[^\[\]\r\n]+" if row["wordless"] else ""
+        if not re.fullmatch(tags + effort, direction):
+            raise ValueError(f"Invalid ElevenLabs direction for {row['id']}")
+        prompt = direction if row["wordless"] else f"{direction} {row['en']}"
+        return prompt, vcfg.get("model_id", default_model)
     if row["wordless"]:
         prompts = (vcfg.get("effort_prompts") or {}).get(row["event"]) or ["[sharp grunt] Hah!", "Ngh!", "Agh!"]
         prompt = prompts[(attempt - 1) % len(prompts)]
